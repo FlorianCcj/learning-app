@@ -1,0 +1,11 @@
+.DS_Store
+
+# env files
+.env
+.env.*
+!.env.example
+
+# python
+.venv/
+__pycache__/
+*.pyc
