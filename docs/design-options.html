@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning App · design systems</title>
+<script>
+  // Thème initial : celui du système, avant le premier affichage.
+  document.documentElement.dataset.theme =
+    matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+</script>
+<!-- Aperçu seulement : dans l'app, les polices sont auto-hébergées par next/font. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Fredoka:wght@500;600;700&family=Kalam:wght@400;700&family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+  /* ---------- Page (neutre, hors design systems) ---------- */
+  :root { --page-bg: #ececef; --page-fg: #1c1c22; --page-muted: #55555f; --page-border: #d4d4da; color-scheme: light; }
+  [data-theme="dark"] { --page-bg: #0c0c0f; --page-fg: #ececf1; --page-muted: #a2a2ad; --page-border: #2a2a31; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page-bg); color: var(--page-fg); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .page-head { display: flex; gap: 24px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; max-width: 1480px; margin: 0 auto; padding: 32px 24px 20px; }
+  .page-head h1 { margin: 0 0 4px; font-size: 22px; letter-spacing: -0.01em; }
+  .page-head p { margin: 0; color: var(--page-muted); max-width: 70ch; }
+  .theme-switch { display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--page-border); background: transparent; color: var(--page-fg); font: 600 14px/1 system-ui, sans-serif; cursor: pointer; }
+  .theme-switch:hover { background: color-mix(in srgb, var(--page-fg) 7%, transparent); }
+  .theme-switch:focus-visible { outline: 2px solid var(--page-fg); outline-offset: 2px; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; max-width: 1480px; margin: 0 auto; padding: 0 24px 24px; }
+  @media (max-width: 1100px) { .grid { grid-template-columns: minmax(0, 1fr); max-width: 560px; } }
+  .page-section { max-width: 1480px; margin: 0 auto; padding: 8px 24px 12px; }
+  .page-section h2 { margin: 0; font-size: 16px; }
+  .page-section p { margin: 2px 0 0; color: var(--page-muted); font-size: 14px; }
+  .page-foot { max-width: 1480px; margin: 0 auto; padding: 0 24px 40px; color: var(--page-muted); font-size: 13px; }
+
+  /* ---------- A · Fiche ---------- */
+  .ds-a {
+    --font-head: "Fraunces", Georgia, serif; --font-body: "Source Sans 3", system-ui, sans-serif; --font-mono: "Geist Mono", ui-monospace, monospace;
+    --head-weight: 650; --head-tracking: -0.01em;
+    --radius: 6px; --radius-btn: 6px; --radius-card: 8px; --radius-avatar: 6px;
+    --bg: #FBF8F1; --surface: #FFFDF8; --surface-2: #F3EDE0; --fg: #1F1B16; --muted: #6B6257;
+    --border: #E4DCCB; --border-strong: #8C8173; --input-bg: #FFFDF8; --rule: #E9E2D3;
+    --primary: #B4472B; --primary-fg: #FFFFFF; --primary-hover: #963A22;
+    --secondary-bg: transparent; --secondary-fg: #1F1B16; --secondary-border: #8C8173;
+    --danger: #B42318; --danger-fg: #FFFFFF; --success: #2F7D4F; --warning: #9A5806; --info: #2563A8;
+    --grade-again: #B42318; --grade-hard: #9A5806; --grade-good: #2F7D4F; --grade-easy: #2563A8; --on-grade: #FFFFFF;
+    --ring: rgba(180, 71, 43, 0.28); --focus: #B4472B;
+    --shadow-card: 0 1px 0 rgba(31, 27, 22, 0.06), 0 6px 18px -10px rgba(31, 27, 22, 0.25);
+    --avatar-bg: #F3E1D6; --avatar-fg: #7A2E18;
+  }
+  [data-theme="dark"] .ds-a {
+    --bg: #1A1714; --surface: #24201B; --surface-2: #2E2923; --fg: #EDE6DA; --muted: #B3A898;
+    --border: #3A342C; --border-strong: #857A6B; --input-bg: #1F1B17; --rule: #312B24;
+    --primary: #E07A5F; --primary-fg: #1A1714; --primary-hover: #EA957D;
+    --secondary-fg: #EDE6DA; --secondary-border: #857A6B;
+    --danger: #F07167; --danger-fg: #1A1714; --success: #6FC28F; --warning: #E8B04B; --info: #7FB2E5;
+    --grade-again: #F07167; --grade-hard: #E8B04B; --grade-good: #6FC28F; --grade-easy: #7FB2E5; --on-grade: #1A1714;
+    --ring: rgba(224, 122, 95, 0.35); --focus: #E07A5F;
+    --shadow-card: 0 0 0 1px rgba(0, 0, 0, 0.2), 0 8px 20px -12px rgba(0, 0, 0, 0.7);
+    --avatar-bg: #4A2A20; --avatar-fg: #F5C4B4;
+  }
+  .ds-a h1, .ds-a h2, .ds-a h3 { font-variation-settings: "opsz" 72; }
+  .ds-a .contact-head { border-bottom: 2px solid var(--primary); }
+  .ds-a .contact-body {
+    background-image: repeating-linear-gradient(to bottom, transparent 0 25px, var(--rule) 25px 26px);
+    background-position: 0 -2px;
+  }
+  .ds-a .btn { letter-spacing: 0.01em; }
+  .ds-a .flash-top { border-bottom: 2px solid var(--primary); padding-bottom: 8px; }
+  .ds-a .flash-body {
+    background-image: repeating-linear-gradient(to bottom, transparent 0 25px, var(--rule) 25px 26px);
+  }
+
+  /* ---------- A2 · Cahier (scolaire) : cahier Seyès en light, tableau noir en dark ---------- */
+  .ds-a2 {
+    --font-head: "Kalam", "Comic Sans MS", cursive; --font-body: "Atkinson Hyperlegible", system-ui, sans-serif; --font-mono: "Geist Mono", ui-monospace, monospace;
+    --head-weight: 700; --head-tracking: 0;
+    --radius: 6px; --radius-btn: 6px; --radius-card: 6px; --radius-avatar: 999px;
+    --bg: #FDFCF7; --surface: #FFFFFF; --surface-2: #EEF3FB; --fg: #1B2333; --muted: #4F5B70;
+    --border: #D6DFEC; --border-strong: #6F7C93; --input-bg: #FFFFFF;
+    --primary: #1E3A8A; --primary-fg: #FFFFFF; --primary-hover: #172E6E;
+    --secondary-bg: transparent; --secondary-fg: #1E3A8A; --secondary-border: #1E3A8A;
+    --danger: #C8102E; --danger-fg: #FFFFFF; --success: #1F7A3A; --warning: #9A5806; --info: #1E5AA8;
+    --grade-again: #C8102E; --grade-hard: #9A5806; --grade-good: #1F7A3A; --grade-easy: #1E5AA8; --on-grade: #FFFFFF;
+    --ring: rgba(30, 58, 138, 0.25); --focus: #1E3A8A;
+    --shadow-card: 0 1px 0 rgba(27, 35, 51, 0.05), 0 6px 16px -10px rgba(27, 35, 51, 0.3);
+    --avatar-bg: #FFE45C; --avatar-fg: #1B2333;
+    --badge-bg: #FFE45C; --badge-fg: #1B2333; --highlight: #FFE45C;
+    --seyes: #DCE8F7; --seyes-strong: #A9C4EA; --margin: #E58A96;
+  }
+  [data-theme="dark"] .ds-a2 {
+    --bg: #1E2622; --surface: #26302B; --surface-2: #2F3A34; --fg: #EEF0E8; --muted: #B5BFB4;
+    --border: #3A4640; --border-strong: #7F8D84; --input-bg: #222B27;
+    --primary: #F4D35E; --primary-fg: #1E2622; --primary-hover: #F8E08A;
+    --secondary-fg: #EEF0E8; --secondary-border: #B5BFB4;
+    --danger: #F28B95; --danger-fg: #1E2622; --success: #8FD6A3; --warning: #F4B860; --info: #9CC3F0;
+    --grade-again: #F28B95; --grade-hard: #F4B860; --grade-good: #8FD6A3; --grade-easy: #9CC3F0; --on-grade: #1E2622;
+    --ring: rgba(244, 211, 94, 0.35); --focus: #F4D35E;
+    --shadow-card: 0 10px 24px -14px rgba(0, 0, 0, 0.7);
+    --avatar-bg: #F4D35E; --avatar-fg: #1E2622;
+    --badge-bg: #F4D35E; --badge-fg: #1E2622; --highlight: rgba(244, 211, 94, 0.3);
+    --seyes: rgba(238, 240, 232, 0.05); --seyes-strong: rgba(238, 240, 232, 0.13); --margin: rgba(242, 139, 149, 0.55);
+  }
+  /* Marge rouge du cahier sur toute la colonne */
+  .ds-a2 { background-image: linear-gradient(to right, transparent 14px, var(--margin) 14px 15px, transparent 15px); }
+  .ds-a2 .type-scale h1 { text-decoration: underline; text-decoration-color: var(--danger); text-decoration-thickness: 2px; text-underline-offset: 7px; }
+  .ds-a2 code.inline { background: linear-gradient(transparent 50%, var(--highlight) 50%); }
+  .ds-a2 .badge { background: var(--badge-bg); color: var(--badge-fg); border-radius: 3px; transform: rotate(-1.5deg); }
+  /* Grille Seyès : interligne fin tous les 8 px, ligne forte tous les 32 px, verticales tous les 32 px */
+  .ds-a2 .flash-body, .ds-a2 .contact-body {
+    background-image:
+      linear-gradient(to right, transparent 26px, var(--margin) 26px 27px, transparent 27px),
+      repeating-linear-gradient(to bottom, transparent 0 31px, var(--seyes-strong) 31px 32px),
+      repeating-linear-gradient(to bottom, transparent 0 7px, var(--seyes) 7px 8px),
+      repeating-linear-gradient(to right, transparent 0 31px, var(--seyes) 31px 32px);
+    padding-left: 38px;
+  }
+  .ds-a2 .flash-q { font-family: var(--font-head); font-size: 22px; line-height: 32px; }
+  .ds-a2 .flash-a { line-height: 32px; }
+  .ds-a2 .grade { border-radius: 999px; }
+  [data-theme="dark"] .ds-a2 h1, [data-theme="dark"] .ds-a2 h2, [data-theme="dark"] .ds-a2 h3, [data-theme="dark"] .ds-a2 .ds-name { text-shadow: 0 0 1px rgba(238, 240, 232, 0.4); }
+
+  /* ---------- A3 · Jeu : cartes à jouer, boutons en relief ---------- */
+  .ds-a3 {
+    --font-head: "Fredoka", system-ui, sans-serif; --font-body: "Nunito", system-ui, sans-serif; --font-mono: "Geist Mono", ui-monospace, monospace;
+    --head-weight: 600; --head-tracking: 0;
+    --radius: 12px; --radius-btn: 14px; --radius-card: 18px; --radius-avatar: 14px;
+    --bg: #FFF6E5; --surface: #FFFFFF; --surface-2: #FEF0DB; --fg: #2A1E16; --muted: #6E5A49;
+    --border: #EBD9BF; --border-strong: #8F7A64; --input-bg: #FFFFFF;
+    --primary: #C2410C; --primary-fg: #FFFFFF; --primary-hover: #AD3A0B; --primary-depth: #7C2D12;
+    --secondary-bg: #FFFFFF; --secondary-fg: #2A1E16; --secondary-border: #8F7A64; --secondary-depth: #D9C3A5;
+    --danger: #BE123C; --danger-fg: #FFFFFF; --danger-depth: #881337;
+    --success: #15803D; --warning: #B45309; --info: #1D4ED8;
+    --grade-again: #DC2626; --grade-hard: #B45309; --grade-good: #15803D; --grade-easy: #1D4ED8; --on-grade: #FFFFFF;
+    --ring: rgba(194, 65, 12, 0.3); --focus: #C2410C;
+    --shadow-card: 0 6px 0 #EBD9BF, 0 14px 24px -12px rgba(42, 30, 22, 0.35);
+    --avatar-bg: #FDBA74; --avatar-fg: #2A1E16;
+    --stack-1: #FDEBD0; --stack-2: #FAD9A8;
+  }
+  [data-theme="dark"] .ds-a3 {
+    --bg: #1A1410; --surface: #271E17; --surface-2: #33281F; --fg: #F6EBDD; --muted: #C2AE98;
+    --border: #3E3126; --border-strong: #8F7A64; --input-bg: #211912;
+    --primary: #FB923C; --primary-fg: #1A1410; --primary-hover: #FDBA74; --primary-depth: #9A3412;
+    --secondary-bg: #271E17; --secondary-fg: #F6EBDD; --secondary-border: #8F7A64; --secondary-depth: #0F0B08;
+    --danger: #FB7185; --danger-fg: #1A1410; --danger-depth: #9F1239;
+    --success: #4ADE80; --warning: #FBBF24; --info: #60A5FA;
+    --grade-again: #F87171; --grade-hard: #FBBF24; --grade-good: #4ADE80; --grade-easy: #60A5FA; --on-grade: #1A1410;
+    --ring: rgba(251, 146, 60, 0.35); --focus: #FB923C;
+    --shadow-card: 0 6px 0 #0F0B08, 0 16px 28px -14px rgba(0, 0, 0, 0.8);
+    --avatar-bg: #FB923C; --avatar-fg: #1A1410;
+    --stack-1: #33281F; --stack-2: #3E3126;
+  }
+  /* Boutons en relief : la tranche est une ombre pleine, qui s'écrase au clic */
+  .ds-a3 .btn, .ds-a3 .grade { --depth: var(--primary-depth); box-shadow: 0 4px 0 var(--depth); transform: translateY(0); font-weight: 800; }
+  .ds-a3 .btn-secondary { --depth: var(--secondary-depth); }
+  .ds-a3 .btn-danger { --depth: var(--danger-depth); }
+  .ds-a3 .btn-ghost { box-shadow: none; }
+  .ds-a3 .grade-again { --depth: color-mix(in srgb, var(--grade-again) 60%, #000); }
+  .ds-a3 .grade-hard { --depth: color-mix(in srgb, var(--grade-hard) 60%, #000); }
+  .ds-a3 .grade-good { --depth: color-mix(in srgb, var(--grade-good) 60%, #000); }
+  .ds-a3 .grade-easy { --depth: color-mix(in srgb, var(--grade-easy) 60%, #000); }
+  .ds-a3 .btn:not(:disabled):not(.btn-ghost):hover, .ds-a3 .btn.is-hover:not(.btn-ghost), .ds-a3 .grade:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--depth); }
+  .ds-a3 .btn:not(:disabled):not(.btn-ghost):active, .ds-a3 .grade:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--depth); }
+  .ds-a3 .btn:disabled { box-shadow: none; transform: translateY(3px); }
+  .ds-a3 .input, .ds-a3 .select { border-width: 2px; }
+  /* Carte du dessus d'un paquet : deux cartes décalées dessous */
+  .ds-a3 .flash-wrap { position: relative; isolation: isolate; margin: 8px 6px 4px; }
+  .ds-a3 .flash-wrap::before, .ds-a3 .flash-wrap::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-card); border: 2px solid var(--border); z-index: -1; }
+  .ds-a3 .flash-wrap::before { background: var(--stack-2); transform: rotate(-3.5deg) translateY(6px); }
+  .ds-a3 .flash-wrap::after { background: var(--stack-1); transform: rotate(2deg) translateY(3px); }
+  .ds-a3 .flash { border-width: 2px; transform: rotate(-0.6deg); }
+  .ds-a3 .flash-count, .ds-a3 .badge { background: var(--primary); color: var(--primary-fg); }
+  .ds-a3 .flash-count { padding: 3px 9px; border-radius: 999px; font-weight: 800; }
+  .ds-a3 .contact { border-width: 2px; }
+  .ds-a3 .contact-head { background: radial-gradient(circle at 1px 1px, var(--border) 1.5px, transparent 1.6px) 0 0 / 12px 12px, var(--surface-2); }
+  .ds-a3 .avatar { border: 3px solid var(--surface); box-shadow: 0 3px 0 var(--primary-depth); transform: rotate(-4deg); }
+
+  /* ---------- B · Focus ---------- */
+  .ds-b {
+    --font-head: "Geist", system-ui, sans-serif; --font-body: "Geist", system-ui, sans-serif; --font-mono: "Geist Mono", ui-monospace, monospace;
+    --head-weight: 600; --head-tracking: -0.025em;
+    --radius: 10px; --radius-btn: 10px; --radius-card: 14px; --radius-avatar: 999px;
+    --bg: #F8FAFC; --surface: #FFFFFF; --surface-2: #F1F5F9; --fg: #0F172A; --muted: #475569;
+    --border: #E2E8F0; --border-strong: #64748B; --input-bg: #FFFFFF;
+    --primary: #4F46E5; --primary-fg: #FFFFFF; --primary-hover: #4338CA;
+    --secondary-bg: #FFFFFF; --secondary-fg: #0F172A; --secondary-border: #CBD5E1;
+    --danger: #DC2626; --danger-fg: #FFFFFF; --success: #15803D; --warning: #B45309; --info: #0369A1;
+    --grade-again: #DC2626; --grade-hard: #B45309; --grade-good: #15803D; --grade-easy: #0369A1; --on-grade: #FFFFFF;
+    --ring: rgba(79, 70, 229, 0.25); --focus: #4F46E5;
+    --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px -12px rgba(15, 23, 42, 0.18);
+    --avatar-bg: #E0E7FF; --avatar-fg: #3730A3;
+  }
+  [data-theme="dark"] .ds-b {
+    --bg: #0B1120; --surface: #111827; --surface-2: #1E293B; --fg: #E2E8F0; --muted: #94A3B8;
+    --border: #1E293B; --border-strong: #64748B; --input-bg: #0F172A;
+    --primary: #818CF8; --primary-fg: #0B1120; --primary-hover: #A5B4FC;
+    --secondary-bg: #111827; --secondary-fg: #E2E8F0; --secondary-border: #334155;
+    --danger: #F87171; --danger-fg: #0B1120; --success: #4ADE80; --warning: #FBBF24; --info: #38BDF8;
+    --grade-again: #F87171; --grade-hard: #FBBF24; --grade-good: #4ADE80; --grade-easy: #38BDF8; --on-grade: #0B1120;
+    --ring: rgba(129, 140, 248, 0.35); --focus: #818CF8;
+    --shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.02), 0 12px 28px -16px rgba(0, 0, 0, 0.8);
+    --avatar-bg: #312E81; --avatar-fg: #C7D2FE;
+  }
+  .ds-b .btn { font-weight: 500; }
+  .ds-b .btn-secondary { box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06); }
+
+  /* ---------- C · Vif ---------- */
+  .ds-c {
+    --font-head: "Bricolage Grotesque", system-ui, sans-serif; --font-body: "Nunito", system-ui, sans-serif; --font-mono: "Geist Mono", ui-monospace, monospace;
+    --head-weight: 800; --head-tracking: -0.02em;
+    --radius: 14px; --radius-btn: 999px; --radius-card: 20px; --radius-avatar: 16px;
+    --bg: #FFFCF7; --surface: #FFFFFF; --surface-2: #F4EFFF; --fg: #1B1530; --muted: #5B5370;
+    --border: #1B1530; --border-strong: #1B1530; --input-bg: #FFFFFF; --hard-shadow: #1B1530;
+    --primary: #6D28D9; --primary-fg: #FFFFFF; --primary-hover: #5B21B6;
+    --secondary-bg: #D9F99D; --secondary-fg: #1B1530; --secondary-border: #1B1530;
+    --danger: #E11D48; --danger-fg: #FFFFFF; --success: #15803D; --warning: #B45309; --info: #2563EB;
+    --grade-again: #E11D48; --grade-hard: #B45309; --grade-good: #15803D; --grade-easy: #2563EB; --on-grade: #FFFFFF;
+    --ring: rgba(109, 40, 217, 0.3); --focus: #6D28D9;
+    --shadow-card: 5px 5px 0 var(--hard-shadow);
+    --avatar-bg: #D9F99D; --avatar-fg: #1B1530;
+  }
+  [data-theme="dark"] .ds-c {
+    --bg: #141022; --surface: #1E1832; --surface-2: #2A2244; --fg: #F1ECFF; --muted: #B9B0D6;
+    --border: #8B7FC0; --border-strong: #8B7FC0; --input-bg: #18132A; --hard-shadow: #6D28D9;
+    --primary: #A78BFA; --primary-fg: #141022; --primary-hover: #C4B5FD;
+    --secondary-bg: #BEF264; --secondary-fg: #141022; --secondary-border: #BEF264;
+    --danger: #FB7185; --danger-fg: #141022; --success: #4ADE80; --warning: #FBBF24; --info: #60A5FA;
+    --grade-again: #FB7185; --grade-hard: #FBBF24; --grade-good: #4ADE80; --grade-easy: #60A5FA; --on-grade: #141022;
+    --ring: rgba(167, 139, 250, 0.4); --focus: #BEF264;
+    --avatar-bg: #BEF264; --avatar-fg: #141022;
+  }
+  .ds-c .btn, .ds-c .grade { border: 2px solid var(--border-strong); box-shadow: 3px 3px 0 var(--hard-shadow); font-weight: 800; }
+  .ds-c .btn-ghost { border-color: transparent; box-shadow: none; }
+  .ds-c .btn:not(:disabled):hover, .ds-c .btn.is-hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--hard-shadow); }
+  .ds-c .btn-ghost:not(:disabled):hover, .ds-c .btn-ghost.is-hover { box-shadow: none; transform: none; }
+  .ds-c .btn:not(:disabled):active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--hard-shadow); }
+  .ds-c .input, .ds-c .select { border-width: 2px; }
+  .ds-c .contact { border: 2px solid var(--border-strong); }
+  .ds-c .badge { border: 2px solid var(--border-strong); background: var(--secondary-bg); color: var(--secondary-fg); }
+  .ds-c .sw { border-width: 2px; border-color: var(--border-strong); }
+
+  /* ---------- Composants communs (ne lisent que des tokens) ---------- */
+  .ds { background: var(--bg); color: var(--fg); font-family: var(--font-body); border: 1px solid var(--page-border); border-radius: 18px; padding: 28px 26px 30px; min-width: 0; color-scheme: light; }
+  [data-theme="dark"] .ds { color-scheme: dark; }
+  .ds h1, .ds h2, .ds h3 { font-family: var(--font-head); font-weight: var(--head-weight); letter-spacing: var(--head-tracking); margin: 0; color: var(--fg); }
+  .ds-id { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+  .ds-letter { font: 700 12px/1 var(--font-mono); color: var(--muted); border: 1px solid var(--border-strong); border-radius: 6px; padding: 4px 6px; }
+  .ds-name { font-family: var(--font-head); font-weight: var(--head-weight); letter-spacing: var(--head-tracking); font-size: 28px; }
+  .ds-tag { color: var(--muted); margin: 0 0 6px; }
+  .ds-fonts { font: 12px/1.4 var(--font-mono); color: var(--muted); margin: 0; }
+  .ds section { margin-top: 30px; }
+  .ds .label-section { font: 600 11px/1 var(--font-body); text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin: 0 0 12px; display: flex; align-items: center; gap: 10px; }
+  .ds .label-section::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .ds-c .label-section::after { background: var(--muted); opacity: 0.4; }
+
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
+  .sw { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+  .sw-color { height: 40px; }
+  .sw-meta { padding: 6px 8px 7px; font-size: 12px; line-height: 1.3; }
+  .sw-meta b { display: block; font-weight: 600; }
+  .sw-meta code { font: 11px var(--font-mono); color: var(--muted); }
+
+  .flash { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); overflow: hidden; }
+  .flash-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 18px 0; font-size: 13px; color: var(--muted); }
+  .flash-count { font: 600 12px/1.2 var(--font-body); }
+  .flash-body { padding: 12px 18px 16px; }
+  .flash-q { margin: 0 0 14px; font: var(--head-weight) 20px/1.3 var(--font-head); letter-spacing: var(--head-tracking); }
+  .flash-a { border-top: 1px dashed var(--border-strong); padding-top: 10px; font-size: 16px; }
+  .flash-a span { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+  .grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+  .grade { border: 0; border-radius: var(--radius-btn); padding: 10px 4px; font: 700 14px/1 var(--font-body); color: var(--on-grade); cursor: pointer; }
+  .grade-again { background: var(--grade-again); } .grade-hard { background: var(--grade-hard); }
+  .grade-good { background: var(--grade-good); } .grade-easy { background: var(--grade-easy); }
+
+  .type-scale > * + * { margin-top: 10px; }
+  .type-scale h1 { font-size: 32px; line-height: 1.1; }
+  .type-scale h2 { font-size: 23px; line-height: 1.2; }
+  .type-scale h3 { font-size: 18px; line-height: 1.3; }
+  .type-scale p { margin: 0; font-size: 16px; line-height: 1.55; }
+  .type-scale small { display: block; font-size: 13px; color: var(--muted); }
+  .ds code.inline { font: 0.9em var(--font-mono); background: var(--surface-2); padding: 2px 6px; border-radius: 4px; }
+
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .btn-row + .btn-row { margin-top: 12px; }
+  .state { font-size: 11px; color: var(--muted); display: block; margin-top: 6px; text-align: center; }
+  .btn-state { display: inline-flex; flex-direction: column; align-items: center; }
+  .btn { font: 600 15px/1 var(--font-body); padding: 11px 16px; border-radius: var(--radius-btn); border: 1px solid transparent; cursor: pointer; transition: background-color .15s, box-shadow .15s, transform .1s, border-color .15s; }
+  .btn-primary { background: var(--primary); color: var(--primary-fg); }
+  .btn-primary:not(:disabled):hover, .btn-primary.is-hover { background: var(--primary-hover); }
+  .btn-secondary { background: var(--secondary-bg); color: var(--secondary-fg); border-color: var(--secondary-border); }
+  .btn-secondary:not(:disabled):hover, .btn-secondary.is-hover { background: var(--surface-2); }
+  .ds-c .btn-secondary:not(:disabled):hover { background: var(--secondary-bg); }
+  .btn-ghost { background: transparent; color: var(--fg); }
+  .btn-ghost:not(:disabled):hover, .btn-ghost.is-hover { background: var(--surface-2); }
+  .btn-ghost.danger-text { color: var(--danger); }
+  .btn-danger { background: var(--danger); color: var(--danger-fg); }
+  .btn:focus-visible, .btn.is-focus, .grade:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .field + .field { margin-top: 16px; }
+  .field label.lbl { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  .input, .select { width: 100%; font: 15px/1.3 var(--font-body); color: var(--fg); background: var(--input-bg); border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 10px 12px; }
+  .input::placeholder { color: var(--muted); }
+  .input:focus, .select:focus, .input.is-focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--ring); }
+  .help { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+  .is-error .input { border-color: var(--danger); }
+  .is-error .input:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 30%, transparent); }
+  .is-error .help { color: var(--danger); font-weight: 600; }
+  .check { display: flex; gap: 10px; align-items: center; font-size: 15px; }
+  .check input { width: 18px; height: 18px; accent-color: var(--primary); margin: 0; }
+
+  .contact { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); overflow: hidden; }
+  .contact-head { display: flex; gap: 14px; align-items: center; padding: 18px 18px 14px; }
+  .avatar { width: 52px; height: 52px; flex: none; display: grid; place-items: center; border-radius: var(--radius-avatar); background: var(--avatar-bg); color: var(--avatar-fg); font: var(--head-weight) 19px/1 var(--font-head); }
+  .contact-name { font-size: 19px; line-height: 1.2; }
+  .contact-mail { font-size: 14px; color: var(--muted); margin-top: 3px; overflow-wrap: anywhere; }
+  .contact-body { padding: 12px 18px 16px; font-size: 14px; }
+  .contact-body dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; line-height: 20px; }
+  .contact-body dt { color: var(--muted); }
+  .contact-body dd { margin: 0; }
+  .badge { display: inline-block; font: 700 12px/1 var(--font-body); padding: 4px 9px; border-radius: 999px; background: var(--surface-2); color: var(--primary); }
+  [data-theme="dark"] .ds-a .badge, [data-theme="dark"] .ds-b .badge { color: var(--primary); }
+  .contact-actions { display: flex; gap: 10px; justify-content: flex-end; padding: 12px 18px 16px; border-top: 1px solid var(--border); background: var(--surface); }
+  .ds-c .contact-actions { border-top: 2px solid var(--border-strong); }
+  .contact-actions .btn { font-size: 14px; padding: 9px 14px; }
+</style>
+</head>
+<body>
+<header class="page-head">
+  <div>
+    <h1>Learning App · design systems</h1>
+    <p>Chaque colonne n'utilise que ses propres tokens (variables CSS). Le bouton bascule toutes les colonnes entre light et dark. Les états survol et focus sont figés sur la deuxième ligne de boutons.</p>
+  </div>
+  <button class="theme-switch" id="theme-switch" type="button" aria-pressed="false">
+    <span aria-hidden="true" id="theme-icon">☾</span><span id="theme-label">Passer en dark</span>
+  </button>
+</header>
+
+<main>
+  <!-- Le contenu de toutes les colonnes est identique : il est cloné depuis le template ci-dessous. -->
+  <div class="page-section">
+    <h2>Variantes de Fiche</h2>
+    <p>A1 est la Fiche d'origine. A2 la pousse vers le scolaire, A3 vers le jeu.</p>
+  </div>
+  <div class="grid">
+  <article class="ds ds-a" data-name="Fiche" data-letter="A1" data-tag="Fiche bristol : éditorial, chaleureux, comme un paquet de cartes papier." data-fonts="Fraunces · Source Sans 3 · rayon 6 px"></article>
+  <article class="ds ds-a2" data-name="Cahier" data-letter="A2" data-tag="Scolaire : cahier Seyès, encre bleue, stylo rouge et surligneur. En dark, un tableau noir à la craie." data-fonts="Kalam · Atkinson Hyperlegible · rayon 6 px"></article>
+  <article class="ds ds-a3" data-name="Jeu" data-letter="A3" data-tag="Jeu : paquet de cartes à jouer, boutons en relief qui s'enfoncent au clic." data-fonts="Fredoka · Nunito · rayon 12 px, relief 4 px"></article>
+  </div>
+  <div class="page-section">
+    <h2>Pistes précédentes</h2>
+    <p>Gardées pour mémoire.</p>
+  </div>
+  <div class="grid">
+  <article class="ds ds-b" data-name="Focus" data-letter="B" data-tag="Sobre et calme : un outil de travail qui s'efface devant les cartes." data-fonts="Geist · Geist Mono · rayon 10 px"></article>
+  <article class="ds ds-c" data-name="Vif" data-letter="C" data-tag="Ludique et énergique : contours francs, ombres décalées, motivant." data-fonts="Bricolage Grotesque · Nunito · rayon 14 px, boutons pilule"></article>
+  </div>
+</main>
+
+<p class="page-foot">Aperçu : les polices viennent ici de Google Fonts. Dans l'app, elles seront auto-hébergées par <code>next/font</code>, sans appel à Google à l'exécution.</p>
+
+<template id="ds-content">
+  <header>
+    <div class="ds-id"><span class="ds-letter"></span><span class="ds-name"></span></div>
+    <p class="ds-tag"></p>
+    <p class="ds-fonts"></p>
+  </header>
+
+  <section>
+    <h4 class="label-section">Couleurs</h4>
+    <div class="swatches">
+      <div class="sw" data-var="--bg"><div class="sw-color"></div><div class="sw-meta"><b>Fond</b><code></code></div></div>
+      <div class="sw" data-var="--surface"><div class="sw-color"></div><div class="sw-meta"><b>Surface</b><code></code></div></div>
+      <div class="sw" data-var="--fg"><div class="sw-color"></div><div class="sw-meta"><b>Texte</b><code></code></div></div>
+      <div class="sw" data-var="--muted"><div class="sw-color"></div><div class="sw-meta"><b>Secondaire</b><code></code></div></div>
+      <div class="sw" data-var="--border-strong"><div class="sw-color"></div><div class="sw-meta"><b>Bordure</b><code></code></div></div>
+      <div class="sw" data-var="--primary"><div class="sw-color"></div><div class="sw-meta"><b>Accent</b><code></code></div></div>
+      <div class="sw" data-var="--success"><div class="sw-color"></div><div class="sw-meta"><b>Succès</b><code></code></div></div>
+      <div class="sw" data-var="--warning"><div class="sw-color"></div><div class="sw-meta"><b>Alerte</b><code></code></div></div>
+      <div class="sw" data-var="--danger"><div class="sw-color"></div><div class="sw-meta"><b>Erreur</b><code></code></div></div>
+      <div class="sw" data-var="--info"><div class="sw-color"></div><div class="sw-meta"><b>Info</b><code></code></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h4 class="label-section">Carte de révision</h4>
+    <div class="flash-wrap">
+      <div class="flash">
+        <div class="flash-top"><span>Biologie · La cellule</span><span class="flash-count">3 / 20</span></div>
+        <div class="flash-body">
+          <p class="flash-q">Quel organite produit l'essentiel de l'énergie de la cellule ?</p>
+          <div class="flash-a"><span>Réponse</span>La mitochondrie</div>
+        </div>
+      </div>
+    </div>
+    <div class="grades" role="group" aria-label="Notes de révision">
+      <button class="grade grade-again" type="button">À revoir</button>
+      <button class="grade grade-hard" type="button">Difficile</button>
+      <button class="grade grade-good" type="button">Bien</button>
+      <button class="grade grade-easy" type="button">Facile</button>
+    </div>
+  </section>
+
+  <section>
+    <h4 class="label-section">Typographie</h4>
+    <div class="type-scale">
+      <h1>Révision du jour</h1>
+      <h2>Mes decks</h2>
+      <h3>Biologie · La cellule</h3>
+      <p>La <code class="inline">{{c1::mitochondrie}}</code> produit l'essentiel de l'énergie de la cellule. Retourne la carte, puis note ta réponse.</p>
+      <small>Petit texte · aide, métadonnées, horodatage</small>
+    </div>
+  </section>
+
+  <section>
+    <h4 class="label-section">Boutons</h4>
+    <div class="btn-row">
+      <button class="btn btn-primary" type="button">Réviser</button>
+      <button class="btn btn-secondary" type="button">Partager</button>
+      <button class="btn btn-ghost" type="button">Annuler</button>
+      <button class="btn btn-danger" type="button">Supprimer</button>
+    </div>
+    <div class="btn-row">
+      <span class="btn-state"><button class="btn btn-primary is-hover" type="button" tabindex="-1">Réviser</button><span class="state">survol</span></span>
+      <span class="btn-state"><button class="btn btn-primary is-focus" type="button" tabindex="-1">Réviser</button><span class="state">focus</span></span>
+      <span class="btn-state"><button class="btn btn-primary" type="button" disabled>Réviser</button><span class="state">désactivé</span></span>
+    </div>
+  </section>
+
+  <section>
+    <h4 class="label-section">Champs</h4>
+    <div class="field">
+      <label class="lbl">Nom du deck</label>
+      <input class="input" type="text" value="Biologie · La cellule">
+      <p class="help">Visible par les personnes avec qui tu le partages.</p>
+    </div>
+    <div class="field is-error">
+      <label class="lbl">Partager avec</label>
+      <input class="input" type="email" value="alice@" aria-invalid="true">
+      <p class="help">Adresse e-mail incomplète.</p>
+    </div>
+    <div class="field">
+      <label class="lbl">Droit</label>
+      <select class="select">
+        <option>Lecture</option>
+        <option selected>Édition</option>
+        <option>Gestion</option>
+        <option>Propriétaire</option>
+      </select>
+    </div>
+    <div class="field">
+      <label class="check"><input type="checkbox" checked> Rendre ce deck public</label>
+    </div>
+  </section>
+
+  <section>
+    <h4 class="label-section">Carte de contact</h4>
+    <div class="contact">
+      <div class="contact-head">
+        <div class="avatar" aria-hidden="true">AD</div>
+        <div>
+          <h3 class="contact-name">Alice Durand</h3>
+          <div class="contact-mail">alice.durand@example.com</div>
+        </div>
+      </div>
+      <div class="contact-body">
+        <dl>
+          <dt>Droit</dt><dd><span class="badge">Gestion</span></dd>
+          <dt>Affiché</dt><dd>Alice D. · Maths</dd>
+          <dt>Accès via</dt><dd>label Maths</dd>
+        </dl>
+      </div>
+      <div class="contact-actions">
+        <button class="btn btn-ghost danger-text" type="button">Retirer</button>
+        <button class="btn btn-secondary" type="button">Changer le droit</button>
+      </div>
+    </div>
+  </section>
+</template>
+
+<script>
+  const tpl = document.getElementById("ds-content");
+  let uid = 0;
+  for (const col of document.querySelectorAll(".ds")) {
+    col.appendChild(tpl.content.cloneNode(true));
+    col.querySelector(".ds-letter").textContent = col.dataset.letter;
+    col.querySelector(".ds-name").textContent = col.dataset.name;
+    col.querySelector(".ds-tag").textContent = col.dataset.tag;
+    col.querySelector(".ds-fonts").textContent = col.dataset.fonts;
+    col.setAttribute("aria-label", "Design system " + col.dataset.letter + " · " + col.dataset.name);
+    // Libellés reliés à leur champ, avec des id uniques par colonne.
+    for (const field of col.querySelectorAll(".field")) {
+      const lbl = field.querySelector("label.lbl");
+      const ctl = field.querySelector("input, select");
+      if (lbl && ctl) { ctl.id = "f" + (++uid); lbl.htmlFor = ctl.id; }
+    }
+    for (const sw of col.querySelectorAll(".sw")) {
+      sw.querySelector(".sw-color").style.background = "var(" + sw.dataset.var + ")";
+    }
+  }
+
+  function refreshHex() {
+    for (const col of document.querySelectorAll(".ds")) {
+      const cs = getComputedStyle(col);
+      for (const sw of col.querySelectorAll(".sw")) {
+        sw.querySelector("code").textContent = cs.getPropertyValue(sw.dataset.var).trim();
+      }
+    }
+  }
+
+  const btn = document.getElementById("theme-switch");
+  function syncButton() {
+    const dark = document.documentElement.dataset.theme === "dark";
+    btn.setAttribute("aria-pressed", String(dark));
+    document.getElementById("theme-label").textContent = dark ? "Passer en light" : "Passer en dark";
+    document.getElementById("theme-icon").textContent = dark ? "☀" : "☾";
+    refreshHex();
+  }
+  let userChose = false;
+  btn.addEventListener("click", () => {
+    const root = document.documentElement;
+    userChose = true;
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  });
+  // Suit le système tant qu'on n'a pas cliqué sur le bouton.
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
+    if (!userChose) document.documentElement.dataset.theme = e.matches ? "dark" : "light";
+  });
+  // Toute modification du thème met à jour le bouton et les codes couleur.
+  new MutationObserver(syncButton).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  syncButton();
+</script>
+</body>
+</html>
