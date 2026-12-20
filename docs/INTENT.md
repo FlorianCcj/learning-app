@@ -170,6 +170,7 @@ L'app a quatre entrées : Réviser, Decks, Catalogue et Moi. « Decks » réunit
 L'app est en français ou en anglais : par défaut, elle suit la langue de mon navigateur, français s'il est en français, anglais sinon, sans jamais me localiser. Je peux changer de langue à tout moment, avec ou sans compte. Le contenu des decks n'est jamais traduit.
 L'app ne suppose jamais mon genre : elle nomme les droits (Propriété, Création) plutôt que les personnes.
 Je peux faire toute ma révision au clavier, et avec un lecteur d'écran.
+Dans les réglages, je vois la version de l'app que j'utilise.
 
 ### Suppression de compte
 
@@ -182,6 +183,7 @@ Un back-end unique expose un contrat d'API ; le client web ne parle qu'à ce con
 Les règles métier (planification des révisions, calcul des droits effectifs en suivant les partages, les labels et le lien entre une carte et son deck, lecture des fichiers importés) sont du code pur qui ne connaît pas le stockage, avec des tests unitaires.
 Les données vivent dans une base ; les images, les sons et les fichiers importés dans un stockage d'objets à part, compatible S3, choisi par la configuration.
 La configuration est externe au code, sans aucun secret dans le dépôt.
+La version qui tourne se lit dans l'image Docker, dans l'API et à l'écran ; elle vient d'une seule source.
 
 ## Contraintes
 
@@ -310,3 +312,4 @@ Chaque critère garde son numéro : un nouveau critère prend le suivant, un cri
 - **CA-97** · Mon deck a été retiré du catalogue : je conteste une fois, avec un message. Une seconde contestation du même retrait n'est pas possible, API comprise.
 - **CA-98** · Sans être administrateur de l'instance, je ne peux ni voir les signalements des autres, ni retirer un deck du catalogue, API comprise.
 - **CA-99** · Sur un téléphone de 375 px de large, je crée une carte et je révise sans défilement horizontal, et j'installe l'app sur l'écran d'accueil.
+- **CA-100** · Je lis la version à trois endroits : les étiquettes de l'image Docker, l'API et « Moi > Réglages ». Pour une même construction, les trois donnent la même valeur, commit compris. Si le site et l'API ont des versions différentes, les réglages montrent les deux.

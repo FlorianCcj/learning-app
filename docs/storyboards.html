@@ -358,9 +358,11 @@ section.theme[hidden] { display: none; }
           [app("Decks", chips("Tous", "Les miens", "Partagés ✓") + row("📁 @hugo_m · Bac", "dossier · 3 decks · 96 cartes") + row("Probas", "36 cartes · de @hugo_m · lecture") + row("Cartes partagées avec moi", "2 cartes"), "Decks"), "Un filtre montre ce que les autres lui partagent : dossiers, decks et cartes."],
           [app("Catalogue", field("Recherche", "Rechercher un deck public") + row("Cellule végétale", "@nina_bio · 20 cartes") + row("Verbes irréguliers", "@sam_k · 150 cartes"), "Catalogue"), "Les decks publics."],
           [app("Moi", row("👥 Groupes", "2 groupes · 1 invitation") + row("Mes signalements") + row("Mes données") + row("Corbeille") + row("Réglages", "profil, notifications, apparence, langue"), "Moi"), "Tout ce qui concerne son compte."],
+          [app("Réglages", row("Profil") + row("Notifications") + row("Apparence") + row("Langue") + `<b>À propos</b>` + row("Version", "0.4.0 · 7cdcde6"), "Moi"), "En bas des réglages, la version de l'app. Si le site et l'API diffèrent, les deux s'affichent."],
         ], dec: [
           "Quatre entrées, et les notifications par la cloche en haut. « Decks » réunit les miens et ceux qu'on me partage (D-99).",
           "Chaque deck affiche son nombre de cartes, partout où il est listé (D-99).",
+          "La version se lit dans les réglages, dans l'API et dans l'image Docker (D-122).",
           "À l'écran, des mots neutres : on nomme le droit (Propriété, Création), pas la personne (D-82).",
         ] },
         { t: "Réviser et saisir sur ordinateur", add: true, wide: true, who: "Léa, sur son ordinateur", goal: "aller vite au clavier", f: [
