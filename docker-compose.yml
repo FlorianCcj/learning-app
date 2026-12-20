@@ -1,16 +1,36 @@
+# `make up` fills APP_* from git; with a plain `docker compose up --build`, the version is "dev".
+x-build-args: &build-args
+  APP_VERSION: ${APP_VERSION:-dev}
+  APP_COMMIT: ${APP_COMMIT:-}
+  APP_BUILD_DATE: ${APP_BUILD_DATE:-}
+
+x-hardening: &hardening
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
 services:
   api:
-    build: ./api
+    <<: *hardening
+    image: learning-app-api:${APP_VERSION:-dev}
+    build:
+      context: ./api
+      args: *build-args
     environment:
       API_PORT: ${API_PORT:-8000}
     ports:
       - "${API_PORT:-8000}:${API_PORT:-8000}"
 
   web:
-    build: ./web
+    <<: *hardening
+    image: learning-app-web:${APP_VERSION:-dev}
+    build:
+      context: ./web
+      args: *build-args
     environment:
       WEB_PORT: ${WEB_PORT:-3000}
+      API_URL: http://api:${API_PORT:-8000}
     ports:
       - "${WEB_PORT:-3000}:${WEB_PORT:-3000}"
     depends_on:
-      - api
+      api:
+        condition: service_healthy
