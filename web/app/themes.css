@@ -6,14 +6,16 @@
  * de app/appearance.ts :
  *   data-style = fiche | cahier | jeu
  *   data-theme = light | dark (mode résolu, « Système » compris)
- * Sans attribut, c'est Fiche en clair.
+ * Sans attribut, c'est Fiche en clair. Un élément de la page peut porter les deux attributs
+ * pour montrer un autre thème (D-78) : chaque style définit donc tous les tokens.
  *
  * Le reste de l'app ne lit que ces tokens --ui-*, via les utilitaires Tailwind
  * déclarés dans globals.css (bg-surface, text-muted, rounded-card, font-head…).
  */
 
 /* ---------- Fiche (par défaut) ---------- */
-:root {
+:root,
+[data-style="fiche"] {
   --ui-font-head: var(--font-fraunces), Georgia, serif;
   --ui-font-body: var(--font-source-sans), system-ui, sans-serif;
   --ui-font-mono: var(--font-geist-mono), ui-monospace, monospace;
@@ -54,10 +56,25 @@
   --ui-focus: #b4472b;
   --ui-shadow-card: 0 1px 0 rgb(31 27 22 / 0.06), 0 6px 18px -10px rgb(31 27 22 / 0.25);
   --ui-rule: #e9e2d3;
+  --ui-rule-strong: transparent;
   --ui-margin: transparent;
+
+  /* Lignes de fiche. */
+  --ui-paper: repeating-linear-gradient(to bottom, transparent 0 25px, var(--ui-rule) 25px 26px);
+  --ui-paper-size: auto;
+  --ui-paper-inset: 1.25rem;
+  --ui-page-decoration: none;
+  --ui-title-line: none;
+  --ui-border-width: 1px;
+  --ui-btn-weight: 600;
+  --ui-btn-depth: 0px;
+  --ui-btn-lift: 0px;
+  --ui-btn-press: 0px;
+  --ui-primary-depth: transparent;
+  --ui-secondary-depth: transparent;
 }
 
-:root[data-theme="dark"] {
+[data-style="fiche"][data-theme="dark"] {
   --ui-bg: #1a1714;
   --ui-surface: #24201b;
   --ui-surface-2: #2e2923;
@@ -90,9 +107,10 @@
 }
 
 /* ---------- Cahier : cahier Seyès en clair, tableau noir en sombre ---------- */
-:root[data-style="cahier"] {
+[data-style="cahier"] {
   --ui-font-head: var(--font-kalam), "Comic Sans MS", cursive;
   --ui-font-body: var(--font-atkinson), system-ui, sans-serif;
+  --ui-font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --ui-head-weight: 700;
   --ui-head-tracking: 0;
   --ui-radius: 6px;
@@ -132,9 +150,32 @@
   --ui-rule: #dce8f7;
   --ui-rule-strong: #a9c4ea;
   --ui-margin: #e58a96;
+
+  /* Grille Seyès, marge rouge à gauche de la page, titres soulignés au stylo rouge. */
+  --ui-paper:
+    linear-gradient(to right, transparent 26px, var(--ui-margin) 26px 27px, transparent 27px),
+    repeating-linear-gradient(to bottom, transparent 0 31px, var(--ui-rule-strong) 31px 32px),
+    repeating-linear-gradient(to bottom, transparent 0 7px, var(--ui-rule) 7px 8px),
+    repeating-linear-gradient(to right, transparent 0 31px, var(--ui-rule) 31px 32px);
+  --ui-paper-size: auto;
+  --ui-paper-inset: 2.5rem;
+  --ui-page-decoration: linear-gradient(
+    to right,
+    transparent 20px,
+    var(--ui-margin) 20px 21px,
+    transparent 21px
+  );
+  --ui-title-line: underline;
+  --ui-border-width: 1px;
+  --ui-btn-weight: 600;
+  --ui-btn-depth: 0px;
+  --ui-btn-lift: 0px;
+  --ui-btn-press: 0px;
+  --ui-primary-depth: transparent;
+  --ui-secondary-depth: transparent;
 }
 
-:root[data-style="cahier"][data-theme="dark"] {
+[data-style="cahier"][data-theme="dark"] {
   --ui-bg: #1e2622;
   --ui-surface: #26302b;
   --ui-surface-2: #2f3a34;
@@ -169,9 +210,10 @@
 }
 
 /* ---------- Jeu : cartes à jouer, boutons en relief ---------- */
-:root[data-style="jeu"] {
+[data-style="jeu"] {
   --ui-font-head: var(--font-fredoka), system-ui, sans-serif;
   --ui-font-body: var(--font-nunito), system-ui, sans-serif;
+  --ui-font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --ui-head-weight: 600;
   --ui-head-tracking: 0;
   --ui-radius: 12px;
@@ -197,7 +239,6 @@
   --ui-secondary-depth: #d9c3a5;
   --ui-danger: #be123c;
   --ui-danger-fg: #ffffff;
-  --ui-danger-depth: #881337;
   --ui-success: #15803d;
   --ui-warning: #b45309;
   --ui-info: #1d4ed8;
@@ -212,10 +253,23 @@
   --ui-focus: #c2410c;
   --ui-shadow-card: 0 6px 0 #ebd9bf, 0 14px 24px -12px rgb(42 30 22 / 0.35);
   --ui-rule: #ebd9bf;
+  --ui-rule-strong: transparent;
   --ui-margin: transparent;
+
+  /* Points ; boutons en relief, dont la tranche s'écrase au clic. */
+  --ui-paper: radial-gradient(circle at 1px 1px, var(--ui-rule) 1.5px, transparent 1.6px);
+  --ui-paper-size: 12px 12px;
+  --ui-paper-inset: 1.25rem;
+  --ui-page-decoration: none;
+  --ui-title-line: none;
+  --ui-border-width: 2px;
+  --ui-btn-weight: 800;
+  --ui-btn-depth: 4px;
+  --ui-btn-lift: 2px;
+  --ui-btn-press: 3px;
 }
 
-:root[data-style="jeu"][data-theme="dark"] {
+[data-style="jeu"][data-theme="dark"] {
   --ui-bg: #1a1410;
   --ui-surface: #271e17;
   --ui-surface-2: #33281f;
@@ -234,7 +288,6 @@
   --ui-secondary-depth: #0f0b08;
   --ui-danger: #fb7185;
   --ui-danger-fg: #1a1410;
-  --ui-danger-depth: #9f1239;
   --ui-success: #4ade80;
   --ui-warning: #fbbf24;
   --ui-info: #60a5fa;
@@ -251,9 +304,10 @@
   --ui-rule: #3e3126;
 }
 
-:root {
+:root,
+[data-theme="light"] {
   color-scheme: light;
 }
-:root[data-theme="dark"] {
+[data-theme="dark"] {
   color-scheme: dark;
 }

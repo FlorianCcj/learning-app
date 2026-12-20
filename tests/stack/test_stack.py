@@ -154,6 +154,10 @@ def test_site_speaks_the_language_of_the_browser_or_the_chosen_one(
     assert f'<html lang="{expected}"' in page.text
 
 
+def test_working_pages_are_not_in_production() -> None:
+    assert httpx.get(f"{WEB}/design").status_code == 404
+
+
 def test_site_does_not_name_its_framework(home: httpx.Response) -> None:
     assert "x-powered-by" not in home.headers
 

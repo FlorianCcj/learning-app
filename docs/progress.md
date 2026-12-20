@@ -7,7 +7,7 @@ Statuts : `fait` · `partiel` · `à faire` · `sans objet`. Le tableau se met �
 | 1 | Intention | fait | 2026-12-20 | `docs/INTENT.md` : 5 sections, 103 critères numérotés, dont 2 « plus tard » |
 | 2 | Outils, dépôt, CLAUDE.md | fait | 2026-12-20 | `make check`, `make test-stack`, `make security`, CI (`.github/workflows/ci.yml`), `README.md`, `CLAUDE.md` qui renvoie à l'intention |
 | 3 | CDC / TAD / CDR | fait | 2026-12-20 | TAD 0.4 (`docs/specs/tad.md`). CDC et CDR sans objet (D-124) |
-| 4 | Architecture, design system, règles | partiel | | Thèmes (D-48, `web/app/themes.css`) et storyboards. Règles `.claude/rules/` pour l'API et le site. API et site : couches en place, un test par couche. Manque : composants, règles par couche |
+| 4 | Architecture, design system, règles | partiel | | Thèmes (D-48, `web/app/themes.css`) et storyboards. Règles `.claude/rules/` pour l'API et le site. API et site : couches en place, un test par couche. Composants dans les six thèmes. Manque : règles par couche |
 | 5 | Découpage en lots | à faire | | Pas de `lots.md` |
 | 6 | Lots | à faire | | |
 | 7 | Revue et sécurité | à faire | | Revue UX des storyboards faite (`docs/revues-ux/`) |
@@ -17,11 +17,18 @@ Statuts : `fait` · `partiel` · `à faire` · `sans objet`. Le tableau se met �
 
 Entrée la plus récente en premier. Une entrée passée ne se réécrit pas.
 
+### 2026-12-20 · Phase 4, étape 3 : design system
+
+- Fait : bouton, champ, carte, badge et icônes dans `web/components/ui`, à partir des styles choisis (D-48) et de la revue UX (D-105). Page `/design`, en développement seulement. Contraste des six thèmes contrôlé par `make check`.
+- Un thème peut s'afficher dans la page d'un autre, pour l'aperçu des styles (D-78).
+- Reste : règles par couche.
+- Commit / PR : branche `feat/design-system`.
+
 ### 2026-12-20 · Phase 4, étape 2 : architecture du site
 
 - Fait : une seule adresse (`/api` relayé par `web/proxy.ts`), types générés depuis le contrat (`make contract`), CSP à nonce, français et anglais. La page d'exemple de Next.js est remplacée par une page d'attente.
 - Reste : composants, règles par couche. `vercel.json` viendra en phase 8.
-- Commit / PR : branche `feat/web-foundations`.
+- Commit / PR : FlorianCcj/learning-app#4.
 
 ### 2026-12-20 · Phase 4, étape 1 : architecture de l'API
 
