@@ -4,9 +4,9 @@ Statuts : `fait` · `partiel` · `à faire` · `sans objet`. Le tableau se met �
 
 | N° | Phase | Statut | Date | Preuve |
 |----|-------|--------|------|--------|
-| 1 | Intention | fait | 2026-12-20 | `docs/INTENT.md` : 5 sections, 100 critères numérotés, dont 2 « plus tard » |
+| 1 | Intention | fait | 2026-12-20 | `docs/INTENT.md` : 5 sections, 103 critères numérotés, dont 2 « plus tard » |
 | 2 | Outils, dépôt, CLAUDE.md | fait | 2026-12-20 | `make check`, `make test-stack`, `make security`, CI (`.github/workflows/ci.yml`), `README.md`, `CLAUDE.md` qui renvoie à l'intention |
-| 3 | CDC / TAD / CDR | à faire | | Intention et `docs/DECISIONS.md` seulement |
+| 3 | CDC / TAD / CDR | fait | | TAD 0.3 rédigé ; hébergement (D-135) à valider avant la phase 8 (`docs/specs/tad.md`). CDC et CDR sans objet (D-124) |
 | 4 | Architecture, design system, règles | partiel | | Thèmes (D-48, `web/app/themes.css`) et storyboards. Règles `.claude/rules/` pour l'API et le site. Manque : couches |
 | 5 | Découpage en lots | à faire | | Pas de `lots.md` |
 | 6 | Lots | à faire | | |
@@ -16,6 +16,13 @@ Statuts : `fait` · `partiel` · `à faire` · `sans objet`. Le tableau se met �
 ## Changelog
 
 Entrée la plus récente en premier. Une entrée passée ne se réécrit pas.
+
+### 2026-12-20 · Phase 3, architecture technique
+
+- Fait : TAD (`docs/specs/tad.md`). Pas de CDC ni de CDR : l'intention, ses critères numérotés et le skill `e2e` en tiennent lieu (D-124).
+- Décisions : D-124 à D-139. Essayé avant d'être retenu : la CSP à nonce, l'envoi d'un gros fichier, les réglages de FSRS.
+- Reste : hébergement (D-135) à valider avant la phase 8 ; avis juridique avant la production.
+- Commit / PR : branche `docs/tad`.
 
 ### 2026-12-20 · Phase 2, outils et dépôt
 

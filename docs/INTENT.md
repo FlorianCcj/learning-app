@@ -28,6 +28,7 @@ Je modifie une carte dans une fenêtre par-dessus la page. Si je change son type
 La progression est propre à chaque utilisateur et à chaque carte à réviser : deux personnes qui révisent le même deck partagé ont chacune la leur.
 Chaque carte à réviser a deux intervalles : un intervalle global, qui dit quel jour elle revient, et un intervalle quotidien, qui dit quand elle revient dans la journée.
 La première note du jour d'une carte nouvelle ou à échéance fait avancer l'intervalle global. Toute autre note ne touche que l'intervalle quotidien, que je peux remettre à zéro.
+Une nouvelle journée de révision commence à 2 h UTC pour tout le monde (heure paramétrable).
 Je choisis comment réviser :
 
 - Révision du jour : les cartes à échéance des decks que j'ai ajoutés à mes révisions, par 20, par 50 ou toutes, les plus près d'être oubliées d'abord ; à la fin, l'app me propose d'apprendre 20 cartes nouvelles, un nombre que je peux régler ;
@@ -120,7 +121,7 @@ On invite une personne par son pseudonyme exact ou son adresse e-mail exacte, ou
 À la création d'un groupe, l'app demande son nom et la liste des personnes à inviter. Depuis la page du groupe, on peut ensuite créer un lien ou un code d'invitation, limité en nombre d'utilisations, en date, ou les deux, et révocable. On choisit, en créant le lien, si les entrées demandent une validation ; si oui, un propriétaire ou un modérateur valide les demandes, une par une ou en bloc ; une demande refusée rend sa place.
 On entre dans un groupe sur une seule page, par une invitation ou un code : le nom du groupe, le choix de montrer son nom, et le partage de sa progression.
 Un propriétaire d'un groupe qui déclare explicitement y enseigner peut suivre la progression de la classe, globalement et élève par élève. Les membres voient qui a fait cette déclaration. Les modérateurs n'ont pas accès au suivi.
-Le suivi ne porte que sur les decks partagés avec ce groupe : ajouté ou non, cartes nouvelles, fragiles et acquises, date de la dernière révision. Il ne montre jamais les notes données.
+Le suivi ne porte que sur les decks partagés avec ce groupe : ajouté ou non, cartes nouvelles, fragiles et acquises, date de la dernière révision. Il montre aussi l'évolution de chaque élève, semaine par semaine, depuis son entrée dans le groupe. Il ne montre jamais les notes données.
 Le suivi se filtre par nom ou pseudonyme, deck ou dossier, ajout, part acquise et dernière révision ; la progression d'ensemble se recalcule sur les élèves filtrés.
 La progression de chaque élève est partagée par défaut. Il en est informé à l'entrée du groupe, ou par une notification si le suivi est activé plus tard ; il peut arrêter et reprendre le partage à tout moment, et voit sa ligne telle que l'enseignant la voit. Quand il ne partage pas, rien n'est montré de lui.
 Un utilisateur voit les labels posés sur lui et peut se les retirer : il perd alors les droits qu'ils lui donnaient.
@@ -143,7 +144,7 @@ Sans compte, je n'utilise que mes propres decks, et ceux dont j'ai reçu un lien
 J'importe aussi un deck Anki, en texte seul : ses images et ses sons sont ignorés et signalés dans le rapport.
 Tout est gardé en base, rattaché à ma session anonyme ; aucun fichier n'est enregistré : pas d'image, pas de son, et un fichier importé est supprimé dès l'import terminé.
 Sans compte, je ne vois ni le catalogue public ni les decks des autres, sauf ceux dont j'ai reçu un lien de lecture ; je ne partage rien, je ne publie rien et je ne reçois aucun droit.
-Quand je me connecte, ce que la session anonyme a créé s'ajoute à mon compte, sans fusion. Une autre session anonyme, sur un autre appareil, reste à part.
+Quand je me connecte, ce que la session anonyme a créé s'ajoute à mon compte, sans fusion. Si j'avais révisé la même carte des deux côtés, la progression de mon compte est gardée. Une autre session anonyme, sur un autre appareil, reste à part.
 L'app m'avertit avant d'effacer une session inactive, et avant que j'atteigne le nombre maximal de cartes. Elle me dit une seule fois que vider le navigateur fait perdre mes decks.
 
 ### Import
@@ -181,7 +182,8 @@ Quand je supprime mon compte, il est désactivé tout de suite, et j'ai un déla
 
 Un back-end unique expose un contrat d'API ; le client web ne parle qu'à ce contrat.
 Les règles métier (planification des révisions, calcul des droits effectifs en suivant les partages, les labels et le lien entre une carte et son deck, lecture des fichiers importés) sont du code pur qui ne connaît pas le stockage, avec des tests unitaires.
-Les données vivent dans une base ; les images, les sons et les fichiers importés dans un stockage d'objets à part, compatible S3, choisi par la configuration.
+Les données vivent dans une base. La première version ne garde aucun fichier : un fichier importé est lu puis supprimé. Les images et les sons, plus tard, iront dans un stockage d'objets à part, compatible S3, choisi par la configuration.
+La façon de construire l'app est décrite dans `specs/tad.md`.
 La configuration est externe au code, sans aucun secret dans le dépôt.
 La version qui tourne se lit dans l'image Docker, dans l'API et à l'écran ; elle vient d'une seule source.
 
@@ -313,3 +315,6 @@ Chaque critère garde son numéro : un nouveau critère prend le suivant, un cri
 - **CA-98** · Sans être administrateur de l'instance, je ne peux ni voir les signalements des autres, ni retirer un deck du catalogue, API comprise.
 - **CA-99** · Sur un téléphone de 375 px de large, je crée une carte et je révise sans défilement horizontal, et j'installe l'app sur l'écran d'accueil.
 - **CA-100** · Je lis la version à trois endroits : les étiquettes de l'image Docker, l'API et « Moi > Réglages ». Pour une même construction, les trois donnent la même valeur, commit compris. Si le site et l'API ont des versions différentes, les réglages montrent les deux.
+- **CA-101** · Je note une carte à 1 h 59 UTC, puis à 2 h 01 UTC : la première note compte pour la veille, la seconde pour la nouvelle journée.
+- **CA-102** · Sans compte, j'ai révisé par un lien de lecture une carte que mon compte révisait déjà. Je me connecte : mon compte garde sa progression sur cette carte, et reprend celle de la session sur les autres.
+- **CA-103** · J'enseigne à un groupe : je vois pour chaque élève l'évolution de ses cartes nouvelles, fragiles et acquises, semaine par semaine, depuis son entrée dans le groupe. Rien d'avant son entrée n'apparaît, ni aucune note, API comprise.
