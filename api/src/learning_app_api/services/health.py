@@ -3,7 +3,7 @@ from enum import StrEnum
 from sqlalchemy.exc import SQLAlchemyError
 
 from learning_app_api.services.context import Context
-from learning_app_api.store.migrate import current_revision, expected_revision
+from learning_app_api.store.migrate import current_revision, is_usable
 
 
 class Health(StrEnum):
@@ -18,4 +18,4 @@ def check_health(context: Context) -> Health:
             current = current_revision(session)
     except SQLAlchemyError:
         return Health.DATABASE_UNAVAILABLE
-    return Health.OK if current == expected_revision() else Health.DATABASE_OUTDATED
+    return Health.OK if is_usable(current) else Health.DATABASE_OUTDATED

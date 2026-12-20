@@ -4,12 +4,15 @@ from alembic.autogenerate import compare_metadata
 from alembic.migration import MigrationContext
 from alembic.operations import Operations
 
+from learning_app_api.store import migrate as module
 from learning_app_api.store.engine import Database, open_engine, writer
 from learning_app_api.store.migrate import (
     current_revision,
     expected_revision,
     migrate,
     refuse_broken_links,
+    revisions,
+    undo,
 )
 from learning_app_api.store.tables import Table
 
@@ -63,3 +66,46 @@ def test_a_migration_that_breaks_a_link_is_refused(empty_database_url: str) -> N
         create_parent_and_child(connection)
         connection.exec_driver_sql("DELETE FROM parents")
         refuse_broken_links(connection)
+
+
+def test_a_migration_that_fails_halfway_leaves_nothing(database_url: str, monkeypatch) -> None:
+    def half(_config, _target) -> None:
+        connection = _config.attributes["connection"]
+        connection.exec_driver_sql("CREATE TABLE half_done (id INTEGER PRIMARY KEY)")
+        connection.exec_driver_sql("INSERT INTO nowhere VALUES (1)")
+
+    monkeypatch.setattr(module.command, "upgrade", half)
+    with pytest.raises(sa.exc.DBAPIError):
+        migrate(database_url)
+
+    assert "half_done" not in sa.inspect(open_engine(database_url)).get_table_names()
+
+
+def test_the_previous_version_starts_on_a_newer_database(database_url: str) -> None:
+    with writer(open_engine(database_url)).begin() as connection:
+        connection.exec_driver_sql("UPDATE alembic_version SET version_num = 'newer'")
+
+    migrate(database_url)
+
+    with Database(database_url).read() as session:
+        assert current_revision(session) == "newer"
+
+
+STEPS = list(zip(revisions()[1:], revisions()[:-1], strict=True))
+
+
+@pytest.mark.parametrize(("before", "after"), STEPS)
+def test_every_migration_can_be_undone(empty_database_url: str, before: str, after: str) -> None:
+    def tables() -> sa.MetaData:
+        found = sa.MetaData()
+        found.reflect(open_engine(empty_database_url))
+        return found
+
+    migrate(empty_database_url, target=before)
+    original = tables()
+    migrate(empty_database_url, target=after)
+    undo(empty_database_url, target=before)
+
+    with open_engine(empty_database_url).connect() as connection:
+        assert compare_metadata(MigrationContext.configure(connection), original) == []
+    migrate(empty_database_url, target=after)
