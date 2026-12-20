@@ -7,7 +7,7 @@ Statuts : `fait` · `partiel` · `à faire` · `sans objet`. Le tableau se met �
 | 1 | Intention | fait | 2026-12-20 | `docs/INTENT.md` : 5 sections, 100 critères numérotés, dont 2 « plus tard » |
 | 2 | Outils, dépôt, CLAUDE.md | fait | 2026-12-20 | `make check`, `make test-stack`, `make security`, CI (`.github/workflows/ci.yml`), `README.md`, `CLAUDE.md` qui renvoie à l'intention |
 | 3 | CDC / TAD / CDR | à faire | | Intention et `docs/DECISIONS.md` seulement |
-| 4 | Architecture, design system, règles | partiel | | Thèmes (D-48, `web/app/themes.css`) et storyboards. Manque : couches, règles adaptées au projet |
+| 4 | Architecture, design system, règles | partiel | | Thèmes (D-48, `web/app/themes.css`) et storyboards. Règles `.claude/rules/` pour l'API et le site. Manque : couches |
 | 5 | Découpage en lots | à faire | | Pas de `lots.md` |
 | 6 | Lots | à faire | | |
 | 7 | Revue et sécurité | à faire | | Revue UX des storyboards faite (`docs/revues-ux/`) |
