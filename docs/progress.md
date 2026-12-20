@@ -7,7 +7,7 @@ Statuts : `fait` · `partiel` · `à faire` · `sans objet`. Le tableau se met �
 | 1 | Intention | fait | 2026-12-20 | `docs/INTENT.md` : 5 sections, 103 critères numérotés, dont 2 « plus tard » |
 | 2 | Outils, dépôt, CLAUDE.md | fait | 2026-12-20 | `make check`, `make test-stack`, `make security`, CI (`.github/workflows/ci.yml`), `README.md`, `CLAUDE.md` qui renvoie à l'intention |
 | 3 | CDC / TAD / CDR | fait | 2026-12-20 | TAD 0.4 (`docs/specs/tad.md`). CDC et CDR sans objet (D-124) |
-| 4 | Architecture, design system, règles | partiel | | Thèmes (D-48, `web/app/themes.css`) et storyboards. Règles `.claude/rules/` pour l'API et le site. API et site : couches en place, un test par couche. Composants dans les six thèmes. Manque : règles par couche |
+| 4 | Architecture, design system, règles | fait | 2026-12-20 | Thèmes (D-48, `web/app/themes.css`) et storyboards. API et site : couches en place, un test par couche. Composants dans les six thèmes. Une règle par couche dans `.claude/rules/`, chacune avec ses vérifications essayées |
 | 5 | Découpage en lots | à faire | | Pas de `lots.md` |
 | 6 | Lots | à faire | | |
 | 7 | Revue et sécurité | à faire | | Revue UX des storyboards faite (`docs/revues-ux/`) |
@@ -17,12 +17,20 @@ Statuts : `fait` · `partiel` · `à faire` · `sans objet`. Le tableau se met �
 
 Entrée la plus récente en premier. Une entrée passée ne se réécrit pas.
 
+### 2026-12-20 · Phase 4, étape 4 : règles du projet
+
+- Fait : une règle par couche de l'API, et deux vérifications de plus pour le site. Chaque commande a été essayée sur le code, puis sur une copie qui contient la faute.
+- Corrigé : après un retour à la version précédente, l'app refusait de démarrer sur une base déjà mise à jour. Chaque migration est maintenant appliquée, défaite et réappliquée par les tests.
+- Décision : D-145.
+- Reste : phase 5, découpage en lots.
+- Commit / PR : branche `feat/migration-rollback`.
+
 ### 2026-12-20 · Phase 4, étape 3 : design system
 
 - Fait : bouton, champ, carte, badge et icônes dans `web/components/ui`, à partir des styles choisis (D-48) et de la revue UX (D-105). Page `/design`, en développement seulement. Contraste des six thèmes contrôlé par `make check`.
 - Un thème peut s'afficher dans la page d'un autre, pour l'aperçu des styles (D-78).
 - Reste : règles par couche.
-- Commit / PR : branche `feat/design-system`.
+- Commit / PR : FlorianCcj/learning-app#5.
 
 ### 2026-12-20 · Phase 4, étape 2 : architecture du site
 

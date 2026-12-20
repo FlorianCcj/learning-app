@@ -20,4 +20,6 @@ Avant d'écrire du Next.js, lis `web/AGENTS.md` et le guide utile dans `web/node
 
 - `make check-web` passe (style, types, tests, build).
 - Aucune couleur en dur : `grep -rnE "#[0-9a-fA-F]{3,8}\b|(rgb|hsl|oklch)a?\(" web/app web/components --include="*.tsx"` ne montre que `themeColor` de `layout.tsx`, que le navigateur lit hors CSS.
+- Aucun champ ni bouton fait à la main : `grep -rnE "<(button|input|select|textarea)\b" web/app --include="*.tsx"` ne renvoie rien.
+- Aucun appel hors du contrat : `grep -rnE "\b(fetch|createClient)\(" web/app web/components web/i18n --include="*.ts" --include="*.tsx"` ne renvoie rien.
 - Après un changement d'en-tête ou de configuration : `make test-stack` passe.
