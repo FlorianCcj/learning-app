@@ -444,7 +444,7 @@ Trois tests gardent l'ensemble : pas de route sans droit déclaré, pas de donn�
 
 À faire en phase 4, avant le premier lot :
 1. ajouter `migrate` et le volume de la base à `docker-compose.yml` et relayer `/api` (fait) ;
-2. créer les dossiers de la section 2 et le contrôle `import-linter` (fait ; `components/` et `lib/offline` viendront avec leur contenu) ;
+2. créer les dossiers de la section 2 et le contrôle `import-linter` (fait ; `lib/offline` viendra avec son contenu) ;
 3. passer à la CSP à nonce et retirer `cacheComponents` et `partialPrefetching` (fait) ;
 4. mettre en place `next-intl` et les types générés (fait) ;
 5. écrire `config.py` et son refus de démarrer en production (fait) ;

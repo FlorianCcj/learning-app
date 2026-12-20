@@ -8,6 +8,7 @@ const eslintConfig = defineConfig([
   {
     // Aucun texte d'interface en dur (D-86) : il va dans messages/.
     files: ["**/*.tsx"],
+    ignores: ["**/*.dev.tsx"],
     rules: {
       "react/jsx-no-literals": "error",
       "no-restricted-syntax": [

@@ -12,6 +12,8 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
+  // `*.dev.tsx` : pages de travail, absentes de la production.
+  pageExtensions: [...(process.env.NODE_ENV === "development" ? ["dev.tsx"] : []), "tsx", "ts"],
   headers: async () => [{ source: "/(.*)", headers: securityHeaders }],
   turbopack: {
     rules: {

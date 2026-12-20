@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useLayoutEffect, useSyncExternalStore } from "react";
+import { SelectField } from "@/components/ui/field";
 import {
   APPEARANCE,
   DEFAULT_MODE,
@@ -43,35 +44,31 @@ export function AppearancePicker() {
   const mode = useSyncExternalStore(subscribe, readMode, () => DEFAULT_MODE);
 
   return (
-    <div className="flex flex-wrap items-center gap-3 text-sm">
-      <label className="flex items-center gap-2">
-        <span className="text-muted">{t("style")}</span>
-        <select
-          className="field w-auto py-1.5"
-          value={style}
-          onChange={(e) => save(APPEARANCE.keys.style, e.target.value)}
-        >
-          {STYLES.map((id) => (
-            <option key={id} value={id}>
-              {t(`styles.${id}`)}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label className="flex items-center gap-2">
-        <span className="text-muted">{t("mode")}</span>
-        <select
-          className="field w-auto py-1.5"
-          value={mode}
-          onChange={(e) => save(APPEARANCE.keys.mode, e.target.value)}
-        >
-          {MODES.map((id) => (
-            <option key={id} value={id}>
-              {t(`modes.${id}`)}
-            </option>
-          ))}
-        </select>
-      </label>
-    </div>
+    <>
+      <SelectField
+        inline
+        label={t("style")}
+        value={style}
+        onChange={(e) => save(APPEARANCE.keys.style, e.target.value)}
+      >
+        {STYLES.map((id) => (
+          <option key={id} value={id}>
+            {t(`styles.${id}`)}
+          </option>
+        ))}
+      </SelectField>
+      <SelectField
+        inline
+        label={t("mode")}
+        value={mode}
+        onChange={(e) => save(APPEARANCE.keys.mode, e.target.value)}
+      >
+        {MODES.map((id) => (
+          <option key={id} value={id}>
+            {t(`modes.${id}`)}
+          </option>
+        ))}
+      </SelectField>
+    </>
   );
 }

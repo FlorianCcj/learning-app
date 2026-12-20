@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import Link from "next/link";
+import { ButtonLink } from "@/components/ui/button";
 
 export default function NotFound() {
   const t = useTranslations("NotFound");
@@ -7,9 +7,9 @@ export default function NotFound() {
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-start justify-center gap-4 px-6 py-10">
       <h1 className="text-3xl">{t("title")}</h1>
-      <Link href="/" className="btn btn-secondary">
+      <ButtonLink href="/" variant="secondary">
         {t("back")}
-      </Link>
+      </ButtonLink>
     </main>
   );
 }
