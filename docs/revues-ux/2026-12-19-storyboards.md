@@ -1,6 +1,6 @@
 # Revue UX/UI des storyboards · 2026-12-19
 
-> Suites données le 2026-12-20 : constats repris dans les storyboards, décisions D-93 à D-109. Reste ouvert Q-42 (mots-clés du catalogue).
+> Suites données le 2026-12-20 : constats repris dans les storyboards, décisions D-93 à D-121.
 
 Périmètre : les 42 cas de `docs/storyboards.html` (162 écrans), les tokens de `web/app/themes.css` et `docs/INTENT.md`.
 Méthode : lecture de tous les écrans, mesures (contraste, taille, débordement), puis deux parcours dans la peau d'une enseignante et d'un élève.
