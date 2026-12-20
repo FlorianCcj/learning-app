@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useLayoutEffect, useSyncExternalStore } from "react";
 import {
   APPEARANCE,
@@ -33,6 +34,8 @@ function save(key: string, value: string) {
 }
 
 export function AppearancePicker() {
+  const t = useTranslations("Appearance");
+
   // En dev, React remonte le document et efface les attributs posés par le script.
   useLayoutEffect(() => applyAppearance(APPEARANCE), []);
 
@@ -42,29 +45,29 @@ export function AppearancePicker() {
   return (
     <div className="flex flex-wrap items-center gap-3 text-sm">
       <label className="flex items-center gap-2">
-        <span className="text-muted">Style</span>
+        <span className="text-muted">{t("style")}</span>
         <select
           className="field w-auto py-1.5"
           value={style}
           onChange={(e) => save(APPEARANCE.keys.style, e.target.value)}
         >
-          {STYLES.map((s) => (
-            <option key={s.id} value={s.id}>
-              {s.label}
+          {STYLES.map((id) => (
+            <option key={id} value={id}>
+              {t(`styles.${id}`)}
             </option>
           ))}
         </select>
       </label>
       <label className="flex items-center gap-2">
-        <span className="text-muted">Mode</span>
+        <span className="text-muted">{t("mode")}</span>
         <select
           className="field w-auto py-1.5"
           value={mode}
           onChange={(e) => save(APPEARANCE.keys.mode, e.target.value)}
         >
-          {MODES.map((m) => (
-            <option key={m.id} value={m.id}>
-              {m.label}
+          {MODES.map((id) => (
+            <option key={id} value={id}>
+              {t(`modes.${id}`)}
             </option>
           ))}
         </select>

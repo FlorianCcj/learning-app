@@ -2,20 +2,11 @@
 // Les choix vivent dans localStorage et se posent sur <html> en data-style,
 // data-mode (choix) et data-theme (mode résolu, lu par themes.css).
 
-export const STYLES = [
-  { id: "fiche", label: "Fiche" },
-  { id: "cahier", label: "Cahier" },
-  { id: "jeu", label: "Jeu" },
-] as const;
+export const STYLES = ["fiche", "cahier", "jeu"] as const;
+export const MODES = ["system", "light", "dark"] as const;
 
-export const MODES = [
-  { id: "system", label: "Système" },
-  { id: "light", label: "Clair" },
-  { id: "dark", label: "Sombre" },
-] as const;
-
-export type StyleId = (typeof STYLES)[number]["id"];
-export type ModeId = (typeof MODES)[number]["id"];
+export type StyleId = (typeof STYLES)[number];
+export type ModeId = (typeof MODES)[number];
 
 // Valeurs codées en dur : un paramètre de config n'apporterait rien ici.
 export const DEFAULT_STYLE: StyleId = "fiche";
@@ -30,8 +21,8 @@ export type AppearanceConfig = {
 
 export const APPEARANCE: AppearanceConfig = {
   keys: { style: "ui-style", mode: "ui-mode" },
-  styles: STYLES.map((s) => s.id),
-  modes: MODES.map((m) => m.id),
+  styles: [...STYLES],
+  modes: [...MODES],
   defaults: { style: DEFAULT_STYLE, mode: DEFAULT_MODE },
 };
 

@@ -1,22 +1,8 @@
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
 
-// Les pages sont pré-calculées : pas de nonce possible, d'où 'unsafe-inline' pour les
-// scripts en ligne de Next.js et celui de l'apparence. À revoir dans le TAD.
-const isDev = process.env.NODE_ENV === "development";
-const contentSecurityPolicy = [
-  "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' blob: data:",
-  "font-src 'self'",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "frame-ancestors 'none'",
-].join("; ");
-
+// Content-Security-Policy change à chaque page : elle est dans proxy.ts.
 const securityHeaders = [
-  { key: "Content-Security-Policy", value: contentSecurityPolicy },
   { key: "X-Content-Type-Options", value: "nosniff" },
   // Un lien de lecture ou d'invitation est un secret : son URL ne part pas vers un autre site.
   { key: "Referrer-Policy", value: "same-origin" },
@@ -27,8 +13,6 @@ const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
   headers: async () => [{ source: "/(.*)", headers: securityHeaders }],
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {
@@ -39,4 +23,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default createNextIntlPlugin("./i18n/request.ts")(nextConfig);

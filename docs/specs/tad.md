@@ -4,6 +4,7 @@ Comment l'app est construite. Ce qu'elle doit faire est dans [INTENT.md](../INTE
 
 | Version | Date | Changement |
 |---------|------|------------|
+| 0.6 | 2026-12-20 | Architecture du site en place : `/api` relayé par `proxy.ts`, CSP à nonce, `next-intl`, types générés. |
 | 0.5 | 2026-12-20 | Architecture de l'API en place : connexion directe à Turso (D-144), migrations dans `store/`, `DATABASE_AUTH_TOKEN`. |
 | 0.4 | 2026-12-20 | Vercel et Turso pour commencer (D-140 à D-143) : SQLite partout, plus de service d'entrée, de conteneur de base ni de travail en arrière-plan. |
 | 0.3 | 2026-12-20 | Vercel, Turso et Supabase étudiés. Évolution de chaque élève dans le suivi (D-139). Réglages incohérents refusés au démarrage. |
@@ -33,7 +34,7 @@ flowchart LR
 | `api` | Conteneur `learning-app-api` | Service Python, en Irlande (`dub1`) |
 | Base | Fichier SQLite dans un volume Docker | Turso, en Irlande (`aws-eu-west-1`) |
 | Migrations | Conteneur `migrate`, lancé avant l'API | Avant la mise en ligne (à vérifier en phase 8) |
-| `/api` vers l'API | Règle `rewrites` de Next.js | Règle `rewrites` de `vercel.json` |
+| `/api` vers l'API | `web/proxy.ts` | Règle `rewrites` de `vercel.json` |
 | Passage quotidien | `make deadlines` | Tâche planifiée de Vercel |
 
 Le code est le même partout ; seules les variables changent. Les *services* de Vercel, qui réunissent le site et l'API dans un projet, sont encore en bêta. S'ils posent problème, deux projets séparés avec la même règle `/api` les remplacent.
@@ -85,18 +86,19 @@ web/
   components/ui/  boutons, champs, cartes : le design system
   lib/api/        client généré depuis le contrat, jamais modifié à la main
   lib/offline/    notes en attente de réseau
+  i18n/           choix de la langue
   messages/       fr.json, en.json
-  proxy.ts        en-tête CSP et son nonce
+  proxy.ts        en-tête CSP et son nonce, relais de /api
 ```
 
 - **Premier affichage** par le serveur Next.js, qui appelle l'API avec le cookie de la personne. Ensuite, le navigateur appelle `/api`.
-- **Textes** par `next-intl`, sans langue dans l'URL : le choix enregistré, sinon la langue du navigateur (D-87). Un test échoue si une clé manque dans une langue.
+- **Textes** par `next-intl`, sans langue dans l'URL : le choix enregistré, sinon la langue du navigateur (D-87). Un test échoue si une clé manque dans une langue, et `eslint` refuse un texte écrit en dur.
 - **Markdown** affiché par `react-markdown`, qui n'exécute pas le HTML contenu dans une carte.
 - **PWA** : un manifeste et des icônes, sans *service worker* en première version. À vérifier sur iOS et Android au lot concerné (CA-99).
 
 ### Contrat entre les deux
 
-L'API écrit `openapi.json` ; `openapi-typescript` en tire les types, `openapi-fetch` fait les appels. Les deux fichiers générés sont versionnés, et `make check` échoue s'ils ne sont pas à jour (D-131).
+`make contract` fait écrire `openapi.json` par l'API ; `openapi-typescript` en tire les types, `openapi-fetch` fait les appels. Les deux fichiers générés sont versionnés, et `make check` échoue s'ils ne sont pas à jour (D-131).
 
 ## 3. Données
 
@@ -441,10 +443,10 @@ Trois tests gardent l'ensemble : pas de route sans droit déclaré, pas de donn�
 ## 11. Ce qui change dans le dépôt
 
 À faire en phase 4, avant le premier lot :
-1. ajouter `migrate` et le volume de la base à `docker-compose.yml` (fait), et la règle `/api` ;
-2. créer les dossiers de la section 2 et le contrôle `import-linter` (fait pour l'API) ;
-3. passer à la CSP à nonce et retirer `cacheComponents` et `partialPrefetching` ;
-4. mettre en place `next-intl` et les types générés ;
+1. ajouter `migrate` et le volume de la base à `docker-compose.yml` et relayer `/api` (fait) ;
+2. créer les dossiers de la section 2 et le contrôle `import-linter` (fait ; `components/` et `lib/offline` viendront avec leur contenu) ;
+3. passer à la CSP à nonce et retirer `cacheComponents` et `partialPrefetching` (fait) ;
+4. mettre en place `next-intl` et les types générés (fait) ;
 5. écrire `config.py` et son refus de démarrer en production (fait) ;
 6. préciser les dossiers dans `.claude/rules/`.
 

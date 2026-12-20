@@ -7,13 +7,13 @@ paths:
 
 Avant d'écrire du Next.js, lis `web/AGENTS.md` et le guide utile dans `web/node_modules/next/dist/docs/`.
 
-- **Une seule source** : le site ne parle qu'au contrat de l'API. Jamais à la base ni au stockage.
+- **Une seule source** : le site ne parle qu'au contrat de l'API, par les types générés de `web/lib/api` (`make contract`). Jamais à la base ni au stockage.
 - **Pas de règle métier ni de droit décidé ici** : cacher un bouton est un confort, le refus vient de l'API.
 - **Apparence par les tokens** (D-48) : couleurs, polices et rayons passent par les utilitaires et classes de `web/app/globals.css` (`bg-surface`, `text-muted`, `.btn`, `.card`…). Un nouveau token se définit dans les six blocs de `web/app/themes.css`.
-- **Aucun texte d'interface en dur** : français et anglais (D-86). Tant que la traduction n'est pas en place, n'ajoute que des textes identiques dans les deux langues, ou mets-la en place.
+- **Aucun texte d'interface en dur** : français et anglais (D-86). Ils vont dans `web/messages/`, dans chaque langue.
 - **Vocabulaire** : Étiquette, Dossier ou Groupe, jamais « label » (D-69). Mots neutres (D-82).
 - **Accessible** : utilisable au clavier, avec un lecteur d'écran, et à 320 px de large sans défilement horizontal.
-- **En-têtes de sécurité** : ils vivent dans `web/next.config.ts`. On ne les assouplit pas sans décision.
+- **En-têtes de sécurité** : ils vivent dans `web/proxy.ts` (CSP) et `web/next.config.ts`. Un script en ligne porte le nonce de la page. On ne les assouplit pas sans décision.
 
 ## Comment vérifier
 
