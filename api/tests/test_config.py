@@ -1,0 +1,89 @@
+"""The app refuses to start with a setting that opens a hole (D-85, TAD section 9)."""
+
+import re
+from pathlib import Path
+
+import pytest
+from pydantic import ValidationError
+
+from learning_app_api.config import Settings
+
+REPOSITORY = Path(__file__).parents[2]
+PRIVATE = "x" * 40
+PRODUCTION = {
+    "app_env": "production",
+    "auth_mode": "google",
+    "public_url": "https://example.org",
+    "database_url": "libsql://example.org",
+    "session_secret": PRIVATE,
+    "cron_secret": PRIVATE,
+    "google_client_id": "id",
+    "google_client_secret": "secret",
+}
+
+
+def test_starts_in_production_with_safe_settings(make_settings) -> None:
+    assert make_settings(**PRODUCTION).app_env == "production"
+
+
+def test_is_in_production_with_google_unless_told_otherwise(make_settings) -> None:
+    assert Settings.model_fields["app_env"].default == "production"
+    assert Settings.model_fields["auth_mode"].default == "google"
+
+
+@pytest.mark.parametrize(
+    ("change", "named"),
+    [
+        ({"auth_mode": "mock"}, "AUTH_MODE"),
+        ({"auth_mode": "off"}, "AUTH_MODE"),
+        ({"google_client_secret": None}, "GOOGLE_CLIENT_SECRET"),
+        ({"public_url": "http://example.org"}, "PUBLIC_URL"),
+        ({"database_url": "http://example.org"}, "DATABASE_URL"),
+        ({"session_secret": None}, "SESSION_SECRET"),
+        ({"session_secret": "short"}, "SESSION_SECRET"),
+        ({"session_secret": "local-only-" + PRIVATE}, "SESSION_SECRET"),
+        ({"cron_secret": None}, "CRON_SECRET"),
+        ({"cron_secret": "local-only-" + PRIVATE}, "CRON_SECRET"),
+    ],
+)
+def test_refuses_to_start_in_production(make_settings, change, named) -> None:
+    with pytest.raises(ValidationError, match=named):
+        make_settings(**PRODUCTION | change)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"account_deletion_days": 1, "backup_days": 2},
+        {"review_log_days": 10, "offline_rating_max_days": 11},
+        {"day_start_hour_utc": 24},
+        {"app_env": "prod"},
+        {"auth_mode": "google"},
+        {"database_url": "postgresql://example.org"},
+    ],
+)
+def test_refuses_contradictions_even_in_development(make_settings, change) -> None:
+    with pytest.raises(ValidationError):
+        make_settings(**change)
+
+
+def test_a_refusal_does_not_print_secrets(make_settings) -> None:
+    with pytest.raises(ValidationError) as refusal:
+        make_settings(**PRODUCTION | {"auth_mode": "mock", "session_secret": "my-own-secret"})
+
+    assert "my-own-secret" not in str(refusal.value)
+
+
+def test_an_empty_variable_counts_as_missing(make_settings, monkeypatch) -> None:
+    monkeypatch.setenv("APP_VERSION", "")
+
+    assert make_settings().app_version == "dev"
+
+
+@pytest.mark.parametrize("name", [name.upper() for name in Settings.model_fields])
+def test_every_setting_is_documented_and_passed_to_the_container(name: str) -> None:
+    example = (REPOSITORY / ".env.example").read_text()
+    compose = (REPOSITORY / "docker-compose.yml").read_text()
+
+    assert re.search(rf"^(# )?{name}=", example, re.MULTILINE)
+    assert name in compose

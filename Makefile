@@ -14,11 +14,17 @@ STACK_WEB_PORT ?= 13000
 STACK_ENV = STACK_PROJECT=$(STACK_PROJECT) API_PORT=$(STACK_API_PORT) WEB_PORT=$(STACK_WEB_PORT)
 STACK = $(STACK_ENV) docker compose -p $(STACK_PROJECT) --env-file .env.example
 
+TURSO = docker compose -p learning-app-turso -f tests/turso/docker-compose.yml
+
+API_PORT ?= 8000
+DEV_API_ENV = APP_ENV=development AUTH_MODE=mock PUBLIC_URL=http://localhost:3000 \
+  DATABASE_URL=sqlite:///dev.db
+
 TRIVY ?= trivy
 TRIVY_FLAGS ?= --quiet --exit-code 1 --severity HIGH,CRITICAL
 TRIVY_SKIP = --skip-dirs '**/node_modules' --skip-dirs '**/.venv' --skip-dirs '**/.next' --skip-files '**/.env'
 
-.PHONY: help install up down check check-api check-web test-stack security audit security-images version
+.PHONY: help install up down check check-api check-web test-stack test-turso dev-api migration deadlines security audit security-images version
 
 help: ## List the commands
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
@@ -35,10 +41,10 @@ down: ## Stop the app
 
 check: check-api check-web ## Everything that runs without Docker, before each commit (-j2: faster)
 
-check-api: ## API: security rules, style, tests
+check-api: ## API: security rules, style, imports between layers, tests
 	uv run --project api ruff check api tests
 	uv run --project api ruff format --check api tests
-	cd api && uv run pytest
+	cd api && uv run lint-imports --no-logo && uv run pytest
 
 check-web: ## Site: style, types, tests, production build
 	cd web && pnpm lint && pnpm typecheck && pnpm test && pnpm build
@@ -46,6 +52,20 @@ check-web: ## Site: style, types, tests, production build
 test-stack: ## Build the Docker stack, test it, remove it
 	@trap '$(STACK) down --volumes --remove-orphans' EXIT; \
 	$(STACK) up --build --wait && $(STACK_ENV) uv run --project api pytest -c api/pyproject.toml tests/stack
+
+test-turso: ## API tests again, on Turso's own database server, in Docker
+	@trap '$(TURSO) down' EXIT; $(TURSO) run --rm --quiet-pull tests
+
+dev-api: ## API alone, without Docker, restarted at each change
+	cd api && $(DEV_API_ENV) uv run python -m learning_app_api.store.migrate \
+	  && $(DEV_API_ENV) uv run fastapi dev --port $(API_PORT)
+
+migration: ## New migration from the tables in the code, to review: make migration NAME="add decks"
+	cd api && $(DEV_API_ENV) uv run python -m learning_app_api.store.migrate \
+	  && $(DEV_API_ENV) uv run alembic revision --autogenerate -m "$(NAME)"
+
+deadlines: ## Daily run on the app started by `make up` (Vercel calls it once a day)
+	docker compose exec api python -m learning_app_api.deadlines
 
 security: audit security-images ## Secrets, dependencies, Dockerfiles and images
 

@@ -1,0 +1,85 @@
+"""Settings read from environment variables, checked before anything starts.
+
+The app stops here rather than run with a setting that opens a hole, such as a fake login
+in production (D-85), or with two settings that contradict each other (TAD, section 9).
+"""
+
+from typing import Literal, Self
+
+from pydantic import Field, HttpUrl, SecretStr, model_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+SECRET_MIN_CHARS = 32
+# docker-compose.yml gives secrets that start with this: they are public, like the repository.
+LOCAL_SECRET_PREFIX = "local-only"  # noqa: S105 - a marker, not a secret
+
+
+class Settings(BaseSettings):
+    # hide_input_in_errors: a refused start must not print the secrets in the logs.
+    # env_ignore_empty: docker compose passes "" when nothing is set.
+    model_config = SettingsConfigDict(
+        frozen=True, env_ignore_empty=True, hide_input_in_errors=True, extra="ignore"
+    )
+
+    # Strict unless told otherwise: forgetting the variable must not weaken a real instance.
+    app_env: Literal["production", "development"] = "production"
+    auth_mode: Literal["google", "mock", "off"] = "google"
+    public_url: HttpUrl
+
+    database_url: str = Field(pattern=r"^(sqlite:///|libsql://|https?://)")
+    database_auth_token: SecretStr | None = None
+
+    session_secret: SecretStr | None = None
+    cron_secret: SecretStr | None = None
+    google_client_id: str | None = None
+    google_client_secret: SecretStr | None = None
+
+    day_start_hour_utc: int = Field(default=2, ge=0, le=23)
+    account_deletion_days: int = Field(default=30, ge=0)
+    backup_days: int = Field(default=1, ge=0)
+    review_log_days: int = Field(default=365, ge=1)
+    offline_rating_max_days: int = Field(default=30, ge=0)
+
+    # Set at build time from git (D-122).
+    app_version: str = "dev"
+    app_commit: str | None = None
+
+    @model_validator(mode="after")
+    def refuse_unsafe_settings(self) -> Self:
+        problems = [*self._contradictions()]
+        if self.app_env == "production":
+            problems += self._holes_in_production()
+        if problems:
+            raise ValueError("; ".join(problems))
+        return self
+
+    def _contradictions(self) -> list[str]:
+        problems = []
+        if self.auth_mode == "google" and not (self.google_client_id and self.google_client_secret):
+            problems.append("AUTH_MODE=google needs GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET")
+        if self.account_deletion_days < self.backup_days:
+            problems.append("ACCOUNT_DELETION_DAYS must be at least BACKUP_DAYS")
+        if self.review_log_days < self.offline_rating_max_days:
+            problems.append("REVIEW_LOG_DAYS must be at least OFFLINE_RATING_MAX_DAYS")
+        return problems
+
+    def _holes_in_production(self) -> list[str]:
+        problems = []
+        if self.auth_mode != "google":
+            problems.append("AUTH_MODE must be google in production")
+        if self.public_url.scheme != "https":
+            problems.append("PUBLIC_URL must use https in production")
+        if self.database_url.startswith("http://"):
+            problems.append("DATABASE_URL must be encrypted in production")
+        for name in ("session_secret", "cron_secret"):
+            if _is_weak(getattr(self, name)):
+                problems.append(
+                    f"{name.upper()} must be a private value of at least {SECRET_MIN_CHARS}"
+                    " characters in production"
+                )
+        return problems
+
+
+def _is_weak(secret: SecretStr | None) -> bool:
+    value = secret.get_secret_value() if secret else ""
+    return len(value) < SECRET_MIN_CHARS or value.startswith(LOCAL_SECRET_PREFIX)

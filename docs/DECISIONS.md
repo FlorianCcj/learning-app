@@ -52,6 +52,7 @@ Décisions produit et techniques. Une décision ne s'efface pas : elle est rempl
 | 1.43    | 2026-12-20 | D-130 et D-132 validées. D-139 tranche Q-47 : évolution de chaque élève, sans les notes. D-136 et D-138 précisées (réglages). |
 | 1.44    | 2026-12-20 | Vercel et Turso : D-140 remplace D-135, D-141 remplace D-126. Conséquences : D-142 remplace D-129, D-143 remplace D-130. |
 | 1.45    | 2026-12-20 | D-142 et D-143 validées. |
+| 1.46    | 2026-12-20 | D-144 ajoutée et validée (connexion à Turso). |
 
 ## Décisions
 
@@ -200,6 +201,7 @@ Décisions produit et techniques. Une décision ne s'efface pas : elle est rempl
 | D-141 | Base de données (remplace D-126) : SQLite partout. Turso sur Vercel, un simple fichier en local, dans la CI et, plus tard, sur un serveur. Toujours SQLAlchemy 2 et Alembic, en accès synchrone. Essayé le 2026-12-20 : mêmes résultats des deux côtés pour les transactions, les clés étrangères, les entrées simultanées et les migrations. Risque connu : le connecteur SQLAlchemy de Turso n'a pas été mis à jour depuis mai 2025 et ne gère pas Python 3.14 sans un petit adaptateur ; il est isolé dans un seul fichier. | Validée |
 | D-142 | Pas de travail en arrière-plan (remplace D-129, modifie D-74, D-75, D-79, D-125 et D-134), car Vercel gratuit ne fait pas tourner de service en continu. **Import** : fait tout de suite, la personne attend quelques secondes. Fichier de 4 Mo au plus sur Vercel ; pour un deck Anki plus gros, le message propose de le réexporter sans « Inclure les médias », que l'app ignore de toute façon (D-49). **Export** : fabriqué et téléchargé tout de suite, jamais gardé. Plus de notification de fin d'import ni d'export. **Échéances** : un passage par jour ; une échéance dépassée compte tout de suite, même avant ce passage. | Validée |
 | D-143 | Une seule adresse pour le site et l'API, sans service d'entrée (remplace D-130) : Vercel envoie `/api` à l'API et le reste au site ; en local, Next.js s'en charge. La limite de 10 Mo de Next.js ne gêne plus, les fichiers faisant 4 Mo au plus. Session en base, identifiant dans un cookie protégé, aucun jeton lisible par le navigateur. | Validée |
+| D-144 | Connexion à Turso (précise D-141) : notre code relie directement SQLAlchemy au pilote officiel de Turso (`libsql`), sans le connecteur `sqlalchemy-libsql`, abandonné et non installable avec Python 3.14. Cela tient dans `store/engine.py`. Essayé le 2026-12-20 sur le serveur de Turso, avec deux pièges trouvés et couverts par un test : une migration pouvait effacer les lignes liées à une table modifiée ; deux écritures simultanées dans le même processus se bloquaient 5 secondes, puis échouaient. | Validée |
 
 ## Points ouverts
 

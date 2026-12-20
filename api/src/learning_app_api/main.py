@@ -1,33 +1,26 @@
-import os
+"""Puts the app together. `asgi.py` is what a server runs."""
 
 from fastapi import FastAPI
-from pydantic import BaseModel
+
+from learning_app_api import routes
+from learning_app_api.config import Settings
+from learning_app_api.deadlines import route as deadlines
+from learning_app_api.services.context import Context
+
+PREFIX = "/api"  # the site and the API share one address (D-143)
 
 
-class Version(BaseModel):
-    """What is running. Set at build time from git (D-122); public, like the repository."""
-
-    version: str
-    commit: str | None
-
-
-def read_version() -> Version:
-    # An empty variable counts as missing: docker compose passes "" when nothing is set.
-    return Version(
-        version=os.environ.get("APP_VERSION") or "dev",
-        commit=os.environ.get("APP_COMMIT") or None,
+def create_app(settings: Settings) -> FastAPI:
+    app = FastAPI(
+        title="Learning App API",
+        version=settings.app_version,
+        openapi_url=f"{PREFIX}/openapi.json",
+        # Its page loads scripts from another site: handy to develop, unwanted in production.
+        docs_url=None if settings.app_env == "production" else f"{PREFIX}/docs",
+        redoc_url=None,
+        swagger_ui_oauth2_redirect_url=None,
     )
-
-
-def create_app() -> FastAPI:
-    running = read_version()
-    app = FastAPI(title="Learning App API", version=running.version)
-
-    @app.get("/version")
-    def get_version() -> Version:
-        return running
-
+    app.state.context = Context.open(settings)
+    app.include_router(routes.router, prefix=PREFIX)
+    app.include_router(deadlines.router, prefix=PREFIX)
     return app
-
-
-app = create_app()

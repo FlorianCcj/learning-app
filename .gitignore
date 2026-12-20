@@ -5,6 +5,11 @@
 .env.*
 !.env.example
 
+# local database
+*.db
+*.db-shm
+*.db-wal
+
 # python
 .venv/
 __pycache__/
