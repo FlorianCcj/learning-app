@@ -6,7 +6,7 @@ Statuts : `fait` · `partiel` · `à faire` · `sans objet`. Le tableau se met �
 |----|-------|--------|------|--------|
 | 1 | Intention | fait | 2026-12-20 | `docs/INTENT.md` : 5 sections, 106 critères numérotés, dont 2 « plus tard » |
 | 2 | Outils, dépôt, CLAUDE.md | fait | 2026-12-20 | `make check`, `make test-stack`, `make security`, CI (`.github/workflows/ci.yml`), `README.md`, `CLAUDE.md` qui renvoie à l'intention |
-| 3 | CDC / TAD / CDR | fait | 2026-12-20 | TAD 0.4 (`docs/specs/tad.md`). CDC et CDR sans objet (D-124) |
+| 3 | CDC / TAD / CDR | fait | 2026-12-20 | TAD 0.8 (`docs/specs/tad.md`). CDC et CDR sans objet (D-124) |
 | 4 | Architecture, design system, règles | fait | 2026-12-20 | Thèmes (D-48, `web/app/themes.css`) et storyboards. API et site : couches en place, un test par couche. Composants dans les six thèmes. Une règle par couche dans `.claude/rules/`, chacune avec ses vérifications essayées |
 | 5 | Découpage en lots | à faire | | Pas de `lots.md` |
 | 6 | Lots | à faire | | |
@@ -16,6 +16,12 @@ Statuts : `fait` · `partiel` · `à faire` · `sans objet`. Le tableau se met �
 ## Changelog
 
 Entrée la plus récente en premier. Une entrée passée ne se réécrit pas.
+
+### 2026-12-20 · Decks à importer et skill questionnaire-pdf
+
+- Fait : 24 decks publics dans `decks/public/`, dont ISO 42001 (1 049 cartes, avec des questions d'examen). Skill `questionnaire-pdf` : d'un PDF à un deck CSV, essayé sur un PDF de 15 pages.
+- Reste : P-6, la couverture de ces decks n'est pas mesurée. Les cartes viennent de sources publiques, pas des normes payantes.
+- Commit / PR : branche `docs/deck-import-format`.
 
 ### 2026-12-20 · Format d'import CSV
 
