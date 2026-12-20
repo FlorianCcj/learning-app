@@ -1,0 +1,136 @@
+#separator:Semicolon
+#html:false
+#deck:CISSP - 7 - Opérations de sécurité
+#public tags:Sécurité SI, CISSP
+#deck labels:couverture à vérifier
+#tags column:3
+Cite l'ordre de volatilité des preuves.;Registres et cache, mémoire vive, réseau, disque, sauvegardes.;cissp
+Principe de Locard : que dit-il ?;Tout contact laisse une trace.;cissp
+Chaîne de conservation : à quoi sert-elle ?;À prouver que la preuve n'a pas été modifiée.;cissp
+Cite 4 qualités d'une preuve.;Pertinente, authentique, complète, obtenue légalement.;cissp
+Comment copier un disque pour une enquête ?;Bit à bit, avec un bloqueur d'écriture et une empreinte.;cissp
+SIEM ou SOAR : quelle différence ?;"SIEM : analyse les journaux
+SOAR : automatise la réponse";cissp
+UEBA : à quoi sert-il ?;À repérer un comportement anormal.;cissp
+Threat intelligence : que veut-elle dire ?;Des informations utiles sur les attaquants.;cissp
+Threat hunting : que veut-il dire ?;Chercher un attaquant sans attendre d'alerte.;cissp
+IoC : que veut-il dire ?;Indicateur de compromission, comme une adresse ou une empreinte.;cissp
+Que décrit MITRE ATT&CK ?;Les tactiques et techniques des attaquants.;cissp
+Cite les 7 étapes de la cyber kill chain.;Reconnaissance, armement, livraison, exploitation, installation, commande et contrôle, action.;cissp
+Configuration de référence (baseline) : à quoi sert-elle ?;À partir du même état sûr partout.;cissp
+Gestion des changements : cite les étapes.;Demander, évaluer, approuver, tester, déployer, documenter.;cissp
+Changement urgent : que faut-il quand même faire ?;Le documenter et le faire valider ensuite.;cissp
+Cite le cycle de gestion des correctifs.;Évaluer, tester, approuver, déployer, vérifier.;cissp
+Séparation des tâches ou contrôle à deux personnes ?;"Séparation : chacun une partie
+Deux personnes : ensemble pour la même action";cissp
+Cite les étapes de réponse à incident (ISC2).;Détection, réponse, atténuation, signalement, reprise, remédiation, leçons.;cissp
+Honeypot : que veut-il dire ?;Un faux système pour attirer et observer les attaquants.;cissp
+Incitation (enticement) ou provocation (entrapment) ?;"Incitation : légale
+Provocation : pousser au délit, à éviter";cissp
+Liste blanche ou liste noire : laquelle est la plus sûre ?;La liste blanche : tout est bloqué, sauf exception.;cissp
+Sandbox : à quoi sert-elle ?;À exécuter un fichier suspect sans risque.;cissp
+Virus, ver, cheval de Troie : quelle différence ?;"Virus : se colle à un fichier
+Ver : se propage seul
+Troyen : se cache dans un programme utile";cissp
+Rançongiciel : quelle est la meilleure protection ?;Des sauvegardes hors ligne et testées.;cissp
+Sauvegarde complète, incrémentale, différentielle ?;"Complète : tout
+Incrémentale : depuis la dernière sauvegarde
+Différentielle : depuis la dernière complète";cissp
+Quelle sauvegarde est la plus rapide à faire ? À restaurer ?;"À faire : incrémentale
+À restaurer : complète";cissp
+Règle 3-2-1 : que dit-elle ?;3 copies, 2 supports, 1 hors site.;cissp
+RAID 0, 1, 5, 6 : que supportent-ils ?;"RAID 0 : aucune panne
+RAID 1 : 1 disque
+RAID 5 : 1 disque
+RAID 6 : 2 disques";cissp
+Le RAID remplace-t-il une sauvegarde ?;Non.;cissp
+Haute disponibilité ou tolérance aux pannes ?;"Haute disponibilité : très courte coupure
+Tolérance : aucune coupure";cissp
+MTBF et MTTR : que veulent-ils dire ?;"MTBF : temps moyen entre pannes
+MTTR : temps moyen de réparation";cissp
+Site chaud, tiède, froid : quelle différence ?;"Chaud : prêt, cher
+Tiède : en partie prêt
+Froid : vide, pas cher";cissp
+Cite les 5 tests d'un PRA, du plus simple au plus complet.;Relecture, exercice sur table, simulation, test parallèle, interruption complète.;cissp
+Retour au site principal : que rétablir d'abord ?;Les systèmes les moins critiques.;cissp
+Reprise au site de secours : que rétablir d'abord ?;Les systèmes les plus critiques.;cissp
+Quelle est toujours la première priorité ?;La vie des personnes.;cissp
+Mantrap (sas) : à quoi sert-il ?;À empêcher d'entrer à deux avec un seul badge.;cissp
+Tailgating : que veut-il dire ?;Suivre une personne autorisée pour entrer.;cissp
+Code de contrainte (duress) : à quoi sert-il ?;À signaler discrètement qu'on est menacé.;cissp
+Cite 4 types de preuves.;Réelle (objet), documentaire, témoignage, démonstrative.;cissp
+Meilleure preuve (best evidence) : que veut-elle dire ?;L'original vaut mieux que la copie.;cissp
+Ouï-dire : pourquoi les journaux posent-ils question ?;Ce sont des déclarations indirectes, admises s'ils sont tenus dans l'activité normale.;cissp
+Cite les étapes d'une enquête numérique.;Identifier, préserver, collecter, examiner, analyser, présenter.;cissp
+À quoi sert un bloqueur d'écriture ?;À copier un disque sans le modifier.;cissp
+Pourquoi calculer un hachage de l'image disque ?;Pour prouver qu'elle n'a pas changé.;cissp
+Téléphone saisi : quel premier geste ?;L'isoler du réseau, par exemple dans une pochette de Faraday.;cissp
+Cite 4 domaines d'analyse forensique.;Disque, mémoire, réseau, logiciel.;cissp
+Interrogatoire ou entretien : quelle différence ?;"Entretien : recueillir des informations
+Interrogatoire : viser un suspect";cissp
+eDiscovery : quel modèle la décrit ?;L'EDRM.;cissp
+Cite les étapes principales de l'EDRM.;Identifier, préserver, collecter, traiter, examiner, produire, présenter.;cissp
+IDS réseau ou hôte : quelle différence ?;"NIDS : trafic
+HIDS : activité d'une machine";cissp
+IPS : pourquoi est-il risqué s'il est mal réglé ?;Un faux positif bloque du trafic normal.;cissp
+SIEM : pourquoi le régler (tuning) ?;Pour réduire les fausses alertes.;cissp
+Surveillance sortante : que cherche-t-elle ?;Une fuite de données ou un contact avec un attaquant.;cissp
+Journaux : cite les étapes de leur gestion.;Créer, envoyer, stocker, analyser, conserver, détruire.;cissp
+Clipping level : qu'est-ce ?;Un seuil sous lequel on ignore les erreurs normales.;cissp
+Gestion de configuration : cite 4 étapes.;Identifier, contrôler, suivre l'état, auditer.;cissp
+Image de référence (golden image) : quel intérêt ?;Chaque machine démarre avec le même réglage sûr.;cissp
+Rotation des postes ou congés obligatoires : que révèlent-ils ?;La fraude.;cissp
+Support amovible : cite 4 règles.;Marquer, chiffrer, suivre, détruire.;cissp
+Bande de sauvegarde : comment la stocker ?;Hors site, chiffrée, à température et humidité contrôlées.;cissp
+Événement, alerte, incident : quelle différence ?;"Événement : fait observé
+Alerte : événement signalé
+Incident : atteinte à la sécurité";cissp
+Atténuation (mitigation) dans un incident : quel est son but ?;Contenir et limiter les dégâts.;cissp
+Remédiation : quel est son but ?;Corriger la cause pour éviter le retour.;cissp
+Quand prévenir les autorités ?;Selon la loi et la politique, avec l'avis du juridique.;cissp
+Faut-il éteindre une machine infectée ?;En général non : on l'isole, pour garder la mémoire.;cissp
+Pare-feu : quelle est la dernière règle ?;Tout refuser (implicit deny).;cissp
+Honeypot, honeynet, honeytoken : quelle différence ?;Faux système, faux réseau, fausse donnée.;cissp
+EDR, XDR, MDR : quelle différence ?;"EDR : postes
+XDR : plusieurs sources
+MDR : service géré par un tiers";cissp
+MSSP : qu'est-ce ?;Un prestataire qui gère la sécurité pour nous.;cissp
+Anti-DDoS par nettoyage (scrubbing) : comment marche-t-il ?;Le trafic passe par un centre qui retire les attaques.;cissp
+Antivirus par signature ou par comportement : quelle différence ?;"Signature : connu
+Comportement : peut voir du nouveau";cissp
+Rootkit, bot, spyware, adware : que font-ils ?;Se cache au cœur du système, obéit à distance, espionne, affiche de la publicité.;cissp
+Virus polymorphe : qu'est-ce ?;Il change de forme pour éviter les signatures.;cissp
+IA dans la détection : quelle limite ?;Elle se trompe et peut être trompée. Un humain doit vérifier.;cissp
+Correctif : pourquoi le tester d'abord ?;Il peut casser un service.;cissp
+Gestion des vulnérabilités : cite le cycle.;Découvrir, évaluer, prioriser, corriger, vérifier.;cissp
+Comité des changements (CAB) : que fait-il ?;Il évalue et approuve les changements.;cissp
+Demande de changement : que doit-elle contenir ?;Raison, impact, test, retour en arrière.;cissp
+Sauvegarde immuable : contre quoi ?;Contre un rançongiciel qui efface les sauvegardes.;cissp
+Electronic vaulting, remote journaling, mirroring : quelle différence ?;Copie par lots, copie des journaux, copie en direct;cissp
+Incrémentale ou différentielle : qui remet le bit d'archive à zéro ?;La complète et l'incrémentale. Pas la différentielle.;cissp
+Complète dimanche, incrémentales chaque jour, panne jeudi matin : que restaurer ?;La complète, puis lundi, mardi, mercredi.;cissp
+Complète dimanche, différentielles chaque jour, panne jeudi matin : que restaurer ?;La complète, puis celle de mercredi.;cissp
+Accord réciproque entre entreprises : quel problème ?;Difficile à faire respecter, et capacité incertaine.;cissp
+Site mobile ou cloud : quel avantage ?;Souple et rapide à ouvrir.;cissp
+Grappe actif-actif ou actif-passif : quelle différence ?;"Actif-actif : tous travaillent
+Actif-passif : un attend";cissp
+RAID 10 : qu'est-ce ?;Miroir et répartition ensemble.;cissp
+QoS : à quoi sert-elle ?;À donner la priorité au trafic important.;cissp
+Que faut-il faire en premier après un sinistre ?;Mettre les personnes en sécurité.;cissp
+Équipe de reprise ou de retour (salvage) : quelle différence ?;"Reprise : relance au site de secours
+Retour : répare le site d'origine";cissp
+Retour au site d'origine : que déplacer en premier ?;Les activités les moins critiques.;cissp
+Arbre d'appel : à quoi sert-il ?;À prévenir vite tout le monde.;cissp
+Test parallèle ou interruption totale : quelle différence ?;"Parallèle : les deux sites marchent
+Totale : on coupe le site principal";cissp
+Quand mettre à jour un plan de reprise ?;Après un test, un incident ou un changement, et au moins une fois par an.;cissp
+Clôture : quelles hauteurs ?;"1 m : dissuade
+2 m : gêne
+2,4 m avec barbelés : arrête presque tout le monde";cissp
+Éclairage : quel type de contrôle ?;Dissuasif, et il aide à détecter.;cissp
+Cite 4 détecteurs d'intrusion physique.;Infrarouge, ultrason, capacitif, contact de porte.;cissp
+Garde ou chien ou caméra : quel avantage du garde ?;Il juge la situation.;cissp
+Verrou électrique : fail safe ou fail secure ?;"Fail safe : s'ouvre sans courant
+Fail secure : reste fermé";cissp
+Voyage professionnel : cite 4 précautions.;Appareil vierge, chiffrement, VPN, ne rien laisser à l'hôtel.;cissp
+Menace interne : cite 3 signes.;Accès inhabituels, téléchargements massifs, conflit avec l'employeur.;cissp

@@ -1,0 +1,114 @@
+#separator:Semicolon
+#html:false
+#deck:ISO 27001
+#public tags:Sécurité SI, ISO 27001
+#deck labels:couverture à vérifier
+#tags column:3
+Que définit ISO/IEC 27001 ?;Les exigences pour créer, tenir et améliorer un SMSI.;iso-27001 bases
+Quelle est l'édition en vigueur d'ISO/IEC 27001 ?;Celle de 2022.;iso-27001 bases
+Que change l'amendement 1 de 2024 ?;Il faut se demander si le changement climatique est un enjeu.;iso-27001 bases
+Jusqu'à quand pouvait-on passer de la version 2013 à 2022 ?;Le 31 octobre 2025.;iso-27001 bases
+Quelles clauses d'ISO 27001 sont obligatoires ?;Les clauses 4 à 10.;iso-27001 bases
+Cite les clauses 4 à 10.;"4 Contexte
+5 Leadership
+6 Planification
+7 Support
+8 Fonctionnement
+9 Évaluation
+10 Amélioration";iso-27001 bases
+Que contiennent les clauses 1 à 3 ?;Domaine d'application, références, vocabulaire.;iso-27001 bases
+Peut-on exclure une clause entre 4 et 10 ?;Non.;iso-27001 bases
+Peut-on exclure une mesure de l'annexe A ?;Oui, en le justifiant.;iso-27001 bases
+Clauses 4 à 10 et PDCA : quel lien ?;"Plan : 4 à 7
+Do : 8
+Check : 9
+Act : 10";iso-27001 bases
+Clause 4 : que faut-il comprendre ?;Les enjeux internes et externes, et les attentes des parties intéressées.;iso-27001 clauses
+Clause 4 : quel document important produit-elle ?;Le périmètre du SMSI.;iso-27001 clauses
+Clause 5 : que doit faire la direction ?;S'engager, fixer la politique, donner les rôles et les moyens.;iso-27001 clauses
+Que doit contenir la politique de sécurité ?;Les objectifs, l'engagement de respecter les exigences et de s'améliorer.;iso-27001 clauses
+Clause 6 : que planifie-t-on ?;Les risques, leur traitement, les objectifs et les changements.;iso-27001 clauses
+Que faut-il fixer avant d'apprécier les risques ?;Les critères de risque et d'acceptation.;iso-27001 clauses
+Pourquoi la méthode d'appréciation doit-elle être répétable ?;Pour obtenir des résultats cohérents et comparables.;iso-27001 clauses
+Que veut dire SoA ou DdA ?;Statement of Applicability : déclaration d'applicabilité.;iso-27001 clauses
+Que contient la déclaration d'applicabilité ?;Les mesures retenues, leur justification, leur état, et les exclusions justifiées.;iso-27001 clauses
+Qui approuve le plan de traitement et les risques résiduels ?;Les propriétaires des risques.;iso-27001 clauses
+Comment doit être un objectif de sécurité ?;Mesurable si possible, suivi, communiqué et mis à jour.;iso-27001 clauses
+Clause 7 : quels sont les 5 thèmes ?;Ressources, compétences, sensibilisation, communication, documentation.;iso-27001 clauses
+Que doit savoir chaque personne sensibilisée ?;La politique, son rôle, et les conséquences d'un écart.;iso-27001 clauses
+Qu'est-ce qu'une information documentée ?;Un document ou une preuve que l'on maîtrise.;iso-27001 clauses
+Clause 8 : que fait-on ?;On applique les processus, on apprécie et on traite les risques.;iso-27001 clauses
+Quand refaire l'appréciation des risques ?;À intervalles prévus, et après un changement important.;iso-27001 clauses
+Clause 9 : quels sont les 3 moyens d'évaluation ?;Les mesures, l'audit interne, la revue de direction.;iso-27001 clauses
+À quoi sert l'audit interne ?;Vérifier que le SMSI est conforme et bien appliqué.;iso-27001 clauses
+Peut-on auditer son propre travail ?;Non. L'audit doit être objectif et impartial.;iso-27001 clauses
+Que fait la revue de direction ?;La direction vérifie que le SMSI reste adapté et efficace.;iso-27001 clauses
+Clause 10 : que fait-on d'une non-conformité ?;On réagit, on cherche la cause, on la corrige et on vérifie.;iso-27001 clauses
+Qui délivre le certificat ISO 27001 ?;Un organisme de certification accrédité.;iso-27001 certification
+Qui accrédite les organismes de certification en France ?;Le COFRAC.;iso-27001 certification
+Quelles sont les 2 étapes de l'audit initial ?;"Étape 1 : les documents
+Étape 2 : la mise en œuvre";iso-27001 certification
+Combien de temps dure un certificat ?;3 ans;iso-27001 certification
+Que se passe-t-il pendant les 3 ans ?;Un audit de surveillance chaque année.;iso-27001 certification
+Non-conformité majeure ou mineure : quelle différence ?;"Majeure : le système est en cause, pas de certificat avant correction.
+Mineure : écart limité.";iso-27001 certification
+Combien de mesures dans l'annexe A de 2022 ?;93;iso-27001 annexe-a
+Combien de mesures dans l'annexe A de 2013 ?;114;iso-27001 annexe-a
+Cite les 4 thèmes de l'annexe A.;Organisationnel, personnes, physique, technologique.;iso-27001 annexe-a
+Combien de mesures par thème ?;"Organisationnel 37
+Personnes 8
+Physique 14
+Technologique 34";iso-27001 annexe-a
+Quel numéro pour chaque thème ?;"5 organisationnel
+6 personnes
+7 physique
+8 technologique";iso-27001 annexe-a
+Combien de nouvelles mesures en 2022 ?;11;iso-27001 annexe-a
+Cite les 3 nouvelles mesures organisationnelles.;Renseignement sur les menaces, services cloud, préparation des TIC à la continuité.;iso-27001 annexe-a
+Quelle est la nouvelle mesure physique de 2022 ?;La surveillance des locaux.;iso-27001 annexe-a
+Cite les 7 nouvelles mesures technologiques.;Configuration, suppression des données, masquage, prévention des fuites, surveillance, filtrage web, codage sécurisé.;iso-27001 annexe-a
+ISO 27002 : quels sont les 5 attributs d'une mesure ?;Type, propriété (CIA), concept cyber, capacité opérationnelle, domaine de sécurité.;iso-27001 annexe-a
+Quels sont les 3 types de mesures ?;Préventive, détective, corrective.;iso-27001 annexe-a
+ISO 27001 est-elle une loi ?;Non. C'est une norme volontaire, parfois exigée par contrat.;iso-27001 norme-et-loi
+Quelles lois européennes demandent des mesures proches d'ISO 27001 ?;NIS 2, DORA et le RGPD (article 32).;iso-27001 norme-et-loi
+Quel règlement européen détaille les mesures NIS 2 pour le numérique ?;Le règlement d'exécution 2024/2690.;iso-27001 norme-et-loi
+Être certifié ISO 27001 prouve-t-il la conformité à NIS 2 ?;Non. Cela aide beaucoup, sans tout couvrir.;iso-27001 norme-et-loi
+Que publie l'ENISA pour relier NIS 2 et ISO 27001 ?;Un guide technique et un tableau de correspondance.;iso-27001 norme-et-loi
+4.1 : quel est le sujet ?;Les enjeux internes et externes.;iso-27001 clauses-détail
+4.2 : quel est le sujet ?;Les parties intéressées et leurs exigences.;iso-27001 clauses-détail
+4.3 : quel est le sujet ?;Le périmètre du SMSI, avec ses interfaces et dépendances.;iso-27001 clauses-détail
+4.4 : quel est le sujet ?;Le SMSI et ses processus.;iso-27001 clauses-détail
+5.1 : quel est le sujet ?;L'engagement de la direction.;iso-27001 clauses-détail
+5.2 : quel est le sujet ?;La politique de sécurité.;iso-27001 clauses-détail
+5.3 : quel est le sujet ?;Les rôles, responsabilités et autorités.;iso-27001 clauses-détail
+6.1.1 : quel est le sujet ?;Les risques et opportunités du SMSI lui-même.;iso-27001 clauses-détail
+6.1.2 : quel est le sujet ?;L'appréciation des risques.;iso-27001 clauses-détail
+6.1.3 : quel est le sujet ?;Le traitement des risques et la déclaration d'applicabilité.;iso-27001 clauses-détail
+6.2 : quel est le sujet ?;Les objectifs de sécurité et leur plan.;iso-27001 clauses-détail
+6.3 : quel est le sujet, ajouté en 2022 ?;La planification des changements du SMSI.;iso-27001 clauses-détail
+7.1 à 7.5 : quel sujet pour chacun ?;"7.1 Ressources
+7.2 Compétences
+7.3 Sensibilisation
+7.4 Communication
+7.5 Documents";iso-27001 clauses-détail
+8.1 à 8.3 : quel sujet pour chacun ?;"8.1 Maîtrise des opérations
+8.2 Appréciation des risques
+8.3 Traitement";iso-27001 clauses-détail
+9.1 à 9.3 : quel sujet pour chacun ?;"9.1 Surveillance et mesure
+9.2 Audit interne
+9.3 Revue de direction";iso-27001 clauses-détail
+10.1 et 10.2 : quel sujet pour chacun ?;"10.1 Amélioration continue
+10.2 Non-conformité et action corrective";iso-27001 clauses-détail
+À quoi sert de comparer ses mesures à l'annexe A ?;À vérifier qu'on n'a rien oublié d'utile.;iso-27001 clauses-détail
+Peut-on choisir une mesure hors de l'annexe A ?;Oui.;iso-27001 clauses-détail
+Communication (7.4) : que faut-il décider ?;Quoi, quand, avec qui et comment.;iso-27001 clauses-détail
+Objectif de sécurité (6.2) : que doit dire son plan ?;Quoi, moyens, responsable, échéance, façon d'évaluer.;iso-27001 clauses-détail
+Mesure (9.1) : que faut-il décider ?;Quoi mesurer, comment, quand, par qui, et qui analyse.;iso-27001 clauses-détail
+Revue de direction : cite 4 sujets d'entrée.;Actions passées, changements, résultats (audits, incidents, mesures), risques.;iso-27001 clauses-détail
+Revue de direction : que produit-elle ?;Des décisions d'amélioration et de changement.;iso-27001 clauses-détail
+Programme d'audit interne : que fixe-t-il ?;Fréquence, méthodes, responsables, critères, rapports.;iso-27001 clauses-détail
+Cite 8 documents ou preuves obligatoires.;Périmètre, politique, méthode de risque, déclaration d'applicabilité, plan de traitement, objectifs, audits, revues.;iso-27001 clauses-détail
+Processus externalisé : qui reste responsable ?;L'organisation. Elle doit le maîtriser.;iso-27001 clauses-détail
+L'auditeur trouve une mesure retenue mais non appliquée : est-ce un écart ?;Oui, sauf si le plan de traitement prévoit une date à venir.;iso-27001 situations
+Un risque dépasse le seuil et coûte trop cher à réduire : que faire ?;Le faire accepter par son propriétaire, par écrit, ou l'éviter ou le partager.;iso-27001 situations
+Faut-il appliquer les 93 mesures ?;Non. Seulement celles utiles au vu des risques.;iso-27001 situations

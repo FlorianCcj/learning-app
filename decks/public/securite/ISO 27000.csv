@@ -1,0 +1,62 @@
+#separator:Semicolon
+#html:false
+#deck:ISO 27000
+#public tags:Sécurité SI
+#deck labels:couverture à vérifier
+#tags column:3
+Que traite la famille ISO/IEC 27000 ?;La sécurité de l'information et son management.;iso-27000 bases
+Que contient la norme ISO/IEC 27000 elle-même ?;La vue d'ensemble et les concepts de la famille. Avant 2026, elle servait aussi de vocabulaire.;iso-27000 bases
+Peut-on être certifié ISO 27000 ?;Non. On est certifié ISO 27001.;iso-27000 bases
+De quand date l'édition actuelle d'ISO/IEC 27000 ?;De juillet 2026 (6e édition).;iso-27000 bases
+Quelle édition l'ISO/IEC 27000:2026 remplace-t-elle ?;Celle de 2018.;iso-27000 bases
+ISO/IEC 27000:2026 : quels thèmes son titre ajoute-t-il ?;La cybersécurité et la protection de la vie privée.;iso-27000 bases
+Que veulent dire ISO et IEC ?;"ISO : Organisation internationale de normalisation
+IEC : Commission électrotechnique internationale";iso-27000 bases
+Que veut dire SMSI ?;Système de management de la sécurité de l'information (ISMS en anglais).;iso-27000 bases
+Qu'est-ce qu'un SMSI ?;Des règles, des rôles et des processus pour gérer la sécurité par les risques.;iso-27000 bases
+Un SMSI est-il un logiciel ?;Non. C'est une façon d'organiser la sécurité.;iso-27000 bases
+Que veut dire PDCA ?;Plan, Do, Check, Act : planifier, faire, vérifier, améliorer.;iso-27000 bases
+Que contient ISO 27001 ?;Les exigences d'un SMSI. C'est la norme certifiable.;iso-27000 famille
+Que contient ISO 27002 ?;Des conseils pour appliquer les mesures de sécurité.;iso-27000 famille
+Que contient ISO 27003 ?;Des conseils pour mettre en place un SMSI.;iso-27000 famille
+Que contient ISO 27004 ?;La mesure et la surveillance de la sécurité.;iso-27000 famille
+Que contient ISO 27005 ?;La gestion des risques de sécurité de l'information.;iso-27000 famille
+Que contient ISO 27006 ?;Les règles pour les organismes de certification.;iso-27000 famille
+Que contient ISO 27007 ?;Des conseils pour auditer un SMSI.;iso-27000 famille
+Que contient ISO 27017 ?;La sécurité du cloud.;iso-27000 famille
+Que contient ISO 27018 ?;La protection des données personnelles dans le cloud public.;iso-27000 famille
+Que contient ISO 27019 ?;La sécurité dans le secteur de l'énergie.;iso-27000 famille
+Que contient ISO 27035 ?;La gestion des incidents.;iso-27000 famille
+Que contient ISO 27701 ?;Le management de la vie privée. Depuis 2025, on peut la certifier sans ISO 27001.;iso-27000 famille
+Que contient ISO 27799 ?;La sécurité de l'information dans la santé.;iso-27000 famille
+Quelle norme générale de gestion des risques inspire ISO 27005 ?;ISO 31000;iso-27000 famille
+Norme d'exigences ou guide : comment les reconnaître ?;"Exigences : « shall » (doit)
+Guide : « should » (devrait)";iso-27000 famille
+Que veut dire « CIA » en sécurité ?;Confidentialité, intégrité, disponibilité (availability).;iso-27000 vocabulaire
+Qu'est-ce que la confidentialité ?;Seules les personnes autorisées voient l'information.;iso-27000 vocabulaire
+Qu'est-ce que l'intégrité ?;L'information est exacte et complète.;iso-27000 vocabulaire
+Qu'est-ce que la disponibilité ?;L'information est accessible quand on en a besoin.;iso-27000 vocabulaire
+Qu'est-ce que l'authenticité ?;On est sûr de l'origine.;iso-27000 vocabulaire
+Qu'est-ce que la non-répudiation ?;L'auteur ne peut pas nier son action.;iso-27000 vocabulaire
+Qu'est-ce qu'un actif ?;Tout ce qui a de la valeur pour l'organisation.;iso-27000 vocabulaire
+Qu'est-ce qu'une menace ?;Une cause possible d'incident.;iso-27000 vocabulaire
+Qu'est-ce qu'une vulnérabilité ?;Une faiblesse qu'une menace peut exploiter.;iso-27000 vocabulaire
+Comment ISO définit-elle le risque ?;L'effet de l'incertitude sur les objectifs.;iso-27000 vocabulaire
+Qu'est-ce qu'une mesure de sécurité ?;Un moyen qui modifie ou maintient le niveau de risque.;iso-27000 vocabulaire
+Événement ou incident de sécurité : quelle différence ?;"Événement : quelque chose s'est peut-être passé.
+Incident : la sécurité est vraiment menacée.";iso-27000 vocabulaire
+Qu'est-ce que l'appétence au risque ?;Le niveau de risque que l'organisation accepte de prendre.;iso-27000 vocabulaire
+Qu'est-ce que le risque résiduel ?;Le risque qui reste après traitement.;iso-27000 vocabulaire
+Qu'est-ce que le propriétaire du risque ?;La personne qui a l'autorité pour gérer le risque.;iso-27000 vocabulaire
+Cite les 3 étapes de l'appréciation des risques.;Identifier, analyser, évaluer.;iso-27000 vocabulaire
+Cite les 4 façons de traiter un risque.;Réduire, accepter, éviter, partager.;iso-27000 vocabulaire
+Qu'est-ce qu'une partie intéressée ?;Une personne ou un organisme concerné par nos décisions.;iso-27000 vocabulaire
+Politique, processus, procédure : quelle différence ?;"Politique : ce qu'on veut
+Processus : les activités
+Procédure : comment faire";iso-27000 vocabulaire
+Qu'est-ce qu'une non-conformité ?;Une exigence qui n'est pas respectée.;iso-27000 vocabulaire
+Correction ou action corrective : quelle différence ?;"Correction : on répare.
+Action corrective : on supprime la cause.";iso-27000 vocabulaire
+Efficacité ou efficience : quelle différence ?;"Efficacité : le résultat est atteint.
+Efficience : avec peu de moyens.";iso-27000 vocabulaire
+Qu'est-ce qu'un audit ?;Un examen méthodique et indépendant, fondé sur des preuves.;iso-27000 vocabulaire

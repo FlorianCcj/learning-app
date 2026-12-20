@@ -1,0 +1,41 @@
+#separator:Semicolon
+#html:false
+#deck:CISSP - 0 - L'examen
+#public tags:Sécurité SI, CISSP
+#deck labels:couverture à vérifier
+#tags column:3
+Que veut dire CISSP ?;Certified Information Systems Security Professional.;cissp
+Qui délivre le CISSP ?;ISC2;cissp
+Combien de domaines dans le CISSP ?;8;cissp
+Cite les 8 domaines du CISSP (plan de 2024).;"1 Sécurité et risques
+2 Actifs
+3 Architecture
+4 Réseaux
+5 Identités et accès
+6 Évaluation et tests
+7 Opérations
+8 Développement";cissp
+Combien de temps dure l'examen CISSP ?;3 heures;cissp
+Combien de questions à l'examen CISSP ?;100 à 150;cissp
+Quel score faut-il au CISSP ?;700 sur 1000;cissp
+Que veut dire CAT pour l'examen ?;Test adaptatif : les questions changent selon tes réponses.;cissp
+Quelle expérience faut-il pour le CISSP ?;5 ans, dans au moins 2 domaines. 1 an de dispense possible.;cissp
+Examen réussi sans l'expérience : que devient-on ?;Associate of ISC2, avec 6 ans pour l'acquérir.;cissp
+Quel domaine pèse le plus ?;Le 1 : 16 %;cissp
+Quels domaines pèsent le moins ?;Le 2 et le 8 : 10 % chacun;cissp
+Quand le plan de l'examen change-t-il ?;Le 15 avril 2027.;cissp
+En 2027, comment s'appellera le domaine 1 ?;Security Governance and Risk Management.;cissp
+À partir de quand le nouveau plan CISSP s'applique-t-il ?;Le 15 avril 2027;cissp
+Poids des domaines CISSP jusqu'au 14 avril 2027 ?;"1 : 16 %
+2 : 10 %
+3, 4, 5, 7 : 13 %
+6 : 12 %
+8 : 10 %";cissp
+Poids des domaines CISSP à partir du 15 avril 2027 ?;"1 et 5 : 13,6 %
+3, 4, 7 : 12,8 %
+2 : 12 %
+6 et 8 : 11,2 %";cissp
+Que veulent dire BEST, MOST, FIRST, LEAST dans une question ?;Plusieurs réponses sont justes. Il faut la meilleure, la première ou la pire.;cissp
+Quel rôle faut-il jouer à l'examen CISSP ?;Celui d'un conseiller du risque, pas d'un technicien qui répare.;cissp
+Peut-on revenir sur une question déjà répondue ?;Non, l'examen est adaptatif.;cissp
+Cite 4 nouveaux thèmes du plan 2027.;Éthique et menaces de l'IA, informatique quantique, SSDF, CNAPP.;cissp

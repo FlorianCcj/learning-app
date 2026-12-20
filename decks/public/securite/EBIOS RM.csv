@@ -1,0 +1,170 @@
+#separator:Semicolon
+#html:false
+#deck:EBIOS RM
+#public tags:Sécurité SI
+#deck labels:couverture à vérifier
+#tags column:3
+Que veut dire « RM » dans EBIOS RM ?;Risk Manager;ebios-rm bases
+EBIOS RM : à quoi sert cette méthode ?;À évaluer et à traiter les risques numériques.;ebios-rm bases
+Qui publie EBIOS RM ?;L'ANSSI, avec le soutien du Club EBIOS.;ebios-rm bases
+Qu'est-ce que le Club EBIOS ?;Une association d'experts, publics et privés, qui fait vivre la méthode.;ebios-rm bases
+Avec quelles normes EBIOS RM est-elle compatible ?;ISO 31000 (risques) et la famille ISO 27000. Elle est conforme à l'ISO 27005:2022.;ebios-rm bases
+Cite les 3 usages d'EBIOS RM.;"1. Gérer les risques d'une organisation
+2. Étudier un projet, par exemple pour l'homologuer
+3. Fixer le niveau de sécurité d'un produit ou d'un service";ebios-rm bases
+Pour quelles organisations EBIOS RM est-elle faite ?;Toutes : publiques ou privées, quels que soient la taille et le secteur.;ebios-rm bases
+EBIOS RM : faut-il que le système existe déjà ?;Non. Il peut être en cours de conception.;ebios-rm bases
+Combien d'ateliers dans EBIOS RM ?;5;ebios-rm bases
+Cite les 5 ateliers EBIOS RM dans l'ordre.;"1. Cadrage et socle de sécurité
+2. Sources de risque
+3. Scénarios stratégiques
+4. Scénarios opérationnels
+5. Traitement du risque";ebios-rm bases
+Quelles sont les 2 approches combinées par EBIOS RM ?;La conformité et les scénarios.;ebios-rm bases
+L'approche par conformité couvre quels risques ?;Les plus courants, y compris les accidents et l'environnement.;ebios-rm bases
+L'approche par scénarios couvre quels risques ?;Les attaques volontaires, ciblées ou sophistiquées.;ebios-rm bases
+Cite les 3 étages de la pyramide du risque, de bas en haut.;"1. Principes de base et hygiène
+2. Cadre réglementaire et normatif
+3. Appréciation des risques numériques";ebios-rm bases
+Quels ateliers forment l'appréciation des risques ?;Les ateliers 2, 3 et 4.;ebios-rm bases
+Quels sont les 2 cycles d'EBIOS RM ?;Le cycle stratégique et le cycle opérationnel.;ebios-rm bases
+Que revoit le cycle stratégique ?;Toute l'étude, surtout les scénarios stratégiques.;ebios-rm bases
+Que revoit le cycle opérationnel ?;Les scénarios opérationnels, selon les incidents, les nouvelles failles et les nouvelles façons d'attaquer.;ebios-rm bases
+Homologation : quelle durée courante pour chaque cycle ?;3 ans pour le stratégique, 1 an pour l'opérationnel.;ebios-rm bases
+Faut-il toujours faire les 5 ateliers ?;Non. On choisit selon l'objectif de l'étude.;ebios-rm bases
+Quels ateliers pour trouver le socle de sécurité ?;L'atelier 1 seul.;ebios-rm bases
+Quels ateliers pour orienter un test d'intrusion ?;Les ateliers 3 et 4.;ebios-rm bases
+Quels ateliers pour une étude complète, en vue d'une homologation ?;Les 5.;ebios-rm bases
+Quels ateliers pour une étude préliminaire de risque ?;1, 2, 3 et 5 (le plan de traitement seulement).;ebios-rm bases
+Combien d'itérations au plus entre les ateliers 3 et 4 ?;2, pour ne pas compliquer l'analyse.;ebios-rm bases
+Atelier 1 : quel est son but ?;Définir le cadre, le périmètre, les événements redoutés et le socle de sécurité.;ebios-rm atelier-1
+Atelier 1 : qui participe ?;Direction, métiers, RSSI et DSI.;ebios-rm atelier-1
+Atelier 1 : cite les 4 étapes.;"1. Cadre de l'étude
+2. Périmètre métier et technique
+3. Événements redoutés et gravité
+4. Socle de sécurité";ebios-rm atelier-1
+Atelier 1 : que doit-on avoir à la fin ?;Le cadrage, le périmètre, les événements redoutés avec leur gravité, et le socle avec ses écarts.;ebios-rm atelier-1
+Atelier 1 : quel point de vue adopte-t-on ?;Celui de la défense.;ebios-rm atelier-1
+Atelier 1 : quelle personne faut-il absolument désigner ?;Celle qui acceptera les risques résiduels.;ebios-rm atelier-1
+Que veut dire RACI ?;Responsable, Autorité, Consulté, Informé.;ebios-rm atelier-1
+Qu'est-ce que l'objet de l'étude ?;L'organisation, le système ou le produit dont on étudie les risques.;ebios-rm atelier-1
+Qu'est-ce qu'une mission ?;La raison d'être de l'objet étudié.;ebios-rm atelier-1
+Qu'est-ce qu'une valeur métier ?;Une information ou un processus important, à protéger.;ebios-rm atelier-1
+Donne 3 exemples de valeurs métier.;Informations clients, résultats de recherche, service de réservation en ligne.;ebios-rm atelier-1
+Combien de valeurs métier retenir en général ?;5 à 10;ebios-rm atelier-1
+Valeurs métier : quel était leur nom dans EBIOS 2010 ?;Les biens essentiels.;ebios-rm atelier-1
+Qu'est-ce qu'un bien support ?;Un élément du système sur lequel repose une valeur métier.;ebios-rm atelier-1
+Donne 3 exemples de biens supports.;Un serveur, un local technique, une équipe d'administrateurs.;ebios-rm atelier-1
+Quelles sont les 3 natures possibles d'un bien support ?;Numérique, physique ou organisationnelle.;ebios-rm atelier-1
+Combien de biens supports par valeur métier au départ ?;1 à 3, les plus importants.;ebios-rm atelier-1
+Bien support ou partie prenante : comment choisir ?;Le commanditaire en est responsable : bien support. Sinon : partie prenante.;ebios-rm atelier-1
+Qu'est-ce qu'un besoin de sécurité ?;Une propriété à garantir pour une valeur métier.;ebios-rm atelier-1
+Cite 4 besoins de sécurité.;Disponibilité, intégrité, confidentialité, traçabilité.;ebios-rm atelier-1
+Qu'est-ce qu'un événement redouté (ER) ?;Une atteinte à un besoin de sécurité d'une valeur métier.;ebios-rm atelier-1
+Donne un exemple d'événement redouté pour chaque besoin.;"Disponibilité : service arrêté
+Intégrité : donnée falsifiée
+Confidentialité : secret divulgué
+Traçabilité : action impossible à retracer";ebios-rm atelier-1
+ER touchant la disponibilité : que faut-il préciser ?;À partir de quelle perte de service la gravité est atteinte (par exemple, plus de 2 heures).;ebios-rm atelier-1
+Qu'est-ce que la gravité ?;Le niveau des effets d'un risque.;ebios-rm atelier-1
+Exemple du guide : les 4 niveaux de gravité ?;G1 mineure, G2 significative, G3 grave, G4 critique.;ebios-rm atelier-1
+Gravité G4 « critique » : que veut-elle dire ?;La survie de la société est menacée.;ebios-rm atelier-1
+Qu'est-ce que le socle de sécurité ?;L'ensemble des règles de sécurité à appliquer sans avoir à les justifier par un scénario.;ebios-rm atelier-1
+De quoi se compose le socle de sécurité ?;Hygiène informatique, règles internes (PSSI), exigences de tiers, normes, réglementation.;ebios-rm atelier-1
+Que note-t-on pour chaque référentiel du socle ?;Son état d'application, les écarts et leur justification.;ebios-rm atelier-1
+Écarts au socle trop importants : que faire ?;Arrêter les ateliers et renforcer d'abord le socle.;ebios-rm atelier-1
+Écarts au socle limités : que deviennent-ils ?;Les scénarios d'attaque les exploiteront.;ebios-rm atelier-1
+Combien de mesures dans le guide d'hygiène informatique de l'ANSSI ?;42;ebios-rm atelier-1
+Atelier 2 : à quelle question répond-il ?;Qui pourrait nous attaquer, et dans quel but ?;ebios-rm atelier-2
+Que veut dire « SR/OV » ?;Source de risque / objectif visé.;ebios-rm atelier-2
+Qu'est-ce qu'une source de risque ?;Une personne, un groupe ou une organisation qui peut créer un risque.;ebios-rm atelier-2
+Cite 4 sources de risque.;États, activistes, concurrents, cybercriminels.;ebios-rm atelier-2
+Qu'est-ce qu'un objectif visé ?;Ce que la source de risque veut obtenir.;ebios-rm atelier-2
+Atelier 2 : qui participe ?;Direction, métiers, RSSI, et si besoin un spécialiste de la menace.;ebios-rm atelier-2
+Atelier 2 : cite les 3 étapes.;"1. Identifier les couples SR/OV
+2. Évaluer leur pertinence
+3. Garder les prioritaires";ebios-rm atelier-2
+Quels sont les 3 critères pour juger un couple SR/OV ?;Motivation, ressources, activité.;ebios-rm atelier-2
+Objectif visé et motivation : quelle différence ?;L'objectif : ce qu'on cherche à obtenir. La motivation : ce qui pousse à agir.;ebios-rm atelier-2
+Combien de couples SR/OV garder en général ?;3 à 6;ebios-rm atelier-2
+Comment choisir les couples SR/OV ?;Pertinents, et bien différents les uns des autres.;ebios-rm atelier-2
+Que fait-on des couples SR/OV secondaires ?;On les met de côté, sous surveillance.;ebios-rm atelier-2
+Atelier 2 : que doit-on avoir à la fin ?;Les couples prioritaires, les couples secondaires et la cartographie des sources de risque.;ebios-rm atelier-2
+Fin de l'atelier 2 : pourquoi croiser les OV avec les ER ?;Pour vérifier qu'ils se répondent. L'OV hérite alors de la gravité de l'ER.;ebios-rm atelier-2
+Atelier 3 : quel est son but ?;Voir l'écosystème et construire les scénarios stratégiques.;ebios-rm atelier-3
+Qu'est-ce que l'écosystème ?;Toutes les parties prenantes en lien avec l'objet étudié.;ebios-rm atelier-3
+Qu'est-ce qu'une partie prenante ?;Une personne, un système ou une organisation en lien avec l'objet étudié.;ebios-rm atelier-3
+Cite 4 exemples de parties prenantes.;Client, partenaire, prestataire, filiale.;ebios-rm atelier-3
+Que veut dire PPC ?;Partie prenante critique.;ebios-rm atelier-3
+Quand une partie prenante est-elle critique ?;Quand elle est un bon chemin d'attaque : accès privilégié, faiblesse ou exposition.;ebios-rm atelier-3
+Pourquoi un attaquant passe-t-il par un prestataire ?;Il cherche le maillon faible, pour le moindre effort.;ebios-rm atelier-3
+Niveau de dangerosité : accuse-t-il la partie prenante de mauvaises intentions ?;Non. Il mesure si un attaquant peut se servir d'elle.;ebios-rm atelier-3
+Dangerosité : quels sont les 4 critères ?;"Dépendance et pénétration (exposition)
+Maturité et confiance (fiabilité cyber)";ebios-rm atelier-3
+Dans la dangerosité, que mesure la « pénétration » ?;L'accès de la partie prenante à nos ressources.;ebios-rm atelier-3
+Cartographie de l'écosystème : quelles sont les 3 zones ?;Veille, contrôle, danger.;ebios-rm atelier-3
+Atelier 3 : cite les 3 étapes.;"1. Cartographie des parties prenantes
+2. Scénarios stratégiques
+3. Mesures sur l'écosystème";ebios-rm atelier-3
+Atelier 3 : qui participe ?;Métiers, achats ou juridique, architectes fonctionnels, RSSI.;ebios-rm atelier-3
+Qu'est-ce qu'un scénario stratégique ?;Les chemins d'attaque de haut niveau, de la source de risque jusqu'à son objectif.;ebios-rm atelier-3
+Qu'est-ce qu'un chemin d'attaque ?;La suite d'événements que l'attaquant doit provoquer pour réussir.;ebios-rm atelier-3
+Qu'est-ce qu'un événement intermédiaire ?;Un événement qui touche l'écosystème, et non directement une valeur métier.;ebios-rm atelier-3
+Combien de chemins d'attaque par couple SR/OV ?;1 à 3;ebios-rm atelier-3
+Scénario stratégique : on estime sa gravité ou sa vraisemblance ?;Sa gravité.;ebios-rm atelier-3
+D'où vient la gravité d'un scénario stratégique ?;Des événements redoutés qu'il provoque.;ebios-rm atelier-3
+Atelier 3 : donne un exemple de mesure sur l'écosystème.;Auditer un prestataire, ou limiter les données qu'on lui transmet.;ebios-rm atelier-3
+Quand peut-on baisser la dangerosité d'une partie prenante ?;Seulement quand la mesure est vraiment appliquée.;ebios-rm atelier-3
+Atelier 4 : quel est son but ?;Décrire techniquement comment l'attaquant s'y prendrait.;ebios-rm atelier-4
+Atelier 4 : sur quoi se concentre-t-il ?;Les biens supports.;ebios-rm atelier-4
+Atelier 4 : qui participe ?;RSSI et DSI, et si besoin un spécialiste en cybersécurité.;ebios-rm atelier-4
+Atelier 4 : cite les 2 étapes.;"1. Élaborer les scénarios opérationnels
+2. Évaluer leur vraisemblance";ebios-rm atelier-4
+Qu'est-ce qu'un scénario opérationnel ?;Un enchaînement d'actions techniques sur les biens supports.;ebios-rm atelier-4
+Qu'est-ce qu'une action élémentaire ?;Une seule action de l'attaquant, comme envoyer un e-mail piégé.;ebios-rm atelier-4
+Qu'est-ce qu'un mode opératoire ?;La suite des actions élémentaires de l'attaquant.;ebios-rm atelier-4
+Cite les 4 phases du graphe d'attaque du guide.;Connaître, rentrer, trouver, exploiter.;ebios-rm atelier-4
+Quel modèle connu décrit les étapes d'une attaque ?;La cyber kill chain de Lockheed Martin.;ebios-rm atelier-4
+Dans un graphe d'attaque, que veulent dire ET et OU ?;"ET : toutes les actions sont nécessaires.
+OU : une seule suffit.";ebios-rm atelier-4
+Qu'est-ce qu'une attaque par « point d'eau » ?;Piéger un site que la victime visite souvent.;ebios-rm atelier-4
+Qu'est-ce qu'un bien support critique ?;Un bien support qui apparaît dans les scénarios opérationnels.;ebios-rm atelier-4
+Qu'est-ce que la vraisemblance ?;La probabilité ou la faisabilité du risque.;ebios-rm atelier-4
+Exemple du guide : les 4 niveaux de vraisemblance ?;V1 peu vraisemblable, V2 vraisemblable, V3 très vraisemblable, V4 quasi certain.;ebios-rm atelier-4
+Qu'est-ce que la vraisemblance élémentaire ?;Celle d'une seule action élémentaire.;ebios-rm atelier-4
+Que compare-t-on pour estimer une vraisemblance ?;Les moyens et la motivation de l'attaquant, face à nos défenses.;ebios-rm atelier-4
+Méthode « expresse » de vraisemblance : quel avantage, quel défaut ?;Plus rapide, mais moins précise.;ebios-rm atelier-4
+Quelle est la gravité d'un scénario opérationnel ?;Celle de son scénario stratégique.;ebios-rm atelier-4
+Qu'est-ce que la surface d'attaque ?;Tous les biens supports qu'un attaquant pourrait utiliser.;ebios-rm atelier-4
+Qu'est-ce qu'une vulnérabilité ?;Une faiblesse de conception, d'installation, de réglage ou d'usage.;ebios-rm atelier-4
+Atelier 5 : quel est son but ?;Faire la synthèse des risques et décider comment les traiter.;ebios-rm atelier-5
+Atelier 5 : qui participe ?;Les mêmes qu'à l'atelier 1 : direction, métiers, RSSI, DSI.;ebios-rm atelier-5
+Atelier 5 : cite les 6 étapes.;"1. Synthèse des risques
+2. Stratégie de traitement
+3. Mesures de sécurité
+4. Risques résiduels
+5. Cadre de suivi
+6. Surveillance";ebios-rm atelier-5
+Qu'est-ce qu'un scénario de risque ?;Un chemin d'attaque plus son scénario opérationnel.;ebios-rm atelier-5
+Comment calcule-t-on le niveau de risque ?;En combinant la gravité et la vraisemblance.;ebios-rm atelier-5
+Comment représente-t-on les risques ?;Sur une grille gravité / vraisemblance, un radar ou un diagramme de Farmer.;ebios-rm atelier-5
+Quelles sont les 3 classes d'acceptation du risque ?;"Faible : acceptable
+Moyen : tolérable sous contrôle
+Élevé : inacceptable";ebios-rm atelier-5
+Risque élevé : que faut-il faire ?;Le réduire à court terme, ou refuser tout ou partie de l'activité.;ebios-rm atelier-5
+Qu'est-ce que la stratégie de traitement du risque ?;Les seuils d'acceptation, et le niveau de sécurité visé si le risque n'est pas accepté.;ebios-rm atelier-5
+Plan de traitement du risque : que contient chaque ligne ?;La mesure, son responsable, les freins, le coût et l'échéance.;ebios-rm atelier-5
+Quel était l'ancien nom du plan de traitement du risque ?;Le PACS : plan d'amélioration continue de la sécurité.;ebios-rm atelier-5
+Cite les 4 axes des mesures de sécurité.;Gouvernance, protection, défense, résilience.;ebios-rm atelier-5
+Quelles actions élémentaires sécuriser en premier ?;Les plus vraisemblables, et celles par où l'attaquant passe forcément.;ebios-rm atelier-5
+Risque initial ou risque résiduel : quelle différence ?;"Initial : avant traitement
+Résiduel : après traitement";ebios-rm atelier-5
+Qu'est-ce que l'homologation de sécurité ?;Une autorité valide le niveau de sécurité et accepte les risques résiduels.;ebios-rm atelier-5
+À quelle fréquence réunir le comité de pilotage ?;Tous les 6 mois au début, puis tous les 12 mois.;ebios-rm atelier-5
+Donne 2 exemples d'indicateurs de suivi.;La part des mesures terminées, et le nombre d'écarts du socle réduits.;ebios-rm atelier-5
+Quand refaire l'étude avant la fin du cycle ?;Quand un événement important la remet en cause, comme une nouvelle menace.;ebios-rm atelier-5
+De quand date la version 1.5 du guide EBIOS RM ?;De septembre 2024.;ebios-rm versions
+Quel est le but de la version 1.5 du guide ?;Rendre la méthode pleinement conforme à l'ISO 27005:2022.;ebios-rm versions
+Événement redouté : quel est son équivalent dans l'ISO 27005 ?;La conséquence.;ebios-rm versions
+Partie prenante : quel est son équivalent dans l'ISO 27005 ?;La partie intéressée.;ebios-rm versions
+Valeur métier : quel est son équivalent dans l'ISO 27005 ?;Le bien primaire.;ebios-rm versions

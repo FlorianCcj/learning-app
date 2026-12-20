@@ -1,0 +1,188 @@
+#separator:Semicolon
+#html:false
+#deck:CISSP - 3 - Architecture et ingénierie
+#public tags:Sécurité SI, CISSP
+#deck labels:couverture à vérifier
+#tags column:3
+Cite 5 principes de conception sûre.;Moindre privilège, défense en profondeur, valeurs sûres par défaut, séparation des tâches, simplicité.;cissp
+Fail secure ou fail open : quelle différence ?;"Fail secure : bloque en cas de panne
+Fail open : laisse passer";cissp
+Porte d'issue de secours : fail safe ou fail secure ?;Fail safe : elle s'ouvre, pour sauver les personnes.;cissp
+Que veut dire « trust but verify », et par quoi le remplace-t-on ?;Faire confiance puis contrôler. On passe au zero trust.;cissp
+Que veut dire SASE ?;Le réseau et la sécurité réunis dans un service cloud.;cissp
+Responsabilité partagée : que veut-elle dire dans le cloud ?;Le fournisseur et le client protègent chacun leur part.;cissp
+Bell-LaPadula : que protège-t-il ?;La confidentialité.;cissp
+Bell-LaPadula : quelles sont les 2 règles ?;"Ne pas lire au-dessus
+Ne pas écrire en dessous";cissp
+Biba : que protège-t-il ?;L'intégrité.;cissp
+Biba : quelles sont les 2 règles ?;"Ne pas lire en dessous
+Ne pas écrire au-dessus";cissp
+Clark-Wilson : quelle est son idée ?;L'intégrité, par des transactions contrôlées et la séparation des tâches.;cissp
+Brewer-Nash (muraille de Chine) : à quoi sert-il ?;À éviter les conflits d'intérêts.;cissp
+Qu'est-ce que la TCB ?;L'ensemble des éléments de confiance du système.;cissp
+Qu'est-ce que le moniteur de référence ?;Le concept qui contrôle chaque accès.;cissp
+Qu'est-ce que le noyau de sécurité ?;La réalisation du moniteur de référence.;cissp
+Critères communs : que mesure l'EAL ?;Le niveau d'assurance, de EAL1 à EAL7.;cissp
+Critères communs : que sont PP, ST et TOE ?;"PP : le besoin
+ST : ce que le produit promet
+TOE : le produit évalué";cissp
+Qu'est-ce qu'un TPM ?;Une puce qui garde des clés et vérifie le démarrage.;cissp
+TPM ou HSM : quelle différence ?;"TPM : puce d'une machine
+HSM : boîtier dédié aux clés";cissp
+Qu'est-ce que l'ASLR ?;Placer le code à des adresses aléatoires en mémoire.;cissp
+Canal caché : quels sont les 2 types ?;De stockage et de temps.;cissp
+Attaque TOCTOU : que veut-elle dire ?;Changer un élément entre sa vérification et son utilisation.;cissp
+Hyperviseur de type 1 ou 2 : quelle différence ?;"Type 1 : sur le matériel
+Type 2 : sur un système d'exploitation";cissp
+Qu'est-ce qu'une évasion de VM ?;Sortir d'une machine virtuelle vers l'hôte.;cissp
+Conteneur ou VM : quelle différence ?;Le conteneur partage le noyau de l'hôte.;cissp
+IaaS, PaaS, SaaS : que gère le client ?;"IaaS : du système aux données
+PaaS : application et données
+SaaS : données et accès";cissp
+Cite 4 modèles de déploiement cloud.;Public, privé, communautaire, hybride.;cissp
+Chiffrement symétrique ou asymétrique : quelle différence ?;"Symétrique : 1 clé, rapide
+Asymétrique : 2 clés, lent";cissp
+Combien de clés symétriques pour n personnes ?;n(n − 1) / 2;cissp
+AES : quelles tailles de clé ?;128, 192 ou 256 bits;cissp
+DES : pourquoi ne plus l'utiliser ?;Sa clé de 56 bits est trop courte.;cissp
+Cite 3 algorithmes asymétriques.;RSA, ECC, Diffie-Hellman (échange de clés).;cissp
+Pourquoi choisir ECC plutôt que RSA ?;Même sécurité avec des clés plus courtes.;cissp
+Chiffrer pour quelqu'un : avec quelle clé ?;Sa clé publique.;cissp
+Signer un message : avec quelle clé ?;Sa propre clé privée.;cissp
+Que garantit une signature numérique ?;Authenticité, intégrité, non-répudiation.;cissp
+Qu'est-ce qu'une fonction de hachage ?;Elle donne une empreinte fixe, impossible à inverser.;cissp
+Cite 2 hachages à éviter et 1 bon.;"À éviter : MD5, SHA-1
+Bon : SHA-256";cissp
+Qu'est-ce qu'une collision ?;Deux entrées différentes donnent la même empreinte.;cissp
+HMAC : que garantit-il ?;Intégrité et authenticité, avec une clé partagée.;cissp
+Pourquoi ajouter un sel à un mot de passe ?;Pour rendre inutiles les tables précalculées.;cissp
+ECB, CBC, GCM : lequel éviter, lequel préférer ?;Éviter ECB. Préférer GCM, qui garantit aussi l'intégrité.;cissp
+Que veut dire PFS ?;Confidentialité persistante : une clé volée n'ouvre pas les anciens échanges.;cissp
+PKI : quels rôles ont la CA et la RA ?;"RA : vérifie l'identité
+CA : signe le certificat";cissp
+CRL ou OCSP : quelle différence ?;"CRL : liste des certificats révoqués
+OCSP : vérification en direct";cissp
+Principe de Kerckhoffs : que dit-il ?;La sécurité doit dépendre de la clé, pas du secret de l'algorithme.;cissp
+Quel risque pose l'ordinateur quantique ?;Il pourrait casser RSA et ECC.;cissp
+Cite 4 attaques sur la cryptographie.;Force brute, texte clair connu, rencontre au milieu, canal auxiliaire.;cissp
+Pass the hash : que veut-il dire ?;Se connecter avec l'empreinte volée, sans le mot de passe.;cissp
+Que veut dire CPTED ?;Prévenir le crime par l'aménagement des lieux.;cissp
+Cite les classes de feu A, B, C (États-Unis).;"A : solides
+B : liquides
+C : électrique";cissp
+Quel extincteur pour une salle serveur ?;Un gaz propre, pas de l'eau.;cissp
+Onduleur ou groupe électrogène : quelle différence ?;"Onduleur : quelques minutes
+Groupe : longue durée";cissp
+Humidité trop basse ou trop haute : quel risque ?;"Basse : électricité statique
+Haute : corrosion";cissp
+Secure defaults : que veut dire ce principe ?;Le réglage d'origine est le plus sûr.;cissp
+Privacy by design : cite 3 idées.;Agir avant, protéger par défaut, couvrir tout le cycle de vie.;cissp
+Défense en profondeur : pourquoi ?;Si une couche tombe, une autre protège.;cissp
+Keep it simple : pourquoi en sécurité ?;Moins de complexité, moins de failles.;cissp
+Zero trust : cite 3 idées.;Vérifier chaque demande, moindre privilège, supposer l'attaquant déjà là.;cissp
+Contrôle à deux personnes (two-person integrity) : à quoi sert-il ?;Personne ne peut agir seul sur une action critique.;cissp
+Well-architected framework : qu'est-ce ?;Un guide de bonnes pratiques d'architecture cloud.;cissp
+PETs : que veut dire ce sigle ?;Technologies qui protègent la vie privée, comme la confidentialité différentielle.;cissp
+Modèle à états (state machine) : que garantit-il ?;Le système passe toujours d'un état sûr à un état sûr.;cissp
+Modèle de flux d'information : que contrôle-t-il ?;Le passage des données entre niveaux.;cissp
+Non-interférence : que demande-t-elle ?;Une action d'un niveau haut ne se voit pas au niveau bas.;cissp
+Modèle treillis (lattice) : que fixe-t-il ?;Une borne haute et une borne basse d'accès.;cissp
+Graham-Denning : sur quoi porte-t-il ?;La création et la suppression sûres des sujets, objets et droits.;cissp
+HRU (Harrison-Ruzzo-Ullman) : sur quoi porte-t-il ?;L'évolution des droits d'accès dans une matrice.;cissp
+Bell-LaPadula : que dit la propriété étoile forte ?;On lit et on écrit seulement à son propre niveau.;cissp
+Clark-Wilson : que sont CDI, TP et IVP ?;"CDI : donnée protégée
+TP : opération autorisée
+IVP : contrôle d'intégrité";cissp
+Certification ou accréditation : quelle différence ?;"Certification : évaluation technique
+Accréditation : accord formel de la direction";cissp
+Critères communs : cite les 7 niveaux EAL en bref.;1 fonctionnel, 2 structurel, 3 méthodique, 4 méthodique et revu, 5 semi-formel, 6 semi-formel vérifié, 7 formel;cissp
+PP, ST, TOE : que veulent dire ces sigles ?;"PP : besoin
+ST : cible de sécurité du produit
+TOE : produit évalué";cissp
+Anneaux de protection : lequel est le plus privilégié ?;L'anneau 0, celui du noyau.;cissp
+Isolation des processus : à quoi sert-elle ?;Empêcher un programme de lire la mémoire d'un autre.;cissp
+DEP : que fait-il ?;Il empêche d'exécuter du code dans une zone de données.;cissp
+Secure boot ou measured boot : quelle différence ?;"Secure : bloque un code non signé
+Measured : enregistre les mesures dans le TPM";cissp
+Enclave sécurisée (TEE) : qu'est-ce ?;Une zone du processeur isolée du système.;cissp
+Client : cite 3 faiblesses.;Cache local, scripts du navigateur, correctifs manquants.;cissp
+Serveur : cite 3 protections.;Durcissement, correctifs, journalisation.;cissp
+Base de données : comment limiter l'inférence ?;Restreindre les requêtes, ajouter du bruit, polyinstanciation.;cissp
+Data warehouse et data mining : quel risque ?;L'agrégation révèle des informations sensibles.;cissp
+ICS, DCS, SCADA, PLC : quelle différence ?;"ICS : tout le domaine
+DCS : un site
+SCADA : à distance
+PLC : un automate";cissp
+ICS : pourquoi ne pas corriger tout de suite ?;Il faut tester, et un arrêt peut être dangereux.;cissp
+IoT : cite 4 protections.;Changer les mots de passe, réseau séparé, mises à jour, inventaire.;cissp
+Microservices : comment les protéger ?;API authentifiées, passerelle, mTLS, moindre privilège.;cissp
+Serverless : qui gère le système d'exploitation ?;Le fournisseur. Le client gère son code et ses droits.;cissp
+Système embarqué : quelle faiblesse fréquente ?;Les mises à jour sont rares ou impossibles.;cissp
+Calcul haute performance : quel problème de sécurité ?;Les contrôles ralentissent. On isole et on filtre à l'entrée.;cissp
+Edge computing : quel risque ?;Beaucoup d'appareils hors des locaux protégés.;cissp
+Système distribué : cite 2 risques.;Plus de surface d'attaque, données incohérentes.;cissp
+VM sprawl : qu'est-ce ?;Trop de machines virtuelles oubliées, non corrigées.;cissp
+Conteneurs : cite 3 protections.;Images vérifiées, pas de root, noyau à jour.;cissp
+Systèmes autonomes : quel risque ?;Une décision dangereuse sans humain pour l'arrêter.;cissp
+Cycle de vie d'une clé : cite les étapes.;Création, distribution, stockage, usage, rotation, révocation, destruction.;cissp
+Qui ne doit jamais connaître la clé privée ?;Tout autre que son propriétaire.;cissp
+Séquestre de clé (key escrow) : qu'est-ce ?;Un tiers garde une copie de la clé.;cissp
+M of N : à quoi sert ce contrôle ?;Il faut M personnes sur N pour utiliser une clé.;cissp
+Chiffrement par flot ou par bloc : un exemple de chaque ?;"Flot : ChaCha20, RC4
+Bloc : AES";cissp
+AES : quelles tailles de clé et de bloc ?;"Clés : 128, 192, 256 bits
+Bloc : 128 bits";cissp
+RSA, Diffie-Hellman, ECC : sur quel problème reposent-ils ?;"RSA : factorisation
+DH : logarithme discret
+ECC : logarithme discret sur courbe";cissp
+Diffie-Hellman : à quoi sert-il ?;À partager une clé secrète sur un réseau non sûr.;cissp
+Diffie-Hellman : quelle attaque le menace sans authentification ?;L'homme du milieu.;cissp
+Chiffrement hybride : comment marche-t-il ?;L'asymétrique protège la clé, le symétrique chiffre les données.;cissp
+Vecteur d'initialisation (IV) : à quoi sert-il ?;À donner un résultat différent pour un même texte.;cissp
+One-time pad : à quelles conditions est-il incassable ?;Clé aléatoire, aussi longue que le message, utilisée une seule fois.;cissp
+Confusion ou diffusion : quelle différence ?;"Confusion : cache le lien avec la clé
+Diffusion : un bit changé modifie tout";cissp
+Stéganographie : qu'est-ce ?;Cacher un message dans une image ou un autre fichier.;cissp
+Cite 3 familles de cryptographie post-quantique normalisées par le NIST.;ML-KEM (échange de clé), ML-DSA et SLH-DSA (signature).;cissp
+Distribution quantique de clé (QKD) : quel avantage ?;Une écoute se voit.;cissp
+Algorithme de Shor ou de Grover : que menacent-ils ?;"Shor : RSA et ECC
+Grover : affaiblit le symétrique, d'où AES-256";cissp
+CA, RA, certificat racine : quels rôles ?;"CA : signe
+RA : vérifie l'identité
+Racine : base de confiance, gardée hors ligne";cissp
+Que contient un certificat X.509 ?;Nom, clé publique, émetteur, dates, numéro de série, signature de la CA.;cissp
+Vérifier un certificat : que contrôle-t-on ?;Signature de la CA, dates, révocation, nom.;cissp
+Force brute : comment s'en protéger ?;Clé plus longue, limite d'essais.;cissp
+Texte chiffré seul : que possède l'attaquant ?;Seulement des messages chiffrés.;cissp
+Texte clair connu ou choisi : quelle différence ?;"Connu : il a des paires
+Choisi : il fait chiffrer ce qu'il veut";cissp
+Texte chiffré choisi : que fait l'attaquant ?;Il fait déchiffrer des messages de son choix.;cissp
+Analyse de fréquence : contre quoi marche-t-elle ?;Les chiffrements par simple substitution.;cissp
+Canal auxiliaire (side-channel) : donne 3 exemples.;Consommation, temps de calcul, ondes.;cissp
+Injection de faute : qu'est-ce ?;Provoquer une erreur matérielle pour révéler un secret.;cissp
+Attaque d'implémentation : que vise-t-elle ?;Le logiciel ou le matériel, pas l'algorithme.;cissp
+Attaque des anniversaires : que cherche-t-elle ?;Une collision de hachage.;cissp
+Rencontre au milieu (meet-in-the-middle) : contre quoi ?;Le double DES. D'où le triple DES.;cissp
+Rejeu : comment l'empêcher ?;Horodatage, numéro unique (nonce), jeton de session.;cissp
+Golden ticket : qu'est-ce ?;Un faux TGT Kerberos, fait avec la clé du compte krbtgt.;cissp
+Kerberoasting : qu'est-ce ?;Casser hors ligne le mot de passe d'un compte de service.;cissp
+Empoisonnement d'un modèle d'IA : qu'est-ce ?;Glisser de mauvaises données dans l'apprentissage.;cissp
+Exemple adverse (adversarial AI) : qu'est-ce ?;Une entrée un peu modifiée qui trompe le modèle.;cissp
+Deepfake vocal du directeur : quelle défense ?;Rappeler sur un numéro connu et exiger une double validation.;cissp
+Zero-day : qu'est-ce ?;Une faille exploitée avant qu'un correctif existe.;cissp
+Cite les étapes d'un projet de site sûr.;Analyse de risque, choix du lieu, conception, contrôles.;cissp
+Cite les 4 idées du CPTED.;Contrôle naturel des accès, surveillance naturelle, territoire, entretien.;cissp
+Salle serveur : où la placer ?;Au centre du bâtiment, ni au sous-sol ni au dernier étage.;cissp
+Local de câblage : quelle protection ?;Porte verrouillée, accès limité, rien d'autre stocké.;cissp
+Stockage des preuves : que faut-il ?;Accès limité, journal des entrées, protection contre l'altération.;cissp
+Température et humidité d'une salle serveur : quel ordre de grandeur ?;18 à 27 °C, humidité moyenne (environ 40 à 60 %).;cissp
+Pression positive : à quoi sert-elle ?;L'air sort quand on ouvre, la poussière n'entre pas.;cissp
+Les 4 stades d'un incendie ?;Naissant, fumée, flamme, chaleur.;cissp
+Cite 4 types de détecteurs d'incendie.;Fumée, chaleur, flamme, aspiration.;cissp
+Cite 4 systèmes d'extinction à eau.;Sous eau (wet), sous air (dry), préaction, déluge.;cissp
+Préaction : pourquoi pour une salle serveur ?;Deux déclencheurs sont nécessaires : moins de risque de fuite.;cissp
+CO2 : quel danger ?;Il asphyxie les personnes.;cissp
+Blackout, brownout, spike, surge, sag : que veulent-ils dire ?;Coupure longue, baisse longue, pic bref, hausse longue, baisse brève.;cissp
+Cite les étapes du cycle de vie d'un système.;Besoins, exigences, architecture, développement, intégration, vérification, déploiement, exploitation, retrait.;cissp
+Vérification ou validation d'un système : quelle différence ?;"Vérification : bien construit
+Validation : répond au besoin";cissp

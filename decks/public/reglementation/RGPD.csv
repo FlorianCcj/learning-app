@@ -1,0 +1,128 @@
+#separator:Semicolon
+#html:false
+#deck:RGPD
+#public tags:Réglementation UE
+#deck labels:couverture à vérifier
+#tags column:3
+Que veut dire RGPD ?;Règlement général sur la protection des données.;rgpd bases
+Quel est le numéro du RGPD ?;Règlement (UE) 2016/679;rgpd bases
+Depuis quand le RGPD s'applique-t-il ?;Le 25 mai 2018.;rgpd bases
+Que protège le RGPD ?;Les personnes physiques, quand on traite leurs données.;rgpd bases
+Le RGPD protège-t-il les entreprises ?;Non, seulement les personnes physiques.;rgpd bases
+Que remplace le RGPD ?;La directive 95/46/CE.;rgpd bases
+Un carnet d'adresses personnel est-il soumis au RGPD ?;Non. L'usage strictement personnel est exclu.;rgpd bases
+Un fichier papier est-il soumis au RGPD ?;Oui, s'il est organisé en fichier.;rgpd bases
+Une entreprise hors d'Europe est-elle concernée ?;Oui, si elle vend à des personnes dans l'Union ou suit leur comportement.;rgpd bases
+Entreprise hors de l'Union soumise au RGPD : que doit-elle désigner ?;Un représentant dans l'Union.;rgpd bases
+Qu'est-ce qu'une donnée personnelle ?;Toute information sur une personne identifiée ou identifiable.;rgpd définitions
+Donne 4 exemples de données personnelles.;Nom, numéro client, localisation, identifiant en ligne.;rgpd définitions
+Qu'est-ce qu'un traitement ?;Toute opération sur des données : collecter, stocker, consulter, effacer…;rgpd définitions
+Qui est la « personne concernée » ?;La personne dont on traite les données.;rgpd définitions
+Qui est le responsable du traitement ?;Celui qui décide du but et des moyens.;rgpd définitions
+Qui est le sous-traitant ?;Celui qui traite les données pour le compte du responsable.;rgpd définitions
+Qu'est-ce qu'un responsable conjoint ?;Quand plusieurs décident ensemble du but et des moyens.;rgpd définitions
+Qu'est-ce qu'un destinataire ?;Celui qui reçoit les données.;rgpd définitions
+Qu'est-ce que le profilage ?;Évaluer ou prédire automatiquement des aspects d'une personne.;rgpd définitions
+Qu'est-ce que la pseudonymisation ?;Remplacer l'identité par un code, avec la clé gardée à part.;rgpd définitions
+Pseudonymisation ou anonymisation : quelle différence ?;"Pseudonymisé : on peut retrouver la personne, le RGPD s'applique.
+Anonymisé : c'est impossible, il ne s'applique plus.";rgpd définitions
+Qu'est-ce qu'une violation de données ?;Une perte, une destruction, une modification, une divulgation ou un accès non autorisé.;rgpd définitions
+Une perte accidentelle est-elle une violation de données ?;Oui.;rgpd définitions
+Qu'est-ce qu'une donnée biométrique ?;Une caractéristique physique qui identifie la personne, comme une empreinte.;rgpd définitions
+Quel article donne les principes du RGPD ?;L'article 5.;rgpd principes
+Combien de principes dans l'article 5 ?;7;rgpd principes
+Cite les 7 principes du RGPD.;"1. Licéité, loyauté, transparence
+2. Finalité
+3. Minimisation
+4. Exactitude
+5. Conservation limitée
+6. Intégrité et confidentialité
+7. Responsabilité";rgpd principes
+Que dit le principe de finalité ?;Collecter pour un but précis, et s'y tenir.;rgpd principes
+Que dit le principe de minimisation ?;Ne prendre que les données nécessaires.;rgpd principes
+Que dit le principe d'exactitude ?;Garder des données justes et à jour.;rgpd principes
+Que dit la limitation de la conservation ?;Ne pas garder les données plus longtemps que nécessaire.;rgpd principes
+Que dit le principe de responsabilité (accountability) ?;Respecter les règles, et pouvoir le prouver.;rgpd principes
+Combien de bases légales dans l'article 6 ?;6;rgpd principes
+Cite les 6 bases légales.;Consentement, contrat, obligation légale, intérêts vitaux, mission d'intérêt public, intérêt légitime.;rgpd principes
+Faut-il toujours le consentement ?;Non. C'est une base légale parmi 6.;rgpd principes
+Une administration peut-elle invoquer l'intérêt légitime pour ses missions ?;Non.;rgpd principes
+Quelles sont les 4 qualités d'un consentement valable ?;Libre, spécifique, éclairé, univoque.;rgpd consentement
+Une case déjà cochée vaut-elle consentement ?;Non. Il faut un acte positif clair.;rgpd consentement
+Peut-on retirer son consentement ?;Oui, à tout moment, et aussi simplement qu'on l'a donné.;rgpd consentement
+Le retrait du consentement rend-il illégal ce qui a été fait avant ?;Non.;rgpd consentement
+Qui doit prouver le consentement ?;Le responsable du traitement.;rgpd consentement
+Services en ligne : à quel âge un enfant consent-il seul, selon le RGPD ?;16 ans. Un État peut descendre jusqu'à 13 ans.;rgpd consentement
+En France, à quel âge un enfant consent-il seul en ligne ?;15 ans;rgpd consentement
+Quel article traite des données sensibles ?;L'article 9.;rgpd données-sensibles
+Peut-on traiter des données sensibles ?;En principe non, sauf exceptions.;rgpd données-sensibles
+Cite les données sensibles.;Origine, politique, religion, syndicat, génétique, biométrie, santé, vie et orientation sexuelles.;rgpd données-sensibles
+Cite 4 exceptions qui permettent de traiter des données sensibles.;Consentement explicite, droit du travail, intérêts vitaux, soins médicaux.;rgpd données-sensibles
+Les condamnations pénales : qui peut les traiter ?;L'autorité publique, ou si une loi le permet.;rgpd données-sensibles
+Cite les 8 droits des personnes.;Information, accès, rectification, effacement, limitation, portabilité, opposition, pas de décision 100 % automatique.;rgpd droits
+Sous quel délai répondre à une demande ?;1 mois. On peut ajouter 2 mois si c'est complexe.;rgpd droits
+Exercer ses droits est-il gratuit ?;Oui, sauf demande abusive.;rgpd droits
+On doute de l'identité du demandeur : que faire ?;Demander des informations pour la vérifier.;rgpd droits
+Que doit-on dire à la personne quand on collecte ses données ?;Qui, pourquoi, quelle base légale, qui les reçoit, combien de temps, quels droits.;rgpd droits
+Données reçues d'un tiers : sous quel délai informer la personne ?;1 mois au plus.;rgpd droits
+Que permet le droit d'accès ?;Savoir si l'on traite mes données, et en recevoir une copie.;rgpd droits
+Que permet le droit de rectification ?;Corriger ou compléter mes données.;rgpd droits
+Quel est l'autre nom du droit à l'effacement ?;Le droit à l'oubli.;rgpd droits
+Cite 3 cas où l'on peut demander l'effacement.;Données inutiles, consentement retiré, traitement illicite.;rgpd droits
+Cite 3 limites au droit à l'effacement.;Liberté d'expression, obligation légale, défense en justice.;rgpd droits
+Que permet le droit à la limitation ?;Geler mes données : on les garde, sans les utiliser.;rgpd droits
+Que permet la portabilité ?;Récupérer mes données dans un format lisible par machine, ou les transférer.;rgpd droits
+La portabilité : pour quelles bases légales ?;Le consentement ou le contrat, si le traitement est automatisé.;rgpd droits
+Peut-on refuser une opposition à la prospection ?;Non, jamais.;rgpd droits
+Opposition hors prospection : quand le responsable peut-il continuer ?;S'il prouve un motif légitime et impérieux.;rgpd droits
+Que dit l'article 22 ?;Droit de ne pas subir une décision importante prise seulement par une machine.;rgpd droits
+Décision automatisée permise : que peut demander la personne ?;Une intervention humaine, donner son avis et contester.;rgpd droits
+Données corrigées ou effacées : qui faut-il prévenir ?;Les destinataires à qui on les avait transmises.;rgpd droits
+Que veut dire « privacy by design » ?;Protéger les données dès la conception.;rgpd obligations
+Que veut dire « privacy by default » ?;Par défaut, ne traiter que le strict nécessaire.;rgpd obligations
+Que faut-il signer avec un sous-traitant ?;Un contrat écrit (article 28).;rgpd obligations
+Cite 5 obligations du contrat de sous-traitance.;Suivre les instructions, confidentialité, sécurité, aide au responsable, suppression ou retour des données à la fin.;rgpd obligations
+Un sous-traitant peut-il en recruter un autre ?;Oui, avec l'autorisation écrite du responsable.;rgpd obligations
+Le sous-traitant ultérieur échoue : qui répond ?;Le premier sous-traitant, devant le responsable.;rgpd obligations
+Que veut dire DPA dans un contrat ?;Data Processing Agreement : l'accord de sous-traitance des données.;rgpd obligations
+Qu'est-ce que le registre des traitements ?;La liste de tous les traitements de l'organisme.;rgpd obligations
+Que note-t-on dans le registre ?;But, personnes, données, destinataires, transferts, durées, sécurité.;rgpd obligations
+Moins de 250 employés : le registre est-il obligatoire ?;Oui dès que le traitement est régulier, risqué ou sensible. Donc presque toujours.;rgpd obligations
+Cite 4 mesures de sécurité de l'article 32.;Chiffrer ou pseudonymiser, garantir la disponibilité, pouvoir restaurer, tester régulièrement.;rgpd obligations
+Violation de données : sous quel délai prévenir l'autorité ?;72 heures;rgpd violations
+Le délai de 72 heures part de quand ?;Du moment où l'on en prend connaissance.;rgpd violations
+Quand n'a-t-on pas à notifier l'autorité ?;Quand la violation ne crée probablement pas de risque pour les personnes.;rgpd violations
+Le sous-traitant découvre une violation : qui prévient-il ?;Le responsable du traitement, au plus vite.;rgpd violations
+Quand faut-il prévenir les personnes ?;Quand le risque pour elles est élevé.;rgpd violations
+Données volées mais bien chiffrées : faut-il prévenir les personnes ?;Non, en général.;rgpd violations
+Violation sans notification : faut-il garder une trace ?;Oui, toujours.;rgpd violations
+Que contient la notification à l'autorité ?;Nature, nombre de personnes, contact, conséquences, mesures prises.;rgpd violations
+Que veut dire AIPD ?;Analyse d'impact relative à la protection des données (DPIA en anglais).;rgpd aipd
+Quand faire une AIPD ?;Avant un traitement à risque élevé.;rgpd aipd
+Cite 3 cas où l'AIPD est obligatoire.;Profilage avec effets importants, données sensibles à grande échelle, surveillance d'un lieu public à grande échelle.;rgpd aipd
+Que contient une AIPD ?;Description, nécessité, risques, mesures.;rgpd aipd
+Après l'AIPD, le risque reste élevé : que faire ?;Consulter l'autorité avant de commencer.;rgpd aipd
+Consultation préalable : en combien de temps l'autorité répond-elle ?;8 semaines, plus 6 si c'est complexe.;rgpd aipd
+Que veut dire DPO ?;Délégué à la protection des données.;rgpd dpo
+Cite les 3 cas où le DPO est obligatoire.;Organisme public, suivi régulier à grande échelle, données sensibles à grande échelle.;rgpd dpo
+Cite 4 missions du DPO.;Conseiller, contrôler, aider pour l'AIPD, être le contact de l'autorité.;rgpd dpo
+Le DPO reçoit-il des ordres sur ses missions ?;Non. Il est indépendant.;rgpd dpo
+À qui le DPO rend-il compte ?;Au plus haut niveau de la direction.;rgpd dpo
+Le DPO peut-il être externe ?;Oui.;rgpd dpo
+Qui est responsable en cas de manquement : le DPO ou le responsable du traitement ?;Le responsable du traitement.;rgpd dpo
+Transférer hors de l'Union : quelle est la voie la plus simple ?;Une décision d'adéquation de la Commission.;rgpd transferts
+Qu'est-ce qu'une décision d'adéquation ?;La Commission juge qu'un pays protège assez les données.;rgpd transferts
+Sans adéquation : cite 3 garanties possibles.;Clauses types (CCT), règles d'entreprise contraignantes (BCR), certification.;rgpd transferts
+Que veut dire BCR ?;Règles d'entreprise contraignantes, pour les transferts dans un groupe.;rgpd transferts
+Sans adéquation ni garantie : peut-on encore transférer ?;Seulement dans des cas précis, comme un consentement explicite.;rgpd transferts
+Quelle est l'autorité française ?;La CNIL.;rgpd contrôle
+Qu'est-ce que l'autorité chef de file ?;Celle de l'établissement principal, pour un traitement dans plusieurs pays.;rgpd contrôle
+Que veut dire CEPD ?;Comité européen de la protection des données (EDPB).;rgpd contrôle
+Que peut faire une autorité, en plus de l'amende ?;Avertir, ordonner de corriger, limiter ou interdire un traitement.;rgpd contrôle
+Quels sont les 2 plafonds d'amende ?;"10 M€ ou 2 %
+20 M€ ou 4 % du chiffre d'affaires mondial";rgpd contrôle
+Amende : on retient le montant fixe ou le pourcentage ?;Le plus élevé.;rgpd contrôle
+Quelle amende pour une violation des principes ou des droits ?;Jusqu'à 20 M€ ou 4 %.;rgpd contrôle
+Quelle amende pour un registre ou une sécurité défaillants ?;Jusqu'à 10 M€ ou 2 %.;rgpd contrôle
+Une victime peut-elle demander réparation ?;Oui, pour un dommage matériel ou moral.;rgpd contrôle
+À qui se plaindre d'un mauvais usage de ses données ?;À l'autorité de contrôle (en France, la CNIL) ou au juge.;rgpd contrôle

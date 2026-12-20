@@ -1,0 +1,176 @@
+#separator:Semicolon
+#html:false
+#deck:IEC 62443
+#public tags:Sécurité industrielle
+#deck labels:couverture à vérifier
+#tags column:3
+Que traite la série IEC 62443 ?;La cybersécurité des systèmes industriels.;iec-62443 bases
+Que veut dire IACS ?;Industrial Automation and Control Systems : systèmes d'automatisme et de contrôle industriels.;iec-62443 bases
+Qui écrit IEC 62443 ?;L'ISA (comité ISA99) et l'IEC.;iec-62443 bases
+IT ou OT : quelle différence ?;"IT : informatique de gestion
+OT : informatique qui pilote des machines";iec-62443 bases
+Quelle est la priorité en IT, et en OT ?;"IT : la confidentialité
+OT : la sûreté et la disponibilité";iec-62443 bases
+Que veut dire SCADA ?;Un système qui surveille et commande des installations à distance.;iec-62443 bases
+Que veut dire PLC (ou API en français) ?;Automate programmable industriel.;iec-62443 bases
+Que veut dire HMI (ou IHM) ?;Interface homme-machine : l'écran de l'opérateur.;iec-62443 bases
+Safety ou security : quelle différence ?;"Safety : protéger des accidents
+Security : protéger des attaques";iec-62443 bases
+Pourquoi corriger une faille est-il plus difficile en OT ?;On ne peut pas arrêter la production facilement, et le matériel est ancien.;iec-62443 bases
+Qu'est-ce que la défense en profondeur ?;Plusieurs couches de protection, pas une seule.;iec-62443 bases
+Que veut dire SuC ?;System under Consideration : le système étudié.;iec-62443 bases
+Cite les 4 rôles principaux d'IEC 62443.;Exploitant, intégrateur, prestataire de maintenance, fabricant de produits.;iec-62443 rôles
+Que fait l'exploitant (asset owner) ?;Il possède l'installation et en porte le risque.;iec-62443 rôles
+Que fait l'intégrateur ?;Il conçoit et installe la solution.;iec-62443 rôles
+Que fait le fabricant (product supplier) ?;Il développe les produits et corrige leurs failles.;iec-62443 rôles
+Cite les 4 groupes historiques de la série.;"1 Général
+2 Politiques et procédures
+3 Système
+4 Composant";iec-62443 parties
+Que contient 62443-1-1 ?;Les concepts et les modèles.;iec-62443 parties
+Que contient 62443-2-1 ?;Le programme de sécurité de l'exploitant.;iec-62443 parties
+Que contient 62443-2-3 ?;La gestion des correctifs.;iec-62443 parties
+Que contient 62443-2-4 ?;Les exigences pour les prestataires.;iec-62443 parties
+Que contient 62443-3-1 ?;Les technologies de sécurité.;iec-62443 parties
+Que contient 62443-3-2 ?;L'analyse de risque et le découpage en zones et conduits.;iec-62443 parties
+Que contient 62443-3-3 ?;Les exigences de sécurité du système.;iec-62443 parties
+Que contient 62443-4-1 ?;Le développement sécurisé des produits.;iec-62443 parties
+Que contient 62443-4-2 ?;Les exigences techniques des composants.;iec-62443 parties
+Cite les 4 types de composants de 62443-4-2.;Équipement embarqué, équipement réseau, hôte, application logicielle.;iec-62443 parties
+L'exploitant lit d'abord quelle partie ?;62443-2-1;iec-62443 parties
+Le fabricant lit d'abord quelles parties ?;62443-4-1 et 62443-4-2;iec-62443 parties
+L'intégrateur lit d'abord quelles parties ?;62443-2-4, 3-2 et 3-3;iec-62443 parties
+Qu'est-ce qu'une zone ?;Un groupe d'équipements qui ont le même besoin de sécurité.;iec-62443 zones
+Qu'est-ce qu'un conduit ?;Le chemin de communication entre des zones.;iec-62443 zones
+Pourquoi découper en zones et conduits ?;Pour limiter la propagation d'une attaque et contrôler les échanges.;iec-62443 zones
+Faut-il séparer le réseau de gestion du réseau industriel ?;Oui, dans des zones différentes.;iec-62443 zones
+Pourquoi isoler les systèmes de sûreté ?;Pour qu'une attaque ne désactive pas la protection des personnes.;iec-62443 zones
+Qu'est-ce que le modèle de Purdue ?;Un modèle en niveaux, du procédé physique (0) à la gestion d'entreprise (4).;iec-62443 zones
+Qu'est-ce qu'une DMZ industrielle ?;Une zone tampon entre le réseau de gestion et le réseau industriel.;iec-62443 zones
+Cite les grandes étapes de 62443-3-2.;Définir le système, analyse initiale, zones et conduits, analyse détaillée, SL cible, documentation, accord de l'exploitant.;iec-62443 zones
+Combien d'exigences fondamentales (FR) ?;7;iec-62443 exigences-fondamentales
+Cite les 7 exigences fondamentales.;"1 Identification et authentification
+2 Contrôle d'usage
+3 Intégrité du système
+4 Confidentialité des données
+5 Flux de données restreint
+6 Réponse aux événements
+7 Disponibilité des ressources";iec-62443 exigences-fondamentales
+FR 1 (IAC) : que demande-t-elle ?;Identifier et authentifier personnes, logiciels et équipements.;iec-62443 exigences-fondamentales
+FR 2 (UC) : que demande-t-elle ?;Faire respecter les droits, et surveiller leur usage.;iec-62443 exigences-fondamentales
+FR 3 (SI) : que demande-t-elle ?;Empêcher les modifications non autorisées.;iec-62443 exigences-fondamentales
+FR 4 (DC) : que demande-t-elle ?;Protéger les données contre la divulgation.;iec-62443 exigences-fondamentales
+FR 5 (RDF) : que demande-t-elle ?;Segmenter, et limiter les flux inutiles.;iec-62443 exigences-fondamentales
+FR 6 (TRE) : que demande-t-elle ?;Alerter et réagir à temps en cas de violation.;iec-62443 exigences-fondamentales
+FR 7 (RA) : que demande-t-elle ?;Garder le système disponible, même sous attaque.;iec-62443 exigences-fondamentales
+Que veulent dire FR, SR et RE ?;"FR : exigence fondamentale
+SR : exigence système
+RE : renforcement d'une exigence";iec-62443 exigences-fondamentales
+Que veut dire SL dans IEC 62443 ?;Security Level : niveau de sécurité.;iec-62443 niveaux
+SL 1 : contre quoi protège-t-il ?;Une erreur ou une exposition accidentelle.;iec-62443 niveaux
+SL 2 : contre quoi protège-t-il ?;Une attaque volontaire avec des moyens simples.;iec-62443 niveaux
+SL 3 : contre quoi protège-t-il ?;Une attaque sophistiquée, par quelqu'un qui connaît les systèmes industriels.;iec-62443 niveaux
+SL 4 : contre quoi protège-t-il ?;Une attaque sophistiquée avec des moyens étendus, comme ceux d'un État.;iec-62443 niveaux
+SL-T, SL-C, SL-A : quelle différence ?;"SL-T : cible
+SL-C : ce que le produit permet
+SL-A : atteint en réalité";iec-62443 niveaux
+Que doit-on vérifier à la fin ?;Que le SL-A est au moins égal au SL-T.;iec-62443 niveaux
+Un SL est-il un seul chiffre ?;Pas toujours. Il peut être un vecteur : une valeur par exigence fondamentale.;iec-62443 niveaux
+À quoi s'applique le SL cible ?;À une zone ou à un conduit.;iec-62443 niveaux
+Le produit n'atteint pas le niveau voulu : que faire ?;Ajouter une contre-mesure compensatoire.;iec-62443 niveaux
+Niveau de sécurité ou niveau de maturité : quelle différence ?;"Sécurité (SL) : la technique
+Maturité (ML) : les processus";iec-62443 niveaux
+Cite les 4 niveaux de maturité.;ML1 initial, ML2 géré, ML3 défini, ML4 en amélioration.;iec-62443 niveaux
+SL et SIL : est-ce la même chose ?;"Non. SL : cybersécurité
+SIL : sécurité fonctionnelle";iec-62443 niveaux
+Cite 4 pratiques du développement sécurisé (4-1).;Exigences de sécurité, conception sûre, tests, gestion des failles et des mises à jour.;iec-62443 développement
+Que doit fournir le fabricant à l'utilisateur ?;Un guide pour installer et utiliser le produit de façon sûre.;iec-62443 développement
+Que doit faire le fabricant d'une faille signalée ?;L'analyser, la corriger et prévenir ses clients.;iec-62443 développement
+Avant d'installer un correctif en OT, que faut-il faire ?;Le tester, et prévoir un retour en arrière.;iec-62443 développement
+Correctif impossible à installer : que faire ?;Isoler l'équipement, ou le protéger autrement.;iec-62443 développement
+IEC 62443 est-elle une loi ?;Non. C'est une série de normes volontaires.;iec-62443 norme-et-loi
+Quelle loi européenne pousse à protéger les usines ?;La directive NIS 2, pour les entités essentielles et importantes.;iec-62443 norme-et-loi
+Quel règlement européen vise les produits numériques ?;Le règlement sur la cyberrésilience (CRA).;iec-62443 norme-et-loi
+CRA et IEC 62443-4-1 : quel lien ?;Les deux demandent un développement sûr et la gestion des failles.;iec-62443 norme-et-loi
+En France, qui publie des guides sur la sécurité industrielle ?;L'ANSSI.;iec-62443 norme-et-loi
+Quel guide américain gratuit traite de la sécurité OT ?;Le NIST SP 800-82.;iec-62443 norme-et-loi
+Quelles conséquences propres à l'OT la série cherche-t-elle à éviter ?;Les atteintes à la santé, à la sécurité et à l'environnement.;iec-62443 norme-et-loi
+SR 1.1 : que demande-t-elle ?;Identifier et authentifier chaque utilisateur humain.;iec-62443 fr1-identification
+SR 1.2 : que demande-t-elle ?;Identifier et authentifier les logiciels et les équipements.;iec-62443 fr1-identification
+SR 1.3 : que demande-t-elle ?;Gérer les comptes : créer, modifier, désactiver, supprimer.;iec-62443 fr1-identification
+SR 1.4 : que demande-t-elle ?;Gérer les identifiants.;iec-62443 fr1-identification
+SR 1.5 : que demande-t-elle ?;Gérer les moyens d'authentification, dont changer les mots de passe par défaut.;iec-62443 fr1-identification
+SR 1.6 : que demande-t-elle ?;Gérer les accès sans fil.;iec-62443 fr1-identification
+SR 1.7 : que demande-t-elle ?;Des mots de passe assez forts.;iec-62443 fr1-identification
+SR 1.8 et 1.9 : sur quoi portent-elles ?;Les certificats et la force des clés publiques.;iec-62443 fr1-identification
+SR 1.10 : que demande-t-elle ?;Ne pas montrer le secret pendant la saisie.;iec-62443 fr1-identification
+SR 1.11 : que demande-t-elle ?;Limiter les essais de connexion ratés.;iec-62443 fr1-identification
+SR 1.12 : que demande-t-elle ?;Afficher un message avant la connexion.;iec-62443 fr1-identification
+SR 1.13 : que demande-t-elle ?;Contrôler les accès venant de réseaux non sûrs.;iec-62443 fr1-identification
+Verrouiller un compte opérateur après des essais ratés : quel danger en OT ?;L'opérateur ne peut plus agir en urgence.;iec-62443 fr1-identification
+SR 2.1 : que demande-t-elle ?;Appliquer les droits, selon le moindre privilège et la séparation des tâches.;iec-62443 fr2-usage
+SR 2.2 : que demande-t-elle ?;Contrôler l'usage du sans-fil.;iec-62443 fr2-usage
+SR 2.3 : que demande-t-elle ?;Contrôler les appareils portables et mobiles.;iec-62443 fr2-usage
+SR 2.4 : que demande-t-elle ?;Contrôler le code mobile, comme les scripts et les macros.;iec-62443 fr2-usage
+SR 2.5 : que demande-t-elle ?;Verrouiller une session inactive.;iec-62443 fr2-usage
+SR 2.6 : que demande-t-elle ?;Fermer une session distante.;iec-62443 fr2-usage
+SR 2.7 : que demande-t-elle ?;Limiter le nombre de sessions en même temps.;iec-62443 fr2-usage
+SR 2.8 : que demande-t-elle ?;Enregistrer les événements à auditer.;iec-62443 fr2-usage
+SR 2.9 et 2.10 : sur quoi portent-elles ?;La place pour les journaux, et la réaction si l'enregistrement échoue.;iec-62443 fr2-usage
+SR 2.11 : que demande-t-elle ?;Dater les événements.;iec-62443 fr2-usage
+SR 2.12 : que demande-t-elle ?;La non-répudiation.;iec-62443 fr2-usage
+SR 3.1 : que demande-t-elle ?;Protéger l'intégrité des communications.;iec-62443 fr3-intégrité
+SR 3.2 : que demande-t-elle ?;Se protéger des programmes malveillants.;iec-62443 fr3-intégrité
+SR 3.3 : que demande-t-elle ?;Vérifier que les fonctions de sécurité marchent.;iec-62443 fr3-intégrité
+SR 3.4 : que demande-t-elle ?;Protéger l'intégrité des logiciels et des informations.;iec-62443 fr3-intégrité
+SR 3.5 : que demande-t-elle ?;Valider les données reçues.;iec-62443 fr3-intégrité
+SR 3.6 : que demande-t-elle ?;Mettre les sorties dans un état prévu si l'attaque empêche de fonctionner.;iec-62443 fr3-intégrité
+SR 3.7 : que demande-t-elle ?;Traiter les erreurs sans aider l'attaquant.;iec-62443 fr3-intégrité
+SR 3.8 : que demande-t-elle ?;Protéger l'intégrité des sessions.;iec-62443 fr3-intégrité
+SR 3.9 : que demande-t-elle ?;Protéger les journaux d'audit.;iec-62443 fr3-intégrité
+SR 4.1 : que demande-t-elle ?;Protéger la confidentialité des informations.;iec-62443 fr4-fr5
+SR 4.2 : que demande-t-elle ?;Effacer les informations avant de réutiliser ou jeter un équipement.;iec-62443 fr4-fr5
+SR 4.3 : que demande-t-elle ?;Utiliser une cryptographie reconnue.;iec-62443 fr4-fr5
+SR 5.1 : que demande-t-elle ?;Segmenter le réseau.;iec-62443 fr4-fr5
+SR 5.2 : que demande-t-elle ?;Surveiller et contrôler les échanges à la frontière des zones.;iec-62443 fr4-fr5
+SR 5.3 : que demande-t-elle ?;Limiter les messages entre personnes, comme l'e-mail.;iec-62443 fr4-fr5
+SR 5.4 : que demande-t-elle ?;Séparer les applications selon leur criticité.;iec-62443 fr4-fr5
+Que veut dire « mode îlot » (island mode) ?;Couper la zone du reste du réseau et continuer à produire.;iec-62443 fr4-fr5
+SR 6.1 : que demande-t-elle ?;Pouvoir lire les journaux d'audit.;iec-62443 fr6-fr7
+SR 6.2 : que demande-t-elle ?;Surveiller en continu.;iec-62443 fr6-fr7
+SR 7.1 : que demande-t-elle ?;Résister à un déni de service.;iec-62443 fr6-fr7
+SR 7.2 : que demande-t-elle ?;Gérer les ressources pour éviter leur épuisement.;iec-62443 fr6-fr7
+SR 7.3 : que demande-t-elle ?;Sauvegarder le système de contrôle.;iec-62443 fr6-fr7
+SR 7.4 : que demande-t-elle ?;Rétablir le système dans un état sûr connu.;iec-62443 fr6-fr7
+SR 7.5 : que demande-t-elle ?;Une alimentation de secours qui ne baisse pas la sécurité.;iec-62443 fr6-fr7
+SR 7.6 : que demande-t-elle ?;Configurer le réseau et la sécurité selon les consignes.;iec-62443 fr6-fr7
+SR 7.7 : que demande-t-elle ?;Désactiver les fonctions, ports et services inutiles.;iec-62443 fr6-fr7
+SR 7.8 : que demande-t-elle ?;Donner l'inventaire des composants.;iec-62443 fr6-fr7
+Une mesure de sécurité peut-elle bloquer une fonction essentielle ?;Non. C'est une contrainte commune à tout le système.;iec-62443 contraintes
+Cite 3 fonctions essentielles.;La sûreté, la commande, et pour l'opérateur voir et agir.;iec-62443 contraintes
+CR, EDR, HDR, NDR, SAR : que désignent-ils dans 4-2 ?;"CR : tout composant
+EDR : embarqué
+HDR : hôte
+NDR : réseau
+SAR : logiciel";iec-62443 contraintes
+62443-3-2 : par quoi commence-t-on ?;Définir le système étudié et ses limites.;iec-62443 risque
+Analyse initiale : que suppose-t-on ?;Le pire impact, sans compter les protections.;iec-62443 risque
+Analyse détaillée : que cherche-t-on ?;Menaces, failles, conséquences, probabilité, protections, risque restant.;iec-62443 risque
+Cite 4 choses à séparer dans des zones.;Gestion et industriel, sûreté, appareils temporaires, sans-fil et accès distants.;iec-62443 risque
+Que veut dire CRS ?;Cybersecurity Requirements Specification : la spécification des exigences de cybersécurité.;iec-62443 risque
+Que contient la CRS ?;Le système, les zones et conduits, les menaces, le SL cible, le risque tolérable.;iec-62443 risque
+Qui approuve le résultat de l'analyse de risque ?;L'exploitant.;iec-62443 risque
+Cite les 8 pratiques de 62443-4-1.;Management, exigences, conception, réalisation, tests, gestion des failles, mises à jour, guides.;iec-62443 développement
+Que fait la modélisation des menaces dans 4-1 ?;Elle cherche les attaques possibles dès la conception.;iec-62443 développement
+Cite 4 types de tests de sécurité d'un produit.;Exigences, menaces, vulnérabilités, intrusion.;iec-62443 développement
+Cite 5 bonnes pratiques d'accès distant en OT.;Passer par une DMZ, MFA, durée limitée, enregistrement, coupure possible.;iec-62443 exploitation
+Clé USB en usine : quelle protection ?;Une borne d'analyse et une liste d'appareils autorisés.;iec-62443 exploitation
+Scanner activement un réseau d'automates : quel risque ?;Les bloquer. On préfère l'écoute passive.;iec-62443 exploitation
+Modbus : quelle faiblesse ?;Ni authentification ni chiffrement dans sa version d'origine.;iec-62443 exploitation
+Diode de données : à quoi sert-elle ?;Elle laisse passer les données dans un seul sens.;iec-62443 exploitation
+Stuxnet : que montre cette attaque ?;Un virus peut abîmer des machines à travers leurs automates.;iec-62443 exploitation
+Triton (2017) : quelle était sa cible ?;Le système instrumenté de sécurité d'une usine.;iec-62443 exploitation
+Quels groupes s'ajoutent aux 4 groupes historiques ?;Les profils par secteur et les méthodes d'évaluation.;iec-62443 compléments
+Tout refuser sauf exception à la frontière d'une zone : quel renforcement ?;SR 5.2 RE 1, attendu à partir de SL 2.;iec-62443 compléments
+Un produit SL-C 2 rend-il la zone SL 2 ?;Non. Cela dépend aussi du réglage, de l'architecture et des autres composants.;iec-62443 compléments
+SL-A dans le temps : pourquoi le revoir ?;Il baisse quand de nouvelles failles ou attaques apparaissent.;iec-62443 compléments

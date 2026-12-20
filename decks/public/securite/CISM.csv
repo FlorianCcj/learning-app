@@ -1,0 +1,291 @@
+#separator:Semicolon
+#html:false
+#deck:CISM
+#public tags:Sécurité SI
+#deck labels:couverture à vérifier
+#tags column:3
+Que veut dire CISM ?;Certified Information Security Manager.;cism examen
+Qui délivre le CISM ?;L'ISACA.;cism examen
+À qui s'adresse le CISM ?;Aux responsables de la sécurité : il est orienté management.;cism examen
+Combien de questions à l'examen CISM ?;150;cism examen
+Combien de temps dure l'examen CISM ?;4 heures;cism examen
+Quel score faut-il au CISM ?;450, sur une échelle de 200 à 800.;cism examen
+Combien de domaines dans le CISM ?;4;cism examen
+Cite les 4 domaines du CISM.;"1 Gouvernance
+2 Risques
+3 Programme de sécurité
+4 Incidents";cism examen
+Quel est le poids de chaque domaine depuis novembre 2026 ?;"Gouvernance 18 %
+Risques 20 %
+Programme 33 %
+Incidents 29 %";cism examen
+Quelle expérience faut-il pour le CISM ?;5 ans. On peut être dispensé de 2 ans au plus.;cism examen
+À l'examen, quel réflexe faut-il avoir ?;Penser comme un manager : d'abord le besoin de l'entreprise.;cism examen
+Gouvernance ou management : quelle différence ?;"Gouvernance : fixer la direction et contrôler
+Management : exécuter";cism gouvernance
+Quel est le but de la gouvernance de la sécurité ?;Aligner la sécurité sur les objectifs de l'entreprise.;cism gouvernance
+Qui est responsable au final de la sécurité ?;La direction générale et le conseil.;cism gouvernance
+Que fait le RSSI (CISO) ?;Il pilote la stratégie et le programme de sécurité.;cism gouvernance
+Pourquoi éviter que le RSSI dépende du DSI ?;Pour éviter un conflit d'intérêts.;cism gouvernance
+À quoi sert un comité de pilotage de la sécurité ?;Réunir métiers et sécurité pour fixer les priorités.;cism gouvernance
+Pourquoi la culture d'entreprise compte-t-elle ?;Elle décide si les règles sont vraiment suivies.;cism gouvernance
+Sur quoi s'appuie une stratégie de sécurité ?;Les objectifs métier, l'état actuel et l'état visé.;cism gouvernance
+Qu'est-ce qu'une analyse d'écart (gap analysis) ?;Comparer l'état actuel à l'état visé.;cism gouvernance
+Que contient un business case ?;Le besoin, les options, les coûts, les bénéfices, les risques.;cism gouvernance
+À quoi sert le business case ?;Obtenir l'accord et le budget de la direction.;cism gouvernance
+Comment convaincre la direction ?;Parler d'impact sur l'activité, pas de technique.;cism gouvernance
+Cite 4 référentiels de gouvernance ou de sécurité.;COBIT, ISO 27001, NIST CSF, TOGAF (architecture).;cism gouvernance
+Cite les 6 fonctions du NIST CSF 2.0.;Gouverner, identifier, protéger, détecter, répondre, rétablir.;cism gouvernance
+Politique, standard, procédure, guide : quelle différence ?;"Politique : ce qu'on veut
+Standard : règle précise obligatoire
+Procédure : étapes
+Guide : conseil";cism gouvernance
+Qui approuve la politique de sécurité ?;La direction.;cism gouvernance
+À quoi sert une matrice RACI ?;Dire qui fait, qui décide, qui est consulté, qui est informé.;cism gouvernance
+Que veut dire ROSI ?;Retour sur investissement de la sécurité.;cism gouvernance
+KPI, KRI, KGI : quelle différence ?;"KPI : performance
+KRI : risque qui monte
+KGI : but atteint";cism gouvernance
+Qu'est-ce que l'architecture d'entreprise ?;La carte des métiers, données, applications et techniques de l'entreprise.;cism gouvernance
+Due care ou due diligence : quelle différence ?;"Due diligence : se renseigner et vérifier
+Due care : agir raisonnablement";cism gouvernance
+Quel est le but de la gestion des risques ?;Ramener le risque à un niveau acceptable, pas à zéro.;cism risques
+Appétence, tolérance, capacité : quelle différence ?;"Appétence : ce qu'on veut prendre
+Tolérance : l'écart accepté
+Capacité : le maximum supportable";cism risques
+Risque inhérent ou résiduel : quelle différence ?;"Inhérent : sans mesures
+Résiduel : avec les mesures";cism risques
+Cite les étapes de la gestion des risques.;Identifier, analyser, évaluer, traiter, suivre.;cism risques
+Analyse qualitative ou quantitative : quelle différence ?;"Qualitative : faible, moyen, élevé
+Quantitative : en argent";cism risques
+Que veut dire SLE, et comment la calculer ?;Perte pour un incident : valeur de l'actif × facteur d'exposition.;cism risques
+Que veut dire ARO ?;Nombre d'incidents prévus par an.;cism risques
+Comment calcule-t-on l'ALE ?;SLE × ARO : la perte attendue par an.;cism risques
+Combien dépenser au plus pour une mesure ?;Moins que la perte qu'elle évite.;cism risques
+Cite les 4 réponses au risque.;Réduire, transférer, éviter, accepter.;cism risques
+Une assurance cyber : quelle réponse au risque ?;Le transfert.;cism risques
+Transférer un risque transfère-t-il la responsabilité ?;Non. L'entreprise reste responsable.;cism risques
+Propriétaire du risque ou du contrôle : quelle différence ?;"Risque : décide de l'accepter ou de le traiter
+Contrôle : fait marcher la mesure";cism risques
+Qui accepte un risque ?;Le propriétaire du risque, côté métier.;cism risques
+À quoi sert le registre des risques ?;Lister les risques, leur niveau, leur réponse et leur propriétaire.;cism risques
+Quand réévaluer les risques ?;Régulièrement, et à chaque changement important.;cism risques
+Qu'est-ce qu'une menace persistante avancée (APT) ?;Un attaquant organisé, discret, qui reste longtemps.;cism risques
+Qu'est-ce qu'un programme de sécurité ?;Tous les projets et activités qui réalisent la stratégie.;cism programme
+Pourquoi classer les actifs ?;Pour les protéger selon leur valeur.;cism programme
+Qui décide de la classification d'une donnée ?;Son propriétaire, côté métier.;cism programme
+Propriétaire ou dépositaire (custodian) : quelle différence ?;"Propriétaire : décide des règles
+Dépositaire : les applique";cism programme
+Cite les 3 familles de contrôles.;Administratifs, techniques, physiques.;cism programme
+Cite 5 types de contrôles selon leur effet.;Préventif, détectif, correctif, dissuasif, compensatoire.;cism programme
+Sur quoi choisir un contrôle ?;Le risque, le coût et l'effet sur l'activité.;cism programme
+Qu'est-ce qu'une baseline ?;Le niveau minimal de sécurité pour tous.;cism programme
+Qu'est-ce qu'une bonne métrique ?;Utile à une décision, mesurable, répétable, peu coûteuse.;cism programme
+Sensibilisation, formation, éducation : quelle différence ?;"Sensibilisation : changer les réflexes
+Formation : savoir faire
+Éducation : comprendre";cism programme
+Comment mesurer une sensibilisation ?;Par le comportement, comme le taux de signalement des e-mails suspects.;cism programme
+Que mettre dans le contrat d'un fournisseur ?;Exigences de sécurité, droit d'audit, délai d'alerte, fin de contrat.;cism programme
+Quand vérifier la sécurité d'un fournisseur ?;Avant de signer, puis pendant tout le contrat.;cism programme
+Que veut dire SLA ?;Accord de niveau de service.;cism programme
+Quand intégrer la sécurité dans un projet ?;Dès le début.;cism programme
+Moindre privilège : que veut-il dire ?;Donner seulement les droits nécessaires.;cism programme
+Qu'est-ce que le zero trust ?;Ne jamais faire confiance par défaut : tout vérifier.;cism programme
+Que doit contenir un rapport à la direction ?;Les risques, les progrès et les décisions attendues.;cism programme
+Événement ou incident : quelle différence ?;"Événement : ce qu'on observe
+Incident : il menace la sécurité";cism incidents
+Cite les étapes de la réponse à incident.;Préparer, détecter, contenir, éradiquer, rétablir, tirer les leçons.;cism incidents
+Quelle est la première priorité dans tout incident ?;La sécurité des personnes.;cism incidents
+Pourquoi contenir avant d'éradiquer ?;Pour arrêter la propagation.;cism incidents
+Que contient un plan de réponse à incident ?;Rôles, niveaux de gravité, escalade, communication, contacts.;cism incidents
+Que veut dire BIA ?;Analyse d'impact sur l'activité.;cism incidents
+Que donne une BIA ?;Les activités critiques et leurs délais de reprise.;cism incidents
+RTO : que veut-il dire ?;Le temps maximal pour rétablir le service.;cism incidents
+RPO : que veut-il dire ?;La quantité maximale de données qu'on accepte de perdre.;cism incidents
+MTD : que veut-il dire ?;La durée maximale d'arrêt supportable.;cism incidents
+Quel lien entre RTO et MTD ?;Le RTO doit être plus court que le MTD.;cism incidents
+PCA ou PRA : quelle différence ?;"PCA (BCP) : continuer l'activité
+PRA (DRP) : rétablir l'informatique";cism incidents
+Site chaud, tiède, froid : quelle différence ?;"Chaud : prêt tout de suite
+Tiède : à compléter
+Froid : locaux vides";cism incidents
+Cite 4 façons de tester un plan.;Relecture, exercice sur table, simulation, test complet.;cism incidents
+Que veut dire SIEM ?;Un outil qui réunit et analyse les journaux.;cism incidents
+EDR : que veut-il dire ?;Détection et réponse sur les postes et serveurs.;cism incidents
+Qu'est-ce que la chaîne de conservation (chain of custody) ?;La trace de qui a eu la preuve, quand et comment.;cism incidents
+Que faire d'une preuve numérique ?;Travailler sur une copie, jamais sur l'original.;cism incidents
+Qui parle à la presse ?;Une personne désignée, avec un message validé.;cism incidents
+Pourquoi faire un retour d'expérience ?;Trouver la cause et éviter que ça recommence.;cism incidents
+Depuis quand le plan CISM actuel s'applique-t-il ?;Le 3 novembre 2026;cism examen
+Quels 2 sujets le plan CISM de 2026 ajoute-t-il ?;L'architecture d'entreprise et l'architecture de sécurité.;cism examen
+Cite les 2 parties de chaque domaine CISM.;"1 Gouvernance, stratégie
+2 Appréciation, réponse
+3 Développement, gestion
+4 Préparation, opérations";cism examen
+Que faut-il connaître avant d'écrire une stratégie de sécurité ?;La mission, la culture et les objectifs de l'entreprise.;cism gouvernance
+Culture à forte prise de risque : quel effet sur la sécurité ?;Il faut adapter le message et les mesures, sans bloquer l'activité.;cism gouvernance
+Comment changer la culture de sécurité ?;Par l'exemple de la direction, la répétition et la reconnaissance.;cism gouvernance
+Exigences légales, réglementaires, contractuelles : que faire en premier ?;Les recenser et voir lesquelles s'appliquent.;cism gouvernance
+Deux pays ont des lois différentes : que faire ?;Suivre la loi locale, avec un socle commun et des compléments.;cism gouvernance
+Qui interprète la loi pour le responsable sécurité ?;Le service juridique.;cism gouvernance
+Conseil d'administration : quel est son rôle en sécurité ?;Fixer l'appétence au risque et surveiller.;cism gouvernance
+Direction générale : quel est son rôle en sécurité ?;Donner les moyens et soutenir la stratégie.;cism gouvernance
+Comité stratégique ou comité de pilotage : quelle différence ?;"Stratégique : conseille le conseil
+Pilotage : suit projets et priorités";cism gouvernance
+Métiers : quel est leur rôle en sécurité ?;Ils possèdent les risques et les données.;cism gouvernance
+Sécurité centralisée ou décentralisée : avantage de chacune ?;"Centralisée : cohérence, coût
+Décentralisée : proche du terrain";cism gouvernance
+Cite les 3 lignes de défense.;"1 Métiers et opérations
+2 Risque et conformité
+3 Audit interne";cism gouvernance
+Qu'est-ce que l'assurance intégrée (GRC) ?;Coordonner gouvernance, risque et conformité pour éviter les doublons.;cism gouvernance
+Cite les étapes d'une stratégie de sécurité.;État actuel, état visé, écarts, feuille de route, mesures de suivi.;cism gouvernance
+Comment décrire l'état visé ?;Avec un référentiel ou un niveau de maturité.;cism gouvernance
+Cite 4 contraintes d'une stratégie.;Budget, loi, culture, compétences.;cism gouvernance
+Cite 6 résultats d'une bonne gouvernance.;Alignement, risque maîtrisé, valeur, ressources, mesure, intégration.;cism gouvernance
+Cite 2 pièges quand on écrit une stratégie.;Trop de confiance, et le biais d'ancrage.;cism gouvernance
+Architecture d'entreprise : quel intérêt pour la sécurité ?;Placer les mesures au bon endroit et éviter les doublons.;cism gouvernance
+TOGAF : cite ses 4 domaines d'architecture.;Métier, données, applications, technologie.;cism gouvernance
+Zachman : qu'est-ce ?;Une grille qui décrit l'entreprise par question et par point de vue.;cism gouvernance
+COBIT : à quoi sert-il pour le CISM ?;À relier les objectifs métier à l'informatique.;cism gouvernance
+Référentiel, norme, loi : quelle différence ?;"Référentiel : guide à adapter
+Norme : exigences communes
+Loi : obligatoire";cism gouvernance
+Que veut dire « balanced scorecard » ?;Un tableau de bord : finances, clients, processus, apprentissage.;cism gouvernance
+CAPEX ou OPEX : quelle différence ?;"CAPEX : investissement
+OPEX : dépense courante";cism gouvernance
+Coût total de possession (TCO) : que compte-t-il ?;Achat, installation, usage, maintenance et retrait.;cism gouvernance
+Étapes d'un business case ?;Besoin, options, coûts et bénéfices, risques, recommandation.;cism gouvernance
+Qui porte le business case devant la direction ?;Un sponsor métier, avec l'aide de la sécurité.;cism gouvernance
+Comment garder le soutien de la direction ?;Montrer régulièrement les résultats et les risques métier.;cism gouvernance
+Une politique doit-elle citer un produit ?;Non. Elle reste générale et stable.;cism gouvernance
+Combien de temps garder une politique sans la revoir ?;Un an en général, ou moins après un changement.;cism gouvernance
+KGI : donne un exemple.;Toutes les données critiques sont classées et protégées.;cism gouvernance
+Bon indicateur : que veut dire SMART ?;Spécifique, mesurable, atteignable, pertinent, limité dans le temps.;cism gouvernance
+Veille sur les menaces émergentes : cite 4 sources.;CERT, éditeurs, groupes sectoriels (ISAC), fournisseurs.;cism risques
+Cite 4 risques émergents.;IA générative, chaîne logicielle, informatique quantique, objets connectés.;cism risques
+Menace, source de menace, vecteur : quelle différence ?;Danger, qui l'engage, par où il passe;cism risques
+Faille ou contrôle défaillant : quelle différence ?;"Faille : faiblesse d'un système
+Contrôle défaillant : absent, mal conçu ou mal appliqué";cism risques
+Contrôle mal conçu ou mal appliqué : comment savoir ?;"Conception : sur le papier, il ne suffit pas
+Application : il n'est pas suivi";cism risques
+Cite 4 façons de trouver les risques.;Ateliers, historique, scénarios, audits.;cism risques
+Scénario de risque : que contient-il ?;Acteur, menace, événement, actif, conséquence.;cism risques
+Approche descendante ou ascendante : quelle différence ?;"Descendante : part des objectifs métier
+Ascendante : part des systèmes";cism risques
+Probabilité et impact : que donnent-ils ensemble ?;Le niveau de risque.;cism risques
+Analyse semi-quantitative : qu'est-ce ?;Des notes chiffrées sur une échelle, sans argent.;cism risques
+Cascade de risques : qu'est-ce ?;Un incident en provoque d'autres.;cism risques
+Agrégation de risques : qu'est-ce ?;Plusieurs petits risques forment un grand risque.;cism risques
+FAIR : qu'est-ce ?;Une méthode pour chiffrer le risque en argent.;cism risques
+ISO 27005, ISO 31000, NIST 800-30 : quel sujet commun ?;La gestion des risques.;cism risques
+Évaluer un risque : à quoi le compare-t-on ?;À l'appétence et à la tolérance.;cism risques
+Réduire un risque : jusqu'où ?;Jusqu'au niveau acceptable, pas plus.;cism risques
+Éviter un risque : donne un exemple.;Arrêter l'activité ou ne pas lancer le projet.;cism risques
+Risque accepté : que faut-il garder ?;La décision écrite, le responsable et la date de revue.;cism risques
+Propriétaire du risque : qui choisir ?;Le responsable métier qui a l'autorité et le budget.;cism risques
+Le responsable sécurité peut-il accepter un risque métier ?;Non. Il conseille.;cism risques
+KRI : qu'est-ce qu'un bon indicateur ?;Il alerte avant l'incident.;cism risques
+Quand prévenir la direction d'un risque ?;Dès qu'il dépasse la tolérance.;cism risques
+Gestion des vulnérabilités : que doit voir la direction ?;La tendance et le risque métier, pas la liste des failles.;cism risques
+Demande d'exception à une règle : que faut-il ?;Analyse de risque, accord du propriétaire, mesure compensatoire, date de fin.;cism risques
+Cite 4 moments pour refaire une analyse de risque.;Nouveau projet, incident, nouvelle loi, changement important.;cism risques
+Intégrer le risque aux projets : à quel moment ?;À chaque étape, dès l'idée.;cism risques
+Programme ou stratégie : quelle différence ?;"Stratégie : où aller
+Programme : comment y aller";cism programme
+Charte du programme : à quoi sert-elle ?;À donner mandat, périmètre et autorité.;cism programme
+Feuille de route : que contient-elle ?;Projets, ordre, échéances, responsables.;cism programme
+Cite les 3 types de ressources d'un programme.;Personnes, processus, technologies.;cism programme
+Manque de compétences : cite 3 réponses.;Former, recruter, externaliser.;cism programme
+Architecture de sécurité : qu'est-ce ?;Le plan d'ensemble des mesures et de leurs liens.;cism programme
+Architecture de sécurité et d'entreprise : quel lien ?;La première doit suivre la seconde.;cism programme
+Quand mettre à jour l'architecture de sécurité ?;Quand la technologie ou l'activité change.;cism programme
+SABSA : quel est son point de départ ?;Le besoin métier.;cism programme
+Cite 4 référentiels de mesures.;ISO 27002, NIST 800-53, CIS Controls, PCI DSS.;cism programme
+Inventaire des actifs : que noter ?;Nom, propriétaire, lieu, valeur, classe.;cism programme
+Classer une information : quels critères ?;Sensibilité et criticité pour l'activité.;cism programme
+Trop de niveaux de classification : quel problème ?;Les gens se trompent ou ne classent plus.;cism programme
+Surclasser une donnée : quel problème ?;Coût inutile et gêne dans le travail.;cism programme
+Choisir une mesure : quelle question en premier ?;Réduit-elle un risque réel au niveau accepté ?;cism programme
+Contrôle général ou applicatif : quelle différence ?;"Général : tout le système
+Applicatif : dans une application";cism programme
+Contrôle manuel ou automatique : lequel est le plus fiable ?;L'automatique, s'il est bien réglé.;cism programme
+Défaut sûr ou défaut ouvert d'un contrôle : comment choisir ?;Selon le danger : vies humaines d'abord.;cism programme
+Cite les étapes pour mettre en place une mesure.;Concevoir, tester, déployer, former, surveiller.;cism programme
+Tester un contrôle : que vérifie-t-on ?;Sa conception, puis son efficacité dans le temps.;cism programme
+Auto-évaluation des contrôles (CSA) : quel avantage ?;Elle rend les métiers responsables.;cism programme
+Audit, test d'intrusion, scan : lequel prouve le respect des règles ?;L'audit.;cism programme
+Sensibilisation : comment adapter le message ?;Selon le rôle et les risques de chaque public.;cism programme
+Qui former en priorité ?;Les personnes à hauts droits et celles qui traitent des données sensibles.;cism programme
+Former à quel moment ?;À l'arrivée, puis régulièrement, et après un changement.;cism programme
+Externaliser un service : qui reste responsable ?;L'entreprise.;cism programme
+Cite les étapes de la relation avec un fournisseur.;Évaluer, contracter, suivre, terminer.;cism programme
+Fournisseur de rang N (nth party) : quel risque ?;Un sous-traitant inconnu peut causer l'incident.;cism programme
+Fin d'un contrat fournisseur : cite 3 actions.;Retirer les accès, récupérer les données, prouver la destruction.;cism programme
+Fournisseur non conforme : que faire en premier ?;Évaluer le risque, puis demander un plan de correction.;cism programme
+Métriques stratégiques, de gestion, opérationnelles : pour qui ?;Direction, responsable sécurité, équipes techniques;cism programme
+Combien d'attaques bloquées : est-ce une bonne mesure pour la direction ?;Non. Elle ne dit rien du risque métier.;cism programme
+Donne 3 bonnes métriques pour la direction.;Risques hors tolérance, délai de correction, coût des incidents.;cism programme
+Intégrer la sécurité aux RH : donne 3 exemples.;Vérification à l'embauche, formation, retrait des accès.;cism programme
+Intégrer la sécurité aux achats : comment ?;Exigences dans l'appel d'offres et dans le contrat.;cism programme
+Intégrer la sécurité aux changements : comment ?;Une analyse de sécurité avant l'approbation.;cism programme
+Cycle de vie d'un système : quand fixer les exigences de sécurité ?;Avec les besoins métier, au début.;cism programme
+DevSecOps : quel intérêt pour un responsable sécurité ?;Des contrôles automatiques à chaque livraison.;cism programme
+Cloud : que faut-il clarifier avant de signer ?;Qui fait quoi : le partage des responsabilités.;cism programme
+IA générative au travail : quelles règles fixer ?;Outils permis, données interdites, vérification humaine.;cism programme
+Politique, plan, procédure de réponse : quelle différence ?;"Politique : mandat
+Plan : organisation
+Procédure : gestes précis";cism incidents
+Équipe de réponse (CSIRT) : cite 5 profils.;Responsable, analystes, informatique, juridique, communication.;cism incidents
+Modèles d'équipe : cite-en 3.;Centrale, répartie, externalisée.;cism incidents
+Playbook : qu'est-ce ?;Les étapes à suivre pour un type d'incident.;cism incidents
+Classer un incident : quels critères ?;Impact, étendue, données touchées, urgence.;cism incidents
+Pourquoi classer les incidents ?;Pour agir dans le bon ordre et prévenir les bonnes personnes.;cism incidents
+Que faire en premier quand une alerte arrive ?;Confirmer que c'est un vrai incident.;cism incidents
+Triage : qu'est-ce ?;Trier, classer et confier les incidents.;cism incidents
+Qui décide de couper un service critique ?;Le responsable métier, selon le plan.;cism incidents
+BIA : qui donne les informations ?;Les responsables métier.;cism incidents
+BIA : que fait-on avec le résultat ?;On fixe l'ordre de reprise, les RTO et les RPO.;cism incidents
+Qui fixe le RTO et le RPO ?;Les métiers, avec l'accord de la direction.;cism incidents
+SDO (service delivery objective) : qu'est-ce ?;Le niveau de service minimal pendant le mode secours.;cism incidents
+MTO ou AIW : que veulent-ils dire ?;"MTO : durée maximale en mode secours
+AIW : arrêt maximal acceptable";cism incidents
+RPO de 1 heure : quelle fréquence de sauvegarde ?;Au moins toutes les heures.;cism incidents
+RTO très court : quel effet sur le coût ?;Il augmente.;cism incidents
+Réponse à incident, PCA, PRA : dans quel ordre ?;Réponse d'abord, puis PCA et PRA si l'arrêt dure.;cism incidents
+Qui déclare le sinistre ?;La personne désignée dans le plan.;cism incidents
+Test sur table ou complet : lequel d'abord ?;Sur table : moins cher et sans risque.;cism incidents
+Après un test de plan, que faire ?;Noter les écarts, corriger et mettre à jour.;cism incidents
+SOAR, UEBA, EDR, SIEM : que fait chacun ?;Automatise, repère l'anormal, protège les postes, réunit les journaux;cism incidents
+MTTD et MTTR : que mesurent-ils ?;Le temps pour détecter, et pour réagir ou réparer.;cism incidents
+Enquête interne ou plainte : quelle conséquence sur la preuve ?;Si une plainte est possible, protéger la preuve dès le début.;cism incidents
+Contenir : cite 4 moyens.;Isoler, bloquer un compte, filtrer, couper un service.;cism incidents
+Contenir vite ou garder la preuve : qui arbitre ?;La direction, avec le juridique, selon le plan.;cism incidents
+Éradiquer : donne 3 exemples.;Supprimer le malware, corriger la faille, changer les secrets.;cism incidents
+Rétablir : que vérifier avant de rouvrir ?;Système sain, corrigé et surveillé.;cism incidents
+Rançongiciel : cite les premières actions.;Isoler, activer le plan, vérifier les sauvegardes, prévenir direction et juridique.;cism incidents
+Payer la rançon : qui décide ?;La direction, avec le juridique et les autorités. Payer ne garantit rien.;cism incidents
+Notifier un incident : qui peut être concerné ?;Autorités, clients, assureur, partenaires, police.;cism incidents
+RGPD et NIS 2 : quels premiers délais de notification ?;"RGPD : 72 heures
+NIS 2 : alerte en 24 heures, puis notification en 72 heures";cism incidents
+Escalade : que fixe-t-elle ?;Qui prévenir, quand, selon la gravité.;cism incidents
+Communication de crise : cite 3 règles.;Une seule voix, des faits vérifiés, des messages préparés.;cism incidents
+Revue après incident : qui inviter ?;Toutes les équipes concernées, sans chercher un coupable.;cism incidents
+Analyse de cause racine : quelle méthode simple ?;Les 5 pourquoi.;cism incidents
+Revue après incident : que produit-elle ?;Des actions, un responsable et une date pour chacune.;cism incidents
+Tu arrives comme responsable sécurité. Que fais-tu en premier ?;Comprendre l'activité et ses objectifs.;cism mises-en-situation
+La direction refuse ton budget. Quelle est la meilleure réponse ?;Montrer le risque métier et proposer des options.;cism mises-en-situation
+Un métier veut contourner une règle. Que faire en premier ?;Comprendre le besoin et évaluer le risque.;cism mises-en-situation
+Une nouvelle loi sort. Que fais-tu en premier ?;Voir avec le juridique si elle s'applique.;cism mises-en-situation
+Un audit trouve un écart grave. Que fais-tu en premier ?;Évaluer le risque pour l'activité.;cism mises-en-situation
+Un concurrent est attaqué. Que faire ?;Vérifier si le même scénario nous menace.;cism mises-en-situation
+La sécurité n'est pas invitée dans les projets. Quelle solution durable ?;L'inscrire dans le processus de gestion de projet.;cism mises-en-situation
+Le taux de clic au phishing reste haut. Que faire ?;Adapter la formation aux publics et mesurer le signalement.;cism mises-en-situation
+Une mesure gêne fortement un métier. Que faire ?;Chercher une autre mesure avec le même effet.;cism mises-en-situation
+Qui doit approuver la classification d'un fichier RH ?;Le responsable RH, propriétaire de la donnée.;cism mises-en-situation
+Le contrat cloud ne prévoit pas d'audit. Quel est le premier risque ?;Ne pas pouvoir vérifier la sécurité.;cism mises-en-situation
+Deux incidents arrivent ensemble. Lequel traiter d'abord ?;Celui qui a le plus grand impact sur l'activité.;cism mises-en-situation
+Un employé signale une fuite possible. Que faire en premier ?;Confirmer les faits.;cism mises-en-situation
+Un système rétabli est réinfecté. Quelle est la cause probable ?;La cause racine n'a pas été supprimée.;cism mises-en-situation
+Quel est le meilleur signe d'un programme réussi ?;Les risques restent dans la tolérance de l'entreprise.;cism mises-en-situation
+Réponse technique ou réponse métier à l'examen : laquelle préférer ?;Souvent la réponse métier et gouvernance.;cism mises-en-situation
