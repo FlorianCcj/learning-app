@@ -13,7 +13,7 @@ make up
 ```
 
 - Site : http://localhost:3000
-- API : http://localhost:8000, et son contrat sur http://localhost:8000/api/docs
+- API : http://localhost:3000/api, et son contrat sur http://localhost:8000/api/docs
 
 Pour changer les ports, copier `.env.example` en `.env`. Sans `make`, `docker compose up --build` marche aussi ; la version affichée est alors « dev ».
 

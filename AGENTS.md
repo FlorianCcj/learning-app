@@ -38,6 +38,7 @@ uv sync
 
 ```bash
 make dev-api                      # API sans Docker, avec rechargement ; documentation sur /api/docs
+make contract                     # après un changement de routes : contrat et types du site
 make migration NAME="add decks"   # nouvelle migration, à relire
 ```
 
@@ -86,4 +87,4 @@ Avant de toucher `web/`, lis [web/AGENTS.md](web/AGENTS.md) : il est régénér�
 
 Apparence (D-48) : trois styles (Fiche, Cahier, Jeu) en clair et en sombre, définis par les tokens `--ui-*` de `web/app/themes.css` et exposés en utilitaires Tailwind dans `web/app/globals.css` (`bg-surface`, `text-muted`, `rounded-card`, `font-head`…) et en classes `.btn`, `.field`, `.card`, `.badge`, `.paper`. Couleurs, polices et rayons passent uniquement par ces tokens, jamais en dur. Un nouveau token se définit dans les six blocs de `themes.css`. Le mode sombre se cible avec `dark:`, qui suit `data-theme` sur `<html>`.
 
-`web/next.config.ts` active `cacheComponents` et `partialPrefetching`, et Tailwind 4 passe par le loader Turbopack `@tailwindcss/turbopack`. Consulte `web/node_modules/next/dist/docs/` avant d'écrire du code Next.js.
+Textes d'interface dans `web/messages/` (une clé par texte, dans chaque langue). Chaque page est calculée à la demande, à cause de la CSP à nonce de `web/proxy.ts` (D-132). Tailwind 4 passe par le loader Turbopack `@tailwindcss/turbopack`. Consulte `web/node_modules/next/dist/docs/` avant d'écrire du code Next.js.

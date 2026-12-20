@@ -1,0 +1,24 @@
+{
+  "App": {
+    "name": "Learning App",
+    "description": "Des cartes à réviser au bon moment, seul ou à plusieurs.",
+    "version": "Version {version}"
+  },
+  "Home": {
+    "soon": "L'app est en construction : les decks et les révisions arrivent bientôt."
+  },
+  "NotFound": {
+    "title": "Cette page n'existe pas",
+    "back": "Revenir à l'accueil"
+  },
+  "Appearance": {
+    "style": "Style",
+    "styles": { "fiche": "Fiche", "cahier": "Cahier", "jeu": "Jeu" },
+    "mode": "Mode",
+    "modes": { "system": "Système", "light": "Clair", "dark": "Sombre" }
+  },
+  "Language": {
+    "label": "Langue",
+    "names": { "fr": "Français", "en": "English" }
+  }
+}

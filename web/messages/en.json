@@ -1,0 +1,24 @@
+{
+  "App": {
+    "name": "Learning App",
+    "description": "Cards to review at the right time, alone or together.",
+    "version": "Version {version}"
+  },
+  "Home": {
+    "soon": "The app is under construction: decks and reviews are coming soon."
+  },
+  "NotFound": {
+    "title": "This page does not exist",
+    "back": "Back to home"
+  },
+  "Appearance": {
+    "style": "Style",
+    "styles": { "fiche": "Index card", "cahier": "Notebook", "jeu": "Game" },
+    "mode": "Mode",
+    "modes": { "system": "System", "light": "Light", "dark": "Dark" }
+  },
+  "Language": {
+    "label": "Language",
+    "names": { "fr": "Français", "en": "English" }
+  }
+}

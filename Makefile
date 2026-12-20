@@ -14,6 +14,8 @@ STACK_WEB_PORT ?= 13000
 STACK_ENV = STACK_PROJECT=$(STACK_PROJECT) API_PORT=$(STACK_API_PORT) WEB_PORT=$(STACK_WEB_PORT)
 STACK = $(STACK_ENV) docker compose -p $(STACK_PROJECT) --env-file .env.example
 
+CONTRACT = lib/api/openapi.json --output lib/api/schema.ts
+
 TURSO = docker compose -p learning-app-turso -f tests/turso/docker-compose.yml
 
 API_PORT ?= 8000
@@ -24,7 +26,7 @@ TRIVY ?= trivy
 TRIVY_FLAGS ?= --quiet --exit-code 1 --severity HIGH,CRITICAL
 TRIVY_SKIP = --skip-dirs '**/node_modules' --skip-dirs '**/.venv' --skip-dirs '**/.next' --skip-files '**/.env'
 
-.PHONY: help install up down check check-api check-web test-stack test-turso dev-api migration deadlines security audit security-images version
+.PHONY: help install up down check check-api check-web test-stack test-turso dev-api contract migration deadlines security audit security-images version
 
 help: ## List the commands
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
@@ -45,8 +47,12 @@ check-api: ## API: security rules, style, imports between layers, tests
 	uv run --project api ruff check api tests
 	uv run --project api ruff format --check api tests
 	cd api && uv run lint-imports --no-logo && uv run pytest
+	@uv run --project api python -m learning_app_api.contract | diff -u web/lib/api/openapi.json - \
+	  || { echo "The contract changed: run 'make contract'."; exit 1; }
 
 check-web: ## Site: style, types, tests, production build
+	@cd web && pnpm -s openapi-typescript $(CONTRACT) --check \
+	  || { echo "The generated types are out of date: run 'make contract'."; exit 1; }
 	cd web && pnpm lint && pnpm typecheck && pnpm test && pnpm build
 
 test-stack: ## Build the Docker stack, test it, remove it
@@ -59,6 +65,10 @@ test-turso: ## API tests again, on Turso's own database server, in Docker
 dev-api: ## API alone, without Docker, restarted at each change
 	cd api && $(DEV_API_ENV) uv run python -m learning_app_api.store.migrate \
 	  && $(DEV_API_ENV) uv run fastapi dev --port $(API_PORT)
+
+contract: ## Update the contract and the types the site is built on, after a change in the API
+	uv run --project api python -m learning_app_api.contract > web/lib/api/openapi.json
+	cd web && pnpm -s openapi-typescript $(CONTRACT)
 
 migration: ## New migration from the tables in the code, to review: make migration NAME="add decks"
 	cd api && $(DEV_API_ENV) uv run python -m learning_app_api.store.migrate \

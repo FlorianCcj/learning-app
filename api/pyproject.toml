@@ -44,7 +44,7 @@ name = "Each layer only imports the layers below it"
 type = "layers"
 containers = ["learning_app_api"]
 exhaustive = true
-layers = ["asgi", "main", "routes | deadlines", "auth", "services", "store", "domain | config"]
+layers = ["asgi | contract", "main", "routes | deadlines", "auth", "services", "store", "domain | config"]
 
 [[tool.importlinter.contracts]]
 name = "Business rules know neither the web nor the database"

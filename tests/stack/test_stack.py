@@ -6,6 +6,7 @@ and ports, then removes it.
 
 import json
 import os
+import re
 import subprocess
 
 import httpx
@@ -94,8 +95,63 @@ def test_site_sends_security_headers(home: httpx.Response, header: str, expected
     assert expected in home.headers.get(header, "")
 
 
-def test_production_site_forbids_eval(home: httpx.Response) -> None:
-    assert "unsafe-eval" not in home.headers["content-security-policy"]
+def script_policy(page: httpx.Response) -> str:
+    policy = page.headers["content-security-policy"].split("; ")
+    return next(rule for rule in policy if rule.startswith("script-src"))
+
+
+def nonce(page: httpx.Response) -> str:
+    return re.search(r"'nonce-([^']+)'", script_policy(page)).group(1)
+
+
+def test_only_scripts_of_the_page_can_run(home: httpx.Response) -> None:
+    scripts = re.findall(r"<script\b[^>]*>", home.text)
+
+    assert "unsafe" not in script_policy(home)
+    assert len(scripts) > 1
+    assert [script for script in scripts if f'nonce="{nonce(home)}"' not in script] == []
+
+
+def test_each_page_has_its_own_nonce(home: httpx.Response) -> None:
+    assert nonce(httpx.get(WEB)) != nonce(home)
+
+
+def test_a_visitor_cannot_choose_the_nonce() -> None:
+    page = httpx.get(WEB, headers={"x-nonce": "chosen", "content-security-policy": "x"})
+
+    assert "chosen" not in page.text
+    assert nonce(page) != "chosen"
+
+
+@pytest.mark.parametrize("path", ["/", "/missing"])
+@pytest.mark.parametrize("header", ["purpose", "next-router-prefetch"])
+def test_a_page_loaded_in_advance_is_protected_too(path: str, header: str) -> None:
+    page = httpx.get(f"{WEB}{path}", headers={header: "prefetch"})
+
+    assert "unsafe" not in script_policy(page)
+
+
+def test_site_and_api_share_one_address() -> None:
+    version = httpx.get(f"{WEB}/api/version?ignored=1")
+
+    assert version.json() == {"version": VERSION, "commit": COMMIT}
+    assert version.headers["content-security-policy"].startswith("default-src 'none'")
+    assert version.headers["x-content-type-options"] == "nosniff"
+    assert httpx.get(f"{WEB}/api/missing").json() == {"detail": "Not Found"}
+    assert httpx.get(f"{WEB}/api/internal/deadlines").status_code == 401
+
+
+@pytest.mark.parametrize(
+    ("browser", "chosen", "expected"),
+    [("fr-FR,fr;q=0.9", None, "fr"), ("de-DE", None, "en"), ("fr-FR", "en", "en")],
+)
+def test_site_speaks_the_language_of_the_browser_or_the_chosen_one(
+    browser: str, chosen: str | None, expected: str
+) -> None:
+    cookies = {"locale": chosen} if chosen else {}
+    page = httpx.get(WEB, headers={"accept-language": browser}, cookies=cookies)
+
+    assert f'<html lang="{expected}"' in page.text
 
 
 def test_site_does_not_name_its_framework(home: httpx.Response) -> None:
