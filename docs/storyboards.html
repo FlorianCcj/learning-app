@@ -190,7 +190,7 @@ section.theme > h2 { font-size: clamp(26px, 3.4vw, 34px); line-height: 1.1; marg
 .row-t { font-weight: 700; }
 .row-m { font-size: 11.5px; color: var(--ui-muted); }
 .row.hl { border-color: var(--ui-primary); box-shadow: 0 0 0 2px var(--ui-ring); }
-.badge { display: inline-block; padding: 3px 8px; border-radius: 999px; background: var(--ui-badge-bg); color: var(--ui-badge-fg); font-weight: 700; font-size: 11px; white-space: nowrap; }
+.badge { display: inline-block; flex: none; padding: 3px 8px; border-radius: 999px; background: var(--ui-badge-bg); color: var(--ui-badge-fg); font-weight: 700; font-size: 11px; white-space: nowrap; }
 .chips { display: flex; flex-wrap: wrap; gap: 5px; }
 .chip { padding: 3px 9px; border: 1px solid var(--ui-border-strong); border-radius: 999px; font-size: 11.5px; font-weight: 600; }
 .chip.add { border-style: dashed; color: var(--ui-muted); }
@@ -220,6 +220,11 @@ section.theme > h2 { font-size: clamp(26px, 3.4vw, 34px); line-height: 1.1; marg
 .sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 999px; background: var(--ui-surface); }
 .sw.on { background: var(--ui-primary); }
 .sw.on::after { left: 17px; }
+.tog.locked { background: var(--ui-surface-2); }
+.tog.locked .sw { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ui-border-strong); }
+.tog.locked .sw::after { background: var(--ui-border-strong); }
+.info { display: inline-grid; place-items: center; width: 17px; height: 17px; margin-left: 4px; border: 1.5px solid var(--ui-info); border-radius: 999px; color: var(--ui-info); font-size: 11px; font-weight: 700; font-style: normal; vertical-align: middle; }
+.info.open { background: var(--ui-info); color: var(--ui-surface); }
 .menu { background: var(--ui-surface); border: 1px solid var(--ui-border-strong); border-radius: var(--ui-radius); box-shadow: var(--ui-shadow-card); padding: 4px; }
 .menu div { padding: 6px 8px; border-radius: 4px; }
 .menu .on { background: var(--ui-surface-2); font-weight: 700; }
@@ -329,6 +334,7 @@ section.theme[hidden] { display: none; }
   const box = (l, on) => `<div class="tog"><span>${l}</span><span class="ck">${on ? "✓" : ""}</span></div>`;
   const undo = `<span class="badge">↶ Annuler</span>`;
   const tog = (l, on) => `<div class="tog"><span>${l}</span><span class="sw ${on ? "on" : ""}"></span></div>`;
+  const lock = (l, why = "") => `<div class="tog locked"><span>${l} <span class="info ${why ? "open" : ""}">i</span></span><span class="sw on"></span></div>${why ? note(`<b>Toujours activée.</b> ${why}`) : ""}`;
   const menu = (items, on) => `<div class="menu">${items.map((i) => `<div class="${i === on ? "on" : ""}">${i}</div>`).join("")}</div>`;
   const tbl = (rows) => `<div class="tbl">${rows.map((r) => `<div>${r.map((c) => `<span>${c}</span>`).join("")}</div>`).join("")}</div>`;
   const pop = (behind, title, body) => `<div class="ov"><div class="behind" aria-hidden="true">${behind}</div><div class="pop"><b>${title}</b>${body}</div></div>`;
@@ -351,7 +357,7 @@ section.theme[hidden] { display: none; }
           [app("Decks", chips("Tous", "Les miens", "Partagés") + chips("🏷 Partiel", "📁 Maths") + row("Biologie · La cellule", "48 cartes · 8 à réviser") + row("Génétique", "24 cartes") + row("Probas", "36 cartes · de @hugo_m · lecture") + btns(btn("Nouveau deck"), btn("Importer", "secondary")), "Decks"), "Tous ses decks au même endroit, les siens et ceux qu'on lui partage. Chacun affiche son nombre de cartes."],
           [app("Decks", chips("Tous", "Les miens", "Partagés ✓") + row("📁 @hugo_m · Bac", "dossier · 3 decks · 96 cartes") + row("Probas", "36 cartes · de @hugo_m · lecture") + row("Cartes partagées avec moi", "2 cartes"), "Decks"), "Un filtre montre ce que les autres lui partagent : dossiers, decks et cartes."],
           [app("Catalogue", field("Recherche", "Rechercher un deck public") + row("Cellule végétale", "@nina_bio · 20 cartes") + row("Verbes irréguliers", "@sam_k · 150 cartes"), "Catalogue"), "Les decks publics."],
-          [app("Moi", row("👥 Mes groupes", "2") + row("Mes signalements") + row("Mes données") + row("Corbeille") + row("Réglages", "profil, notifications, apparence, langue"), "Moi"), "Tout ce qui concerne son compte."],
+          [app("Moi", row("👥 Groupes", "2 groupes · 1 invitation") + row("Mes signalements") + row("Mes données") + row("Corbeille") + row("Réglages", "profil, notifications, apparence, langue"), "Moi"), "Tout ce qui concerne son compte."],
         ], dec: [
           "Quatre entrées, et les notifications par la cloche en haut. « Decks » réunit les miens et ceux qu'on me partage (D-99).",
           "Chaque deck affiche son nombre de cartes, partout où il est listé (D-99).",
@@ -370,39 +376,49 @@ section.theme[hidden] { display: none; }
         { t: "Préparer sa classe", add: true, who: "Mme Roy, enseignante de 2nde", goal: "donner ses decks à ses élèves en une fois", f: [
           [scr("Rapport d'import", row("Fonctions", "40 cartes", btn("Ouvrir", "secondary")) + row("Géométrie", "32 cartes", btn("Ouvrir", "secondary")) + row("Probabilités", "25 cartes", btn("Ouvrir", "secondary"))), "Elle importe ses trois decks."],
           [scr("Decks", chips("🏷 2nde", "+ étiquette") + row("Fonctions", "40 cartes · 🏷 2nde") + row("Géométrie", "32 cartes · 🏷 2nde") + row("Probabilités", "25 cartes · 🏷 2nde")), "Elle les range sous une étiquette « 2nde », visible par elle seulement."],
-          [scr("Nouveau groupe", field("Nom", "élève-2nde") + field("Nombre d'utilisations", "30") + field("Valable jusqu'au", "27/12/2026", "", "L'un des deux suffit.") + btns(btn("Créer un lien d'invitation"), btn("Coller une liste", "secondary"))), "Elle crée le groupe et un lien d'invitation, limité en nombre, en date, ou les deux."],
-          [scr("Invitation", `<div class="lock"><div class="big">K7P-2ND</div><div class="muted">Code à afficher en classe</div></div>` + row("12 utilisations sur 30", "jusqu'au 27/12/2026", btn("Révoquer", "secondary")) + btns(btn("Copier le lien"))), "Elle affiche le code au tableau. Elle peut révoquer le lien à tout moment."],
-          [scr("Demandes", row("@nina_bio", "", "✓") + row("@sam_k", "", "✓") + row("@inconnu_42", "", "○") + btns(btn("Accepter 2 personnes"), btn("Refuser", "secondary"))), "Personne n'entre sans son accord. Elle valide une par une ou en bloc."],
-          [scr("Vérifier la liste", note("28 personnes à ajouter.", "ok") + row("@nina_bio") + row("lina@example.com", "invitation") + note("1 pseudonyme inconnu : @leo_", "err") + note("1 doublon ignoré : @sam_k", "warn") + btns(btn("Ajouter 28 personnes"), btn("Corriger", "secondary"))), "Si elle a déjà les pseudonymes ou les adresses, elle colle une liste. L'aperçu ne dit jamais si une adresse e-mail a un compte."],
-          [scr("🏷 2nde", pop(row("Fonctions") + row("Géométrie"), "Partager « 2nde » ?", row("Avec", "👥 élève-2nde · 28 personnes") + row("Droit", "Lecture · 3 decks") + note("L'étiquette devient un dossier.") + btns(btn("Partager"), btn("Annuler", "ghost")))), "Elle partage l'étiquette avec le groupe : elle devient un dossier."],
+          [scr("Nouveau groupe", field("Nom", "élève-2nde") + field("Personnes à inviter", "@nina_bio<br>@sam_k<br>lina@example.com<br>@leo_", "focus tall", "Collez une liste de pseudonymes ou d'e-mails. Vous pourrez créer un lien d'invitation ensuite.") + btns(btn("Vérifier la liste"), btn("Plus tard", "ghost"))), "Elle crée le groupe et colle la liste de ses élèves."],
+          [scr("Vérifier la liste", note("28 personnes à inviter.", "ok") + row("@nina_bio") + row("lina@example.com") + note("1 pseudonyme inconnu : @leo_", "err") + note("1 doublon ignoré : @sam_k", "warn") + btns(btn("Inviter 28 personnes"), btn("Corriger", "secondary"))), "L'aperçu signale les erreurs. Il ne dit jamais si une adresse e-mail a un compte. Chaque personne devra accepter."],
+          [scr("🏷 2nde", pop(row("Fonctions") + row("Géométrie"), "Partager « 2nde » ?", row("Avec", "👥 élève-2nde · 28 personnes invitées") + row("Droit", "Lecture · 3 decks") + note("L'étiquette devient un dossier.") + btns(btn("Partager"), btn("Annuler", "ghost")))), "Elle partage l'étiquette avec le groupe : elle devient un dossier. Chaque élève y a accès dès qu'il accepte l'invitation."],
         ], dec: [
-          "Un lien ou un code d'invitation, limité et révocable, avec validation des demandes (D-95).",
-          "Ou on colle une liste de pseudonymes et d'e-mails, avec un aperçu avant l'ajout (D-88).",
+          "À la création du groupe, on colle une liste de pseudonymes et d'e-mails, avec un aperçu avant l'envoi. Le lien d'invitation vient ensuite, si besoin (D-88, D-114).",
+          "Chaque personne accepte ou refuse ; avant cela, elle n'a aucun droit et rien n'est montré d'elle (D-116).",
           "Il faut avoir 15 ans pour créer un compte (D-89) : un élève plus jeune révise par un lien de lecture, sans compte (D-97).",
         ] },
-        { t: "Entrer dans la classe", add: true, who: "Nina, 15 ans, et Tom, 14 ans", goal: "retrouver les decks de leur enseignante", f: [
-          [scr("Rejoindre élève-2nde", field("Code", "K7P-2ND", "focus") + btns(btn("Demander à entrer"))), "Nina ouvre le lien ou saisit le code, une fois connectée."],
-          [scr("élève-2nde", `<b>Montrer votre nom aux responsables de ce groupe ?</b>` + row("Oui", "@mme_roy verra « Nina Roche »", "○") + row("Non", "seul votre pseudonyme est visible", "○") + note("Vous pourrez changer d'avis à tout moment, pour ce groupe.") + btns(btn("Continuer"))), "L'app pose la question à l'entrée. Rien n'est coché d'avance."],
-          [scr("📁 2nde", note("Lecture sans compte. Votre progression reste sur ce navigateur.") + row("Fonctions", "40 cartes") + row("Géométrie", "32 cartes") + btns(btn("Réviser"))), "Tom n'a pas l'âge d'avoir un compte : il révise par un lien de lecture."],
-          [scr("Lien de lecture", row("📁 2nde", "lecture, sans compte") + field("Nombre d'utilisations", "30") + field("Valable jusqu'au", "30/06/2027") + btns(btn("Créer le lien"), btn("Révoquer", "danger"))), "Ce lien vient de la personne qui gère le dossier. Il est limité et révocable."],
+        { t: "Inviter par un lien ou un code", add: true, who: "Mme Roy", goal: "faire entrer les élèves dont elle n'a pas le pseudonyme", f: [
+          [scr("👥 élève-2nde", row("24 membres", "3 en attente · 1 sans suite") + row("Suivi de classe", "activé") + btns(btn("Inviter"), btn("Créer un lien d'invitation", "secondary"))), "Depuis la page du groupe, elle demande un lien."],
+          [scr("👥 élève-2nde", pop(row("24 membres"), "Créer un lien d'invitation", field("Nombre d'utilisations", "30") + field("Valable jusqu'au", "27/12/2026", "", "L'un des deux suffit.") + tog("Valider chaque entrée", true) + btns(btn("Créer"), btn("Annuler", "ghost")))), "Elle fixe les limites, et choisit si elle valide ou non les entrées."],
+          [scr("Invitation", `<div class="lock"><div class="big">K7P-2ND</div><div class="muted">Code à afficher en classe</div></div>` + row("12 utilisations sur 30", "jusqu'au 27/12/2026 · avec validation", btn("Révoquer", "secondary")) + btns(btn("Copier le lien"))), "Elle affiche le code au tableau. Elle peut révoquer le lien à tout moment."],
+          [scr("Demandes", row("@nina_bio", "", "✓") + row("@sam_k", "", "✓") + row("@inconnu_42", "", "○") + btns(btn("Accepter 2 personnes"), btn("Refuser", "secondary"))), "Avec validation, elle accepte une par une ou en bloc. Sans validation, cet écran n'existe pas : on entre tout de suite."],
         ], dec: [
+          "Lien ou code limité en nombre, en date, ou les deux, et révocable (D-95).",
+          "La validation par la personne qui crée le lien se choisit à la création ; elle est proposée par défaut (D-112). Une demande refusée rend sa place (D-121). Ouvrir le lien vaut accord de l'élève (D-116).",
+        ] },
+        { t: "Entrer dans la classe", add: true, who: "Nina et Sam, 15 ans, et Tom, 14 ans", goal: "retrouver les decks de leur enseignante", f: [
+          [scr("Rejoindre un groupe", field("Code", "K7P-2ND", "focus") + btns(btn("Continuer"))), "Nina saisit le code. Si elle ouvre le lien, le code est déjà rempli."],
+          [scr("Rejoindre un groupe", field("Code", "K7P-2ND") + note("<b>élève-2nde</b>, le groupe de @mme_roy", "ok") + `<b>Montrer mon nom aux responsables ?</b>` + row("Oui", "« Nina Roche »", "○") + row("Non", "seulement @nina_bio", "○") + tog("Partager ma progression avec @mme_roy", true) + `<div class="muted">Decks de ce groupe seulement, jamais vos notes. Modifiable à tout moment.</div>` + btns(btn("Demander à entrer"))), "La suite s'affiche sur la même page : son nom, et sa progression, partagée par défaut. Un seul bouton."],
+          [scr("Invitation", note("@mme_roy vous invite dans <b>élève-2nde</b>.") + `<b>Montrer mon nom aux responsables ?</b>` + row("Oui", "« Sam Keller »", "○") + row("Non", "seulement @sam_k", "○") + tog("Partager ma progression avec @mme_roy", true) + btns(btn("Accepter"), btn("Refuser", "secondary"))), "Sam est dans la liste : il reçoit une invitation, avec les mêmes choix. Il n'entre que s'il accepte."],
+          [scr("📁 2nde", note("Lecture sans compte. Votre progression reste sur ce navigateur.") + row("Fonctions", "40 cartes") + row("Géométrie", "32 cartes") + btns(btn("Réviser"))), "Tom n'a pas l'âge d'avoir un compte : il révise par un lien de lecture."],
+          [scr("Lien de lecture", row("📁 2nde", "lecture, sans compte") + field("Nombre d'utilisations", "30") + field("Valable jusqu'au", "30/06/2027") + btns(btn("Créer le lien"), btn("Révoquer", "danger"))), "Ce lien vient de la personne qui gère le dossier. Une utilisation correspond à un navigateur. Passé la date, plus personne ne lit."],
+        ], dec: [
+          "Une seule page pour entrer, par un code ou une invitation : le nom, la progression (D-113, D-116).",
           "Le nom se montre groupe par groupe, et ce choix se change (D-96).",
-          "Un lien de lecture permet de réviser sans compte ; il ne donne ni édition, ni catalogue, ni groupe (D-97). À confirmer juridiquement.",
+          "Un lien de lecture permet de réviser sans compte ; il ne donne ni édition, ni catalogue, ni groupe, et copier demande un compte (D-97, D-119). À confirmer juridiquement.",
         ] },
         { t: "Suivre sa classe", add: true, wide: true, who: "Mme Roy, propriétaire du groupe, puis Nina", goal: "savoir qui révise, et qui a besoin d'aide", f: [
-          [scr("👥 élève-2nde", pop(row("28 personnes"), "Activer le suivi de classe", box("J'enseigne à ce groupe", false) + note("Les membres verront que @mme_roy suit la classe. Chacun accepte ou refuse. Vous ne verrez jamais leurs notes.") + btns(btn("Activer"), btn("Annuler", "ghost")))), "Elle déclare explicitement qu'elle enseigne à ce groupe. La case est vide au départ."],
-          [scr("élève-2nde", `<b>Partager votre progression avec @mme_roy ?</b><div class="muted">@mme_roy déclare enseigner à ce groupe.</div>` + note("Visible : vos cartes nouvelles, fragiles et acquises, et votre dernière révision, pour les decks de ce groupe. Jamais vos notes.") + row("Oui", "", "○") + row("Non", "", "○") + btns(btn("Continuer"))), "Nina sait qui verra quoi, puis choisit. Elle peut changer d'avis."],
+          [scr("👥 élève-2nde", pop(row("28 membres"), "Activer le suivi de classe", box("J'enseigne à ce groupe", false) + note("Les membres seront prévenus que @mme_roy suit la classe. Chacun peut arrêter le partage. Vous ne verrez jamais leurs notes.") + btns(btn("Activer"), btn("Annuler", "ghost")))), "Elle déclare explicitement qu'elle enseigne à ce groupe. La case est vide au départ."],
+          [scr("élève-2nde", note("@mme_roy déclare enseigner à ce groupe et voit votre progression.") + tog("Partager ma progression", true) + row("Ce que voit @mme_roy", "45 % acquises · 20 % fragiles · dernière révision hier") + `<div class="muted">Decks de ce groupe seulement, jamais vos notes.</div>`), "Nina est prévenue. Le partage est actif par défaut ; elle peut l'arrêter, et voit ce que voit son enseignante."],
           [desk("élève-2nde · suivi", chips("📁 2nde ▾", "Ajouté ▾", "Part acquise ▾", "Dernière révision ▾") + row("24 élèves partagent leur progression, 4 non", "38 % acquises · 21 % fragiles · 41 % nouvelles") + tbl([["Élève", "Acquises / fragiles", "Vu"], ["Nina Roche", "45 % / 20 %", "hier"], ["@sam_k", "12 % / 30 %", "il y a 9 j"], ["@leo_p", "ne partage pas", ""]]), "Moi"), "La progression d'ensemble, puis une ligne par élève."],
           [desk("élève-2nde · suivi", field("Nom ou pseudonyme contient", "a", "focus") + chips("📁 2nde ▾", "Acquises : moins de 50 % ✕") + row("9 élèves sur 24", "27 % acquises · 28 % fragiles · 45 % nouvelles", "", "hl") + tbl([["Élève", "Acquises / fragiles", "Vu"], ["Nina Roche", "45 % / 20 %", "hier"], ["@sam_k", "12 % / 30 %", "il y a 9 j"]]), "Moi"), "Elle filtre : la progression d'ensemble se recalcule sur les élèves trouvés. Les filtres se combinent."],
         ], dec: [
           "Seuls les propriétaires qui ont déclaré enseigner au groupe voient le suivi ; jamais les modérateurs (D-108).",
-          "Jamais les notes, ni les decks hors du groupe. Sans l'accord de l'élève, rien n'est montré (D-108).",
+          "La progression est partagée par défaut ; l'élève en est informé et peut arrêter le partage (D-115). À confirmer juridiquement pour des mineurs.",
+          "Jamais les notes, ni les decks hors du groupe (D-108).",
           "Filtres : nom ou pseudonyme, deck ou dossier, ajout, part acquise, dernière révision (D-108).",
         ] },
         { t: "Faire vivre la classe pendant l'année", add: true, who: "Mme Roy, Hugo qui l'aide, et Nina, élève", goal: "ajouter du contenu et suivre les arrivées et les départs", f: [
           [app("Decks", note("@mme_roy partage un dossier avec le groupe élève-2nde.") + row("📁 @mme_roy · 2nde", "3 decks · 97 cartes · lecture") + btns(btn("Ajouter à mes révisions")), "Decks"), "Nina trouve le dossier et l'ajoute à ses révisions. Sa progression reste à elle."],
           [scr("Ranger dans…", pop(row("Statistiques"), "Ranger « Statistiques » ?", row("📁 2nde", "28 personnes auront la lecture") + btns(btn("Ranger"), btn("Annuler", "ghost")))), "En mars, elle range un nouveau deck : il entre dans les révisions de ceux qui suivent le dossier."],
-          [scr("👥 élève-2nde", row("@hugo_m", "modération", badge("Modération")) + row("28 membres") + btns(btn("Ajouter un membre"))), "Hugo modère le groupe : il gère les arrivées et les départs, sans toucher aux decks."],
+          [scr("👥 élève-2nde", row("@hugo_m", "modération", badge("Modération")) + row("28 membres") + btns(btn("Inviter"))), "Hugo modère le groupe : il gère les arrivées et les départs, sans toucher aux decks."],
           [scr("Notifications", note("Vous ne faites plus partie de élève-2nde. Vous n'avez plus accès à « 2nde ». Votre progression est gardée si l'accès vous est rendu.", "warn")), "Un élève qui change de classe perd l'accès, et il est prévenu."],
         ], dec: [
           "Un deck rangé plus tard entre dans les révisions de ceux qui suivent le dossier ; ils sont prévenus et peuvent le retirer (D-94).",
@@ -580,7 +596,7 @@ section.theme[hidden] { display: none; }
         ] },
       ] },
     { id: "labels", name: "Étiquettes, dossiers, groupes", intro: "Trois noms à l'écran pour ce que les specs appellent « label » (D-69).",
-      memo: ["🏷 <b>Étiquette</b> : mon tri personnel sur des decks et des cartes. Personne d'autre ne la voit.", "📁 <b>Dossier</b> : une étiquette que j'ai partagée. Elle donne accès aux decks et aux cartes rangés dedans.", "👥 <b>Groupe</b> : des personnes. On le choisit à la création ; il ne devient jamais une étiquette ni un dossier."],
+      memo: ["🏷 <b>Étiquette</b> : mon tri personnel sur des decks et des cartes. Personne d'autre ne la voit.", "📁 <b>Dossier</b> : une étiquette que j'ai partagée. Elle donne accès aux decks et aux cartes rangés dedans.", "👥 <b>Groupe</b> : des personnes. On le choisit à la création ; il ne devient jamais une étiquette ni un dossier.", "🏷 <b>Étiquette publique</b> : écrite librement sur un deck public. Tout le monde la voit, elle aide à le trouver et ne donne aucun droit (D-110)."],
       stories: [
         { t: "Trier et réviser avec une étiquette", who: "Léa", goal: "préparer un partiel", f: [
           [scr("Biologie · La cellule", chips("🏷 Partiel", "+ étiquette") + note("Vos étiquettes ne sont visibles que par vous. Il suffit de pouvoir lire le deck.")), "Elle pose une étiquette sur son deck, qu'elle a partagé avec Alice."],
@@ -621,17 +637,17 @@ section.theme[hidden] { display: none; }
           "Le préfixe est le pseudonyme, qui est unique : deux dossiers ne peuvent plus être confondus (D-60, D-63).",
         ] },
         { t: "Gérer un groupe", who: "Hugo, modérateur du groupe Classe 2B", goal: "donner les mêmes droits à toute une classe", f: [
-          [scr("Classe 2B · membres", row("@alice_d") + row("@lea_m") + row("@sam_k") + btns(btn("Ajouter un membre"))), "Hugo modère le groupe : il gère les membres, sans droit sur les decks."],
-          [scr("Ajouter un membre", field("Pseudonyme ou e-mail", "@nina_bio", "focus") + note("@nina_bio recevra une notification et pourra quitter le groupe.") + btns(btn("Ajouter"))), "Il ajoute un membre par son pseudonyme ou son e-mail exact."],
+          [scr("Classe 2B · membres", row("@alice_d") + row("@lea_m") + row("@sam_k") + btns(btn("Inviter"))), "Hugo modère le groupe : il gère les membres, sans droit sur les decks."],
+          [scr("Inviter", field("Pseudonyme ou e-mail", "@nina_bio", "focus") + note("@nina_bio devra accepter, et pourra quitter le groupe à tout moment.") + btns(btn("Inviter"))), "Il invite une personne par son pseudonyme ou son e-mail exact."],
           [scr("Partager", row("Probas", "votre deck") + field("Avec", "👥 Classe 2B") + field("Droit", "Lecture ▾") + btns(btn("Partager"))), "Hugo partage son deck avec le groupe : il le peut parce qu'il le modère. Tous les membres reçoivent le droit."],
-          [scr("Mes groupes", row("👥 Classe 2B", "ajouté par @hugo_m", btn("Quitter", "secondary")) + note("En le quittant, vous perdez les droits qu'il vous donne.")), "Un membre voit les groupes dont il fait partie et peut les quitter."],
+          [scr("Groupes", `<b>Invitations en attente</b>` + row("👥 élève-2nde", "de @mme_roy · jusqu'au 27/12/2026") + btns(btn("Accepter"), btn("Refuser", "secondary")) + `<b>Mes groupes</b>` + row("👥 Classe 2B", "invité par @hugo_m", btn("Quitter", "secondary")) + note("En le quittant, vous perdez les droits qu'il vous donne.")), "Dans Moi > Groupes, on retrouve ses invitations en attente et les groupes que l'on peut quitter."],
         ], dec: [
           "Seuls les propriétaires et les modérateurs d'un groupe peuvent partager avec lui (D-68).",
-          "Un membre s'ajoute par pseudonyme ou e-mail exact ; il est prévenu et peut quitter le groupe (D-68).",
+          "On invite par pseudonyme ou e-mail exact ; la personne accepte ou refuse, et peut quitter le groupe (D-68, D-116).",
         ] },
         { t: "Nommer un modérateur", add: true, who: "Mme Roy, enseignante, propriétaire du groupe élève-2nde, puis Hugo", goal: "déléguer la gestion des membres", f: [
           [scr("élève-2nde · modération", row("@hugo_m", "modérateur · nommé par vous", btn("Retirer", "secondary")) + field("Nommer un modérateur", "@sam_k") + btns(btn("Nommer"))), "Elle nomme un modérateur, qui gérera les membres."],
-          [scr("élève-2nde · membres", row("@alice_d") + row("@lea_m") + btns(btn("Ajouter un membre"), btn("Retirer", "secondary")) + note("La modération ne donne aucun droit sur les decks.")), "Hugo ajoute et retire des membres, sans pouvoir modifier ni partager les decks."],
+          [scr("élève-2nde · membres", row("@alice_d") + row("@lea_m") + btns(btn("Inviter"), btn("Retirer", "secondary")) + note("La modération ne donne aucun droit sur les decks.")), "Hugo invite et retire des membres, sans pouvoir modifier ni partager les decks."],
         ], dec: [
           "Un modérateur ne retire la modération qu'à ceux qu'il a nommés (D-44) : afficher « nommé par vous » ou « nommé par @mme_roy » sur chaque ligne, comme ici.",
         ] },
@@ -639,12 +655,12 @@ section.theme[hidden] { display: none; }
     { id: "catalogue", name: "Catalogue et modération", intro: "Un deck public est lisible par tout utilisateur connecté, depuis le catalogue. Les administrateurs traitent les signalements.",
       stories: [
         { t: "Publier, trouver, copier", who: "Léa publie, Sam cherche", goal: "partager un deck avec tout le monde", f: [
-          [scr("Réglages du deck", pop(tog("Deck public", true), "Publier ce deck ?", field("Matière (facultatif)", "Biologie ▾") + field("Niveau (facultatif)", "Licence ▾") + field("Langue (facultatif)", "Français ▾") + note("Tout utilisateur connecté pourra le lire et le copier. Votre pseudonyme, @lea_m, sera visible.", "warn") + btns(btn("Publier"), btn("Annuler", "ghost")))), "Léa met son deck en public. L'app la prévient que son pseudonyme sera visible."],
-          [scr("Catalogue", field("Recherche", "cellule", "focus") + chips("Biologie ▾", "Niveau ▾", "Français ▾") + row("Biologie · La cellule", "@lea_m · 48 cartes") + row("Cellule végétale", "@nina_bio · 20 cartes")), "Sam cherche par nom et filtre par matière, niveau et langue."],
+          [scr("Réglages du deck", pop(tog("Deck public", true), "Publier ce deck ?", `<span class="fl-l">Étiquettes publiques (facultatif)</span>` + chips("Biologie ✕") + field("Ajouter une étiquette publique", "lic", "focus") + menu(["Licence · 42 decks", "Créer « lic »"], "Licence · 42 decks") + field("Langue (facultatif)", "Français ▾") + note("Tout utilisateur connecté pourra le lire et le copier. Votre pseudonyme, @lea_m, sera visible.", "warn") + btns(btn("Publier"), btn("Annuler", "ghost")))), "Léa met son deck en public. Elle écrit ses étiquettes publiques ; l'app propose celles qui existent déjà."],
+          [scr("Catalogue", field("Recherche", "cellule", "focus") + chips("Biologie ✕", "Licence ✕", "+ Étiquette publique", "Français ▾") + row("Biologie · La cellule", "@lea_m · 48 cartes · Biologie, Licence") + row("Cellule végétale", "@nina_bio · 20 cartes · Biologie, Licence")), "Sam cherche par nom et filtre par étiquettes publiques et par langue."],
           [scr("Biologie · La cellule", row("48 cartes", "de @lea_m · à jour le 12/12/2026", badge("Public")) + card("Quel organite produit l'essentiel de l'énergie ?", "", "<span>Exemple 1 / 3</span>") + btns(btn("Ajouter à mes révisions"), btn("Copier", "secondary"), btn("Signaler", "ghost"))), "La fiche montre quelques cartes avant d'ajouter ou de copier. « Signaler » est là, et dans le menu ⋯ pendant la révision."],
           [scr("Notifications", note("@alice_d, qui gère « Génétique », l'a publié dans le catalogue. Votre pseudonyme y est visible.", "warn") + btns(btn("Voir le deck", "secondary"))), "Si un gestionnaire publie un deck de Léa, elle en est prévenue."],
         ], dec: [
-          "Matière, niveau et langue facultatifs à la publication, pour filtrer le catalogue (D-103, D-109).",
+          "Étiquettes publiques, facultatives, en saisie libre avec suggestions : tout le monde les voit, elles ne donnent aucun droit (D-110, D-111).",
           "Pseudonyme annoncé avant de publier, créateur prévenu, fiche avec aperçu et bouton « Signaler » (D-71).",
         ] },
         { t: "Repasser un deck en privé", add: true, who: "Léa, puis Sam", goal: "retirer son deck du catalogue", f: [
@@ -768,11 +784,14 @@ section.theme[hidden] { display: none; }
           "Nom et prénom invisibles par défaut ; on choisit de les montrer aux responsables, groupe par groupe (D-66, D-96).",
         ] },
         { t: "Choisir ses notifications", add: true, who: "Alice", goal: "ne voir que ce qui l'intéresse", f: [
-          [scr("Notifications", note("@lea_m vous partage « Biologie · La cellule » en édition.") + note("Sam a suspendu une carte pour tous dans « Probas ».")), "L'app la prévient dans un centre de notifications."],
-          [scr("Réglages · Notifications", tog("Partage reçu", true) + tog("Accès perdu", true) + tog("Deck supprimé", true) + tog("Carte suspendue pour tous", false) + row("Transmission d'un deck, retrait du catalogue", "toujours affichés")), "Elle choisit les types de notifications qu'elle veut voir."],
+          [scr("Notifications", note("@lea_m vous partage « Biologie · La cellule » en édition.") + note("@sam_k a suspendu une carte pour tous dans « Probas ».") + btns(btn("Voir l'historique", "secondary"), btn("Tout marquer comme lu", "ghost"))), "La cloche montre ce qu'elle n'a pas encore lu."],
+          [scr("Historique", chips("Toutes ✓", "Non lues", "Type ▾") + `<b>Aujourd'hui</b>` + row("@lea_m vous partage un deck", "Biologie · La cellule · 10 h 12", badge("Non lue")) + row("Carte suspendue pour tous", "Probas · 9 h 40") + `<b>12 décembre</b>` + row("Accès perdu", "Verbes irréguliers") + row("Import terminé", "120 cartes")), "L'historique garde tout ce qu'elle a reçu, lu ou non, rangé par jour. Les non lues portent un badge."],
+          [scr("Réglages · Notifications", tog("Partage reçu", true) + tog("Accès perdu", true) + tog("Deck supprimé", true) + tog("Carte suspendue pour tous", false) + lock("Transmission d'un deck") + lock("Retrait du catalogue") + lock("Suivi de classe activé")), "Elle choisit les types qu'elle veut voir. Trois restent activés : leur interrupteur est bloqué."],
+          [scr("Réglages · Notifications", lock("Transmission d'un deck", "Sans réponse de votre part, le rôle peut être proposé à une autre personne.") + lock("Retrait du catalogue", "Vous devez connaître le motif pour pouvoir le contester.") + lock("Suivi de classe activé", "Vous devez savoir qui voit votre progression.")), "Le point d'information affiche « Toujours activée » et dit pourquoi. Il s'ouvre au clic, au toucher ou au clavier. Ici, les trois sont ouverts."],
         ], dec: [
           "Chacun choisit les types de notifications qu'il veut voir (D-54).",
-          "Dix types réglables, activés par défaut. La transmission du rôle et le retrait du catalogue sont toujours affichés (D-79).",
+          "Un historique garde les notifications reçues, avec un filtre par type (D-118).",
+          "Onze types réglables, activés par défaut. Trois sont imposés, affichés avec un interrupteur bloqué et leur raison (D-79, D-115, D-117).",
         ] },
         { t: "Supprimer son compte", add: true, who: "Léa, puis Alice", goal: "quitter l'app en sachant ce que deviennent ses decks", f: [
           [scr("Supprimer mon compte", note("Votre progression sera effacée. Vos decks, dossiers et groupes passeront à d'autres personnes.", "warn") + btns(btn("Exporter mes données d'abord", "secondary"), btn("Continuer", "danger"))), "On lui propose d'abord d'exporter ses données."],
@@ -791,7 +810,6 @@ section.theme[hidden] { display: none; }
 
   // ---------- Points transverses de la revue UX ----------
   const TRANSVERSE = [
-    { t: "Matière et niveau, ou mots-clés (Q-42)", d: "Pour classer les decks publics : deux champs, matière et niveau, ou un seul champ de mots-clés ?", r: "Des mots-clés facultatifs, « Maths », « 2nde », choisis dans une liste, visibles de tous et sans effet sur les droits." },
   ];
 
   // ---------- Rendu ----------
@@ -813,7 +831,7 @@ section.theme[hidden] { display: none; }
     </section>`).join("") + `
     <section class="theme" id="transverse" aria-labelledby="h-transverse">
       <h2 id="h-transverse">Points encore ouverts</h2>
-      <p class="theme-intro">Chaque point donne le constat, puis la recommandation.</p>
+      <p class="theme-intro">${TRANSVERSE.length ? "Chaque point donne le constat, puis la recommandation." : "Aucun point ouvert pour la première version."}</p>
       <ul class="tv">${TRANSVERSE.map((x) => `<li><h3>${x.t}</h3><p>${x.d}</p><p><b>Recommandé :</b> ${x.r}</p></li>`).join("")}</ul>
     </section>`);
 
