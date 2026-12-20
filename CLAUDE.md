@@ -18,3 +18,4 @@ Paramètres du skill `project-cycle` ; les autres gardent leur valeur par défau
 |-----------|--------|
 | `intent` | `docs/INTENT.md` |
 | `progress` | `docs/progress.md` |
+| `test` | `make check` |
