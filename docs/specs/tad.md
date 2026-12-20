@@ -4,6 +4,7 @@ Comment l'app est construite. Ce qu'elle doit faire est dans [INTENT.md](../INTE
 
 | Version | Date | Changement |
 |---------|------|------------|
+| 0.8 | 2026-12-20 | Lignes d'en-tête des fichiers CSV (D-146), voir [format-import.md](format-import.md). |
 | 0.7 | 2026-12-20 | Retour en arrière d'une migration (D-145). Règles par couche dans `.claude/rules/`. |
 | 0.6 | 2026-12-20 | Architecture du site en place : `/api` relayé par `proxy.ts`, CSP à nonce, `next-intl`, types générés. |
 | 0.5 | 2026-12-20 | Architecture de l'API en place : connexion directe à Turso (D-144), migrations dans `store/`, `DATABASE_AUTH_TOKEN`. |
@@ -211,7 +212,7 @@ sequenceDiagram
 ### Importer
 
 1. Le fichier arrive, sa taille est contrôlée pendant la réception.
-2. `domain/imports` le lit et rend des cartes et des refus. Le fichier est supprimé aussitôt.
+2. `domain/imports` le lit et rend des cartes, des refus et, pour un CSV, les réglages du deck lus dans ses en-têtes ([format-import.md](format-import.md)). Le fichier est supprimé aussitôt.
 3. Les cartes lues forment un brouillon (`import_drafts`), effacé après 24 h (défaut). L'aperçu se fait dessus.
 4. La personne choisit la destination et confirme. Les cartes sont créées tout de suite, en une transaction : 2 000 cartes prennent moins d'une seconde à l'essai, sur un serveur local.
 5. Le rapport reste attaché à l'import.

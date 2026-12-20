@@ -4,7 +4,7 @@ Statuts : `fait` · `partiel` · `à faire` · `sans objet`. Le tableau se met �
 
 | N° | Phase | Statut | Date | Preuve |
 |----|-------|--------|------|--------|
-| 1 | Intention | fait | 2026-12-20 | `docs/INTENT.md` : 5 sections, 103 critères numérotés, dont 2 « plus tard » |
+| 1 | Intention | fait | 2026-12-20 | `docs/INTENT.md` : 5 sections, 106 critères numérotés, dont 2 « plus tard » |
 | 2 | Outils, dépôt, CLAUDE.md | fait | 2026-12-20 | `make check`, `make test-stack`, `make security`, CI (`.github/workflows/ci.yml`), `README.md`, `CLAUDE.md` qui renvoie à l'intention |
 | 3 | CDC / TAD / CDR | fait | 2026-12-20 | TAD 0.4 (`docs/specs/tad.md`). CDC et CDR sans objet (D-124) |
 | 4 | Architecture, design system, règles | fait | 2026-12-20 | Thèmes (D-48, `web/app/themes.css`) et storyboards. API et site : couches en place, un test par couche. Composants dans les six thèmes. Une règle par couche dans `.claude/rules/`, chacune avec ses vérifications essayées |
@@ -16,6 +16,12 @@ Statuts : `fait` · `partiel` · `à faire` · `sans objet`. Le tableau se met �
 ## Changelog
 
 Entrée la plus récente en premier. Une entrée passée ne se réécrit pas.
+
+### 2026-12-20 · Format d'import CSV
+
+- Fait : spec du format (`docs/specs/format-import.md`), intention et critères CA-104 à CA-106. Cas limites essayés dans Anki. L'import n'est pas encore codé.
+- Décision : D-146, à valider. Pour plus tard : P-6, finir la couverture des decks.
+- Commit / PR : branche `docs/deck-import-format`.
 
 ### 2026-12-20 · Phase 4, étape 4 : règles du projet
 
