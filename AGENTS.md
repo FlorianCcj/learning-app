@@ -54,7 +54,7 @@ Le détail est dans `docs/specs/tad.md` : services, dossiers et ce que chacun pe
 
 - **Contrat d'API d'abord** : le back-end FastAPI expose un contrat OpenAPI ; le client Next.js ne parle qu'à ce contrat, jamais directement à la base ni au stockage.
 - **Règles métier en code pur** : planification des révisions, calcul des droits effectifs et lecture des fichiers importés (CSV, Markdown, Anki) ne connaissent pas le stockage et ont des tests unitaires. Garde-les hors des routes FastAPI et de la couche de persistance.
-- **Stockage** : tout va en base (PostgreSQL). Pas de stockage d'objets en première version : un fichier importé est lu puis supprimé (D-125). Les images et les sons arriveront avec l'API S3 (D-27).
+- **Stockage** : tout va en base : SQLite, un fichier en local et Turso sur Vercel (D-141). Rien ne tourne en arrière-plan (D-142). Pas de stockage d'objets en première version : un fichier importé est lu puis supprimé (D-125). Les images et les sons arriveront avec l'API S3 (D-27).
 - **Config** : uniquement par variables d'environnement, avec des valeurs par défaut dans `docker-compose.yml` (`${VAR:-default}`) et documentées dans `.env.example`.
 - **Client** : web responsive, installable en PWA ; pas d'app native (D-34).
 - **Auth** : Google uniquement, en prod, pour tout ce qui dépasse l'usage anonyme (activable, ses propres decks seulement, base seule, fichier importé supprimé après import, D-45) ; un mock Google doit permettre de tester hors ligne (local et CI). Le mock comme l'authentification doivent pouvoir s'activer et se désactiver.

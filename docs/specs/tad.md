@@ -4,6 +4,7 @@ Comment l'app est construite. Ce qu'elle doit faire est dans [INTENT.md](../INTE
 
 | Version | Date | Changement |
 |---------|------|------------|
+| 0.4 | 2026-12-20 | Vercel et Turso pour commencer (D-140 à D-143) : SQLite partout, plus de service d'entrée, de conteneur de base ni de travail en arrière-plan. |
 | 0.3 | 2026-12-20 | Vercel, Turso et Supabase étudiés. Évolution de chaque élève dans le suivi (D-139). Réglages incohérents refusés au démarrage. |
 | 0.2 | 2026-12-20 | Offres gratuites étudiées (D-135). Journée à 2 h UTC, progression du compte, historique d'un an (D-136 à D-138). Question Q-47. |
 | 0.1 | 2026-12-20 | Première rédaction. Décisions D-124 à D-134, questions Q-44 à Q-46. |
@@ -17,29 +18,34 @@ Trois marques reviennent dans ce document :
 
 ```mermaid
 flowchart LR
-  N[Navigateur] -->|HTTPS| E[entry<br/>Caddy]
-  E -->|/api/*| A[api<br/>FastAPI]
-  E -->|le reste| W[web<br/>Next.js]
+  N[Navigateur] -->|/api| A[api<br/>FastAPI]
+  N -->|le reste| W[web<br/>Next.js]
   W -->|contrat OpenAPI| A
-  A --> D[(db<br/>PostgreSQL 18)]
-  J[worker<br/>même image que l'API] --> D
+  A --> D[(SQLite<br/>fichier ou Turso)]
   A -.->|connexion| G[Google ou mock]
+  P[Passage quotidien] -.-> A
 ```
 
-| Service | Rôle | Image |
-|---------|------|-------|
-| `entry` | Une seule adresse pour tout, HTTPS en production, envoie `/api` à l'API et le reste au site | `caddy:2` |
-| `web` | Affiche les écrans. Ne connaît que le contrat de l'API | `learning-app-web` |
-| `api` | Vérifie les droits, applique les règles, seule à écrire en base avec `worker` | `learning-app-api` |
-| `worker` | Ce qui se fait plus tard : gros imports, exports, échéances | `learning-app-api`, autre commande |
-| `migrate` | Met la base à jour, puis s'arrête. `api` et `worker` l'attendent | `learning-app-api`, autre commande |
-| `db` | Toutes les données | `postgres:18` |
+| Partie | En local et en CI | Sur Vercel |
+|--------|-------------------|------------|
+| `web` | Conteneur `learning-app-web` | Service Next.js |
+| `api` | Conteneur `learning-app-api` | Service Python, en Irlande (`dub1`) |
+| Base | Fichier SQLite dans un volume Docker | Turso, en Irlande (`aws-eu-west-1`) |
+| Migrations | Conteneur `migrate`, lancé avant l'API | Avant la mise en ligne (à vérifier en phase 8) |
+| `/api` vers l'API | Règle `rewrites` de Next.js | Règle `rewrites` de `vercel.json` |
+| Passage quotidien | `make deadlines` | Tâche planifiée de Vercel |
 
-La même stack tourne en local, en CI et en production ; seules les variables changent.
+Le code est le même partout ; seules les variables changent. Les *services* de Vercel, qui réunissent le site et l'API dans un projet, sont encore en bêta. S'ils posent problème, deux projets séparés avec la même règle `/api` les remplacent.
 
-**Pourquoi un service d'entrée.** Une seule origine évite d'ouvrir l'API à d'autres sites (pas de CORS) et garde la session dans un cookie. Faire relayer `/api` par Next.js aurait suffi pour les petites requêtes, mais pas pour les fichiers : un envoi de 50 Mo arrive **tronqué à 10 Mo, sans erreur** (vérifié, limite `proxyClientMaxBodySize` de Next.js). L'entrée envoie donc `/api` directement à l'API. Avec `pnpm dev`, sans Docker, Next.js relaie `/api` : cette limite y reste.
+**Une seule adresse** évite d'ouvrir l'API à d'autres sites (pas de CORS) et garde la session dans un cookie (D-143). Toutes les routes de l'API commencent par `/api`.
 
-**Pas de stockage de fichiers** en première version (D-125). Un fichier importé est lu, puis supprimé ; un export est gardé en base jusqu'à son expiration. Garage et l'API S3 (D-27) arriveront avec les images et les sons (P-3).
+**Limites de Vercel à respecter partout**, pour qu'un essai local se comporte comme en ligne :
+- une requête de 4,5 Mo au plus, donc un fichier importé de 4 Mo au plus ;
+- une réponse de 4,5 Mo au plus, sauf envoyée au fil de l'eau : c'est le cas des exports ;
+- 5 minutes au plus par requête ;
+- rien ne reste en mémoire ni sur le disque entre deux requêtes.
+
+**Pas de stockage de fichiers** en première version (D-125). Un fichier importé est lu, puis supprimé ; un export n'est jamais gardé. Garage et l'API S3 (D-27) arriveront avec les images et les sons (P-3).
 
 ## 2. Découpage du code
 
@@ -49,13 +55,13 @@ La même stack tourne en local, en CI et en production ; seules les variables ch
 api/
   src/learning_app_api/
     main.py       assemble l'app
-    config.py     lit les variables d'environnement, refuse de démarrer si elles sont dangereuses
+    config.py     lit les réglages, refuse de démarrer si l'un d'eux ouvre une faille (section 7)
     domain/       règles pures : review/, access/, cards/, imports/, succession/
     services/     cas d'usage : une transaction, les droits, les règles, la base
     store/        tables SQLAlchemy et requêtes
     routes/       routes FastAPI, modèles d'entrée et de réponse
     auth/         Google, mock, sessions
-    jobs/         boucle du worker, échéances
+    deadlines/    passage quotidien
   migrations/     Alembic
   tests/          même découpage que src/
 ```
@@ -65,9 +71,9 @@ api/
 | `domain` | rien d'autre que Python, `fsrs`, `markdown-it-py`, `nh3` | FastAPI, SQLAlchemy, `services`, `store`, `routes` |
 | `store` | `domain` | `services`, `routes` |
 | `services` | `domain`, `store` | `routes`, FastAPI |
-| `routes`, `jobs`, `auth` | `services`, `domain` | `store` directement |
+| `routes`, `deadlines`, `auth` | `services`, `domain` | `store` directement |
 
-`import-linter` vérifie ce tableau dans `make check-api`. L'accès à la base est synchrone (SQLAlchemy 2, `psycopg` 3) : plus simple à lire et à tester, et FastAPI exécute ces routes dans des threads.
+`import-linter` vérifie ce tableau dans `make check-api`. L'accès à la base est synchrone (SQLAlchemy 2) : plus simple à lire et à tester, et FastAPI exécute ces routes dans des threads.
 
 ### Site
 
@@ -92,7 +98,18 @@ L'API écrit `openapi.json` ; `openapi-typescript` en tire les types, `openapi-f
 
 ## 3. Données
 
-Identifiants : UUID version 7 (`uuidv7()`, natif en PostgreSQL 18, vérifié). Dates en UTC. Les contraintes importantes sont dans la base (unicité, clés étrangères), pas seulement dans le code.
+Identifiants : UUID version 7, créés par Python 3.14 (`uuid.uuid7()`). Dates en UTC. Les contraintes importantes sont dans la base (unicité, clés étrangères), pas seulement dans le code.
+
+**SQLite partout** (D-141). Essai du 2026-12-20, avec le même code, sur un fichier local et sur le serveur libre de Turso : transactions, clés étrangères, effacement en cascade, 20 entrées simultanées sur un lien de 5 places, recherche sans accents et migration donnent le même résultat. Reste à vérifier avec un vrai compte Turso : les temps de réponse et la durée maximale d'une transaction.
+
+Le connecteur est le point faible :
+- `sqlalchemy-libsql` date de mai 2025 et demande un petit adaptateur pour Python 3.14 ;
+- avec Python 3.14, il ne s'installe que sous Linux sur processeur Intel ou AMD, pas sur un Mac. Il ne sert donc que sur Vercel et dans la CI ; en local, Python lit directement le fichier ;
+- il signale une contrainte refusée par une erreur générique, que l'adaptateur traduit.
+
+Tout cela tient dans `store/engine.py`. La CI lance les tests de la base deux fois : sur un fichier et sur le serveur de Turso.
+
+**Écrire à plusieurs.** SQLite n'accepte qu'une écriture à la fois. Les transactions restent donc courtes, et une limite se vérifie dans la même instruction que l'écriture (« prends une place s'il en reste »).
 
 | Domaine | Tables | À retenir |
 |---------|--------|-----------|
@@ -105,9 +122,9 @@ Identifiants : UUID version 7 (`uuidv7()`, natif en PostgreSQL 18, vérifié). D
 | Transmission | `transfers` | Au plus une en cours par objet |
 | Catalogue | `public_tags`, `reports`, `report_messages`, `appeals` | L'étiquette publique est unique par deck, sur une clé sans majuscules, accents ni espaces en trop (D-111) |
 | Messages | `notifications`, `notification_settings`, `card_error_reports` | Un type et des paramètres, jamais une phrase : le site traduit (D-86) |
-| Travaux | `jobs`, `import_drafts`, `exports` | Voir les sections 5 et 6 |
+| Imports | `import_drafts` | Voir la section 5 |
 
-**Recherche** (catalogue, cartes d'un deck, étiquettes publiques) : extensions `unaccent` et `pg_trgm` de PostgreSQL, sans moteur de recherche à part. Elle ignore les majuscules et les accents.
+**Recherche** (catalogue, cartes d'un deck, étiquettes publiques) : FTS5, intégré à SQLite, sans moteur de recherche à part. Elle ignore les majuscules et les accents (vérifié).
 
 **Deux personnes modifient la même carte.** Chaque carte a un numéro de version. Le site le renvoie à l'enregistrement ; s'il a changé, l'API répond 409 et le site montre les deux textes.
 
@@ -189,10 +206,10 @@ sequenceDiagram
 1. Le fichier arrive, sa taille est contrôlée pendant la réception.
 2. `domain/imports` le lit et rend des cartes et des refus. Le fichier est supprimé aussitôt.
 3. Les cartes lues forment un brouillon (`import_drafts`), effacé après 24 h (défaut). L'aperçu se fait dessus.
-4. La personne choisit la destination et confirme. Jusqu'à 500 cartes (défaut), la création est immédiate ; au-delà, `worker` s'en charge et prévient.
+4. La personne choisit la destination et confirme. Les cartes sont créées tout de suite, en une transaction : 2 000 cartes prennent moins d'une seconde à l'essai, sur un serveur local.
 5. Le rapport reste attaché à l'import.
 
-Le fichier n'est donc jamais conservé, avec ou sans compte.
+Le fichier n'est donc jamais conservé, avec ou sans compte. Le site vérifie sa taille avant l'envoi, pour donner la limite réelle. Un deck Anki dépasse souvent 4 Mo à cause de ses images et de ses sons, que l'app ignore : le message propose de le réexporter sans « Inclure les médias ».
 
 Un fichier est hostile par principe :
 - Anki : seule la base de la collection est extraite, dans un fichier temporaire, avec une taille décompressée limitée, puis ouverte en lecture seule. Son HTML est nettoyé (`nh3`), puis converti en Markdown.
@@ -202,7 +219,7 @@ L'export `.apkg` s'écrit avec la bibliothèque standard, dans l'ancien format (
 
 ### Transmettre, supprimer un compte
 
-Les délais ne reposent sur aucun minuteur : chaque ligne porte sa date limite, et `worker` traite celles qui sont dépassées. Un arrêt de l'app ne fait rien perdre.
+Les délais ne reposent sur aucun minuteur : chaque ligne porte sa date limite, et le passage quotidien traite celles qui sont dépassées. Un arrêt de l'app ne fait rien perdre.
 
 ```mermaid
 stateDiagram-v2
@@ -220,9 +237,9 @@ stateDiagram-v2
 
 Effacer un compte vide la ligne `users` (identifiant Google, e-mail, pseudonyme, nom). Une ligne sans donnée personnelle reste tant qu'un objet attend un nouveau créateur, puis disparaît.
 
-## 6. Travaux en arrière-plan
+## 6. Échéances
 
-`worker` lit la table `jobs` toutes les 5 secondes (`FOR UPDATE SKIP LOCKED`) et passe les échéances toutes les 10 minutes (défauts). Chaque travail peut être rejoué sans effet en double. Pas de file de messages à exploiter (D-129).
+Rien ne tourne en continu (D-142). Une fois par jour, Vercel appelle `/api/internal/deadlines`, protégée par `CRON_SECRET`, qui traite ce qui est dépassé, par petits lots. Elle peut être rejouée sans effet en double.
 
 | Échéance | Effet |
 |----------|-------|
@@ -231,10 +248,10 @@ Effacer un compte vide la ligne `users` (identifiant Google, e-mail, pseudonyme,
 | Transmission sans réponse | Passe à l'étape suivante |
 | Compte en suppression | Efface les données, ouvre les successions |
 | Session sans compte inactive | Efface ses objets |
-| Invitation, lien, brouillon d'import, export | Efface ou ferme |
+| Invitation, lien, brouillon d'import | Efface ou ferme |
 | Notifications, signalements, historique des notes | Efface au-delà de la durée de conservation |
 
-Une échéance dépassée compte tout de suite, même si `worker` ne l'a pas encore traitée : les services comparent la date eux-mêmes.
+Une échéance dépassée compte tout de suite, même avant ce passage : les services comparent la date eux-mêmes. Seuls l'effacement et les notifications peuvent attendre jusqu'à 24 heures.
 
 ## 7. Sécurité
 
@@ -244,7 +261,7 @@ Une échéance dépassée compte tout de suite, même si `worker` ne l'a pas enc
 - **Première connexion** : rien n'est écrit en base avant l'âge déclaré et le pseudonyme choisi (D-89). D'ici là, l'identité tient dans un cookie chiffré de 15 minutes.
 - **Session** : un identifiant aléatoire de 256 bits dans un cookie `HttpOnly`, `Secure`, `SameSite=Lax`. La base n'en garde que l'empreinte. Se déconnecter la supprime.
 - **Requêtes venues d'un autre site** : toute écriture exige un en-tête `Origin` identique à l'adresse de l'app.
-- **Modes** : `AUTH_MODE` vaut `google`, `mock` ou `off`. `APP_ENV` vaut `production` par défaut ; l'API refuse alors de démarrer si le mode n'est pas `google` (D-85).
+- **Modes** : `AUTH_MODE` vaut `google`, `mock` ou `off`. `APP_ENV` vaut `production` par défaut ; l'API refuse alors de démarrer si le mode n'est pas `google` (D-85), car n'importe qui pourrait entrer sous l'identité d'un autre.
 
 ### Scripts injectés (CSP)
 
@@ -258,8 +275,8 @@ Essai du 2026-12-20 sur une copie du site : les 14 scripts de la page portent le
 |--------|---------|
 | Deviner un code d'invitation | 8 caractères sans ambiguïté (plus de 800 milliards de combinaisons) et nombre d'essais limité |
 | Savoir si une adresse a un compte | Même réponse, même statut dans tous les cas (D-62, D-116) |
-| Dépasser les places d'un lien à plusieurs en même temps | Le lien est verrouillé en base pendant l'entrée |
-| Saturer l'app | Limites par session et par adresse IP, en mémoire, sans rien enregistrer |
+| Dépasser les places d'un lien à plusieurs en même temps | La place est prise et vérifiée dans la même instruction (vérifié avec 20 entrées simultanées) |
+| Saturer l'app | Limites par session et par adresse IP, comptées en base. L'adresse n'y est jamais : seulement une empreinte, dont la clé change chaque jour, effacée au passage quotidien |
 | Lire le lien d'un autre dans un journal | Les journaux ne gardent pas les jetons des liens |
 | Faille dans une dépendance | `make security` sur chaque PR et chaque semaine (D-123) |
 
@@ -277,17 +294,36 @@ Les jetons des liens de lecture et d'invitation sont gardés en clair en base, p
 | Progression | Réviser | Jusqu'à l'effacement, ou la remise à zéro |
 | Historique des notes | Annuler, ne pas compter deux fois, montrer l'évolution, à soi et à qui enseigne au groupe (D-139) | 365 jours (défaut, D-138) |
 | Signalements | Traiter et justifier | 1 an après la décision (défaut) |
-| Adresse IP dans les journaux | Sécurité | 14 jours (défaut) |
+| Adresse IP dans les journaux | Sécurité | 1 heure, durée des journaux de Vercel gratuit |
 
 - Une réponse de l'API n'a jamais d'e-mail ni de nom, hors des exceptions D-64, D-66 et D-96. Un test parcourt tous les modèles de réponse.
 - Les journaux n'ont ni e-mail, ni nom, ni texte de carte.
+- **Essais avec des comptes de test seulement** : les offres gratuites de Vercel et de Turso n'incluent pas de contrat de traitement des données. Il le faut avant d'accueillir une vraie personne (section 8). Vercel est concerné même sans rien stocker : l'API y tourne, donc les données personnelles y passent, et ses journaux gardent des adresses IP.
 - **Avant la production** : page de confidentialité, registre des traitements, avis juridique sur D-97, D-108 et D-115, et vérification des obligations DSA (D-73).
 
 ## 8. Exploitation
 
-### Hébergement : étude des prix
+### Hébergement : Vercel et Turso pour commencer (D-140)
 
-Prix relevés le 2026-12-20 sur les sites officiels, hors taxes et par mois. Besoin mesuré au repos : API 69 Mo, site 198 Mo, base 34 Mo ; avec `worker` et l'entrée, environ 500 Mo estimés. 4 Go de mémoire laissent donc une large marge.
+| | Vercel Hobby | Turso Free |
+|---|---|---|
+| Sert à | Site et API | Base de données |
+| Prix | 0 € | 0 € |
+| Comprend, par mois | 1 million d'appels, 4 heures de calcul, 100 Go de trafic | 5 Go, 500 millions de lignes lues, 10 millions écrites |
+| Si c'est dépassé | Mise en pause, jusqu'à 30 jours | Requêtes bloquées (à vérifier) |
+| Sauvegarde | Retour à la version précédente | Retour en arrière sur 24 heures |
+| Limite d'usage | Personnel ou non commercial | Aucune trouvée |
+| Contrat de traitement des données | Offres payantes seulement | Offres payantes seulement (dès 4,99 $ par mois) |
+
+Turso a été racheté par Supabase en octobre 2026. Les deux entreprises sont américaines, donc soumises au CLOUD Act, même avec des données en Irlande.
+
+**Avant d'ouvrir à de vrais élèves**, deux chemins, sans changer le code :
+- passer aux offres payantes de Vercel et de Turso, qui incluent ce contrat ;
+- ou louer un serveur en France, environ 5 € HT par mois : mêmes conteneurs qu'en local, base dans un fichier. C'est le moins cher, et l'entreprise est européenne.
+
+### Serveur : étude des prix
+
+Prix relevés le 2026-12-20 sur les sites officiels, hors taxes et par mois. Besoin mesuré au repos : API 69 Mo, site 198 Mo, base 34 Mo ; la base n'a plus de conteneur. 4 Go de mémoire laissent donc une large marge.
 
 | Offre | Contenu | Calcul | Total HT |
 |-------|---------|--------|----------|
@@ -302,60 +338,35 @@ Prix relevés le 2026-12-20 sur les sites officiels, hors taxes et par mois. Bes
 - Hetzner : son site n'affichait pas ses prix et marquait ses offres « not available » le jour du relevé.
 - Coûts Scaleway calculés sur 730 heures.
 
-#### Offres gratuites
+#### Autres offres gratuites étudiées
 
-| Offre | Ce qui est gratuit | Pourquoi elle convient ou non |
-|-------|--------------------|-------------------------------|
-| **Oracle Cloud Always Free** | 2 cœurs Arm et 12 Go de mémoire, 200 Go de disque, 20 Go de stockage d'objets, sans limite de durée | **La seule qui fait tourner toute la stack.** Régions dans l'UE : Paris, Marseille, Francfort… |
-| Render | Services de 512 Mo, une base | Mise en veille après 15 minutes, réveil d'environ une minute. Base effacée au bout de 30 jours. Déconseillé par Render pour la production |
-| Vercel (Hobby) | Site et API en conteneurs, encore en bêta | Faisable en adaptant l'app, voir plus bas |
-| Turso | Base de 5 Go | Base SQLite, pas PostgreSQL : il faudrait revenir sur D-126. Racheté par Supabase en octobre 2026 |
-| Supabase | Base PostgreSQL de 500 Mo | Mise en pause après une semaine sans activité |
-| Neon | Base de 1 Go, 100 heures de calcul par mois | Base seulement : `worker`, qui la consulte sans arrêt, épuiserait ces heures |
-
-Vercel, avec une base Neon à Francfort, est la seconde possibilité. Elle demanderait trois changements :
-- les imports seraient limités à 4,5 Mo, au lieu de 50 ;
-- `worker` ne pourrait pas tourner en continu : avec 1 Go, il épuise les 420 Go-heures du mois en 17 jours. Il faudrait le remplacer par un appel planifié, au mieux toutes les 15 minutes ;
-- l'offre gratuite est réservée à un usage personnel ou non commercial.
-
-La production sur un serveur aurait alors une autre forme que les essais. C'est pourquoi Oracle reste recommandé. Vercel, Neon, Turso et Supabase sont aussi des entreprises américaines.
-
-Ce qu'il faut savoir d'Oracle :
-- L'offre a été divisée par deux en juin 2026, sans annonce selon [InfoQ](https://www.infoq.com/news/2026/07/oracle-cloud-free-tier-limits/). Elle peut encore changer.
-- Un serveur jugé inactif peut être **repris par Oracle** : moins de 20 % de processeur, de réseau et de mémoire pendant 7 jours. Avec 12 Go, l'app n'en utiliserait que 4 %. Réserver 1 cœur et 2 Go garderait la mémoire au-dessus du seuil, d'après notre estimation de 500 Mo.
-- La création peut échouer faute de place dans la région.
-- L'entreprise est américaine, donc soumise au CLOUD Act, même avec des données à Paris.
-- Le processeur est Arm : la CI devra construire les images pour `arm64` et `amd64`.
-
-#### Choix proposé, en deux temps (D-135)
-
-1. **Pour essayer, gratuit** : Oracle Cloud, en région de l'UE, avec des comptes de test ou quelques proches prévenus.
-2. **Avant d'ouvrir à de vrais élèves, environ 5 € HT par mois** : OVHcloud VPS-1, en France.
-
-Passer de l'un à l'autre, c'est restaurer une sauvegarde et changer l'adresse : la stack est la même. Rien n'est à louer avant la phase 8 ; d'ici là, tout tourne en local.
-
-OVHcloud est le moins cher des payants, l'entreprise est européenne, et on passe au VPS-2 sans migration. La base gérée de Scaleway éviterait les sauvegardes à faire soi-même, mais coûte environ cinq fois plus : à reconsidérer si l'app a de vrais utilisateurs.
+| Offre | Pourquoi elle n'est pas retenue |
+|-------|---------------------------------|
+| Oracle Cloud (2 cœurs Arm, 12 Go) | Un serveur à administrer. Offre divisée par deux en juin 2026, sans annonce selon [InfoQ](https://www.infoq.com/news/2026/07/oracle-cloud-free-tier-limits/) ; serveur inactif parfois repris |
+| Render | Mise en veille après 15 minutes, base effacée au bout de 30 jours |
+| Neon (PostgreSQL, 1 Go) | Solution de repli si Turso pose problème : il faudrait revoir les requêtes propres à SQLite |
+| Supabase (PostgreSQL, 500 Mo) | Mise en pause après une semaine sans activité |
 
 À ajouter : un nom de domaine (prix non étudié). Google ne facture pas la connexion à notre connaissance ; à confirmer. L'app n'envoie aucun e-mail, donc pas de service d'envoi.
 
 ### Sauvegardes
 
-- Chaque nuit : `pg_dump`, chiffré avec `age`, envoyé sur **Scaleway Object Storage** (une zone, 0,00803 € par Go et par mois) : 6 Go coûtent 5 centimes. Un autre hébergeur, car les sauvegardes du VPS restent dans le même centre de données que lui.
-- La clé de déchiffrement n'est pas sur le serveur.
-- Conservation : 30 jours (défaut). Perte maximale : 24 heures.
-- Une restauration est essayée avant l'ouverture, puis tous les trois mois.
-- **Un compte effacé ne revient pas par une sauvegarde** : le délai d'annulation d'un compte doit être au moins égal à la conservation des sauvegardes. La demande de suppression est alors toujours dans la sauvegarde restaurée, et `worker` la rejoue. L'app refuse de démarrer si ces deux valeurs se contredisent.
+- **Pendant les essais** : le retour en arrière de Turso, sur 24 heures. Suffisant pour des comptes de test.
+- **Avant d'ouvrir à de vrais élèves** : une copie chiffrée chaque nuit chez un autre hébergeur, par exemple Scaleway Object Storage (0,00803 € par Go et par mois), gardée 30 jours, avec une clé gardée ailleurs et une restauration essayée.
+- **Un compte effacé ne revient pas par une sauvegarde** : le délai d'annulation d'un compte doit être au moins égal à la conservation des sauvegardes. La demande de suppression est alors toujours dans la sauvegarde restaurée, et le passage quotidien la rejoue. L'app refuse de démarrer si ces deux valeurs se contredisent.
 
 ### Mise en production
 
-1. Une PR de `dev` vers `main`, puis un tag `vX.Y.Z`.
-2. La CI construit les images, les contrôle et les publie sur le registre de GitHub.
-3. Sur le serveur : récupérer les images, lancer `migrate`, redémarrer. Rien ne se construit sur le serveur.
-4. Vérifier la version affichée (D-122).
+1. Une PR de `dev` vers `main`, relue et fusionnée sur GitHub.
+2. Vercel construit et met en ligne la branche `main`, après les contrôles de la CI.
+3. La base est mise à jour avant la mise en ligne.
+4. Vérifier la version affichée (D-122). Sur Vercel, elle vient du commit construit (à vérifier en phase 8).
 
-Revenir en arrière, c'est relancer l'image précédente. Une migration reste donc compatible avec la version d'avant : on ajoute, on déploie, on retire plus tard.
+Revenir en arrière, c'est remettre la version précédente en un clic. Une migration reste donc compatible avec la version d'avant : on ajoute, on met en ligne, on retire plus tard.
 
-Les secrets sont dans un fichier `.env` sur le serveur, écrit à la main, jamais dans le dépôt ni dans la CI.
+Les versions d'essai des autres branches utilisent une base à part, jamais celle de production.
+
+Les secrets sont saisis à la main dans Vercel, jamais dans le dépôt.
 
 ### Surveillance
 
@@ -379,12 +390,10 @@ Chacune est une variable d'environnement, documentée dans `.env.example` (D-134
 | `ANONYMOUS_ENABLED` | `true` | Usage sans compte et liens de lecture (D-45, D-119) |
 | `GUEST_INACTIVITY_DAYS`, `GUEST_WARNING_DAYS` | 30, 7 | Effacer une session inactive, prévenir avant (D-77) |
 | `GUEST_MAX_CARDS` | 500 | Cartes sans compte, alerte à 90 % (D-77) |
-| `IMPORT_MAX_MB` | 50 | Taille d'un fichier (D-74) |
+| `IMPORT_MAX_MB` | 4 | Taille d'un fichier ; pas plus sur Vercel (D-142) |
 | `IMPORT_MAX_UNPACKED_MB` | 200 | Collection Anki décompressée (D-91) |
 | `IMPORT_MAX_CARDS` | 10000 | Cartes par import |
-| `IMPORT_BACKGROUND_CARDS` | 500 | Au-delà, en arrière-plan |
 | `IMPORT_DRAFT_HOURS` | 24 | Brouillon d'import |
-| `EXPORT_DAYS` | 7 | Fichier d'export disponible (D-75) |
 | `NOTIFICATION_DAYS` | 180 | Historique des notifications (D-118) |
 | `REPORT_DAYS` | 365 | Signalement après sa décision (D-73) |
 | `REVIEW_LOG_DAYS` | 365 | Historique des notes (D-138) |
@@ -401,18 +410,18 @@ Chacune est une variable d'environnement, documentée dans `.env.example` (D-134
 | `EXAM_FINAL_DAYS` | 3 | Derniers jours d'un examen |
 | `SESSION_DAYS` | 30 | Session sans visite |
 | `MIN_AGE`, `MIN_AGE_LAW`, `MIN_AGE_LAW_URL` | 15, article 45, son lien | Âge minimum (D-89, D-90) |
-| `BACKUP_DAYS` | 30 | Conservation des sauvegardes |
+| `BACKUP_DAYS` | 1 | Conservation des sauvegardes ; 1 jour chez Turso gratuit |
 
 Trois réglages doivent rester cohérents ; l'app refuse de démarrer sinon : `ACCOUNT_DELETION_DAYS` ≥ `BACKUP_DAYS`, `REVIEW_LOG_DAYS` ≥ `OFFLINE_RATING_MAX_DAYS`, et `DAY_START_HOUR_UTC` entre 0 et 23. Changer l'heure de début ne recalcule pas les journées passées.
 
-Sans valeur par défaut, car elles dépendent de l'instance : `PUBLIC_URL`, `DATABASE_URL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `SESSION_SECRET`, `ADMIN_GOOGLE_IDS`. En local, Docker Compose leur donne une valeur de test.
+Sans valeur par défaut, car elles dépendent de l'instance : `PUBLIC_URL`, `DATABASE_URL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `SESSION_SECRET`, `CRON_SECRET`, `ADMIN_GOOGLE_IDS`. En local, Docker Compose leur donne une valeur de test.
 
 ## 10. Tests
 
 | Niveau | Porte sur | Outil | Commande |
 |--------|-----------|-------|----------|
 | Règles | `domain`, sans base | `pytest`, et `hypothesis` pour les droits et FSRS | `make check` |
-| Services et routes | Vraie base PostgreSQL | `pytest` | `make check`, avec Docker pour la base |
+| Services et routes | Vraie base : un fichier SQLite par test, et le serveur de Turso en CI | `pytest` | `make check` |
 | Site | Fonctions pures | `node --test` | `make check` |
 | Stack | Conteneurs, en-têtes, version | `pytest` | `make test-stack` |
 | Parcours | Chaque critère CA-xx | Playwright et `axe` (accessibilité) | skill `e2e` |
@@ -428,7 +437,7 @@ Trois tests gardent l'ensemble : pas de route sans droit déclaré, pas de donn�
 ## 11. Ce qui change dans le dépôt
 
 À faire en phase 4, avant le premier lot :
-1. ajouter `entry`, `db`, `migrate` et `worker` à `docker-compose.yml` ;
+1. ajouter `migrate` et le volume de la base à `docker-compose.yml`, et la règle `/api` ;
 2. créer les dossiers de la section 2 et le contrôle `import-linter` ;
 3. passer à la CSP à nonce et retirer `cacheComponents` et `partialPrefetching` ;
 4. mettre en place `next-intl` et les types générés ;
@@ -437,4 +446,4 @@ Trois tests gardent l'ensemble : pas de route sans droit déclaré, pas de donn�
 
 ## 12. Questions ouvertes
 
-Aucune question technique. Une décision reste à valider avant la phase 8 : l'hébergement (D-135).
+Aucune.

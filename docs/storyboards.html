@@ -716,17 +716,17 @@ section.theme[hidden] { display: none; }
         ] },
         { t: "Fichier refusé ou à convertir", add: true, who: "Léa", goal: "comprendre pourquoi l'import ne part pas", f: [
           [scr("Importer", drop("cours.pdf") + note("Format non pris en charge : PDF. Formats acceptés : CSV, TSV, Markdown, Anki (.apkg).", "err")), "Un format non pris en charge est refusé avant l'envoi."],
-          [scr("Importer", drop("collection.csv") + note("Fichier trop gros : 32 Mo, pour une limite de <i>N</i> Mo. Découpez-le et importez chaque partie dans le même deck.", "err")), "Le message donne la limite réelle, lue dans la configuration, et une solution."],
+          [scr("Importer", drop("collection.csv") + note("Fichier trop gros : 32 Mo, pour une limite de <i>N</i> Mo. Découpez-le, ou réexportez votre deck Anki sans ses médias.", "err")), "Le message donne la limite réelle, lue dans la configuration, et une solution."],
           [scr("Avant l'import", note("Ce fichier n'est pas en UTF-8. Nous l'avons converti : vérifiez les accents.", "warn") + tbl([["Recto", "Verso", "Étiquettes"], ["l'été", "summer", "saisons"], ["la forêt", "the forest", "nature"]]) + btns(btn("Continuer"), btn("Annuler", "ghost"))), "Un fichier venu d'Excel est converti quand c'est possible. Elle vérifie l'aperçu."],
         ], dec: [
           "Limite réelle en Mo et encodage détecté ; un encodage inconnu est refusé, avec la marche à suivre (D-74).",
         ] },
         { t: "Importer un deck Anki", who: "Léa", goal: "reprendre ses decks Anki", f: [
           [scr("Où importer ?", row("Japonais::Kanji", "→ nouveau deck", btn("Changer", "secondary")) + row("Japonais::Vocabulaire", "→ « Japonais »", btn("Changer", "secondary")) + btns(btn("Importer"))), "Pour chaque sous-deck, elle choisit un nouveau deck ou un deck existant."],
-          [scr("Import en cours", `<div class="lock"><div class="big">62 %</div><div class="muted">1 480 cartes sur 2 400.<br>Vous pouvez quitter cet écran.</div></div>`), "Un gros import continue en arrière-plan. Une notification annonce la fin."],
+          [scr("Import en cours", `<div class="lock"><div class="big">2 400 cartes</div><div class="muted">Quelques secondes.<br>Gardez cet écran ouvert.</div></div>`), "L'import se fait tout de suite. Le rapport s'affiche à la fin."],
           [scr("Rapport d'import", row("Japonais::Kanji", "1 600 cartes", btn("Ouvrir", "secondary")) + row("Japonais", "800 cartes ajoutées", btn("Ouvrir", "secondary")) + note("Images et sons ignorés pour l'instant. Type « Kanji+ » repris en recto/verso.", "warn") + btns(btn("Télécharger la liste", "ghost"))), "Elle ouvre chaque deck et télécharge la liste de ce qui n'a pas été repris."],
         ], dec: [
-          "Import en arrière-plan avec notification, et destination choisie sous-deck par sous-deck (D-74). Images et sons viendront plus tard (D-49).",
+          "Import immédiat (D-142), destination choisie sous-deck par sous-deck (D-74). Images et sons viendront plus tard (D-49).",
           "Formats actuel et anciens d'Anki acceptés (D-91, proposée).",
           "Le second champ des cartes à trous d'Anki devient le « Complément » (D-92).",
         ] },
@@ -735,10 +735,10 @@ section.theme[hidden] { display: none; }
       stories: [
         { t: "Exporter ses données ou un deck", who: "Léa", goal: "garder une copie et passer un deck à Anki", f: [
           [scr("Mes données", row("Inclus", "vos decks et cartes, étiquettes, dossiers, groupes et progression") + row("Non inclus", "decks que vous pouvez seulement lire ou modifier, étiquettes des autres") + btns(btn("Tout exporter"))), "L'écran dit ce que contient l'export, et ce qu'il ne contient pas."],
-          [scr("Notifications", note("Votre export est prêt. Il sera effacé dans <i>N</i> jours.", "ok") + btns(btn("Télécharger"))), "L'export se prépare en arrière-plan. Elle est prévenue quand il est prêt."],
+          [scr("Mes données", note("Export téléchargé. L'app n'en garde pas de copie.", "ok")), "Le fichier est fabriqué et téléchargé tout de suite."],
           [scr("Biologie · La cellule", menu(["Réviser", "Partager", "Réglages", "Exporter en .apkg"], "Exporter en .apkg") + note("Les étiquettes et dossiers que vous voyez deviennent des tags.")), "Elle exporte un deck qu'elle peut lire au format Anki."],
         ], dec: [
-          "Export préparé en arrière-plan, lien qui expire, contenu annoncé (D-75).",
+          "Export immédiat, jamais gardé (D-142), contenu annoncé (D-75).",
         ] },
       ] },
     { id: "anonyme", name: "Sans compte", intro: "Sans compte, on n'utilise que ses propres decks, en texte seul, sur cette session.",
@@ -787,7 +787,7 @@ section.theme[hidden] { display: none; }
         ] },
         { t: "Choisir ses notifications", add: true, who: "Alice", goal: "ne voir que ce qui l'intéresse", f: [
           [scr("Notifications", note("@lea_m vous partage « Biologie · La cellule » en édition.") + note("@sam_k a suspendu une carte pour tous dans « Probas ».") + btns(btn("Voir l'historique", "secondary"), btn("Tout marquer comme lu", "ghost"))), "La cloche montre ce qu'elle n'a pas encore lu."],
-          [scr("Historique", chips("Toutes ✓", "Non lues", "Type ▾") + `<b>Aujourd'hui</b>` + row("@lea_m vous partage un deck", "Biologie · La cellule · 10 h 12", badge("Non lue")) + row("Carte suspendue pour tous", "Probas · 9 h 40") + `<b>12 décembre</b>` + row("Accès perdu", "Verbes irréguliers") + row("Import terminé", "120 cartes")), "L'historique garde tout ce qu'elle a reçu, lu ou non, rangé par jour. Les non lues portent un badge."],
+          [scr("Historique", chips("Toutes ✓", "Non lues", "Type ▾") + `<b>Aujourd'hui</b>` + row("@lea_m vous partage un deck", "Biologie · La cellule · 10 h 12", badge("Non lue")) + row("Carte suspendue pour tous", "Probas · 9 h 40") + `<b>12 décembre</b>` + row("Accès perdu", "Verbes irréguliers") + row("Accès reçu", "Conjugaison")), "L'historique garde tout ce qu'elle a reçu, lu ou non, rangé par jour. Les non lues portent un badge."],
           [scr("Réglages · Notifications", tog("Partage reçu", true) + tog("Accès perdu", true) + tog("Deck supprimé", true) + tog("Carte suspendue pour tous", false) + lock("Transmission d'un deck") + lock("Retrait du catalogue") + lock("Suivi de classe activé")), "Elle choisit les types qu'elle veut voir. Trois restent activés : leur interrupteur est bloqué."],
           [scr("Réglages · Notifications", lock("Transmission d'un deck", "Sans réponse de votre part, le rôle peut être proposé à une autre personne.") + lock("Retrait du catalogue", "Vous devez connaître le motif pour pouvoir le contester.") + lock("Suivi de classe activé", "Vous devez savoir qui voit votre progression.")), "Le point d'information affiche « Toujours activée » et dit pourquoi. Il s'ouvre au clic, au toucher ou au clavier. Ici, les trois sont ouverts."],
         ], dec: [
