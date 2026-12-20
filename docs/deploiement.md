@@ -1,0 +1,268 @@
+# Déployer sur Vercel et Turso
+
+Mettre en ligne le site, l'API et la base, puis vérifier, revenir en arrière et dépanner. Le pourquoi est dans [DECISIONS.md](DECISIONS.md) (D-140 à D-145), l'architecture dans le [TAD](specs/tad.md), sections 1 et 8.
+
+> **Comptes de test seulement.** Les offres gratuites de Vercel et de Turso n'ont pas de contrat de traitement des données, et celle de Vercel exclut l'usage commercial. Avant d'accueillir une vraie personne, voir le TAD, section 8.
+
+## Ce qui est essayé, ce qui ne l'est pas
+
+Le 2026-12-20, sans compte Vercel ni Turso, avec Vercel CLI 69.6.0 :
+
+| Essayé en local | À vérifier au premier déploiement |
+|-----------------|-----------------------------------|
+| `vercel.json` accepté par le schéma officiel | Le déploiement lui-même |
+| Site et API démarrés par `vercel dev --local` : `/api` va à l'API, le reste au site, qui joint l'API | Région `dub1` pour les deux services |
+| Construction de l'API par `vercel build` sous Linux Intel, migration comprise, sur le serveur libre de Turso | Connexion à un vrai compte Turso, temps de réponse |
+| Passage quotidien : refusé sans jeton, accepté avec | Appel quotidien par Vercel |
+| Migration et `make rollback` depuis un Mac, sur le serveur libre de Turso | Retour à la version précédente |
+
+## Les briques
+
+| Brique | Où | Construite depuis | Région |
+|--------|----|-------------------|--------|
+| Site Next.js | Vercel, service `web` | `web/` | Dublin, `dub1` |
+| API FastAPI | Vercel, service `api` | `api/` | Dublin, `dub1` |
+| Migrations | Vercel, à la construction de l'API | `api/` | — |
+| Passage quotidien | Tâche planifiée de Vercel | `vercel.json` | — |
+| Base | Turso, moteur libSQL | — | Irlande, `aws-eu-west-1` |
+| Connexion | Google | — | — |
+
+Le site et l'API forment **un seul projet** Vercel, avec une seule adresse (D-143). Ils se déploient et reviennent en arrière ensemble. Cette fonction de Vercel, *Services*, est encore en bêta.
+
+## Avant de commencer
+
+- Un compte [Vercel](https://vercel.com) (Hobby), un compte [Turso](https://turso.tech) (Free) et un projet Google Cloud.
+- Docker, `make` et `openssl`.
+- Les deux outils en ligne de commande :
+
+```bash
+npm install -g vercel
+```
+
+```bash
+brew install tursodatabase/tap/turso
+```
+
+Aucun jeton ne va dans le dépôt, dans une PR ou dans une conversation avec un agent. Les commandes ci-dessous qui en manipulent un sont à lancer soi-même.
+
+## 1. Ajouter `vercel.json`
+
+À créer à la racine du dépôt, par une PR vers `dev`. Le fichier n'existe pas encore.
+
+```json
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["dub1"],
+  "git": { "deploymentEnabled": { "**": false, "main": true } },
+  "services": {
+    "web": {
+      "root": "web/",
+      "framework": "nextjs",
+      "bindings": [{ "type": "service", "service": "api", "format": "url", "env": "API_URL" }]
+    },
+    "api": {
+      "root": "api/",
+      "framework": "fastapi",
+      "entrypoint": "src.learning_app_api.asgi:app",
+      "buildCommand": "python -m learning_app_api.store.migrate"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "api" } },
+    { "source": "/(.*)", "destination": { "service": "web" } }
+  ],
+  "crons": [{ "path": "/api/internal/deadlines", "schedule": "0 3 * * *" }]
+}
+```
+
+| Réglage | Pourquoi |
+|---------|----------|
+| `deploymentEnabled` | Seule `main` est mise en ligne. Sinon, chaque branche le serait aussi, migrations comprises |
+| `bindings` | Donne au site l'adresse interne de l'API dans `API_URL`. Ne pas créer cette variable à la main |
+| `entrypoint` | Avec `src.` : sans ce préfixe, Vercel ignore l'API sans message d'erreur |
+| `buildCommand` | Met la base à jour avant la mise en ligne. Si la migration échoue, rien n'est mis en ligne |
+| Ordre de `rewrites` | La première règle qui convient gagne : `/api` avant le reste |
+| `crons` | Une fois par jour au plus avec l'offre gratuite, à un moment quelconque entre 3 h et 4 h UTC, après le changement de jour (D-136) |
+
+## 2. Créer la base Turso
+
+```bash
+turso auth login
+```
+
+Le groupe fixe la région. L'offre gratuite n'en permet qu'un : s'il en existe déjà un (`turso group list`), vérifier qu'il est en Irlande.
+
+```bash
+turso group create learning-app --location aws-eu-west-1 --wait
+```
+
+```bash
+turso db create learning-app --group learning-app --wait
+```
+
+Ne pas ajouter `--tursodb` : ce moteur est en bêta, et l'app a été essayée avec libSQL, celui par défaut.
+
+L'adresse de la base, qui commence par `libsql://`, sert à l'étape 4 :
+
+```bash
+turso db show learning-app --url
+```
+
+## 3. Créer le client Google
+
+Dans Google Cloud, « API et services », « Identifiants » : un client OAuth de type « Application Web », avec l'adresse du site comme origine autorisée.
+
+La connexion n'est pas encore codée. L'adresse de retour à déclarer sera ajoutée ici avec elle. D'ici là, l'API exige seulement que les deux valeurs soient remplies pour démarrer.
+
+## 4. Créer le projet Vercel et ses variables
+
+À la racine du dépôt, sur une branche qui contient `vercel.json` :
+
+```bash
+vercel login
+```
+
+```bash
+vercel link
+```
+
+Créer **un seul** projet, à la racine, et refuser la création de projets séparés pour `web` et `api`. Le dossier `.vercel/` créé reste local : vérifier avec `git status` qu'il est ignoré.
+
+Variables de l'environnement **Production** :
+
+| Variable | Valeur | Type |
+|----------|--------|------|
+| `PUBLIC_URL` | Adresse du site, en `https://` (projet Vercel, « Domains ») | Config |
+| `DATABASE_URL` | Adresse donnée à l'étape 2 | Config |
+| `DATABASE_AUTH_TOKEN` | Jeton de la base | Secret |
+| `SESSION_SECRET` | Aléatoire, 32 caractères au moins | Secret |
+| `CRON_SECRET` | Aléatoire, 32 caractères au moins, différent du précédent | Secret |
+| `GOOGLE_CLIENT_ID` | Étape 3 | Config |
+| `GOOGLE_CLIENT_SECRET` | Étape 3 | Secret |
+
+Ne pas définir `APP_ENV` ni `AUTH_MODE` : leurs valeurs par défaut, `production` et `google`, sont les seules acceptées en ligne (D-85). Les autres réglages de [`.env.example`](../.env.example) sont facultatifs ; les ports n'y servent pas.
+
+Ces trois commandes créent un secret et l'enregistrent sans l'afficher :
+
+```bash
+turso db tokens create learning-app | tr -d '\n' | vercel env add DATABASE_AUTH_TOKEN --environment production --type secret
+```
+
+```bash
+openssl rand -hex 32 | tr -d '\n' | vercel env add SESSION_SECRET --environment production --type secret
+```
+
+```bash
+openssl rand -hex 32 | tr -d '\n' | vercel env add CRON_SECRET --environment production --type secret
+```
+
+Les autres se saisissent de la même façon, ou dans l'interface de Vercel :
+
+```bash
+vercel env add PUBLIC_URL --environment production --type config
+```
+
+Relier enfin le projet au dépôt GitHub :
+
+```bash
+vercel git connect
+```
+
+## 5. Mettre en ligne
+
+1. Dans Vercel, « Settings », « Build and Deployment », « Deployment Checks » : ajouter les contrôles GitHub de la CI. La nouvelle version n'est alors servie que s'ils passent.
+2. Ouvrir une PR de `dev` vers `main`, la relire et la fusionner sur GitHub.
+3. Vercel construit l'API, met la base à jour, construit le site, puis met le tout en ligne.
+
+La base est mise à jour pendant la construction, donc avant la fin de ces contrôles. C'est sans danger tant que chaque migration reste compatible avec la version précédente (D-145).
+
+Pendant les essais, l'option « Vercel Authentication » sur « All Deployments » (« Deployment Protection ») réserve le site aux personnes qui ont accès au projet Vercel. À vérifier : que le passage quotidien marche encore avec elle.
+
+## 6. Vérifier
+
+Remplacer l'adresse par celle du site :
+
+```bash
+curl -i https://mon-projet.vercel.app/api/health
+```
+
+| Contrôle | Attendu |
+|----------|---------|
+| `/api/health` | `200` et `{"status":"ok"}` : la base répond et elle est à jour |
+| Page d'accueil | S'affiche, sans erreur dans la console du navigateur |
+| `/api/internal/deadlines` sans jeton | `401` |
+| `/api/docs` | `404` : la documentation de l'API est coupée en production |
+| Vercel, détail du déploiement | Les fonctions sont dans la région `dub1` |
+| `vercel crons run /api/internal/deadlines`, puis les journaux de l'API | Un appel, réponse `200` |
+
+**Manque connu** : le site et `/api/version` affichent « dev ». La version vient de `APP_VERSION` et `APP_COMMIT`, que Vercel ne remplit pas ; il fournit `VERCEL_GIT_COMMIT_SHA`. D-122 demande donc un petit changement de code. En attendant, le commit en ligne se lit dans Vercel.
+
+## 7. Revenir en arrière
+
+**L'app d'abord.** Dans Vercel, « Instant Rollback » sur le déploiement en production. Le site et l'API reviennent ensemble ; la base reste telle quelle et rien n'est perdu (D-145). À savoir :
+- l'offre gratuite ne permet de revenir qu'à la version juste avant ;
+- les variables d'environnement reviennent à leur valeur de l'époque ;
+- les fusions suivantes ne sont plus mises en ligne, jusqu'à ce qu'une version soit choisie à la main (« Manage », ou `vercel promote`).
+
+**La base, seulement si la migration est fautive.** Cela efface ce que la migration a ajouté, données comprises. À faire avec la version du code qui contient cette migration, avant de remettre l'ancienne version de l'app.
+
+Créer d'abord un fichier `.env.turso` à la racine, avec `DATABASE_URL` et `DATABASE_AUTH_TOKEN`. Git l'ignore ; le supprimer ensuite. Puis, dans un même terminal :
+
+```bash
+export DOCKER_DEFAULT_PLATFORM=linux/amd64 COMPOSE_ENV_FILES=.env.turso COMPOSE_PROJECT_NAME=learning-app-online APP_VERSION=online
+```
+
+```bash
+docker compose build api
+```
+
+```bash
+make rollback TO=0001
+```
+
+La première ligne est nécessaire sur un Mac : le pilote de Turso n'existe que pour Linux sur processeur Intel ou AMD (D-144). Elle donne aussi un nom à part, pour ne pas toucher à l'app locale. Sans `make rollback`, `docker compose run --rm migrate` applique à la main les migrations manquantes. Fermer le terminal à la fin, pour ne pas rester branché sur la base en ligne.
+
+**Les données.** Turso garde 24 heures d'historique avec l'offre gratuite. La restauration crée une autre base (heure en UTC) :
+
+```bash
+turso db create learning-app-restored --from-db learning-app --timestamp 2026-12-20T10:00:00Z --wait
+```
+
+Il faut ensuite un nouveau jeton, changer `DATABASE_URL` et `DATABASE_AUTH_TOKEN` dans Vercel, puis redéployer. Garder l'ancienne base jusqu'à la vérification.
+
+## 8. Changer un secret
+
+Une variable modifiée ne compte qu'au déploiement suivant.
+
+- **`SESSION_SECRET`, `CRON_SECRET`** : même commande qu'à l'étape 4 avec `--force`, puis redéployer.
+- **Jeton de la base** : créer et enregistrer le nouveau avec `--force`, redéployer, vérifier `/api/health`. En cas de fuite, annuler d'abord les anciens avec `turso db tokens invalidate learning-app` : l'app est coupée jusqu'au redéploiement.
+
+## 9. Dépannage
+
+| Symptôme | Cause probable |
+|----------|----------------|
+| `/api` répond 502, « not running », ou le service `api` n'apparaît pas | `entrypoint` sans `src.` |
+| La construction de l'API s'arrête sur une erreur de `Settings` | Une variable manque ou est refusée. Le message la nomme, sans afficher sa valeur |
+| `/api/health` répond `database_unavailable` | Adresse ou jeton de la base |
+| `/api/health` répond `database_outdated` | La migration n'a pas tourné : lire le journal de construction de l'API |
+| Le passage quotidien répond `401` | `CRON_SECRET` absent de Production, ou changé sans redéployer |
+| L'installation du site échoue sur la version de `pnpm` | Ajouter `ENABLE_EXPERIMENTAL_COREPACK=1` pour imposer celle de `package.json` |
+| Une branche n'est pas mise en ligne | Voulu : seule `main` l'est |
+| `import libsql` échoue sur un Mac | Voir l'étape 7 : passer par l'image Linux Intel |
+
+Pour essayer `vercel.json` sans compte ni déploiement, avec les variables de `make dev-api` et une base déjà créée :
+
+```bash
+vercel dev --local
+```
+
+## Essayer une autre branche en ligne
+
+Pas prévu au départ. Il faut pour cela une seconde base Turso, jamais celle de production, toutes les variables dans l'environnement **Preview**, et la branche autorisée dans `deploymentEnabled`.
+
+## Sources
+
+Consultées le 2026-12-20.
+
+- Vercel : [services](https://vercel.com/docs/services), [Python](https://vercel.com/docs/functions/runtimes/python), [limites](https://vercel.com/docs/functions/limitations), [régions](https://vercel.com/docs/functions/configuring-functions/region), [tâches planifiées](https://vercel.com/docs/cron-jobs/manage-cron-jobs), [variables](https://vercel.com/docs/environment-variables), [contrôles avant mise en ligne](https://vercel.com/docs/deployment-checks), [retour en arrière](https://vercel.com/docs/instant-rollback), [branches déployées](https://vercel.com/docs/project-configuration/git-configuration)
+- Turso : [outil en ligne de commande](https://docs.turso.tech/cli/introduction), [créer une base](https://docs.turso.tech/cli/db/create), [jetons](https://docs.turso.tech/cli/db/tokens/create), [restauration](https://docs.turso.tech/features/point-in-time-recovery), [moteurs](https://docs.turso.tech/turso-cloud)

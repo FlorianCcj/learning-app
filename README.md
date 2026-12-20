@@ -44,6 +44,7 @@ Elle vient de git (tag, commit, « dirty » si du code n'est pas commité) et se
 | [docs/INTENT.md](docs/INTENT.md) | Ce que l'app doit faire, et ses critères d'acceptation |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Décisions et points ouverts |
 | [docs/specs/tad.md](docs/specs/tad.md) | Comment l'app est construite |
+| [docs/deploiement.md](docs/deploiement.md) | Mettre en ligne sur Vercel et Turso, vérifier, revenir en arrière |
 | [docs/storyboards.html](docs/storyboards.html) | Les écrans, cas par cas (à ouvrir dans un navigateur) |
 | [docs/progress.md](docs/progress.md) | Avancement du projet |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Branches, commits, PR, tests |
