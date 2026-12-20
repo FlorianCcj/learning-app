@@ -29,7 +29,7 @@ Découpage validé le 2026-12-20. Ce fichier fait foi ; les issues GitHub en son
 ## Lot 1 · Créer un deck et ses premières cartes
 
 - Statut : à faire
-- Issue : aucune
+- Issue : [#9](https://github.com/FlorianCcj/learning-app/issues/9)
 - Dépend de : aucun
 - Exigences : CA-01, CA-29, CA-91
 - Maquette : « Se repérer dans l'app », « Créer un deck et sa première carte »
@@ -44,7 +44,7 @@ Parcours : sans compte, j'ouvre l'app, je crée un deck et j'y ajoute des cartes
 ## Lot 2 · Réviser ses cartes
 
 - Statut : à faire
-- Issue : aucune
+- Issue : [#10](https://github.com/FlorianCcj/learning-app/issues/10)
 - Dépend de : lot 1
 - Exigences : CA-04, CA-05, CA-08, CA-58, CA-101
 - Maquette : « Faire sa révision du jour », « Réviser et saisir sur ordinateur »
@@ -61,7 +61,7 @@ Parcours : je lance la révision d'un deck. Je vois le recto, je demande le vers
 ## Lot 3 · Importer un fichier CSV ou Markdown
 
 - Statut : à faire
-- Issue : aucune
+- Issue : [#11](https://github.com/FlorianCcj/learning-app/issues/11)
 - Dépend de : lot 1 ; D-146 validée
 - Exigences : CA-24, CA-26, CA-27, CA-92, CA-93
 - Maquette : « Importer un fichier CSV », « Importer en plusieurs fois dans le même deck », « Importer un fichier Markdown », « Fichier refusé ou à convertir »
@@ -79,7 +79,7 @@ Parcours : je choisis un fichier, l'app m'en montre un aperçu, je confirme, et 
 ## Lot 4 · Choisir sa session de révision
 
 - Statut : à faire
-- Issue : aucune
+- Issue : [#12](https://github.com/FlorianCcj/learning-app/issues/12)
 - Dépend de : lot 2
 - Exigences : CA-09, CA-10, CA-11, CA-63, CA-64, CA-72
 - Maquette : « Choisir comment je révise », « Choisir ce que je révise », « Reprendre après une absence, continuer sans réseau », « Suspendre une carte, remettre sa progression à zéro », « Retrouver et réactiver une carte suspendue »
@@ -97,7 +97,7 @@ Parcours : je choisis entre la révision du jour, apprendre et bachoter, et la t
 ## Lot 5 · Écrire des cartes à trous et dans les deux sens
 
 - Statut : à faire
-- Issue : aucune
+- Issue : [#13](https://github.com/FlorianCcj/learning-app/issues/13)
 - Dépend de : lot 2
 - Exigences : CA-03, CA-16
 - Maquette : « Écrire une carte à trous ou dans les deux sens »
@@ -112,7 +112,7 @@ Parcours : en créant une carte, je choisis son type : recto/verso, dans les deu
 ## Lot 6 · Trier et réviser par étiquette
 
 - Statut : à faire
-- Issue : aucune
+- Issue : [#14](https://github.com/FlorianCcj/learning-app/issues/14)
 - Dépend de : lots 3 et 4
 - Exigences : CA-49, CA-95, CA-104
 - Maquette : « Trier et réviser avec une étiquette »
@@ -127,7 +127,7 @@ Parcours : je pose des étiquettes personnelles sur mes decks et mes cartes, ou 
 ## Lot 7 · Préparer un examen
 
 - Statut : à faire
-- Issue : aucune
+- Issue : [#15](https://github.com/FlorianCcj/learning-app/issues/15)
 - Dépend de : lot 4
 - Exigences : CA-12
 - Maquette : « Choisir comment je révise »
@@ -141,7 +141,7 @@ Parcours : je crée un examen avec une date et des decks. L'app me dit combien d
 ## Lot 8 · Réviser sur téléphone, même sans réseau
 
 - Statut : à faire
-- Issue : aucune
+- Issue : [#16](https://github.com/FlorianCcj/learning-app/issues/16)
 - Dépend de : lot 2
 - Exigences : CA-71, CA-99
 - Maquette : « Reprendre après une absence, continuer sans réseau »
@@ -156,7 +156,7 @@ Parcours : j'installe l'app sur l'écran d'accueil de mon téléphone et je rév
 ## Lot 9 · Régler l'app
 
 - Statut : à faire
-- Issue : aucune
+- Issue : [#17](https://github.com/FlorianCcj/learning-app/issues/17)
 - Dépend de : lot 1
 - Exigences : CA-57, CA-62, CA-100
 - Maquette : « Choisir son style », « Changer de langue »
@@ -172,7 +172,7 @@ Parcours : dans « Moi > Réglages », je choisis le style, le mode clair ou som
 ## Lot 10 · Se connecter avec Google
 
 - Statut : à faire
-- Issue : aucune
+- Issue : [#18](https://github.com/FlorianCcj/learning-app/issues/18)
 - Dépend de : lot 2
 - Exigences : CA-41, CA-42, CA-61, CA-96
 - Maquette : « Essayer l'app sans compte, puis se connecter », « Créer son compte et choisir son pseudonyme »
