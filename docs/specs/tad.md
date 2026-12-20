@@ -4,6 +4,7 @@ Comment l'app est construite. Ce qu'elle doit faire est dans [INTENT.md](../INTE
 
 | Version | Date | Changement |
 |---------|------|------------|
+| 0.7 | 2026-12-20 | Retour en arrière d'une migration (D-145). Règles par couche dans `.claude/rules/`. |
 | 0.6 | 2026-12-20 | Architecture du site en place : `/api` relayé par `proxy.ts`, CSP à nonce, `next-intl`, types générés. |
 | 0.5 | 2026-12-20 | Architecture de l'API en place : connexion directe à Turso (D-144), migrations dans `store/`, `DATABASE_AUTH_TOKEN`. |
 | 0.4 | 2026-12-20 | Vercel et Turso pour commencer (D-140 à D-143) : SQLite partout, plus de service d'entrée, de conteneur de base ni de travail en arrière-plan. |
@@ -368,7 +369,11 @@ Prix relevés le 2026-12-20 sur les sites officiels, hors taxes et par mois. Bes
 3. La base est mise à jour avant la mise en ligne.
 4. Vérifier la version affichée (D-122). Sur Vercel, elle vient du commit construit (à vérifier en phase 8).
 
-Revenir en arrière, c'est remettre la version précédente en un clic. Une migration reste donc compatible avec la version d'avant : on ajoute, on met en ligne, on retire plus tard.
+**Revenir en arrière** (D-145) :
+- une migration qui échoue est annulée en entier, et la mise en ligne s'arrête ;
+- si la nouvelle version pose problème, on remet la précédente en un clic. La base reste telle quelle : une migration est compatible avec la version juste avant. On ajoute, on met en ligne, on retire plus tard ;
+- défaire une migration (`make rollback TO=0004`) efface les données qu'elle a ajoutées. À lancer à la main, avec la version qui contient cette migration, avant de remettre l'ancienne ;
+- à étudier en phase 8 : remettre seul la version précédente quand la nouvelle ne répond pas.
 
 Les versions d'essai des autres branches utilisent une base à part, jamais celle de production.
 
@@ -448,7 +453,7 @@ Trois tests gardent l'ensemble : pas de route sans droit déclaré, pas de donn�
 3. passer à la CSP à nonce et retirer `cacheComponents` et `partialPrefetching` (fait) ;
 4. mettre en place `next-intl` et les types générés (fait) ;
 5. écrire `config.py` et son refus de démarrer en production (fait) ;
-6. préciser les dossiers dans `.claude/rules/`.
+6. préciser les dossiers dans `.claude/rules/` (fait).
 
 ## 12. Questions ouvertes
 

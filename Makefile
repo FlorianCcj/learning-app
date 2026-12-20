@@ -26,7 +26,7 @@ TRIVY ?= trivy
 TRIVY_FLAGS ?= --quiet --exit-code 1 --severity HIGH,CRITICAL
 TRIVY_SKIP = --skip-dirs '**/node_modules' --skip-dirs '**/.venv' --skip-dirs '**/.next' --skip-files '**/.env'
 
-.PHONY: help install up down check check-api check-web test-stack test-turso dev-api contract migration deadlines security audit security-images version
+.PHONY: help install up down check check-api check-web test-stack test-turso dev-api contract migration rollback deadlines security audit security-images version
 
 help: ## List the commands
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
@@ -73,6 +73,9 @@ contract: ## Update the contract and the types the site is built on, after a cha
 migration: ## New migration from the tables in the code, to review: make migration NAME="add decks"
 	cd api && $(DEV_API_ENV) uv run python -m learning_app_api.store.migrate \
 	  && $(DEV_API_ENV) uv run alembic revision --autogenerate -m "$(NAME)"
+
+rollback: ## Undo migrations, and lose the data they added: make rollback TO=0004
+	docker compose run --rm migrate python -m learning_app_api.store.migrate --undo-to $(TO)
 
 deadlines: ## Daily run on the app started by `make up` (Vercel calls it once a day)
 	docker compose exec api python -m learning_app_api.deadlines
