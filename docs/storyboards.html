@@ -175,7 +175,10 @@ section.theme > h2 { font-size: clamp(26px, 3.4vw, 34px); line-height: 1.1; marg
 .btn-primary { background: var(--ui-primary); color: var(--ui-primary-fg); box-shadow: var(--ui-depth-primary); }
 .btn-secondary { background: var(--ui-secondary-bg); color: var(--ui-secondary-fg); border-color: var(--ui-secondary-border); box-shadow: var(--ui-depth-secondary); }
 .btn-ghost { color: var(--ui-fg); }
-.btn-danger { background: var(--ui-danger); color: var(--ui-danger-fg); box-shadow: var(--ui-depth-danger); }
+.btn-danger { background: transparent; color: var(--ui-danger); border-color: var(--ui-danger); gap: 5px; }
+.ic { width: 1.15em; height: 1.15em; vertical-align: -.2em; flex: none; margin-right: .2em; }
+.tabs .ic, .btn .ic, .sb > span .ic { margin-right: 0; }
+.ck { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border: 1.5px solid var(--ui-border-strong); border-radius: 4px; background: var(--ui-input-bg); font-weight: 700; }
 .btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
 .fl { display: flex; flex-direction: column; gap: 3px; }
 .fl-l { font-weight: 700; font-size: 12px; }
@@ -235,7 +238,7 @@ code { font-family: var(--ui-font-mono); font-size: .92em; background: var(--ui-
 .ch h4 { margin: 0 0 6px; font-size: 14px; color: var(--ui-warning); }
 .ch ul { margin: 0; padding-left: 18px; }
 .ch li + li { margin-top: 4px; }
-.tv { list-style: none; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.tv { list-style: none; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
 .tv li { padding: 14px; background: var(--ui-surface); border: 1px solid var(--ui-border); border-left: 3px solid var(--ui-warning); border-radius: var(--ui-radius); }
 .tv h3 { font-size: 17px; margin: 0 0 6px; }
 .tv p { margin: 0; font-size: 14px; }
@@ -244,7 +247,7 @@ code { font-family: var(--ui-font-mono); font-size: .92em; background: var(--ui-
 .memo h3 { margin: 0 0 6px; font-size: 15px; }
 .memo ul { list-style: none; margin: 0; padding: 0; }
 .memo li + li { margin-top: 4px; }
-.tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--ui-border); background: var(--ui-surface); font-size: 9.5px; font-weight: 600; text-align: center; color: var(--ui-muted); }
+.tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ui-border); background: var(--ui-surface); font-size: 9.5px; font-weight: 600; text-align: center; color: var(--ui-muted); }
 .tabs span { padding: 7px 1px; border-top: 2px solid transparent; }
 .tabs i { display: block; font-style: normal; font-size: 15px; line-height: 1.1; }
 .tabs .on { color: var(--ui-primary); border-top-color: var(--ui-primary); }
@@ -312,7 +315,7 @@ section.theme[hidden] { display: none; }
 {
   // ---------- Briques d'écran (contenu écrit ici, pas de données externes) ----------
   const bar = (t, r = "") => `<div class="sb"><span class="sb-t">${t}</span>${r}</div>`;
-  const btn = (l, k = "primary") => `<span class="btn btn-${k}">${l}</span>`;
+  const btn = (l, k = "primary") => `<span class="btn btn-${k}">${k === "danger" ? svg("M8 2 14.500 13.500h-13zM8 6.500v3M8 11.500h.01") : ""}${l}</span>`;
   const btns = (...b) => `<div class="btns">${b.join("")}</div>`;
   const field = (l, v, x = "", h = "") => `<div class="fl"><span class="fl-l">${l}</span><span class="field ${x}">${v}</span>${h ? `<span class="fl-h">${h}</span>` : ""}</div>`;
   const row = (t, m = "", r = "", x = "") => `<div class="row ${x}"><div><div class="row-t">${t}</div>${m ? `<div class="row-m">${m}</div>` : ""}</div>${r}</div>`;
@@ -323,35 +326,41 @@ section.theme[hidden] { display: none; }
   const grades = (next = ["10 min", "2 j", "4 j", "9 j"]) => `<div class="grades">${["À revoir", "Difficile", "Bien", "Facile"].map((g, i) => `<span class="grade g${i}">${g}<small>${next[i]}</small></span>`).join("")}</div>`;
   const seg = (opts, on) => `<div class="seg">${opts.map((o) => `<span class="${o === on ? "on" : ""}">${o}</span>`).join("")}</div>`;
   const drop = (f) => `<div class="drop">Fichier déposé<b>${f}</b></div>`;
+  const box = (l, on) => `<div class="tog"><span>${l}</span><span class="ck">${on ? "✓" : ""}</span></div>`;
+  const undo = `<span class="badge">↶ Annuler</span>`;
   const tog = (l, on) => `<div class="tog"><span>${l}</span><span class="sw ${on ? "on" : ""}"></span></div>`;
   const menu = (items, on) => `<div class="menu">${items.map((i) => `<div class="${i === on ? "on" : ""}">${i}</div>`).join("")}</div>`;
   const tbl = (rows) => `<div class="tbl">${rows.map((r) => `<div>${r.map((c) => `<span>${c}</span>`).join("")}</div>`).join("")}</div>`;
   const pop = (behind, title, body) => `<div class="ov"><div class="behind" aria-hidden="true">${behind}</div><div class="pop"><b>${title}</b>${body}</div></div>`;
-  const NAV = [["↻", "Réviser"], ["▤", "Mes decks"], ["⇄", "Partagé"], ["◎", "Catalogue"], ["☺", "Moi"]];
+  const svg = (d) => `<svg class="ic" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+  const ICONS = { "🏷": svg("M2 2h5.5L14 8.5 8.5 14 2 7.5zM5 5h.01"), "📁": svg("M1.5 4h4.5l1.5 2h7v7h-13z"), "👥": svg("M6 7.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM1.5 13.5a4.5 4.5 0 0 1 9 0M11 3a2.5 2.5 0 0 1 0 4.5M12.5 9.8a4.5 4.5 0 0 1 2 3.7"), "🔔": svg("M4 7a4 4 0 0 1 8 0c0 3.5 1.5 4.5 1.5 4.5h-11S4 10.500 4 7zM6.800 13.800h2.400") };
+  const withIcons = (html) => html.replace(/🏷|📁|👥|🔔/gu, (e) => ICONS[e]);
+  const NAV = [[svg("M13.5 8a5.500 5.500 0 1 1-1.700-4M13.500 1.500V4.500h-3"), "Réviser"], [svg("M2 4.500h9v9H2zM5 4.500v-2.500h9v9h-3"), "Decks"], [svg("M8 14.500a6.500 6.500 0 1 0 0-13 6.500 6.500 0 0 0 0 13zM10.500 5.500l-1.500 3.500-3.500 1.500 1.500-3.500z"), "Catalogue"], [svg("M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2.500 14.500a5.500 5.500 0 0 1 11 0"), "Moi"]];
   const tabs = (on, l = NAV.map(([, n]) => n)) => `<div class="tabs">${NAV.map(([i, n], k) => `<span class="${n === on ? "on" : ""}"><i aria-hidden="true">${i}</i>${l[k]}</span>`).join("")}</div>`;
   const app = (title, body, on, l) => `<div class="screen">${bar(title, "<span>🔔</span>")}<div class="sc">${body}</div>${tabs(on, l)}</div>`;
   const desk = (title, body, on) => `<div class="screen desk">${bar("Learning App", "<span>🔔</span>")}<div class="dk">${tabs(on)}<div class="sc"><b class="dk-t">${title}</b>${body}</div></div></div>`;
   const cols = (...c) => `<div class="cols">${c.map((x) => `<div>${x}</div>`).join("")}</div>`;
-  const scr = (title, body, right = "", attrs = "") => `<div class="screen"${attrs}>${bar(title, right)}<div class="sc">${body}</div></div>`;
+  const scr = (title, body, right = "", attrs = "") => !right && !attrs && NAV.some(([, n]) => n === title) ? app(title, body, title) : `<div class="screen"${attrs}>${bar(title, right)}<div class="sc">${body}</div></div>`;
 
   // ---------- Thématiques et cas d'usage (d'après docs/INTENT.md) ----------
   const THEMES = [
-    { id: "navigation", name: "Navigation", intro: "Cinq entrées, en bas sur mobile, à gauche sur grand écran (D-81).",
+    { id: "navigation", name: "Navigation", intro: "Quatre entrées, en bas sur mobile, à gauche sur grand écran (D-99).",
       stories: [
         { t: "Se repérer dans l'app", add: true, who: "Léa", goal: "savoir où se trouve chaque chose", f: [
-          [app("Réviser", row("Révision du jour", "12 cartes à échéance", "", "hl") + row("Apprendre", "30 nouvelles, 7 fragiles") + row("Examen · Partiel", "dans 12 jours") + row("Bachoter", "tout revoir maintenant"), "Réviser"), "Réviser s'ouvre en premier : les quatre modes."],
-          [app("Mes decks", chips("Tous", "🏷 Partiel", "📁 Maths") + row("Biologie · La cellule", "48 cartes") + row("Génétique", "24 cartes") + btns(btn("Nouveau deck"), btn("Importer", "secondary")), "Mes decks"), "Ses decks, filtrés par étiquettes et dossiers."],
-          [app("Partagé", row("📁 @hugo_m · Bac", "dossier · 3 decks") + row("Probas", "de @hugo_m · lecture") + row("Cartes partagées avec moi", "2 cartes"), "Partagé"), "Ce que les autres lui partagent : dossiers, decks et cartes."],
+          [app("Réviser", `<div class="big">12</div><div class="muted">cartes à réviser aujourd'hui</div>` + btns(btn("Réviser")) + row("Apprendre", "30 nouvelles, 7 fragiles") + row("Examen · Partiel", "dans 12 jours") + row("Bachoter", "tout revoir maintenant"), "Réviser"), "Réviser s'ouvre en premier : la révision du jour, puis les autres modes."],
+          [app("Decks", chips("Tous", "Les miens", "Partagés") + chips("🏷 Partiel", "📁 Maths") + row("Biologie · La cellule", "48 cartes · 8 à réviser") + row("Génétique", "24 cartes") + row("Probas", "36 cartes · de @hugo_m · lecture") + btns(btn("Nouveau deck"), btn("Importer", "secondary")), "Decks"), "Tous ses decks au même endroit, les siens et ceux qu'on lui partage. Chacun affiche son nombre de cartes."],
+          [app("Decks", chips("Tous", "Les miens", "Partagés ✓") + row("📁 @hugo_m · Bac", "dossier · 3 decks · 96 cartes") + row("Probas", "36 cartes · de @hugo_m · lecture") + row("Cartes partagées avec moi", "2 cartes"), "Decks"), "Un filtre montre ce que les autres lui partagent : dossiers, decks et cartes."],
           [app("Catalogue", field("Recherche", "Rechercher un deck public") + row("Cellule végétale", "@nina_bio · 20 cartes") + row("Verbes irréguliers", "@sam_k · 150 cartes"), "Catalogue"), "Les decks publics."],
           [app("Moi", row("👥 Mes groupes", "2") + row("Mes signalements") + row("Mes données") + row("Corbeille") + row("Réglages", "profil, notifications, apparence, langue"), "Moi"), "Tout ce qui concerne son compte."],
         ], dec: [
-          "Cinq entrées, et les notifications par la cloche en haut de chaque écran (D-81).",
+          "Quatre entrées, et les notifications par la cloche en haut. « Decks » réunit les miens et ceux qu'on me partage (D-99).",
+          "Chaque deck affiche son nombre de cartes, partout où il est listé (D-99).",
           "À l'écran, des mots neutres : on nomme le droit (Propriété, Création), pas la personne (D-82).",
         ] },
         { t: "Réviser et saisir sur ordinateur", add: true, wide: true, who: "Léa, sur son ordinateur", goal: "aller vite au clavier", f: [
           [desk("Révision · 3 / 12", card("Quel organite produit l'essentiel de l'énergie ?", "La mitochondrie") + grades() + `<div class="muted"><code>Espace</code> réponse · <code>1</code> à <code>4</code> note · <code>Z</code> annuler la dernière note</div>`, "Réviser"), "Toute la révision se fait au clavier. La réponse est annoncée aux lecteurs d'écran."],
-          [desk("Biologie · Ajouter des cartes", cols(seg(["Un sens", "Deux sens", "À trous"], "Un sens") + field("Recto", "Où se trouve l'ADN ?", "focus") + field("Verso", "Dans le noyau") + btns(btn("Ajouter et continuer")), card("Où se trouve l'ADN ?", "Dans le noyau") + row("Ajoutées à l'instant", "3 cartes")), "Mes decks"), "La saisie en série : le formulaire à gauche, l'aperçu à droite."],
-          [desk("Importer vocabulaire.csv", cols(field("Séparateur", ";") + row("Nouveau deck", "vocabulaire", "◉", "hl") + row("Deck existant", "", "○") + btns(btn("Importer")), tbl([["Recto", "Verso", "Étiquettes"], ["la cellule", "the cell", "bio"], ["le noyau", "the nucleus", "bio"], ["la racine", "the root", "bio"]]) + note("2 lignes invalides sur 120.", "warn")), "Mes decks"), "L'import tient sur un seul écran : les réglages et l'aperçu côte à côte."],
+          [desk("Biologie · Ajouter des cartes", cols(seg(["Un sens", "Deux sens", "À trous"], "Un sens") + field("Recto", "Où se trouve l'ADN ?", "focus") + field("Verso", "Dans le noyau") + btns(btn("Ajouter et continuer")), card("Où se trouve l'ADN ?", "Dans le noyau") + row("Ajoutées à l'instant", "3 cartes")), "Decks"), "La saisie en série : le formulaire à gauche, l'aperçu à droite."],
+          [desk("Importer vocabulaire.csv", cols(field("Séparateur", ";") + row("Nouveau deck", "vocabulaire", "◉", "hl") + row("Deck existant", "", "○") + btns(btn("Importer")), tbl([["Recto", "Verso", "Étiquettes"], ["la cellule", "the cell", "bio"], ["le noyau", "the nucleus", "bio"], ["la racine", "the root", "bio"]]) + note("2 lignes invalides sur 120.", "warn")), "Decks"), "L'import tient sur un seul écran : les réglages et l'aperçu côte à côte."],
         ], dec: [
           "Révision au clavier, focus visible et ordre logique, réponse annoncée (D-83).",
         ] },
@@ -360,27 +369,50 @@ section.theme[hidden] { display: none; }
       stories: [
         { t: "Préparer sa classe", add: true, who: "Mme Roy, enseignante de 2nde", goal: "donner ses decks à ses élèves en une fois", f: [
           [scr("Rapport d'import", row("Fonctions", "40 cartes", btn("Ouvrir", "secondary")) + row("Géométrie", "32 cartes", btn("Ouvrir", "secondary")) + row("Probabilités", "25 cartes", btn("Ouvrir", "secondary"))), "Elle importe ses trois decks."],
-          [scr("Mes decks", chips("🏷 2nde", "+ étiquette") + row("Fonctions", "🏷 2nde") + row("Géométrie", "🏷 2nde") + row("Probabilités", "🏷 2nde")), "Elle les range sous une étiquette « 2nde », visible par elle seulement."],
-          [scr("Nouveau groupe", field("Nom", "élève-2nde") + field("Ajouter des membres", "@nina_bio<br>@sam_k<br>lina@example.com<br>@leo_", "focus tall", "Collez une liste de pseudonymes ou d'e-mails exacts.") + btns(btn("Vérifier la liste"))), "Elle crée le groupe de sa classe et colle la liste de ses élèves."],
-          [scr("Vérifier la liste", note("28 personnes à ajouter.", "ok") + row("@nina_bio") + row("lina@example.com", "invitation") + note("1 pseudonyme inconnu : @leo_", "err") + note("1 doublon ignoré : @sam_k", "warn") + btns(btn("Ajouter 28 personnes"), btn("Corriger", "secondary"))), "L'aperçu signale les erreurs. Il ne dit jamais si une adresse e-mail a un compte."],
+          [scr("Decks", chips("🏷 2nde", "+ étiquette") + row("Fonctions", "40 cartes · 🏷 2nde") + row("Géométrie", "32 cartes · 🏷 2nde") + row("Probabilités", "25 cartes · 🏷 2nde")), "Elle les range sous une étiquette « 2nde », visible par elle seulement."],
+          [scr("Nouveau groupe", field("Nom", "élève-2nde") + field("Nombre d'utilisations", "30") + field("Valable jusqu'au", "27/12/2026", "", "L'un des deux suffit.") + btns(btn("Créer un lien d'invitation"), btn("Coller une liste", "secondary"))), "Elle crée le groupe et un lien d'invitation, limité en nombre, en date, ou les deux."],
+          [scr("Invitation", `<div class="lock"><div class="big">K7P-2ND</div><div class="muted">Code à afficher en classe</div></div>` + row("12 utilisations sur 30", "jusqu'au 27/12/2026", btn("Révoquer", "secondary")) + btns(btn("Copier le lien"))), "Elle affiche le code au tableau. Elle peut révoquer le lien à tout moment."],
+          [scr("Demandes", row("@nina_bio", "", "✓") + row("@sam_k", "", "✓") + row("@inconnu_42", "", "○") + btns(btn("Accepter 2 personnes"), btn("Refuser", "secondary"))), "Personne n'entre sans son accord. Elle valide une par une ou en bloc."],
+          [scr("Vérifier la liste", note("28 personnes à ajouter.", "ok") + row("@nina_bio") + row("lina@example.com", "invitation") + note("1 pseudonyme inconnu : @leo_", "err") + note("1 doublon ignoré : @sam_k", "warn") + btns(btn("Ajouter 28 personnes"), btn("Corriger", "secondary"))), "Si elle a déjà les pseudonymes ou les adresses, elle colle une liste. L'aperçu ne dit jamais si une adresse e-mail a un compte."],
           [scr("🏷 2nde", pop(row("Fonctions") + row("Géométrie"), "Partager « 2nde » ?", row("Avec", "👥 élève-2nde · 28 personnes") + row("Droit", "Lecture · 3 decks") + note("L'étiquette devient un dossier.") + btns(btn("Partager"), btn("Annuler", "ghost")))), "Elle partage l'étiquette avec le groupe : elle devient un dossier."],
         ], dec: [
-          "On colle une liste de pseudonymes et d'e-mails, avec un aperçu avant l'ajout (D-88).",
-          "Il faut avoir 15 ans pour créer un compte (D-89) : un élève plus jeune ne peut pas rejoindre le groupe.",
+          "Un lien ou un code d'invitation, limité et révocable, avec validation des demandes (D-95).",
+          "Ou on colle une liste de pseudonymes et d'e-mails, avec un aperçu avant l'ajout (D-88).",
+          "Il faut avoir 15 ans pour créer un compte (D-89) : un élève plus jeune révise par un lien de lecture, sans compte (D-97).",
+        ] },
+        { t: "Entrer dans la classe", add: true, who: "Nina, 15 ans, et Tom, 14 ans", goal: "retrouver les decks de leur enseignante", f: [
+          [scr("Rejoindre élève-2nde", field("Code", "K7P-2ND", "focus") + btns(btn("Demander à entrer"))), "Nina ouvre le lien ou saisit le code, une fois connectée."],
+          [scr("élève-2nde", `<b>Montrer votre nom aux responsables de ce groupe ?</b>` + row("Oui", "@mme_roy verra « Nina Roche »", "○") + row("Non", "seul votre pseudonyme est visible", "○") + note("Vous pourrez changer d'avis à tout moment, pour ce groupe.") + btns(btn("Continuer"))), "L'app pose la question à l'entrée. Rien n'est coché d'avance."],
+          [scr("📁 2nde", note("Lecture sans compte. Votre progression reste sur ce navigateur.") + row("Fonctions", "40 cartes") + row("Géométrie", "32 cartes") + btns(btn("Réviser"))), "Tom n'a pas l'âge d'avoir un compte : il révise par un lien de lecture."],
+          [scr("Lien de lecture", row("📁 2nde", "lecture, sans compte") + field("Nombre d'utilisations", "30") + field("Valable jusqu'au", "30/06/2027") + btns(btn("Créer le lien"), btn("Révoquer", "danger"))), "Ce lien vient de la personne qui gère le dossier. Il est limité et révocable."],
+        ], dec: [
+          "Le nom se montre groupe par groupe, et ce choix se change (D-96).",
+          "Un lien de lecture permet de réviser sans compte ; il ne donne ni édition, ni catalogue, ni groupe (D-97). À confirmer juridiquement.",
+        ] },
+        { t: "Suivre sa classe", add: true, wide: true, who: "Mme Roy, propriétaire du groupe, puis Nina", goal: "savoir qui révise, et qui a besoin d'aide", f: [
+          [scr("👥 élève-2nde", pop(row("28 personnes"), "Activer le suivi de classe", box("J'enseigne à ce groupe", false) + note("Les membres verront que @mme_roy suit la classe. Chacun accepte ou refuse. Vous ne verrez jamais leurs notes.") + btns(btn("Activer"), btn("Annuler", "ghost")))), "Elle déclare explicitement qu'elle enseigne à ce groupe. La case est vide au départ."],
+          [scr("élève-2nde", `<b>Partager votre progression avec @mme_roy ?</b><div class="muted">@mme_roy déclare enseigner à ce groupe.</div>` + note("Visible : vos cartes nouvelles, fragiles et acquises, et votre dernière révision, pour les decks de ce groupe. Jamais vos notes.") + row("Oui", "", "○") + row("Non", "", "○") + btns(btn("Continuer"))), "Nina sait qui verra quoi, puis choisit. Elle peut changer d'avis."],
+          [desk("élève-2nde · suivi", chips("📁 2nde ▾", "Ajouté ▾", "Part acquise ▾", "Dernière révision ▾") + row("24 élèves partagent leur progression, 4 non", "38 % acquises · 21 % fragiles · 41 % nouvelles") + tbl([["Élève", "Acquises / fragiles", "Vu"], ["Nina Roche", "45 % / 20 %", "hier"], ["@sam_k", "12 % / 30 %", "il y a 9 j"], ["@leo_p", "ne partage pas", ""]]), "Moi"), "La progression d'ensemble, puis une ligne par élève."],
+          [desk("élève-2nde · suivi", field("Nom ou pseudonyme contient", "a", "focus") + chips("📁 2nde ▾", "Acquises : moins de 50 % ✕") + row("9 élèves sur 24", "27 % acquises · 28 % fragiles · 45 % nouvelles", "", "hl") + tbl([["Élève", "Acquises / fragiles", "Vu"], ["Nina Roche", "45 % / 20 %", "hier"], ["@sam_k", "12 % / 30 %", "il y a 9 j"]]), "Moi"), "Elle filtre : la progression d'ensemble se recalcule sur les élèves trouvés. Les filtres se combinent."],
+        ], dec: [
+          "Seuls les propriétaires qui ont déclaré enseigner au groupe voient le suivi ; jamais les modérateurs (D-108).",
+          "Jamais les notes, ni les decks hors du groupe. Sans l'accord de l'élève, rien n'est montré (D-108).",
+          "Filtres : nom ou pseudonyme, deck ou dossier, ajout, part acquise, dernière révision (D-108).",
         ] },
         { t: "Faire vivre la classe pendant l'année", add: true, who: "Mme Roy, Hugo qui l'aide, et Nina, élève", goal: "ajouter du contenu et suivre les arrivées et les départs", f: [
-          [app("Partagé", note("@mme_roy partage un dossier avec le groupe élève-2nde.") + row("📁 @mme_roy · 2nde", "3 decks · lecture") + btns(btn("Ajouter à mes révisions")), "Partagé"), "Nina trouve le dossier et l'ajoute à ses révisions. Sa progression reste à elle."],
-          [scr("Ranger dans…", pop(row("Statistiques"), "Ranger « Statistiques » ?", row("📁 2nde", "28 personnes auront la lecture") + btns(btn("Ranger"), btn("Annuler", "ghost")))), "En mars, elle range un nouveau deck : toute la classe y a accès."],
+          [app("Decks", note("@mme_roy partage un dossier avec le groupe élève-2nde.") + row("📁 @mme_roy · 2nde", "3 decks · 97 cartes · lecture") + btns(btn("Ajouter à mes révisions")), "Decks"), "Nina trouve le dossier et l'ajoute à ses révisions. Sa progression reste à elle."],
+          [scr("Ranger dans…", pop(row("Statistiques"), "Ranger « Statistiques » ?", row("📁 2nde", "28 personnes auront la lecture") + btns(btn("Ranger"), btn("Annuler", "ghost")))), "En mars, elle range un nouveau deck : il entre dans les révisions de ceux qui suivent le dossier."],
           [scr("👥 élève-2nde", row("@hugo_m", "modération", badge("Modération")) + row("28 membres") + btns(btn("Ajouter un membre"))), "Hugo modère le groupe : il gère les arrivées et les départs, sans toucher aux decks."],
           [scr("Notifications", note("Vous ne faites plus partie de élève-2nde. Vous n'avez plus accès à « 2nde ». Votre progression est gardée si l'accès vous est rendu.", "warn")), "Un élève qui change de classe perd l'accès, et il est prévenu."],
         ], dec: [
+          "Un deck rangé plus tard entre dans les révisions de ceux qui suivent le dossier ; ils sont prévenus et peuvent le retirer (D-94).",
           "Le parcours suit les règles déjà décidées : droits (D-39, D-70), groupes (D-68), progression gardée (D-68).",
         ] },
       ] },
-    { id: "decks", name: "Decks et cartes", intro: "Créer ses decks et ses cartes : recto/verso, dans les deux sens, ou à trous, en Markdown avec images et sons.",
+    { id: "decks", name: "Decks et cartes", intro: "Créer ses decks et ses cartes : recto/verso, dans les deux sens, ou à trous, en Markdown. Images et sons viendront plus tard.",
       stories: [
         { t: "Créer un deck et sa première carte", who: "Léa, étudiante", goal: "commencer à réviser la biologie", f: [
-          [scr("Mes decks", note("Aucun deck pour l'instant.") + btns(btn("Nouveau deck"), btn("Importer", "secondary"))), "Léa ouvre l'app : aucun deck pour l'instant."],
+          [scr("Decks", note("Aucun deck pour l'instant.") + btns(btn("Nouveau deck"), btn("Importer", "secondary"))), "Léa ouvre l'app : aucun deck pour l'instant."],
           [scr("Nouveau deck", field("Nom", "Biologie · La cellule", "focus", "Privé : visible par vous seulement.") + btns(btn("Créer"), btn("Annuler", "ghost"))), "Elle nomme son deck. Il est privé par défaut."],
           [scr("Première carte", seg(["Recto/verso", "Deux sens", "À trous"], "Recto/verso") + chips("G", "I", "Liste", "Aperçu") + field("Recto", "Quel organite produit l'essentiel de l'**énergie** ?", "tall focus") + field("Verso", "La mitochondrie") + btns(btn("Ajouter et continuer"), btn("Ajouter", "secondary"))), "Le formulaire de la première carte s'ouvre tout de suite. Barre d'outils ou Markdown, au choix."],
           [scr("Biologie · La cellule", row("1 carte", "1 carte à réviser", badge("Privé")) + card("Quel organite produit l'essentiel de l'énergie ?") + btns(btn("Réviser"), btn("Partager", "secondary"))), "Le deck est prêt. Personne d'autre ne le voit."],
@@ -394,6 +426,15 @@ section.theme[hidden] { display: none; }
           [scr("Biologie · La cellule", pop(card("La cellule"), "Modifier la carte", seg(["Recto/verso", "Deux sens", "À trous"], "À trous") + note("Vous changez le type de cette carte : la progression de chacun repartira de zéro.", "warn") + btns(btn("Enregistrer"), btn("Annuler", "ghost")))), "Si elle change le type d'une carte existante, un message la prévient pendant l'édition."],
         ], dec: [
           "Les deux façons de créer un trou, l'aperçu des deux faces et le message au changement de type sont retenus (D-49).",
+        ] },
+        { t: "Gérer les cartes d'un deck", add: true, who: "Léa", goal: "retrouver et ranger ses cartes", f: [
+          [scr("Biologie · La cellule", row("48 cartes", "12 nouvelles · 7 fragiles · 29 acquises") + field("Chercher dans les cartes", "ADN", "focus") + chips("Toutes", "Nouvelles", "À échéance", "Suspendues") + row("Où se trouve l'ADN ?", "Dans le noyau", "○") + row("ADN ou ARN ?", "Deux brins, un brin", "○")), "La page du deck : le nombre de cartes, sa progression, une recherche et des filtres."],
+          [scr("2 cartes choisies", row("Où se trouve l'ADN ?", "", "✓", "hl") + row("ADN ou ARN ?", "", "✓", "hl") + menu(["Corriger", "Déplacer vers…", "Étiqueter", "Suspendre", "Supprimer"], "Déplacer vers…")), "Elle en choisit plusieurs et agit une seule fois."],
+          [scr("Déplacer vers", row("Génétique", "24 cartes", "◉", "hl") + row("Probas", "lecture seulement", "○") + note("La progression est gardée pour ceux qui ont accès aux deux decks.") + btns(btn("Déplacer"))), "Il faut la gestion des deux decks."],
+          [scr("Biologie · La cellule", note("2 cartes supprimées.", "ok") + btns(btn("Annuler", "secondary"))), "Une suppression s'annule pendant un court délai."],
+        ], dec: [
+          "Recherche, filtres, sélection multiple, déplacement et suppression annulable (D-100).",
+          "Cartes nouvelles, fragiles et acquises, par deck et pour soi ; ni série de jours, ni score (D-102).",
         ] },
         { t: "Mettre une image et un son dans une carte", add: true, later: true, who: "Léa", goal: "illustrer une carte de biologie", f: [
           [scr("Modifier la carte", seg(["Écrire", "Aperçu"], "Écrire") + field("Recto", "Légende ce schéma :<br><code>![cellule](cellule.png)</code>", "tall focus") + chips("+ Image", "+ Son")), "Elle insère une image depuis la barre d'outils, qui écrit le Markdown pour elle."],
@@ -412,8 +453,8 @@ section.theme[hidden] { display: none; }
           "La copie se fait depuis le menu de la carte, pas depuis la page de révision. Message sur la progression et mention de l'origine retenus (D-55).",
         ] },
         { t: "Supprimer un deck", add: true, who: "Léa, créatrice du deck", goal: "supprimer un deck devenu inutile", f: [
-          [scr("Réglages du deck", row("Création", "@lea_m") + note("Seule la personne qui a créé le deck peut le supprimer.") + btns(btn("Supprimer le deck", "danger"))), "Le bouton n'apparaît qu'à la créatrice."],
-          [scr("Réglages du deck", pop(row("Création", "@lea_m"), "Supprimer le deck ?", note("48 cartes, dont 6 de @alice_d 3 personnes y ont accès.", "err") + row("Différée", "les autres ont <i>N</i> jours pour le copier", "◉", "hl") + row("Immédiate", "plus personne n'y a accès", "○") + btns(btn("Supprimer", "danger"), btn("Annuler", "ghost")) + `<div class="muted">Plutôt : <u>exporter</u> ou <u>transmettre</u></div>`)), "Deux choix : laisser aux autres le temps de copier, ou tout retirer."],
+          [scr("Réglages du deck", row("Créé par @lea_m") + note("Seule la personne qui a créé le deck peut le supprimer.") + btns(btn("Supprimer le deck", "danger"))), "Le bouton n'apparaît qu'à la créatrice."],
+          [scr("Réglages du deck", pop(row("Créé par @lea_m"), "Supprimer le deck ?", note("48 cartes, dont 6 de @alice_d 3 personnes y ont accès.", "err") + row("Différée", "les autres ont <i>N</i> jours pour le copier", "◉", "hl") + row("Immédiate", "plus personne n'y a accès", "○") + btns(btn("Supprimer", "danger"), btn("Annuler", "ghost")) + `<div class="muted">Plutôt : <u>exporter</u> ou <u>transmettre</u></div>`)), "Deux choix : laisser aux autres le temps de copier, ou tout retirer."],
           [scr("Biologie · La cellule", note("Supprimé par @lea_m. Effacé dans <i>N</i> jours.", "warn") + row("48 cartes", "édition", badge("Supprimé")) + card("Quel organite produit l'essentiel de l'énergie ?") + btns(btn("Copier le deck"), btn("Réviser", "secondary"))), "Différée : Alice est prévenue et garde l'accès. Pour conserver le deck, elle le copie."],
           [scr("Corbeille", row("Biologie · La cellule", "effacé dans <i>N</i> jours") + note("Annuler rend le deck à tout le monde, avec les droits et la progression de chacun.") + btns(btn("Annuler la suppression"))), "Différée : Léa peut changer d'avis jusqu'à la date d'effacement."],
           [scr("Corbeille", note("@lea_m a supprimé « Biologie · La cellule ».", "warn") + row("Biologie · vos cartes", "6 cartes ajoutées ou modifiées par vous") + `<div class="muted">Effacé dans <i>N</i> jours</div>` + btns(btn("Copier le deck"))), "Immédiate : Alice ne retrouve dans sa corbeille que les cartes qu'elle a ajoutées ou modifiées."],
@@ -426,14 +467,23 @@ section.theme[hidden] { display: none; }
     { id: "revision", name: "Révision espacée", intro: "La répétition espacée (FSRS) repose chaque carte au bon moment. La progression est propre à chacun.",
       stories: [
         { t: "Faire sa révision du jour", who: "Léa", goal: "réviser tout ce qui est dû aujourd'hui", f: [
-          [scr("Aujourd'hui", `<div class="big">12</div><div class="muted">cartes à réviser</div>` + row("Biologie · La cellule", "8 cartes") + row("Anglais · Vocabulaire", "4 cartes") + btns(btn("Tout réviser"))), "Elle révise d'un coup les decks ajoutés à ses révisions."],
-          [scr("Révision", card("Quel organite produit l'essentiel de l'énergie ?", "", "<span>Biologie</span><span>3 / 12</span>") + btns(btn("Voir la réponse")), badge("⋯")), "Elle lit le recto, puis demande le verso."],
-          [scr("Révision", card("Quel organite produit l'essentiel de l'énergie ?", "La mitochondrie", "<span>Biologie</span><span>3 / 12</span>") + grades(), badge("⋯")), "Elle note sa réponse. Sous chaque note, l'app dit quand la carte reviendrait."],
+          [scr("Réviser", `<div class="big">12</div><div class="muted">cartes à réviser aujourd'hui</div>` + row("Biologie · La cellule", "8 à réviser · 48 cartes") + row("Anglais · Vocabulaire", "4 à réviser · 120 cartes") + btns(btn("Réviser"))), "Elle révise d'un coup les decks ajoutés à ses révisions."],
+          [scr("Première révision", row("À revoir", "je ne savais pas") + row("Difficile", "j'ai hésité") + row("Bien", "je savais") + row("Facile", "évident") + btns(btn("Compris"))), "La première fois, une phrase explique chaque note."],
+          [scr("Révision", card("Quel organite produit l'essentiel de l'énergie ?", "", "<span>Biologie</span><span>3 / 12</span>") + btns(btn("Voir la réponse")), undo + badge("⋯")), "Elle lit le recto, puis demande le verso."],
+          [scr("Révision", card("Quel organite produit l'essentiel de l'énergie ?", "La mitochondrie", "<span>Biologie</span><span>3 / 12</span>") + grades(), undo + badge("⋯")), "Elle note sa réponse. « Annuler » reste visible pendant toute la session. Sous chaque note, l'app dit quand la carte reviendrait."],
           [scr("Révision · ordinateur", card("Quel organite produit l'essentiel de l'énergie ?", "La mitochondrie") + row("Voir la réponse", "", "<code>Espace</code>") + row("À revoir · Difficile · Bien · Facile", "", "<code>1 2 3 4</code>")), "Sur ordinateur, elle révise au clavier."],
-          [scr("Session terminée", `<div class="lock"><div class="big">12</div><div class="muted">cartes révisées</div></div>` + row("Prochaines cartes", "8 demain, 3 après-demain") + btns(btn("Retour à l'accueil"), btn("Annuler la dernière note", "ghost"))), "L'app dit quand reviennent les prochaines cartes."],
+          [scr("Session terminée", `<div class="lock"><div class="big">12</div><div class="muted">cartes révisées</div></div>` + row("Prochaines cartes", "8 demain, 3 après-demain") + btns(btn("Apprendre 20 nouvelles cartes"), btn("Terminer", "secondary"))), "L'app propose d'apprendre des cartes nouvelles. Le nombre se règle."],
         ], dec: [
-          "Le prochain intervalle s'affiche sous chaque note. Raccourcis clavier : Espace, puis 1 à 4 (D-57).",
+          "À la fin, 20 cartes nouvelles sont proposées ; ce nombre se règle (D-93).",
+          "La prochaine date s'affiche sous chaque note. Raccourcis clavier : Espace, puis 1 à 4 (D-57).",
           "Annuler la dernière note, boutons d'au moins 44 px sur mobile, et prochaines cartes annoncées en fin de session (D-59).",
+        ] },
+        { t: "Reprendre après une absence, continuer sans réseau", add: true, who: "Nina, dans le bus", goal: "reprendre sans se décourager", f: [
+          [scr("Réviser", `<div class="big">312</div><div class="muted">cartes à réviser</div>` + seg(["20", "50", "Tout"], "20") + note("Les plus près d'être oubliées d'abord. Les autres attendront.") + btns(btn("Réviser 20 cartes"))), "Après deux semaines, elle choisit la taille de sa session."],
+          [scr("Révision", note("Pas de réseau. 3 notes seront envoyées plus tard.", "warn") + card("the cell", "la cellule", "<span>Anglais</span><span>8 / 20</span>") + grades(), undo + badge("⋯")), "Dans un tunnel, elle continue. Ses notes sont gardées sur le téléphone."],
+          [scr("Session terminée", note("Réseau retrouvé. Vos notes sont enregistrées.", "ok") + row("Encore à réviser", "292 cartes") + btns(btn("Réviser 20 autres"), btn("Terminer", "secondary"))), "Chaque note ne compte qu'une fois."],
+        ], dec: [
+          "Session de 20, 50 ou tout, sans limite par jour (D-93). Notes gardées sans réseau, puis envoyées une seule fois (D-101).",
         ] },
         { t: "Choisir comment je révise", add: true, who: "Léa, qui a un partiel dans 12 jours", goal: "réviser selon son besoin du moment", f: [
           [scr("Réviser", row("Révision du jour", "12 cartes à échéance", "", "hl") + row("Apprendre", "30 nouvelles, 7 fragiles") + row("Examen · Partiel de biologie", "dans 12 jours · 9 cartes aujourd'hui") + row("Bachoter", "tout revoir maintenant")), "Quatre modes. Les trois premiers servent la mémoire à long terme, le dernier est ponctuel."],
@@ -447,9 +497,9 @@ section.theme[hidden] { display: none; }
         ] },
         { t: "Choisir ce que je révise", add: true, who: "Alice", goal: "réviser un seul deck, ou tout d'un coup", f: [
           [scr("Mes révisions", tog("Biologie · La cellule", true) + tog("Anglais · Vocabulaire", true) + tog("Cartes partagées avec moi", false) + note("Seuls les decks activés entrent dans « Tout réviser ».")), "Elle choisit les decks qui entrent dans sa révision globale."],
-          [scr("Anglais · Vocabulaire", row("0 carte à réviser", "sur 120") + row("Prochaine carte", "aujourd'hui, dans 3 h") + btns(btn("Réviser ce deck"))), "Elle peut réviser un seul deck, même quand il présente 0 carte."],
-          [scr("Révision", note("Intervalle du jour remis à zéro pour les 120 cartes choisies.", "ok") + card("the cell", "", "<span>Anglais</span><span>1 / 120</span>") + btns(btn("Voir la réponse")), badge("⋯")), "L'intervalle quotidien de toutes ces cartes est remis à zéro : elles lui sont proposées."],
-          [scr("Carte", card("the cell", "la cellule") + row("Intervalle global", "revient dans 4 jours") + row("Intervalle du jour", "revient dans 3 h", btn("Remettre à zéro", "secondary"))), "Chaque carte a deux intervalles. Elle peut remettre à zéro celui du jour."],
+          [scr("Anglais · Vocabulaire", row("Rien à réviser pour l'instant", "120 cartes · prochaine dans 3 h") + btns(btn("Réviser quand même"))), "Elle peut réviser un seul deck, même quand il présente 0 carte."],
+          [scr("Révision", note("Révision en avance : votre rythme à long terme ne change pas.", "ok") + card("the cell", "", "<span>Anglais</span><span>1 / 120</span>") + btns(btn("Voir la réponse")), badge("⋯")), "Les 120 cartes lui sont proposées tout de suite."],
+          [scr("Carte", card("the cell", "la cellule") + row("Revient dans 4 jours") + row("Aujourd'hui, encore dans 3 h", "", btn("Revoir maintenant", "secondary"))), "L'app dit quand la carte revient, en mots simples. Elle peut la revoir tout de suite."],
         ], dec: [
           "Un intervalle global (en jours) et un intervalle quotidien (dans la journée). Réviser une carte en avance ne modifie que l'intervalle quotidien (D-50, D-58).",
           "Si la sélection présente 0 carte, l'intervalle quotidien de toutes ses cartes est remis à zéro : c'est ce qui permet de réviser en avance (D-50).",
@@ -465,16 +515,24 @@ section.theme[hidden] { display: none; }
         { t: "Retrouver et réactiver une carte suspendue", add: true, who: "Léa", goal: "remettre en jeu une carte mise de côté", f: [
           [scr("Biologie · La cellule", seg(["Toutes", "Dues", "Suspendues"], "Suspendues") + row("Quel organite produit l'énergie ?", "par vous, pour vous", badge("Suspendue")) + row("Où se trouve l'ADN ?", "par vous, pour tous", badge("Suspendue"))), "Un filtre liste les cartes suspendues, et dit par qui et pour qui."],
           [scr("Carte", menu(["Modifier", "Réactiver", "Remettre à zéro", "Copier"], "Réactiver") + card("Quel organite produit l'essentiel de l'énergie ?"), badge("⋯")), "Elle la réactive depuis le menu."],
-          [scr("Carte", note("Carte réactivée. Elle reprend votre progression.", "ok") + card("Quel organite produit l'essentiel de l'énergie ?") + row("Intervalle global", "12 jours, comme avant")), "La carte reprend sa progression."],
+          [scr("Carte", note("Carte réactivée. Elle reprend votre progression.", "ok") + card("Quel organite produit l'essentiel de l'énergie ?") + row("Revient dans 12 jours", "comme avant")), "La carte reprend sa progression."],
         ], dec: [
           "Une carte réactivée reprend sa progression (D-50).",
         ] },
+        { t: "Signaler une erreur dans une carte", add: true, who: "Nina, qui n'a que la lecture, puis Mme Roy", goal: "faire corriger une faute", f: [
+          [scr("Révision", card("Quel organite produit l'essentiel de l'énergie ?", "Le noyau", "<span>Biologie</span><span>3 / 12</span>") + menu(["Signaler une erreur", "Suspendre pour moi", "Remettre à zéro"], "Signaler une erreur"), undo + badge("⋯")), "Nina voit une faute. Elle ne peut pas modifier la carte."],
+          [scr("Révision", pop(card("Quel organite produit l'essentiel de l'énergie ?", "Le noyau"), "Signaler une erreur", field("Votre message", "C'est la mitochondrie, non ?", "tall focus") + note("Envoyé aux personnes qui peuvent modifier la carte, avec votre pseudonyme.") + btns(btn("Envoyer"), btn("Annuler", "ghost")))), "Elle écrit un mot, puis reprend sa révision."],
+          [scr("Erreur signalée", row("@nina_bio", "« C'est la mitochondrie, non ? »") + card("Quel organite produit l'essentiel de l'énergie ?", "Le noyau") + btns(btn("Modifier la carte"), btn("Classer", "secondary"))), "Mme Roy ouvre la carte et la corrige. Nina est prévenue."],
+        ], dec: [
+          "Reçu par les personnes qui ont l'édition, avec le pseudonyme de l'auteur (D-106). Ce n'est pas le signalement d'un deck public (D-73).",
+        ] },
         { t: "Modifier une carte que d'autres révisent", add: true, who: "Alice, avec le droit d'édition, puis Léa", goal: "corriger une carte du deck partagé", f: [
-          [scr("Biologie · La cellule", pop(card("Quel organite produit l'essentiel de l'énergie ?") + row("Où se trouve l'ADN ?"), "Modifier la carte", field("Recto", "Quel organite produit l'<b>ATP</b> de la cellule ?", "tall focus") + field("Verso", "La mitochondrie") + btns(btn("Enregistrer"), btn("Annuler", "ghost")))), "Alice modifie la carte dans une fenêtre, par-dessus la page du deck."],
-          [scr("Biologie · La cellule", pop(card("Quel organite produit l'essentiel de l'énergie ?") + row("Où se trouve l'ADN ?"), "3 personnes révisent cette carte", row("Correction mineure", "chacun garde sa progression", "◉", "hl") + row("Changement de sens", "tout le monde repart de zéro, y compris vous", "○") + btns(btn("Enregistrer"), btn("Annuler", "ghost")))), "Elle choisit entre deux types d'enregistrement, toujours par-dessus la page."],
+          [scr("Biologie · La cellule", pop(card("Quel organite produit l'essentiel de l'énergie ?") + row("Où se trouve l'ADN ?"), "Modifier la carte", field("Recto", "Quel organite produit l'<b>ATP</b> de la cellule ?", "tall focus") + field("Verso", "La mitochondrie") + seg(["Changement de sens", "Correction mineure"], "Changement de sens") + note("3 personnes repartiront de zéro sur cette carte, y compris vous.", "warn") + btns(btn("Enregistrer"), btn("Annuler", "ghost")))), "Le choix est dans la fenêtre, sur « changement de sens » par défaut. L'effet est rappelé avant d'enregistrer."],
+          [scr("Corriger 5 cartes", row("Où se trouve l'ADN ?", "Dans le noyau", badge("Modifiée")) + row("ADN ou ARN ?", "Deux brins, un brin", badge("Modifiée")) + `<div class="muted">et 3 autres</div>` + seg(["Changement de sens", "Correction mineure"], "Correction mineure") + note("Chacun garde sa progression.", "ok") + btns(btn("Enregistrer les 5 cartes"))), "Elle corrige plusieurs cartes d'un coup. Le choix vaut pour toutes, et se change carte par carte."],
           [scr("Révision", card("Quel organite produit l'ATP de la cellule ?", "", "<span>Biologie</span><span>Nouvelle</span>") + note("Carte modifiée par @alice_d : elle redevient nouvelle."), badge("⋯")), "Si c'est un changement de sens, la carte revient chez Léa comme nouvelle, avec la raison."],
         ], dec: [
-          "Deux types d'enregistrement, « correction mineure » et « changement de sens », dans une fenêtre par-dessus la page (D-51, remplace D-26).",
+          "« Correction mineure » ou « changement de sens », choisi par défaut, dans la fenêtre de modification (D-51, D-104).",
+          "Plusieurs cartes corrigées d'un coup, avec le rappel de ce que devient la progression (D-104).",
         ] },
       ] },
     { id: "partage", name: "Partage et droits", intro: "Cinq droits, chacun inclut le précédent : lecture, édition, gestion, propriétaire, créateur. On ne délègue jamais plus que son propre droit.",
@@ -486,7 +544,7 @@ section.theme[hidden] { display: none; }
           [scr("Accès", row("@lea_m", "vous", badge("Création")) + row("@alice_d", "droit direct", badge("Édition")) + row("nina@example.com", "en attente · périme le 19/01/2027", btn("Annuler", "secondary")) + note("Adresse visible par vous seulement. Les autres voient « invitation en attente ».")), "L'invitation a une date de péremption. L'adresse n'est visible que de la personne qui l'a saisie."],
           [scr("Accès", row("@lea_m", "vous", badge("Création")) + row("@alice_d", "droit direct", badge("Édition"), "hl") + row("👥 Classe 2B", "groupe · via le dossier « Bac »", badge("Lecture")) + note("C'est l'original qui est partagé.")), "La liste montre chaque droit et son origine : donné directement, ou hérité."],
           [scr("Accès à la carte", row("@lea_m", "vous", badge("Création")) + row("@alice_d", "via le deck « Biologie »", badge("Édition")) + row("👥 Classe 2B", "via le dossier « Bac »", badge("Lecture")) + row("@hugo_m", "droit direct", badge("Lecture"))), "Sur une carte, on voit aussi les droits qui viennent de son deck, d'un dossier ou d'un groupe."],
-          [scr("Partagé avec moi", row("Biologie · La cellule", "de @lea_m · édition") + note("Ce deck n'est pas dans vos révisions.") + btns(btn("Ajouter à mes révisions"), btn("Ouvrir", "secondary"))), "Chez Alice, le deck n'entre dans ses révisions que si elle l'ajoute."],
+          [scr("Decks", row("Biologie · La cellule", "48 cartes · de @lea_m · édition") + note("Ce deck n'est pas dans vos révisions.") + btns(btn("Ajouter à mes révisions"), btn("Ouvrir", "secondary"))), "Chez Alice, le deck n'entre dans ses révisions que si elle l'ajoute."],
         ], dec: [
           "La liste des accès montre les droits hérités d'un parent (deck, dossier ou groupe), avec leur origine (D-53).",
           "Chacun n'est visible que par son pseudonyme, jamais par son nom ni son e-mail (D-60).",
@@ -496,7 +554,7 @@ section.theme[hidden] { display: none; }
         ] },
         { t: "Partager une seule carte", who: "Léa partage une carte avec Hugo", goal: "montrer une carte sans ouvrir le deck", f: [
           [scr("Partager la carte", card("Quel organite produit l'essentiel de l'énergie ?") + field("Pseudonyme ou e-mail", "hugo.martin@example.com") + seg(["Lecture", "Édition"], "Lecture") + btns(btn("Partager"))), "Une carte se partage seule, en lecture ou en édition."],
-          [scr("Partagé avec moi", row("1 carte", "de @lea_m · lecture") + card("Quel organite produit l'essentiel de l'énergie ?") + note("Le reste du deck ne vous est pas accessible.")), "Hugo voit la carte, pas le reste du deck."],
+          [scr("Decks", row("1 carte", "de @lea_m · lecture") + card("Quel organite produit l'essentiel de l'énergie ?") + note("Le reste du deck ne vous est pas accessible.")), "Hugo voit la carte, pas le reste du deck."],
           [scr("Cartes partagées avec moi", row("1 carte", "deck virtuel", badge("Lecture")) + note("Les cartes qu'on vous partage une à une arrivent ici.") + btns(btn("Ajouter à mes révisions"))), "Ces cartes forment un deck virtuel, qu'il ajoute à ses révisions comme un deck."],
         ], dec: [
           "Deck virtuel « Cartes partagées avec moi » retenu (D-53).",
@@ -511,7 +569,7 @@ section.theme[hidden] { display: none; }
           "Au retrait d'un droit, l'app dit si la personne garde un accès par un deck, un dossier ou un groupe (D-62).",
         ] },
         { t: "Transmettre le rôle de créateur", who: "Léa quitte le deck, Alice reprend", goal: "passer la main sans rien perdre", f: [
-          [scr("Réglages du deck", field("Délai d'acceptation", "1 mois", "", "Au-delà, l'app vous indique la personne suivante.") + row("Création", "@lea_m") + btns(btn("Transmettre la création", "secondary"))), "Le délai d'acceptation se règle par deck (un mois par défaut)."],
+          [scr("Réglages du deck", field("Délai d'acceptation", "1 mois", "", "Au-delà, l'app vous indique la personne suivante.") + row("Créé par @lea_m") + btns(btn("Transmettre la création", "secondary"))), "Le délai d'acceptation se règle par deck (un mois par défaut)."],
           [scr("Transmettre à", row("@alice_d", "propriété", "◉", "hl") + row("@hugo_m", "édition", "○") + note("Une personne, jamais un groupe.")), "Elle désigne une personne."],
           [scr("En attente", note("En attente de la réponse de @alice_d", "warn") + row("Création", "@lea_m jusqu'à l'acceptation") + btns(btn("Annuler la demande", "secondary"))), "Léa reste créatrice tant qu'Alice n'a pas répondu. Elle peut annuler."],
           [scr("Notifications", row("@lea_m vous transmet la création", "Biologie · La cellule · avant le 19/01/2027") + note("Vous serez la seule personne à pouvoir supprimer ce deck. Vous ne quitterez ce rôle qu'en le transmettant.") + btns(btn("Accepter"), btn("Refuser", "secondary"))), "Alice sait ce que le rôle engage, et jusqu'à quand répondre."],
@@ -526,17 +584,17 @@ section.theme[hidden] { display: none; }
       stories: [
         { t: "Trier et réviser avec une étiquette", who: "Léa", goal: "préparer un partiel", f: [
           [scr("Biologie · La cellule", chips("🏷 Partiel", "+ étiquette") + note("Vos étiquettes ne sont visibles que par vous. Il suffit de pouvoir lire le deck.")), "Elle pose une étiquette sur son deck, qu'elle a partagé avec Alice."],
-          [scr("🏷 Partiel", row("Biologie · La cellule", "deck") + row("Génétique", "deck") + row("3 cartes d'anglais", "cartes") + btns(btn("Réviser l'étiquette"))), "Elle révise les cartes qui portent l'étiquette ou dont le deck la porte."],
+          [scr("🏷 Partiel", row("Biologie · La cellule", "48 cartes") + row("Génétique", "24 cartes") + row("Cartes seules", "3 cartes d'anglais") + btns(btn("Réviser l'étiquette"))), "Elle révise les cartes qui portent l'étiquette ou dont le deck la porte."],
           [scr("Biologie · La cellule", chips("🏷 Révisions", "+ étiquette") + note("Vue d'Alice : l'étiquette « Partiel » de Léa n'apparaît pas.")), "Chez Alice, rien ne change."],
         ], dec: [
           "Trois noms et trois icônes : Étiquette, Dossier, Groupe. L'app rappelle ce que fait chacun là où on le crée et où on le partage (D-69).",
         ] },
         { t: "Partager une étiquette : elle devient un dossier", who: "Léa, modératrice du groupe Classe 2B", goal: "donner accès à plusieurs decks d'un coup", f: [
-          [scr("🏷 Maths", row("Analyse", "vous gérez") + row("Algèbre", "vous gérez") + row("Probas", "de @hugo_m · lecture") + btns(btn("Partager l'étiquette"))), "Léa veut partager tout le contenu de son étiquette."],
+          [scr("🏷 Maths", row("Analyse", "30 cartes") + row("Algèbre", "22 cartes") + row("Probas", "36 cartes · de @hugo_m · lecture") + btns(btn("Partager l'étiquette"))), "Léa veut partager tout le contenu de son étiquette."],
           [scr("Partage impossible", note("Vous ne gérez pas : Probas (@hugo_m).", "err") + note("Le retirer de votre étiquette ne change que votre tri.") + btns(btn("Retirer de l'étiquette"), btn("Renoncer", "ghost"))), "Elle ne peut pas partager un deck qu'elle ne gère pas : retirer, ou renoncer."],
           [scr("Partager « Maths »", field("Avec", "👥 Classe 2B") + field("Droit", "Lecture ▾") + note("L'étiquette devient un dossier : elle donnera accès à ce qu'elle contient.") + btns(btn("Continuer"))), "Elle choisit avec qui, et avec quel droit."],
           [scr("🏷 Maths", pop(row("Analyse") + row("Algèbre"), "Partager « Maths » ?", note("24 personnes auront la lecture sur 2 decks, et sur ceux que vous y rangerez plus tard.", "warn") + btns(btn("Partager"), btn("Annuler", "ghost")))), "L'app dit combien de personnes et de decks sont concernés, puis demande de confirmer."],
-          [scr("Partagé avec moi", row("📁 @lea_m · Maths", "dossier · lecture") + row("Analyse", "via @lea_m · Maths") + row("Algèbre", "via @lea_m · Maths")), "Chez Alice, le dossier s'affiche avec le pseudonyme de sa créatrice."],
+          [scr("Decks", row("📁 @lea_m · Maths", "dossier · 2 decks · lecture") + row("Analyse", "30 cartes · via @lea_m · Maths") + row("Algèbre", "22 cartes · via @lea_m · Maths")), "Chez Alice, le dossier s'affiche avec le pseudonyme de sa créatrice."],
         ], dec: [
           "Confirmation avec le nombre de personnes et de decks concernés (D-68).",
           "Un dossier transmet au plus l'édition : qui le gère peut le partager, mais ni publier ni partager seuls les decks rangés dedans (D-70).",
@@ -545,14 +603,14 @@ section.theme[hidden] { display: none; }
           [scr("Ranger dans…", row("📁 @lea_m · Maths", "dossier partagé · vous : édition", "◉", "hl") + row("Mes probas", "vous gérez ce deck") + btns(btn("Ranger"))), "L'app ne propose que les dossiers où Alice a l'édition. Il faut aussi la gestion du deck."],
           [scr("Ranger dans…", pop(row("📁 @lea_m · Maths") + row("Mes probas"), "Ranger « Mes probas » ?", note("24 personnes auront la lecture sur ce deck.", "warn") + btns(btn("Ranger"), btn("Annuler", "ghost")))), "Ranger un deck dans un dossier partagé, c'est le partager : elle confirme."],
           [scr("Rangement impossible", note("Vous n'avez que la lecture sur « Anglais B1 ». Il faut le droit de gestion pour le ranger dans un dossier partagé.", "err")), "Sans la gestion du deck, c'est refusé, avec la raison."],
-          [scr("@lea_m · Maths", row("Analyse") + row("Algèbre") + row("Mes probas", "rangé par @alice_d", "", "hl") + note("Tous ceux qui ont accès au dossier voient maintenant ce deck.", "warn")), "Le deck rangé s'ouvre à tous ceux qui ont accès au dossier."],
+          [scr("@lea_m · Maths", row("Analyse", "30 cartes") + row("Algèbre", "22 cartes") + row("Mes probas", "18 cartes · rangé par @alice_d", "", "hl") + note("Tous ceux qui ont accès au dossier voient maintenant ce deck.", "warn")), "Le deck rangé s'ouvre à tous ceux qui ont accès au dossier."],
         ], dec: [
           "Confirmation avec le nombre de personnes, et seuls les dossiers où l'on a l'édition sont proposés (D-68).",
         ] },
         { t: "Cesser de partager un dossier", add: true, who: "Léa", goal: "reprendre la main sur son dossier Maths", f: [
           [scr("@lea_m · Maths", menu(["Renommer", "Accès", "Cesser de partager"], "Cesser de partager")), "Léa arrête le partage de son dossier."],
           [scr("Cesser de partager ?", note("24 personnes perdront l'accès à 3 decks. « Mes probas », rangé par @alice_d, sortira du dossier.", "err") + btns(btn("Cesser de partager", "danger"), btn("Annuler", "ghost"))), "La confirmation dit qui perd l'accès et ce qui sort du dossier."],
-          [scr("Maths", chips("🏷 Maths") + row("Analyse") + row("Algèbre")), "Le dossier redevient une étiquette : Léa seule la voit."],
+          [scr("Maths", chips("🏷 Maths") + row("Analyse", "30 cartes") + row("Algèbre", "22 cartes")), "Le dossier redevient une étiquette : Léa seule la voit."],
           [scr("Notifications", note("Vous n'avez plus accès à « @lea_m · Maths » (3 decks). Votre progression est gardée si l'accès vous est rendu.", "warn")), "Ceux qui perdent l'accès sont prévenus, et leur progression est gardée."],
         ], dec: [
           "Les personnes qui perdent l'accès sont prévenues, et leur progression est gardée (D-68).",
@@ -581,11 +639,12 @@ section.theme[hidden] { display: none; }
     { id: "catalogue", name: "Catalogue et modération", intro: "Un deck public est lisible par tout utilisateur connecté, depuis le catalogue. Les administrateurs traitent les signalements.",
       stories: [
         { t: "Publier, trouver, copier", who: "Léa publie, Sam cherche", goal: "partager un deck avec tout le monde", f: [
-          [scr("Réglages du deck", pop(tog("Deck public", true), "Publier ce deck ?", note("Tout utilisateur connecté pourra le lire et le copier. Votre pseudonyme, @lea_m, sera visible.", "warn") + btns(btn("Publier"), btn("Annuler", "ghost")))), "Léa met son deck en public. L'app la prévient que son pseudonyme sera visible."],
-          [scr("Catalogue", field("Recherche", "cellule", "focus") + row("Biologie · La cellule", "@lea_m · 48 cartes") + row("Cellule végétale", "@nina_bio · 20 cartes")), "Sam cherche par nom et par dossiers."],
+          [scr("Réglages du deck", pop(tog("Deck public", true), "Publier ce deck ?", field("Matière (facultatif)", "Biologie ▾") + field("Niveau (facultatif)", "Licence ▾") + field("Langue (facultatif)", "Français ▾") + note("Tout utilisateur connecté pourra le lire et le copier. Votre pseudonyme, @lea_m, sera visible.", "warn") + btns(btn("Publier"), btn("Annuler", "ghost")))), "Léa met son deck en public. L'app la prévient que son pseudonyme sera visible."],
+          [scr("Catalogue", field("Recherche", "cellule", "focus") + chips("Biologie ▾", "Niveau ▾", "Français ▾") + row("Biologie · La cellule", "@lea_m · 48 cartes") + row("Cellule végétale", "@nina_bio · 20 cartes")), "Sam cherche par nom et filtre par matière, niveau et langue."],
           [scr("Biologie · La cellule", row("48 cartes", "de @lea_m · à jour le 12/12/2026", badge("Public")) + card("Quel organite produit l'essentiel de l'énergie ?", "", "<span>Exemple 1 / 3</span>") + btns(btn("Ajouter à mes révisions"), btn("Copier", "secondary"), btn("Signaler", "ghost"))), "La fiche montre quelques cartes avant d'ajouter ou de copier. « Signaler » est là, et dans le menu ⋯ pendant la révision."],
           [scr("Notifications", note("@alice_d, qui gère « Génétique », l'a publié dans le catalogue. Votre pseudonyme y est visible.", "warn") + btns(btn("Voir le deck", "secondary"))), "Si un gestionnaire publie un deck de Léa, elle en est prévenue."],
         ], dec: [
+          "Matière, niveau et langue facultatifs à la publication, pour filtrer le catalogue (D-103, D-109).",
           "Pseudonyme annoncé avant de publier, créateur prévenu, fiche avec aperçu et bouton « Signaler » (D-71).",
         ] },
         { t: "Repasser un deck en privé", add: true, who: "Léa, puis Sam", goal: "retirer son deck du catalogue", f: [
@@ -670,10 +729,10 @@ section.theme[hidden] { display: none; }
           [scr("Bienvenue", note("Sans compte : vos decks restent sur cette session, en texte seul. Ils sont effacés après <i>durée de l'instance</i> sans visite.", "warn") + btns(btn("Créer un deck"), btn("Importer", "secondary"), btn("Se connecter avec Google", "ghost"))), "Nina crée des decks et des cartes en texte, et les révise."],
           [scr("Rapport d'import", note("Deck « Japonais » créé : 240 cartes.", "ok") + note("Images et sons ignorés : usage sans compte. Le fichier n'est pas gardé.", "warn")), "Elle importe un deck Anki : texte seul, fichier supprimé après l'import."],
           [scr("Nouvelle carte", field("Recto", "Légende ce schéma :") + note("Les images et les sons demandent un compte : sans compte, aucun fichier n'est enregistré.", "warn") + btns(btn("Se connecter avec Google"), btn("Continuer sans image", "ghost"))), "Ajouter une image lui est refusé, avec la raison et une issue."],
-          [scr("Mes decks", note("Vos decks seront effacés dans 3 jours sans nouvelle visite. Connectez-vous pour les garder.", "warn") + row("Japonais", "240 cartes") + row("Cartes", "450 / 500 sans compte") + btns(btn("Se connecter avec Google"))), "L'app prévient avant l'effacement, et avant la limite de cartes."],
-          [scr("Mes decks", pop(row("Japonais", "240 cartes"), "Bon à savoir", note("Vos decks sont liés à ce navigateur. Si vous effacez ses données, ils seront perdus.") + btns(btn("Compris"), btn("Se connecter", "secondary")))), "Ce message n'apparaît qu'une fois."],
-          [scr("Catalogue", `<div class="lock"><span class="muted">Le catalogue public est réservé aux utilisateurs connectés.</span>${btn("Se connecter avec Google")}</div>`), "Sans compte, pas de catalogue, pas de partage."],
-          [scr("Mes decks", note("Les 2 decks de votre session sans compte ont été ajoutés à votre compte.", "ok") + row("Japonais", "240 cartes") + row("Révisions du bac", "35 cartes")), "En se connectant, ses decks et sa progression passent sur son compte."],
+          [scr("Decks", note("Vos decks seront effacés dans 3 jours sans nouvelle visite. Connectez-vous pour les garder.", "warn") + row("Japonais", "240 cartes") + row("Cartes", "450 / 500 sans compte") + btns(btn("Se connecter avec Google"))), "L'app prévient avant l'effacement, et avant la limite de cartes."],
+          [scr("Decks", pop(row("Japonais", "240 cartes"), "Bon à savoir", note("Vos decks sont liés à ce navigateur. Si vous effacez ses données, ils seront perdus.") + btns(btn("Compris"), btn("Se connecter", "secondary")))), "Ce message n'apparaît qu'une fois."],
+          [scr("Catalogue", `<div class="lock"><span class="muted">Le catalogue public est réservé aux utilisateurs connectés.</span>${btn("Se connecter avec Google")}</div>`), "Sans compte, pas de catalogue ni de partage. Seul un lien de lecture ouvre le deck de quelqu'un (D-97)."],
+          [scr("Decks", note("Les 2 decks de votre session sans compte ont été ajoutés à votre compte.", "ok") + row("Japonais", "240 cartes") + row("Révisions du bac", "35 cartes")), "En se connectant, ses decks et sa progression passent sur son compte."],
         ], dec: [
           "Rappel avant l'effacement, nombre de cartes annoncé avant la limite, et avertissement unique sur le navigateur (D-77).",
         ] },
@@ -688,7 +747,7 @@ section.theme[hidden] { display: none; }
           "Chaque style est montré sur une vraie carte dans les réglages (D-78).",
         ] },
         { t: "Changer de langue", add: true, who: "Emma, qui vit à Londres, puis Léa", goal: "utiliser l'app dans sa langue", f: [
-          [app("Review", row("Today's review", "12 cards due", "", "hl") + row("Learn", "30 new, 7 weak") + row("Exam · Biology", "in 12 days") + row("Cram", "everything, now"), "Réviser", ["Review", "My decks", "Shared", "Catalog", "Me"]), "Son navigateur est en anglais : l'app s'ouvre en anglais."],
+          [app("Review", row("Today's review", "12 cards due", "", "hl") + row("Learn", "30 new, 7 weak") + row("Exam · Biology", "in 12 days") + row("Cram", "everything, now"), "Réviser", ["Review", "Decks", "Catalog", "Me"]), "Son navigateur est en anglais : l'app s'ouvre en anglais."],
           [scr("Réglages · Langue", row("Français", "", "◉", "hl") + row("English", "", "○") + note("Seule l'interface change. Vos cartes restent comme elles sont.")), "Chacun change de langue quand il veut, avec ou sans compte."],
         ], dec: [
           "Français ou anglais, et un réglage pour changer (D-86). Par défaut, l'app suit la langue du navigateur, sans localiser personne (D-87).",
@@ -697,16 +756,16 @@ section.theme[hidden] { display: none; }
     { id: "compte", name: "Compte", intro: "Choisir son pseudonyme, régler ses notifications, et supprimer son compte sans laisser de decks orphelins : chaque rôle de créateur passe à quelqu'un, qui doit accepter.",
       stories: [
         { t: "Créer son compte et choisir son pseudonyme", add: true, who: "Nina, à sa première connexion", goal: "ne montrer ni son nom ni son e-mail", f: [
-          [scr("Bienvenue", tog("J'ai 15 ans ou plus", true) + note("En France, une personne de moins de 15 ans ne peut pas consentir seule au traitement de ses données.<br><u>Article 45 de la loi n° 78-17 du 6 janvier 1978</u> (Informatique et Libertés)") + `<div class="muted">Nous ne demandons pas votre date de naissance.</div>` + btns(btn("Continuer"), btn("Continuer sans compte", "ghost"))), "Elle déclare avoir l'âge minimum. L'écran cite la loi, avec un lien. Sinon, aucun compte n'est créé."],
+          [scr("Bienvenue", box("J'ai 15 ans ou plus", false) + note("En France, une personne de moins de 15 ans ne peut pas consentir seule au traitement de ses données.<br><u>Article 45 de la loi n° 78-17 du 6 janvier 1978</u> (Informatique et Libertés)") + `<div class="muted">Nous ne demandons pas votre date de naissance.</div>` + btns(btn("Continuer"), btn("Continuer sans compte", "ghost"))), "Elle coche elle-même la case, vide au départ. L'écran cite la loi, avec un lien. Sinon, aucun compte n'est créé."],
           [scr("Bienvenue", field("Pseudonyme", "@nina_bio", "focus", "Obligatoire. C'est ce que les autres verront.") + field("E-mail", "nina@example.com", "", "Celui de votre compte Google. Jamais montré.") + field("Nom et prénom", "", "", "Facultatif.") + btns(btn("Continuer"))), "Elle choisit son pseudonyme, non prérempli. Le nom et le prénom sont facultatifs."],
           [scr("Bienvenue", field("Pseudonyme", "@alice_d", "focus") + note("Ce pseudonyme est déjà pris.", "err") + btns(btn("Continuer"))), "Un pseudonyme est unique. Elle pourra le changer plus tard, sans perdre ses droits."],
           [scr("Classe 2B · membres", row("@alice_d") + row("@nina_bio", "vous") + row("@sam_k")), "Partout, on ne voit que les pseudonymes."],
-          [scr("Profil", tog("Montrer mon nom aux responsables de mes groupes", true) + note("Seules les personnes qui gèrent « Classe 2B » et « élève-2nde » le verront.")), "Si elle le veut, les responsables de ses groupes voient son nom : son enseignante la reconnaît."],
+          [scr("Profil", tog("élève-2nde : montrer mon nom", true) + tog("Classe 2B : montrer mon nom", false) + note("Seules les personnes qui gèrent le groupe le voient.")), "Si elle le veut, les responsables de ses groupes voient son nom : son enseignante la reconnaît."],
         ], dec: [
           "Le pseudonyme remplace le nom et l'e-mail partout où les autres voient une personne (D-60).",
           "Pseudonyme et e-mail obligatoires, nom et prénom facultatifs. Pseudonyme unique et modifiable (D-63).",
           "15 ans minimum, sur simple déclaration ; l'âge est paramétrable (D-89). L'écran cite l'article de loi (D-90).",
-          "Nom et prénom invisibles par défaut ; un réglage les montre aux propriétaires et modérateurs de ses groupes (D-66).",
+          "Nom et prénom invisibles par défaut ; on choisit de les montrer aux responsables, groupe par groupe (D-66, D-96).",
         ] },
         { t: "Choisir ses notifications", add: true, who: "Alice", goal: "ne voir que ce qui l'intéresse", f: [
           [scr("Notifications", note("@lea_m vous partage « Biologie · La cellule » en édition.") + note("Sam a suspendu une carte pour tous dans « Probas ».")), "L'app la prévient dans un centre de notifications."],
@@ -732,13 +791,13 @@ section.theme[hidden] { display: none; }
 
   // ---------- Points transverses de la revue UX ----------
   const TRANSVERSE = [
-    { t: "Hébergement des fichiers (Q-5)", d: "Les sources ne s'accordent pas sur l'offre gratuite de Scaleway.", r: "Vérifier sur le site officiel. Pas urgent : la première version est en texte seul." },
+    { t: "Matière et niveau, ou mots-clés (Q-42)", d: "Pour classer les decks publics : deux champs, matière et niveau, ou un seul champ de mots-clés ?", r: "Des mots-clés facultatifs, « Maths », « 2nde », choisis dans une liste, visibles de tous et sans effet sur les droits." },
   ];
 
   // ---------- Rendu ----------
   const $ = (id) => document.getElementById(id);
   $("nav").innerHTML = THEMES.map((t) => `<a href="#${t.id}">${t.name}</a>`).join("") + `<a href="#transverse">Points ouverts</a>`;
-  $("main").innerHTML = THEMES.map((t) => `
+  $("main").innerHTML = withIcons(THEMES.map((t) => `
     <section class="theme" id="${t.id}" aria-labelledby="h-${t.id}">
       <h2 id="h-${t.id}">${t.name}</h2>
       <p class="theme-intro">${t.intro}</p>
@@ -756,7 +815,7 @@ section.theme[hidden] { display: none; }
       <h2 id="h-transverse">Points encore ouverts</h2>
       <p class="theme-intro">Chaque point donne le constat, puis la recommandation.</p>
       <ul class="tv">${TRANSVERSE.map((x) => `<li><h3>${x.t}</h3><p>${x.d}</p><p><b>Recommandé :</b> ${x.r}</p></li>`).join("")}</ul>
-    </section>`;
+    </section>`);
 
   const heroCard = card("Quel organite produit l'essentiel de l'énergie ?", "La mitochondrie", "<span>Biologie</span><span>3 / 12</span>") + grades();
   const STYLES = [["fiche", "Fiche"], ["cahier", "Cahier"], ["jeu", "Jeu"]];
