@@ -135,7 +135,7 @@ Un administrateur de l'instance traite les signalements et peut retirer un deck 
 
 ### Mes données
 
-J'exporte toutes mes données dans un format ouvert : les decks dont je suis créateur ou propriétaire, leurs cartes et leurs médias, mes labels, et ma progression sur tous les decks. L'app prépare le fichier en arrière-plan, me prévient quand il est prêt et me dit ce qui n'y est pas. Il est effacé après un délai paramétrable.
+J'exporte toutes mes données dans un format ouvert : les decks dont je suis créateur ou propriétaire, leurs cartes et leurs médias, mes labels, et ma progression sur tous les decks. L'app fabrique le fichier tout de suite et me dit ce qui n'y est pas ; elle n'en garde pas de copie.
 J'exporte un deck que je peux lire au format Anki `.apkg` : cartes, images, sons, et en tags les labels que je vois (les miens et ceux qui me sont partagés).
 
 ### Usage anonyme
@@ -151,7 +151,7 @@ L'app m'avertit avant d'effacer une session inactive, et avant que j'atteigne le
 
 J'importe dans un nouveau deck, dont je peux changer le nom proposé, ou dans un deck existant sur lequel j'ai au moins l'édition. Je peux ainsi importer en plusieurs fois : l'import ajoute des cartes, sans modifier celles qui sont déjà là ni toucher à une progression. Une carte identique à une carte du deck n'est pas réimportée, sauf si je le demande.
 Un aperçu montre les premières cartes et les éléments invalides avant l'import. Un fichier qui n'est pas en UTF-8 est converti si l'app reconnaît son encodage, sinon refusé avec une explication.
-Un fichier trop gros est refusé avec la limite réelle. Un gros import continue en arrière-plan, et je suis prévenu quand il est fini.
+Un fichier trop gros est refusé avec la limite réelle et une solution : le découper, ou réexporter un deck Anki sans ses médias.
 Je peux télécharger un fichier d'exemple CSV ou Markdown.
 
 - CSV ou TSV : une ligne par carte, sans en-tête, en UTF-8 : recto, verso et labels facultatifs séparés par des espaces, qui deviennent mes labels personnels. Le séparateur (`;`, `,` ou tabulation) est détecté et proposé dans un champ que je peux modifier avant l'import. Cartes recto/verso uniquement. Le nom proposé pour un nouveau deck est celui du fichier.
