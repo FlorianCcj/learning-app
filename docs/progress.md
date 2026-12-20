@@ -8,7 +8,7 @@ Statuts : `fait` · `partiel` · `à faire` · `sans objet`. Le tableau se met �
 | 2 | Outils, dépôt, CLAUDE.md | fait | 2026-12-20 | `make check`, `make test-stack`, `make security`, CI (`.github/workflows/ci.yml`), `README.md`, `CLAUDE.md` qui renvoie à l'intention |
 | 3 | CDC / TAD / CDR | fait | 2026-12-20 | TAD 0.8 (`docs/specs/tad.md`). CDC et CDR sans objet (D-124) |
 | 4 | Architecture, design system, règles | fait | 2026-12-20 | Thèmes (D-48, `web/app/themes.css`) et storyboards. API et site : couches en place, un test par couche. Composants dans les six thèmes. Une règle par couche dans `.claude/rules/`, chacune avec ses vérifications essayées |
-| 5 | Découpage en lots | à faire | | Pas de `lots.md` |
+| 5 | Découpage en lots | partiel | 2026-12-20 | `lots.md` : 29 lots en 4 versions, chacun des 104 critères de la première version dans un lot et un seul. Issues GitHub pas encore créées |
 | 6 | Lots | à faire | | |
 | 7 | Revue et sécurité | à faire | | Revue UX des storyboards faite (`docs/revues-ux/`) |
 | 8 | Production | à faire | | |
@@ -16,6 +16,13 @@ Statuts : `fait` · `partiel` · `à faire` · `sans objet`. Le tableau se met �
 ## Changelog
 
 Entrée la plus récente en premier. Une entrée passée ne se réécrit pas.
+
+### 2026-12-20 · Phase 5, découpage en lots
+
+- Fait : `lots.md`, 29 lots en 4 versions (réviser seul, partager, la classe, ouvrir au public), avec parcours, critères, dépendances et écrans. Couverture des critères contrôlée par script.
+- Plus que les 5 ou 6 lots habituels, car la première version a 104 critères.
+- Reste : issues GitHub ; D-146 à valider avant le lot 3.
+- Commit / PR : branche `docs/lots`.
 
 ### 2026-12-20 · Decks à importer et skill questionnaire-pdf
 

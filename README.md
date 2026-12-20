@@ -47,6 +47,7 @@ Elle vient de git (tag, commit, « dirty » si du code n'est pas commité) et se
 | [docs/specs/format-import.md](docs/specs/format-import.md) | Le format des fichiers CSV à importer |
 | [docs/deploiement.md](docs/deploiement.md) | Mettre en ligne sur Vercel et Turso, vérifier, revenir en arrière |
 | [docs/storyboards.html](docs/storyboards.html) | Les écrans, cas par cas (à ouvrir dans un navigateur) |
+| [lots.md](lots.md) | Découpage en lots, avec leurs critères |
 | [docs/progress.md](docs/progress.md) | Avancement du projet |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Branches, commits, PR, tests |
 | [AGENTS.md](AGENTS.md) | Consignes pour les agents IA |
