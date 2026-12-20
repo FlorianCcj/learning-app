@@ -1,0 +1,39 @@
+#separator:Semicolon
+#html:false
+#deck:CISSP - 9 - Mises en situation
+#public tags:Sécurité SI, CISSP
+#deck labels:couverture à vérifier
+#tags column:3
+Un incendie menace la salle serveur. Que faire en premier ?;Évacuer les personnes.;cissp
+On découvre un serveur compromis. Quelle est la meilleure première action ?;L'isoler du réseau, sans l'éteindre.;cissp
+La direction veut accepter un risque élevé. Que fais-tu ?;J'explique l'impact, puis je fais signer la décision.;cissp
+Un nouveau règlement sort. Que faire en premier ?;Voir s'il s'applique, puis faire une analyse d'écart.;cissp
+On te demande un programme de sécurité. Par quoi commencer ?;Par les objectifs de l'entreprise et le soutien de la direction.;cissp
+Une faille critique touche un serveur de production. Quelle est la première étape ?;Évaluer le risque pour ce serveur.;cissp
+Une mesure coûte plus cher que la perte attendue. Que faire ?;Ne pas l'installer. Accepter ou chercher une autre réponse.;cissp
+Un salarié a trop de droits après trois postes. Quelle est la cause ?;Pas de retrait des droits à chaque mutation.;cissp
+Quelle est la meilleure protection contre le phishing ?;La MFA FIDO2, avec la sensibilisation.;cissp
+Un fournisseur cloud refuse ton audit. Que demander ?;Son rapport SOC 2 type 2 ou son certificat ISO 27001.;cissp
+Deux personnes doivent approuver un virement. Quel principe ?;Le contrôle à deux personnes.;cissp
+Le comptable crée et paie les fournisseurs. Quel problème ?;Pas de séparation des tâches : fraude possible.;cissp
+Un disque avec des données secrètes doit partir à la casse. Que faire ?;Le détruire physiquement.;cissp
+Un disque chiffré est perdu. Faut-il s'inquiéter ?;Peu, si la clé est forte et n'est pas avec lui.;cissp
+Le RTO est de 4 heures. Quel site choisir ?;Un site chaud.;cissp
+Le RPO est de quelques secondes. Quelle solution ?;La réplication synchrone.;cissp
+Un testeur trouve une faille hors périmètre. Que fait-il ?;Il s'arrête et prévient le contact du client.;cissp
+Un audit montre des comptes d'anciens salariés actifs. Quelle correction durable ?;Relier le départ RH à la fermeture automatique des comptes.;cissp
+Tu dois choisir un algorithme. Public ou secret ?;Public et étudié. Seule la clé est secrète.;cissp
+Il faut prouver qu'Alice a envoyé un message. Que faut-il ?;Une signature numérique avec sa clé privée.;cissp
+Bob veut un message confidentiel d'Alice. Quelle clé utilise-t-elle ?;La clé publique de Bob.;cissp
+Une application accepte des commandes SQL dans un champ. Quelle est la meilleure correction ?;Des requêtes préparées.;cissp
+Deux départements n'ont pas les mêmes règles sur une donnée. Qui tranche ?;Le propriétaire de la donnée.;cissp
+Un journaliste appelle pendant un incident. Que faire ?;Le diriger vers le porte-parole.;cissp
+Un ancien automate ne peut pas être corrigé. Que faire ?;L'isoler dans une zone et surveiller.;cissp
+On rachète une société. Quand relier les réseaux ?;Après une évaluation de sécurité.;cissp
+Une sauvegarde n'a jamais été restaurée. Quel est le risque ?;Découvrir qu'elle est inutilisable le jour de la panne.;cissp
+Un utilisateur appelle pour changer son mot de passe. Que faire en premier ?;Vérifier son identité.;cissp
+Les alertes sont trop nombreuses. Que faire ?;Régler les seuils et automatiser le tri.;cissp
+Une porte doit s'ouvrir en cas de coupure. Quel réglage ?;Fail safe : la vie passe avant.;cissp
+Un développeur veut des données réelles pour ses tests. Que proposer ?;Des données masquées ou synthétiques.;cissp
+Un plan de reprise existe, jamais testé. Quel test faire d'abord ?;Une relecture, puis un exercice sur table.;cissp
+Deux réponses sont justes : une technique, une de gouvernance. Laquelle choisir ?;Souvent celle qui traite la cause et sert l'activité.;cissp

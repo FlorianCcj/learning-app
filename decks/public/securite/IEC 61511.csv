@@ -1,0 +1,152 @@
+#separator:Semicolon
+#html:false
+#deck:IEC 61511
+#public tags:Sécurité industrielle
+#deck labels:couverture à vérifier
+#tags column:3
+Que traite IEC 61511 ?;Les systèmes instrumentés de sécurité des industries de procédé.;iec-61511 bases
+Cite 4 industries concernées par IEC 61511.;Chimie, pétrole et gaz, papier, énergie (hors nucléaire).;iec-61511 bases
+IEC 61511 : quel lien avec IEC 61508 ?;C'est sa version pour les industries de procédé.;iec-61511 bases
+Combien de parties dans IEC 61511 ?;3;iec-61511 bases
+Cite les 3 parties d'IEC 61511.;"1 Exigences
+2 Guide
+3 Détermination du SIL";iec-61511 bases
+Quelle est l'édition en vigueur d'IEC 61511 ?;La 2e édition, de 2016, avec un amendement de 2017.;iec-61511 bases
+Qui utilise surtout IEC 61511 ?;Les exploitants et les intégrateurs.;iec-61511 bases
+Fabriquer un nouvel équipement de sécurité : quelle norme suivre ?;IEC 61508;iec-61511 bases
+Que veut dire SIS ?;Safety Instrumented System : système instrumenté de sécurité.;iec-61511 sis
+Que veut dire SIF ?;Safety Instrumented Function : fonction instrumentée de sécurité.;iec-61511 sis
+SIS ou SIF : quelle différence ?;"SIF : une fonction
+SIS : le système qui porte une ou plusieurs SIF";iec-61511 sis
+Cite les 3 éléments d'une SIF.;Capteur, logique, élément final.;iec-61511 sis
+Donne un exemple d'élément final.;Une vanne qui coupe l'arrivée de gaz.;iec-61511 sis
+Donne un exemple complet de SIF.;Pression trop haute, l'automate décide, la vanne se ferme.;iec-61511 sis
+Que veut dire BPCS ?;Basic Process Control System : le système de conduite normal.;iec-61511 sis
+Pourquoi séparer le SIS du BPCS ?;Pour qu'une même panne ne touche pas la conduite et la protection.;iec-61511 sis
+Quel RRF peut-on accorder au plus au BPCS comme protection ?;10;iec-61511 sis
+Quel élément cause souvent le plus de pannes dans une SIF ?;L'élément final, comme la vanne.;iec-61511 sis
+Qu'est-ce qu'un déclenchement intempestif ?;Le SIS arrête le procédé sans vrai danger.;iec-61511 sis
+Que veut dire PHA ?;Process Hazard Analysis : analyse des dangers du procédé.;iec-61511 analyse
+Que veut dire HAZOP ?;Une étude des écarts du procédé, avec des mots-guides.;iec-61511 analyse
+Cite 4 mots-guides HAZOP.;Pas de, plus de, moins de, inverse.;iec-61511 analyse
+Cite les couches de protection, de l'intérieur vers l'extérieur.;Conception, conduite, alarmes, SIS, soupapes, protection physique, secours.;iec-61511 analyse
+Prévention ou atténuation : quelle différence ?;"Prévention : éviter l'accident
+Atténuation : limiter ses effets";iec-61511 analyse
+Que veut dire LOPA ?;Layer Of Protection Analysis : analyse des couches de protection.;iec-61511 analyse
+Que calcule une LOPA ?;Le risque qui reste après chaque couche, et donc le SIL nécessaire.;iec-61511 analyse
+Que veut dire IPL ?;Independent Protection Layer : couche de protection indépendante.;iec-61511 analyse
+Quelles qualités doit avoir une IPL ?;Indépendante, efficace, vérifiable.;iec-61511 analyse
+Cite 3 façons de déterminer le SIL.;LOPA, graphe de risque, matrice de risque.;iec-61511 analyse
+Graphe de risque : quels sont les 4 paramètres ?;Conséquence, exposition, possibilité d'éviter, fréquence de la demande.;iec-61511 analyse
+Que faire si une SIF demande un SIL 4 ?;Revoir le procédé pour l'éviter. C'est très rare.;iec-61511 analyse
+Que veut dire SRS ?;Safety Requirements Specification : spécification des exigences de sécurité.;iec-61511 conception
+Que contient la SRS ?;Pour chaque SIF : le danger, l'état sûr, le SIL, le temps de réponse, les tests.;iec-61511 conception
+Qu'est-ce que le temps de sécurité du procédé ?;Le temps entre la dérive et l'accident, sans protection.;iec-61511 conception
+Temps de réponse de la SIF : quelle règle ?;Plus court que le temps de sécurité du procédé.;iec-61511 conception
+HFT minimale pour chaque SIL (faible sollicitation) ?;"SIL 1 : 0
+SIL 2 : 0
+SIL 3 : 1
+SIL 4 : 2";iec-61511 conception
+Qu'est-ce que l'usage antérieur (prior use) ?;Choisir un équipement grâce à son bon historique documenté.;iec-61511 conception
+Que veut dire « de-energize to trip » ?;Le SIS agit quand le courant est coupé. Une panne de courant mène donc à l'état sûr.;iec-61511 conception
+Que veut dire FAT ?;Factory Acceptance Test : essai en usine avant livraison.;iec-61511 conception
+Que veut dire SAT ?;Site Acceptance Test : essai sur le site.;iec-61511 conception
+Faut-il analyser la cybersécurité du SIS ?;Oui, depuis la 2e édition.;iec-61511 conception
+Quelle série de normes utiliser pour la cybersécurité du SIS ?;IEC 62443;iec-61511 conception
+Que veut dire FSA ?;Functional Safety Assessment : évaluation de la sécurité fonctionnelle.;iec-61511 évaluation
+Combien d'étapes de FSA ?;5;iec-61511 évaluation
+FSA étape 1 : quand ?;Après l'analyse de risques et la SRS.;iec-61511 évaluation
+FSA étape 2 : quand ?;Après la conception du SIS.;iec-61511 évaluation
+FSA étape 3 : quand ?;Après l'installation et la validation, avant le démarrage.;iec-61511 évaluation
+FSA étape 4 : quand ?;Pendant l'exploitation, après une première expérience de marche et de maintenance.;iec-61511 évaluation
+FSA étape 5 : quand ?;Après une modification, ou avant le démantèlement.;iec-61511 évaluation
+Quelle étape de FSA est indispensable avant le démarrage ?;L'étape 3 au minimum, avant que le danger soit présent.;iec-61511 évaluation
+Évaluation (FSA) ou audit : quelle différence ?;"FSA : la sécurité est-elle vraiment atteinte ?
+Audit : les procédures sont-elles suivies ?";iec-61511 évaluation
+Pourquoi faire un test périodique ?;Pour trouver les pannes cachées.;iec-61511 exploitation
+Que faut-il tester dans une SIF ?;Toute la chaîne : capteur, logique, élément final.;iec-61511 exploitation
+Qu'est-ce qu'un bypass ?;Une neutralisation temporaire de la protection.;iec-61511 exploitation
+Que faut-il pour un bypass ?;Une autorisation, une durée limitée et une protection de remplacement.;iec-61511 exploitation
+Que faut-il comparer pendant l'exploitation ?;Les pannes et sollicitations réelles, avec celles prévues.;iec-61511 exploitation
+Que veut dire MOC ?;Management Of Change : gestion des modifications.;iec-61511 exploitation
+Remplacer par un équipement identique : est-ce une modification ?;Non, si l'équipement est vraiment équivalent.;iec-61511 exploitation
+Après une modification, que faut-il revoir ?;L'impact sur la sécurité, la SRS, les tests et les procédures.;iec-61511 exploitation
+IEC 61511 est-elle une loi ?;Non. Mais la loi impose de maîtriser les risques, et la norme montre comment.;iec-61511 norme-et-loi
+En France, quels sites sont les plus concernés ?;Les installations classées à risque, surtout les sites Seveso.;iec-61511 norme-et-loi
+Que veut dire MMR ?;Mesure de maîtrise des risques, dans les études de dangers françaises.;iec-61511 norme-et-loi
+Que veut dire MMRI ?;Mesure de maîtrise des risques instrumentée : capteur, traitement, action.;iec-61511 norme-et-loi
+Quel arrêté français encadre le vieillissement des MMRI ?;L'arrêté du 4 octobre 2010.;iec-61511 norme-et-loi
+Quel arrêté français encadre la probabilité des accidents et les MMR ?;L'arrêté du 29 septembre 2005.;iec-61511 norme-et-loi
+Que demande la directive Seveso 3 ?;Prévenir les accidents majeurs avec des substances dangereuses, et limiter leurs effets.;iec-61511 norme-et-loi
+MMRIS ou MMRIC : quelle différence ?;"MMRIS : dédiée à la sécurité
+MMRIC : intégrée au système de conduite";iec-61511 norme-et-loi
+Nouvelle MMRIS : quelles normes suivre, selon le guide français ?;NF EN 61508 et NF EN 61511.;iec-61511 norme-et-loi
+MMRIC : quel niveau de confiance maximum ?;1;iec-61511 norme-et-loi
+Combien de MMRIC au plus sur un même scénario ?;2, si elles sont indépendantes.;iec-61511 norme-et-loi
+Une MMRI avec action humaine : quel niveau de confiance en général ?;1 au plus.;iec-61511 norme-et-loi
+Une MMR doit être indépendante de quoi ?;De l'événement qui déclenche l'accident.;iec-61511 norme-et-loi
+Que veut dire NC ?;Niveau de confiance : la classe de probabilité de panne d'une barrière.;iec-61511 norme-et-loi
+Quel lien entre NC et SIL ?;Le NC vient des SIL : mêmes plages de probabilité.;iec-61511 norme-et-loi
+Cite les 3 critères de performance d'une barrière.;Efficacité, temps de réponse, niveau de confiance.;iec-61511 norme-et-loi
+Quels 2 critères gardent la performance dans le temps ?;Maintenabilité et testabilité.;iec-61511 norme-et-loi
+Sécurité à manque ou sécurité positive : quelle différence ?;"À manque : perte d'énergie → état sûr
+Positive : toute panne principale → état sûr";iec-61511 norme-et-loi
+Vanne sur un réseau incendie : quelle est sa position sûre ?;Ouverte;iec-61511 norme-et-loi
+Vanne sur un produit dangereux : quelle est sa position sûre ?;Fermée;iec-61511 norme-et-loi
+Qu'est-ce qu'une sécurité à émission ?;Elle a besoin d'énergie pour agir, comme une extinction incendie.;iec-61511 norme-et-loi
+Sécurité à émission : que faut-il garantir ?;L'alimentation de secours et la détection d'un circuit coupé.;iec-61511 norme-et-loi
+Que veut dire APS ?;Automate programmable de sécurité.;iec-61511 norme-et-loi
+Qu'est-ce qu'un concept éprouvé ?;Utilisé depuis des années avec un bon retour, ou testé et qualifié.;iec-61511 norme-et-loi
+Clause 5 : que demande-t-elle ?;Gérer la sécurité fonctionnelle : rôles, compétences, plans, audits.;iec-61511 management
+Que doit contenir le plan de sécurité ?;Les activités, les responsables et le calendrier du cycle de vie.;iec-61511 management
+Que faut-il faire des recommandations d'un audit ?;Les suivre jusqu'à leur clôture.;iec-61511 management
+Gestion de configuration du SIS : à quoi sert-elle ?;Savoir quelle version de chaque élément est installée.;iec-61511 management
+Que doit prouver un fournisseur de matériel pour le SIS ?;Qu'il a un système de management de la qualité.;iec-61511 management
+Cite les étapes du cycle de vie du SIS.;Analyse, allocation, SRS, conception, installation, validation, exploitation, modification, arrêt.;iec-61511 cycle-de-vie
+Quelles activités durent pendant tout le cycle ?;Management, planification, vérification.;iec-61511 cycle-de-vie
+Clause 7 (vérification) : que demande-t-elle ?;Vérifier que chaque phase donne les résultats attendus.;iec-61511 cycle-de-vie
+Clause 8 : que doit décrire l'analyse des dangers ?;Chaque événement dangereux, ses causes, ses conséquences, sa probabilité.;iec-61511 cycle-de-vie
+Que veut dire H&RA ?;Hazard and Risk Assessment : analyse des dangers et des risques.;iec-61511 cycle-de-vie
+Clause 9 : que fait l'allocation ?;Elle donne chaque fonction de sécurité à une couche de protection.;iec-61511 cycle-de-vie
+Peut-on compter le BPCS plusieurs fois ?;"Deux fois au plus si les couches sont indépendantes ; une seule s'il cause aussi l'événement.";iec-61511 cycle-de-vie
+Cite 4 informations de la SRS sur une SIF.;État sûr, seuils, temps de réponse, SIL.;iec-61511 srs
+Quelles données sur les tests mettre dans la SRS ?;L'intervalle entre deux tests périodiques.;iec-61511 srs
+Que dit la SRS sur la remise en marche ?;Comment réarmer le SIS après un arrêt.;iec-61511 srs
+Que dit la SRS sur les bypass ?;Quand ils sont permis et comment les gérer.;iec-61511 srs
+Pourquoi fixer un taux maximal de déclenchements intempestifs ?;Chaque arrêt et redémarrage crée aussi des risques.;iec-61511 srs
+Que veut dire MTTR pour le SIS ?;Le temps moyen prévu pour le réparer.;iec-61511 srs
+Que doit faire le SIS s'il détecte une panne dangereuse ?;Aller en état sûr, ou continuer avec une mesure de remplacement et réparer.;iec-61511 conception
+Mode continu ou forte sollicitation, SIL 2 : quelle HFT minimale ?;1;iec-61511 conception
+Équipement choisi sur usage antérieur : quelles preuves ?;Historique, version, conditions d'usage semblables, qualité du fabricant.;iec-61511 conception
+FVL, LVL, FPL : quelle différence ?;"FVL : langage complet
+LVL : langage limité, comme le ladder
+FPL : paramètres seulement";iec-61511 conception
+Donne un exemple de LVL.;Les blocs fonctionnels ou le langage à contacts (ladder).;iec-61511 conception
+Interface opérateur : que doit-elle montrer ?;Les déclenchements, les bypass, les pannes du SIS.;iec-61511 conception
+L'opérateur peut-il modifier le programme du SIS depuis son écran ?;Non.;iec-61511 conception
+Interface de maintenance : comment la protéger ?;Accès limité et droits contrôlés.;iec-61511 conception
+Communication avec le BPCS en panne : quel effet sur le SIS ?;Aucun. La SIF doit encore fonctionner.;iec-61511 conception
+Pourquoi prévoir les tests dès la conception ?;Pour tester toute la SIF sans créer de danger.;iec-61511 conception
+Arrêt manuel d'urgence : pourquoi est-il séparé de l'automate ?;Pour marcher même si l'automate est en panne.;iec-61511 conception
+Calcul de la panne aléatoire : cite 4 données d'entrée.;Taux de panne, architecture, intervalle de test, causes communes.;iec-61511 conception
+Qu'est-ce que le programme applicatif du SIS ?;Le programme propre à l'installation, écrit par l'utilisateur ou l'intégrateur.;iec-61511 programme-applicatif
+Comment le vérifier ?;Par relecture, simulation et tests de chaque fonction.;iec-61511 programme-applicatif
+Que doit-on éviter dans ce programme ?;La complexité et les fonctions non liées à la sécurité.;iec-61511 programme-applicatif
+FAT : est-il obligatoire dans IEC 61511 ?;Non, il est recommandé.;iec-61511 installation
+Mise en service : que vérifie-t-on ?;Câblage, alimentation, calibrage, état de chaque appareil.;iec-61511 installation
+Que montre la validation du SIS ?;Que le SIS installé respecte toute la SRS.;iec-61511 installation
+Avant de démarrer, que faire des bypass ?;Les retirer tous.;iec-61511 installation
+Que doit contenir une procédure de test périodique ?;Les étapes, le résultat attendu, la remise en service.;iec-61511 exploitation
+Cite les informations à garder après un test.;Date, personne, appareil, état trouvé, état laissé.;iec-61511 exploitation
+Test périodique ou inspection : quelle différence ?;"Test : fonctionne-t-il ?
+Inspection : est-il en bon état visible ?";iec-61511 exploitation
+Test partiel d'une vanne : que prouve-t-il ?;Qu'elle bouge. Il ne révèle pas toutes les pannes.;iec-61511 exploitation
+Un test a échoué : que faire ?;Réparer dans le délai prévu et garder une protection de remplacement.;iec-61511 exploitation
+Pourquoi former les opérateurs ?;Pour connaître les dangers, les alarmes et la bonne réaction.;iec-61511 exploitation
+Trop de sollicitations par rapport à l'hypothèse : que faire ?;Revoir l'analyse de risque et le SIL.;iec-61511 exploitation
+Mise hors service d'un SIS : que faut-il d'abord ?;Une analyse d'impact sur les unités voisines et une autorisation.;iec-61511 exploitation
+Cite 4 causes fréquentes d'un test mal fait.;Procédure vague, chaîne incomplète, pas d'état trouvé noté, bypass oublié.;iec-61511 exploitation
+Une alarme peut-elle être une couche de protection ?;Oui, si elle est indépendante et si l'opérateur a le temps et une consigne claire.;iec-61511 compléments
+Qu'est-ce qu'un événement initiateur dans une LOPA ?;La cause de départ, comme une panne de régulation ou une erreur humaine.;iec-61511 compléments
+LOPA : initiateur 0,1 par an, alarme RRF 10, cible 5 × 10⁻⁵ par an. Quel RRF pour la SIF ?;0,1 / 10 / (5 × 10⁻⁵) = 200, donc SIL 2.;iec-61511 compléments
+Pourquoi ne pas choisir un SIL trop haut par prudence ?;Il coûte plus en matériel et en tests, pendant toute la vie du site.;iec-61511 compléments

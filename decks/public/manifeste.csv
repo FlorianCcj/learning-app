@@ -1,0 +1,25 @@
+fichier;deck;etiquettes_publiques;etiquettes;couverture_pct;cartes;source
+reglementation/AI Act.csv;AI Act;Réglementation UE;couverture à vérifier;;187;ai-act/
+reglementation/DORA.csv;DORA;Réglementation UE;couverture à vérifier;;176;dora/
+reglementation/NIS 2.csv;NIS 2;Réglementation UE;couverture à vérifier;;89;NIS2/
+reglementation/RGPD.csv;RGPD;Réglementation UE;couverture à vérifier;;114;rgpd/
+securite/EBIOS RM.csv;EBIOS RM;Sécurité SI;couverture à vérifier;;135;ebios-rm/
+securite/ISO 27000.csv;ISO 27000;Sécurité SI;couverture à vérifier;;49;iso-27000/
+securite/ISO 27001.csv;ISO 27001;Sécurité SI, ISO 27001;couverture à vérifier;;82;iso-27000/
+securite/ISO 27001 - Mesures de l'annexe A.csv;ISO 27001 - Mesures de l'annexe A;Sécurité SI, ISO 27001;couverture à vérifier;;94;iso-27000/
+securite/ISO 42001.csv;ISO 42001;Sécurité SI;couverture à vérifier;;197;iso-42001/
+securite/PCI DSS.csv;PCI DSS;Sécurité SI;couverture à vérifier;;76;PCI-DSS/
+securite/CISM.csv;CISM;Sécurité SI;couverture à vérifier;;241;cism/
+securite/CISSP - 0 - L'examen.csv;CISSP - 0 - L'examen;Sécurité SI, CISSP;couverture à vérifier;;21;cissp/
+securite/CISSP - 1 - Sécurité et gestion des risques.csv;CISSP - 1 - Sécurité et gestion des risques;Sécurité SI, CISSP;couverture à vérifier;;104;cissp/
+securite/CISSP - 2 - Sécurité des actifs.csv;CISSP - 2 - Sécurité des actifs;Sécurité SI, CISSP;couverture à vérifier;;51;cissp/
+securite/CISSP - 3 - Architecture et ingénierie.csv;CISSP - 3 - Architecture et ingénierie;Sécurité SI, CISSP;couverture à vérifier;;146;cissp/
+securite/CISSP - 4 - Réseaux et communications.csv;CISSP - 4 - Réseaux et communications;Sécurité SI, CISSP;couverture à vérifier;;100;cissp/
+securite/CISSP - 5 - Identités et accès.csv;CISSP - 5 - Identités et accès;Sécurité SI, CISSP;couverture à vérifier;;67;cissp/
+securite/CISSP - 6 - Évaluation et tests.csv;CISSP - 6 - Évaluation et tests;Sécurité SI, CISSP;couverture à vérifier;;56;cissp/
+securite/CISSP - 7 - Opérations de sécurité.csv;CISSP - 7 - Opérations de sécurité;Sécurité SI, CISSP;couverture à vérifier;;102;cissp/
+securite/CISSP - 8 - Sécurité du développement.csv;CISSP - 8 - Sécurité du développement;Sécurité SI, CISSP;couverture à vérifier;;74;cissp/
+securite/CISSP - 9 - Mises en situation.csv;CISSP - 9 - Mises en situation;Sécurité SI, CISSP;couverture à vérifier;;33;cissp/
+securite/IEC 62443.csv;IEC 62443;Sécurité industrielle;couverture à vérifier;;148;iec-62443/
+securite/IEC 61508.csv;IEC 61508;Sécurité industrielle;couverture à vérifier;;140;iec-61508/
+securite/IEC 61511.csv;IEC 61511;Sécurité industrielle;couverture à vérifier;;133;iec-61511/

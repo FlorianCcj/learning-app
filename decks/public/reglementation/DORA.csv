@@ -1,0 +1,186 @@
+#separator:Semicolon
+#html:false
+#deck:DORA
+#public tags:Réglementation UE
+#deck labels:couverture à vérifier
+#tags column:3
+Que signifie DORA ?;Digital Operational Resilience Act : le règlement sur la résilience opérationnelle numérique du secteur financier.;dora bases
+Quel est le numéro officiel de DORA ?;Règlement (UE) 2022/2554.;dora bases
+Depuis quand DORA s'applique-t-il ?;Depuis le 17 janvier 2025.;dora bases
+DORA demande-t-il une loi nationale pour s'appliquer ?;Non, c'est un règlement : il s'applique directement dans tous les États membres.;dora bases
+Que veut dire TIC dans DORA ?;Technologies de l'information et de la communication (ICT en anglais).;dora bases
+Qu'est-ce que la résilience opérationnelle numérique ?;La capacité d'une entité financière à garder des services sûrs, fiables et continus, même pendant une perturbation informatique.;dora bases
+Cite les cinq grands volets de DORA.;"- gestion du risque lié aux TIC
+- incidents : gestion et déclaration
+- tests de résilience
+- risque lié aux prestataires tiers
+- partage d'informations sur les cybermenaces";dora bases
+Cite cinq types d'entités soumises à DORA.;Par exemple : banques, établissements de paiement, entreprises d'investissement, assureurs, prestataires de services sur crypto-actifs.;dora périmètre
+Un fournisseur cloud entre-t-il dans le champ de DORA ?;Oui, comme prestataire tiers de services TIC, mais ce n'est pas une « entité financière » (art. 2).;dora périmètre
+Un courtier en assurance qui est une PME est-il soumis à DORA ?;Non : les intermédiaires d'assurance micro, petits ou moyens sont exclus (art. 2).;dora périmètre
+Que dit le principe de proportionnalité (art. 4) ?;Les règles s'appliquent selon la taille, le profil de risque et la complexité des activités de l'entité.;dora périmètre
+Qui bénéficie d'un cadre simplifié de gestion du risque (art. 16) ?;Certaines petites entités, comme les petites entreprises d'investissement non interconnectées et les établissements de paiement exemptés.;dora périmètre
+Qu'est-ce qu'un « système de TIC hérité » (legacy) ?;Un système en fin de vie, qui n'est plus corrigé ou maintenu, mais qui est toujours utilisé.;dora définitions
+Différence entre « actif informationnel » et « actif de TIC » ?;Informationnel : des informations à protéger. TIC : un logiciel ou matériel du système d'information.;dora définitions
+Qu'est-ce qu'un « incident lié aux TIC » ?;Un événement non prévu qui compromet la sécurité des systèmes et nuit aux données ou aux services.;dora définitions
+Quand un incident lié aux TIC est-il « majeur » ?;Quand il a un effet négatif élevé sur les systèmes qui soutiennent des fonctions critiques ou importantes.;dora définitions
+Quelles quatre propriétés des données DORA protège-t-il ?;Disponibilité, authenticité, intégrité et confidentialité.;dora définitions
+Différence entre cybermenace et cyberattaque ?;La menace est un danger possible. L'attaque est un incident malveillant, provoqué par un acteur.;dora définitions
+Qu'est-ce qu'une vulnérabilité selon DORA ?;Une faiblesse d'un actif, d'un système, d'un processus ou d'un contrôle, qui peut être exploitée.;dora définitions
+Qui porte la responsabilité ultime du risque lié aux TIC ?;L'organe de direction de l'entité financière (art. 5).;dora gouvernance
+L'organe de direction peut-il ignorer les sujets techniques ?;Non : ses membres tiennent à jour leurs connaissances, notamment par une formation régulière (art. 5).;dora gouvernance
+Que décide l'organe de direction sur l'argent de la résilience ?;Il alloue et réexamine régulièrement un budget adapté, formation comprise.;dora gouvernance
+Quel modèle d'organisation DORA cite-t-il pour séparer gestion, contrôle et audit ?;Les trois lignes de défense (ou un modèle interne équivalent).;dora gouvernance
+À quelle fréquence réexaminer le cadre de gestion du risque lié aux TIC ?;Au moins une fois par an, et après un incident majeur (périodiquement pour une microentreprise).;dora gestion-du-risque
+Que contient la stratégie de résilience opérationnelle numérique (art. 6) ?;La façon d'appliquer le cadre : tolérance au risque, objectifs de sécurité, architecture de référence, tests, communication.;dora gestion-du-risque
+Que faut-il identifier et classer selon l'article 8 ?;Les fonctions métier, les actifs informationnels et de TIC qui les soutiennent, et leurs dépendances.;dora gestion-du-risque
+Quelles sont les grandes étapes du cadre de gestion du risque (art. 8 à 14) ?;Identifier, protéger et prévenir, détecter, répondre et rétablir, apprendre et évoluer, communiquer.;dora gestion-du-risque
+À quelle fréquence tester les plans de continuité des TIC ?;Au moins une fois par an, et après un changement important d'un système critique (art. 11).;dora gestion-du-risque
+Quels scénarios les plans de test de continuité doivent-ils inclure ?;Les cyberattaques et le basculement vers l'infrastructure de secours.;dora gestion-du-risque
+Qu'est-ce qu'une analyse des incidences sur les activités (BIA) ?;L'évaluation des effets de graves perturbations sur l'activité, pour fixer les priorités de continuité.;dora gestion-du-risque
+Quelle précaution DORA impose-t-il pour restaurer une sauvegarde ?;Utiliser un système séparé, physiquement et logiquement, du système source (art. 12).;dora gestion-du-risque
+Que faut-il fixer pour chaque fonction en matière de reprise ?;Un objectif de délai de rétablissement (RTO) et un objectif de point de rétablissement (RPO).;dora gestion-du-risque
+Quel type d'entité doit avoir au moins un site de traitement secondaire ?;Les dépositaires centraux de titres (art. 12).;dora gestion-du-risque
+À qui s'adresse la formation à la sécurité prévue à l'article 13 ?;À tout le personnel, direction comprise, et si besoin aux prestataires.;dora gestion-du-risque
+Que doit-on enregistrer selon l'article 17 ?;Tous les incidents liés aux TIC, et les cybermenaces importantes.;dora incidents
+Cite quatre critères de classement d'un incident (art. 18).;Par exemple : clients touchés, durée, étendue géographique, pertes de données (aussi : criticité des services, coût).;dora incidents
+À qui déclarer un incident majeur ?;À l'autorité compétente de l'entité (art. 19).;dora incidents
+Quels trois documents rythment la déclaration d'un incident majeur ?;Une notification initiale, un rapport intermédiaire, un rapport final.;dora incidents
+La déclaration d'une cybermenace importante est-elle obligatoire ?;Non, elle est volontaire.;dora incidents
+Quand faut-il prévenir les clients d'un incident majeur ?;Sans retard injustifié, s'il touche leurs intérêts financiers.;dora incidents
+Qui reçoit les déclarations des grandes banques, et que devient l'information ?;L'autorité nationale, qui la transmet immédiatement à la BCE.;dora incidents
+À quelle fréquence tester les systèmes qui soutiennent des fonctions critiques ?;Au moins une fois par an (art. 24), hors microentreprises.;dora tests
+Qui peut réaliser les tests de résilience ?;Des parties indépendantes, internes ou externes, sans conflit d'intérêts.;dora tests
+Que signifie TLPT ?;Threat-Led Penetration Testing : un test de pénétration fondé sur la menace.;dora tests
+En quoi un TLPT diffère-t-il d'un test d'intrusion classique ?;Il imite les méthodes d'attaquants réels et vise les systèmes critiques en production.;dora tests
+À quelle fréquence faire un TLPT, pour les entités désignées ?;Au moins tous les trois ans. L'autorité peut adapter cette fréquence (art. 26).;dora tests
+Avec des testeurs internes, quand faut-il un testeur externe pour un TLPT ?;Tous les trois tests.;dora tests
+Sur quel cadre européen les TLPT s'appuient-ils ?;TIBER-EU.;dora tests
+Qu'est-ce qu'un test groupé ?;Un seul TLPT sur un prestataire commun à plusieurs entités financières.;dora tests
+Si un prestataire échoue, qui reste responsable du respect de DORA ?;L'entité financière, pleinement et à tout moment (art. 28).;dora prestataires
+Qu'est-ce que le registre d'informations (art. 28) ?;La liste tenue à jour de tous les contrats de services TIC avec des tiers, en distinguant les fonctions critiques.;dora prestataires
+Que transmet-on chaque année à l'autorité sur les prestataires ?;Le nombre de nouveaux contrats, les catégories de prestataires, les types de contrats et les services fournis.;dora prestataires
+Qu'est-ce que le risque de concentration informatique (art. 29) ?;Dépendre trop d'un même prestataire, ou d'un prestataire difficile à remplacer.;dora prestataires
+Que doit prévoir une stratégie de sortie ?;Quitter le prestataire sans interrompre l'activité, sans manquer aux règles et sans nuire aux clients.;dora prestataires
+Cite trois clauses obligatoires dans tout contrat TIC (art. 30).;Par exemple : description des services, lieux de traitement des données, aide en cas d'incident, restitution des données, résiliation.;dora prestataires
+Quel droit fort s'ajoute au contrat pour une fonction critique ?;Un droit d'accès, d'inspection et d'audit chez le prestataire, pour l'entité et l'autorité.;dora prestataires
+Cite un cas où le contrat doit pouvoir être résilié (art. 28).;Par exemple : violation grave des règles, faiblesses avérées de sécurité, ou surveillance par l'autorité devenue impossible.;dora prestataires
+Qu'est-ce qu'une stratégie multi-fournisseurs dans DORA ?;Une approche facultative qui montre les dépendances et justifie le choix des prestataires (art. 6).;dora prestataires
+Que signifie AES (ESAs) et qui sont-elles ?;Autorités européennes de surveillance : ABE (banques), AEAPP (assurances, retraites) et AEMF (marchés).;dora supervision
+Qui désigne les prestataires tiers critiques ?;Les AES, par leur comité mixte (art. 31).;dora supervision
+Cite deux critères de désignation d'un prestataire critique.;Par exemple : effet systémique d'une panne, importance des clients, dépendance, difficulté à le remplacer.;dora supervision
+Qui surveille un prestataire critique ?;Un superviseur principal : l'une des trois AES.;dora supervision
+Quelle astreinte maximale peut viser un prestataire critique ?;Par jour, 1 % du chiffre d'affaires quotidien moyen mondial, pendant six mois au plus (art. 35).;dora supervision
+Le partage d'informations sur les cybermenaces est-il obligatoire ?;Non, il est permis et encadré : communautés de confiance, confidentialité, RGPD, concurrence (art. 45).;dora partage
+Faut-il signaler sa participation à un dispositif de partage ?;Oui, à l'autorité compétente, à l'entrée comme à la sortie.;dora partage
+Qu'appelle-t-on « entités financières » dans DORA ?;Les vingt premiers types d'acteurs de l'article 2, sans les prestataires tiers de TIC.;dora périmètre
+Les infrastructures de marché sont-elles dans DORA ?;Oui : plates-formes de négociation, contreparties centrales, dépositaires centraux de titres, référentiels centraux.;dora périmètre
+Les agences de notation et le financement participatif sont-ils dans DORA ?;Oui, tous les deux (art. 2).;dora périmètre
+Les institutions de retraite sont-elles toutes dans DORA ?;Non : celles qui ne dépassent pas 15 affiliés au total en sont exclues.;dora périmètre
+Qu'est-ce qu'une microentreprise dans DORA ?;Moins de 10 personnes et au plus 2 millions d'euros de chiffre d'affaires ou de bilan. Les infrastructures de marché n'en sont jamais.;dora périmètre
+Qu'est-ce qu'une petite entreprise dans DORA ?;De 10 à 49 personnes, et plus de 2 à 10 millions d'euros de chiffre d'affaires ou de bilan.;dora périmètre
+Qu'est-ce qu'une moyenne entreprise dans DORA ?;Moins de 250 personnes, et au plus 50 millions d'euros de chiffre d'affaires ou 43 millions de bilan.;dora périmètre
+Qu'est-ce qu'une « petite » institution de retraite professionnelle ?;Moins de 100 affiliés au total. Elle suit le cadre simplifié.;dora périmètre
+Qu'est-ce que le « risque lié aux TIC » ?;Toute circonstance liée aux systèmes d'information qui peut compromettre leur sécurité ou les services.;dora définitions
+Qu'est-ce qu'une « fonction critique ou importante » ?;Une fonction dont la panne nuirait gravement aux finances, à la continuité des services ou au respect de l'agrément.;dora définitions
+Qu'est-ce qu'une « cybermenace importante » ?;Une menace dont les traits techniques montrent qu'elle pourrait causer un incident majeur.;dora définitions
+Que sont les « renseignements sur les menaces » ?;Des informations analysées et mises en contexte pour décider : méthodes, auteurs et motivations des attaques.;dora définitions
+Que couvrent les « services TIC » ?;Les services numériques et de données fournis en continu, matériel en tant que service compris. Pas la téléphonie analogique.;dora définitions
+Qu'est-ce qu'un prestataire TIC « intra-groupe » ?;Une entreprise du groupe financier qui fournit surtout des services TIC aux entités de ce groupe.;dora définitions
+Qu'est-ce qu'un « incident lié au paiement » ?;Un événement imprévu, lié ou non aux TIC, qui nuit aux données ou aux services de paiement.;dora définitions
+Cite quatre tâches de l'organe de direction (art. 5).;Par exemple : fixer les rôles, approuver la stratégie, la continuité, les plans d'audit, le budget et la politique sur les prestataires.;dora gouvernance
+Qui fixe le niveau de tolérance au risque lié aux TIC ?;L'organe de direction, dans la stratégie de résilience.;dora gouvernance
+Comment la direction est-elle informée sur les prestataires ?;Par des canaux de notification : contrats conclus, changements prévus et leurs effets sur les fonctions critiques.;dora gouvernance
+Qui suit les contrats avec les prestataires TIC ?;Un rôle dédié, ou un membre de la direction générale (hors microentreprises).;dora gouvernance
+Que protège le cadre de gestion du risque lié aux TIC ?;Tous les actifs : informations, logiciels, matériels, serveurs, locaux et centres de données.;dora gestion-du-risque
+À qui confier la surveillance du risque lié aux TIC ?;À une fonction de contrôle indépendante (hors microentreprises).;dora gestion-du-risque
+Qui audite le cadre de gestion du risque ?;Des auditeurs internes compétents et indépendants, à un rythme adapté au risque.;dora gestion-du-risque
+Que faire après un audit avec des constats critiques ?;Suivre un processus formel de vérification et de correction en temps utile (art. 6).;dora gestion-du-risque
+Peut-on externaliser la vérification de conformité du risque TIC ?;Oui, mais l'entité reste pleinement responsable.;dora gestion-du-risque
+Quelles quatre qualités doivent avoir les systèmes de TIC (art. 7) ?;Adaptés, fiables, d'une capacité suffisante pour les pics, et résilients en période de tension.;dora gestion-du-risque
+À quelle fréquence revoir le classement des actifs et les scénarios de risque ?;Au moins une fois par an (art. 8).;dora gestion-du-risque
+Quand refaire une évaluation des risques ?;À chaque modification importante du réseau, des systèmes ou des processus (hors microentreprises).;dora gestion-du-risque
+À quelle fréquence évaluer le risque des systèmes hérités ?;Au moins une fois par an, et avant et après la connexion d'une nouvelle technologie.;dora gestion-du-risque
+Que doit contenir l'inventaire des actifs (art. 8) ?;Tous les actifs, ceux qui sont critiques, leur configuration, leurs liens, et les processus qui dépendent de prestataires.;dora gestion-du-risque
+Dans quels trois états protéger les données (art. 9) ?;Au repos, en cours d'utilisation et en transit.;dora gestion-du-risque
+Cite quatre mesures de protection de l'article 9.;Par exemple : politique de sécurité, accès limités au nécessaire, authentification forte, chiffrement, gestion des changements, correctifs.;dora gestion-du-risque
+Pourquoi pouvoir déconnecter le réseau en un instant ?;Pour isoler les parties touchées et éviter la contagion (art. 9).;dora gestion-du-risque
+Que doit subir tout changement dans les TIC ?;Il est consigné, testé, évalué, approuvé, mis en œuvre et vérifié.;dora gestion-du-risque
+Que doivent repérer les mécanismes de détection (art. 10) ?;Les activités anormales, les incidents et les points uniques de défaillance.;dora gestion-du-risque
+Que comportent les mécanismes de détection ?;Plusieurs niveaux de contrôle, des seuils d'alerte et des alertes automatiques.;dora gestion-du-risque
+Cite trois buts de la politique de continuité des TIC (art. 11).;Par exemple : maintenir les fonctions critiques, répondre vite aux incidents, contenir les dégâts, estimer les pertes, communiquer.;dora gestion-du-risque
+Qui gère la communication quand un plan de continuité s'active ?;La fonction de gestion de crise (hors microentreprises).;dora gestion-du-risque
+Que garder quand les plans de continuité sont activés ?;Un registre des activités avant et pendant la perturbation.;dora gestion-du-risque
+Que peut demander l'autorité sur le coût des incidents ?;Une estimation des coûts et pertes annuels dus aux incidents majeurs (hors microentreprises).;dora gestion-du-risque
+Que fixe la politique de sauvegarde (art. 12) ?;Les données à sauvegarder et la fréquence minimale, selon leur criticité et leur confidentialité.;dora gestion-du-risque
+Quelles qualités doit avoir le site de traitement secondaire ?;Éloigné du site principal, capable d'assurer les fonctions critiques, et accessible tout de suite au personnel.;dora gestion-du-risque
+Que vérifier après une restauration ?;L'intégrité des données, par plusieurs contrôles et rapprochements.;dora gestion-du-risque
+Quand faire un examen post-incident (art. 13) ?;Après un incident majeur qui a perturbé les activités principales.;dora gestion-du-risque
+Que vérifie un examen post-incident ?;La vitesse de réponse, la qualité de l'analyse technique, la remontée interne et la communication.;dora gestion-du-risque
+À quelle fréquence les responsables TIC rendent-ils compte à la direction ?;Au moins une fois par an, avec des recommandations.;dora gestion-du-risque
+La formation à la sécurité est-elle facultative ?;Non, ce sont des modules obligatoires dans la formation du personnel.;dora gestion-du-risque
+Qui parle aux médias lors d'un incident (art. 14) ?;Au moins une personne désignée, chargée de la stratégie de communication.;dora gestion-du-risque
+À qui s'adressent les plans de communication de crise ?;Aux clients, aux contreparties et, si besoin, au public.;dora gestion-du-risque
+Qu'impose le cadre simplifié de l'article 16 ?;Un cadre documenté, une surveillance continue, des systèmes à jour, les dépendances, la continuité, des tests et de la formation.;dora gestion-du-risque
+Que met en place le processus de gestion des incidents (art. 17) ?;Alertes précoces, classement, rôles, communication, remontée à la direction et procédures de réponse.;dora incidents
+Pourquoi chercher la cause d'origine d'un incident ?;Pour la corriger et éviter qu'il se reproduise.;dora incidents
+Combien de critères servent à classer un incident (art. 18) ?;Six : clients et transactions, durée, zone touchée, pertes de données, criticité des services, effets économiques.;dora incidents
+À partir de quand l'étendue géographique pèse-t-elle le plus ?;Si l'incident touche plus de deux États membres.;dora incidents
+Quand envoyer la notification initiale d'un incident majeur ?;Sous 4 heures après l'avoir classé majeur, et au plus tard 24 heures après en avoir eu connaissance (règlement délégué 2025/301).;dora incidents
+Quand envoyer le rapport intermédiaire ?;Au plus tard 72 heures après la notification initiale (règlement délégué 2025/301).;dora incidents
+Quand envoyer le rapport final ?;Au plus tard un mois après le rapport intermédiaire (règlement délégué 2025/301).;dora incidents
+Peut-on confier la déclaration d'incident à un prestataire ?;Oui, mais l'entité reste pleinement responsable (art. 19).;dora incidents
+Que dire aux clients en cas de cybermenace importante ?;Les mesures de protection qu'ils peuvent prendre.;dora incidents
+À qui l'autorité transmet-elle les détails d'un incident majeur ?;À l'AES concernée, et selon le cas à la BCE, aux CSIRT et aux autorités de résolution.;dora incidents
+Que reçoit l'entité après sa déclaration (art. 22) ?;Un accusé de réception, et si possible un retour utile sur des menaces similaires.;dora incidents
+Que publient les AES chaque année sur les incidents ?;Un rapport anonymisé : nombre, nature, effets, mesures et coûts des incidents majeurs.;dora incidents
+Les incidents de paiement suivent-ils les mêmes règles ?;Oui, pour les banques et les établissements de paiement et de monnaie électronique (art. 23).;dora incidents
+À quoi sert le programme de tests (art. 24) ?;À mesurer la préparation, trouver les faiblesses et les corriger vite.;dora tests
+Que faire des problèmes trouvés pendant les tests ?;Les hiérarchiser, les classer et vérifier qu'ils sont entièrement corrigés.;dora tests
+Cite cinq types de tests de l'article 25.;Par exemple : analyse de vulnérabilités, sécurité du réseau, revue de code, scénarios, performance, bout en bout, intrusion.;dora tests
+Qui doit tester les vulnérabilités avant chaque déploiement critique ?;Les dépositaires centraux de titres et les contreparties centrales.;dora tests
+Qui désigne les entités soumises au TLPT ?;Les autorités compétentes, selon l'impact, la stabilité financière et le profil de risque.;dora tests
+Qui valide la portée d'un TLPT ?;Les autorités compétentes.;dora tests
+Que remet-on à l'autorité après un TLPT ?;Une synthèse des conclusions, le plan de correction et la preuve du respect des règles.;dora tests
+À quoi sert l'attestation de TLPT ?;À faire reconnaître le test par les autorités des autres pays.;dora tests
+Les grandes banques peuvent-elles utiliser des testeurs internes pour un TLPT ?;Non, les établissements importants n'utilisent que des testeurs externes.;dora tests
+Quelles qualités doit avoir un testeur TLPT (art. 27) ?;Réputation, expertise, certification ou code de conduite, assurance indépendante, et responsabilité civile professionnelle.;dora tests
+Quelles conditions pour un testeur interne ?;Accord de l'autorité, pas de conflit d'intérêts, et renseignement sur les menaces fourni par un externe.;dora tests
+Que faire avant de signer un contrat TIC (art. 28) ?;Voir si la fonction est critique, évaluer les risques et la concentration, vérifier le prestataire et les conflits d'intérêts.;dora prestataires
+Peut-on signer avec un prestataire mal sécurisé ?;Non : il doit respecter des normes adéquates de sécurité, les plus élevées pour une fonction critique.;dora prestataires
+Quand prévenir l'autorité d'un projet de contrat ?;Quand il porte sur une fonction critique ou importante, ou quand une fonction le devient.;dora prestataires
+Comment l'entité planifie-t-elle ses audits de prestataires ?;Selon le risque : elle fixe d'avance la fréquence et les domaines, avec des auditeurs compétents.;dora prestataires
+Que doit comprendre un plan de sortie ?;Des solutions de remplacement, un plan de transition pour les données, des mesures d'urgence et des tests.;dora prestataires
+Que regarder dans une chaîne de sous-traitance (art. 29) ?;Si sa longueur ou sa complexité empêche de bien surveiller la fonction.;dora prestataires
+Que vérifier pour un prestataire hors de l'Union ?;Le respect des règles de l'UE sur les données, le droit local et la récupération des données en cas de faillite.;dora prestataires
+Sous quelle forme est le contrat TIC ?;Un document écrit unique, niveaux de service compris, durable et accessible.;dora prestataires
+Que dit le contrat sur les lieux de traitement ?;Les pays du service et du stockage. Le prestataire prévient avant d'en changer.;dora prestataires
+Que paie l'entité pour l'aide du prestataire lors d'un incident ?;Rien de plus, ou un coût fixé d'avance (art. 30).;dora prestataires
+Cite quatre clauses de plus pour une fonction critique.;Par exemple : objectifs de service chiffrés, préavis, plans d'urgence testés, participation au TLPT, audit, période de transition.;dora prestataires
+À quoi sert la période de transition au contrat ?;Le prestataire continue le service pendant que l'entité migre ailleurs.;dora prestataires
+Une microentreprise peut-elle déléguer son droit d'audit ?;Oui, à un tiers indépendant nommé par le prestataire.;dora prestataires
+Comment choisit-on le superviseur principal d'un prestataire ?;L'AES dont relèvent les entités clientes qui ont, ensemble, la plus grande part d'actifs.;dora supervision
+Cite deux prestataires qui ne peuvent pas être désignés critiques.;Par exemple : une entité financière, un prestataire intra-groupe, ou un prestataire actif dans un seul État.;dora supervision
+Un prestataire peut-il demander à être désigné critique ?;Oui, par une demande motivée. Réponse sous 6 mois (art. 31).;dora supervision
+Que doit faire un prestataire critique établi hors de l'Union ?;Créer une filiale dans l'Union sous 12 mois.;dora supervision
+À quelle fréquence la liste des prestataires critiques est-elle mise à jour ?;Chaque année, par les AES.;dora supervision
+Qu'est-ce que le forum de supervision (art. 32) ?;Un sous-comité des AES et des autorités nationales qui prépare les positions communes sur les prestataires.;dora supervision
+Que contrôle le superviseur principal (art. 33) ?;Sécurité, locaux, gestion des risques, gouvernance, incidents, portabilité des données, tests et audits.;dora supervision
+Qu'est-ce que le réseau de supervision commun ?;La coordination entre les trois superviseurs principaux (art. 34).;dora supervision
+Quels sont les pouvoirs du superviseur principal (art. 35) ?;Demander des informations, enquêter, inspecter, recommander et demander des rapports.;dora supervision
+Le superviseur peut-il inspecter hors de l'Union ?;Oui, si le prestataire y consent et si l'autorité du pays ne s'y oppose pas (art. 36).;dora supervision
+Combien de temps un prestataire a-t-il pour répondre aux recommandations ?;60 jours : il dit s'il les suit, ou explique pourquoi non (art. 42).;dora supervision
+Que se passe-t-il si le prestataire n'explique pas son refus ?;Le superviseur le rend public.;dora supervision
+Que peut exiger l'autorité en dernier recours ?;Que les entités suspendent le service ou résilient le contrat.;dora supervision
+Qui paie la supervision des prestataires critiques ?;Les prestataires, par des redevances selon leur chiffre d'affaires (art. 43).;dora supervision
+Qui assiste le superviseur principal dans ses enquêtes ?;Une équipe d'examen conjoint, formée pour chaque prestataire critique (art. 40).;dora supervision
+Quelles informations peut-on partager sur les menaces ?;Indices de compromission, tactiques, techniques, alertes et outils de configuration.;dora partage
+Qui contrôle les grandes banques pour DORA ?;La BCE. Les autres entités relèvent de l'autorité de leur secteur (art. 46).;dora sanctions
+Quel lien entre DORA et NIS 2 ?;DORA est la règle spéciale pour la finance. Les autorités des deux textes coopèrent (art. 47).;dora sanctions
+Qui fixe les sanctions contre les entités financières ?;Chaque État membre : effectives, proportionnées et dissuasives (art. 50).;dora sanctions
+Cite trois mesures que l'autorité peut prendre.;Par exemple : injonction, arrêt d'une pratique, mesure financière, déclaration publique.;dora sanctions
+Les dirigeants peuvent-ils être sanctionnés ?;Oui, dans les conditions du droit national (art. 50).;dora sanctions
+Cite trois critères pour fixer une sanction.;Par exemple : gravité et durée, intention, responsabilité, gains obtenus, dommages, coopération, récidive.;dora sanctions
+Les sanctions sont-elles publiées ?;Oui, sur le site de l'autorité, au plus 5 ans. L'anonymat ou un report est possible (art. 54).;dora sanctions
+DORA permet-il des sanctions pénales ?;Oui, chaque État peut choisir d'en prévoir (art. 52).;dora sanctions
+Que doit faire la Commission d'ici le 17 janvier 2028 ?;Réexaminer DORA et faire un rapport (art. 58).;dora sanctions

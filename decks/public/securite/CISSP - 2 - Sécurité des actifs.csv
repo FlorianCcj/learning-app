@@ -1,0 +1,74 @@
+#separator:Semicolon
+#html:false
+#deck:CISSP - 2 - Sécurité des actifs
+#public tags:Sécurité SI, CISSP
+#deck labels:couverture à vérifier
+#tags column:3
+Pourquoi classifier les données ?;Pour les protéger selon leur valeur et leur sensibilité.;cissp
+Cite les niveaux militaires américains, du plus haut au plus bas.;Top Secret, Secret, Confidential, Unclassified.;cissp
+Cite des niveaux courants en entreprise.;Confidentiel, privé, sensible, public.;cissp
+Classification ou catégorisation : quelle différence ?;"Classification : niveau de sensibilité
+Catégorisation : niveau d'impact";cissp
+Qui classe une donnée ?;Son propriétaire (data owner).;cissp
+Data owner, custodian, user : quel rôle ?;"Owner : décide
+Custodian : protège et sauvegarde
+User : utilise selon les règles";cissp
+Controller ou processor : quelle différence ?;"Controller : décide du but
+Processor : traite pour lui";cissp
+Cite le cycle de vie des données.;Créer, stocker, utiliser, partager, archiver, détruire.;cissp
+Cite les 3 états d'une donnée.;Au repos, en transit, en cours d'utilisation.;cissp
+Comment protéger une donnée dans chaque état ?;"Repos : chiffrement du disque
+Transit : TLS ou VPN
+Utilisation : contrôle d'accès, enclave";cissp
+Marquage ou étiquetage : à quoi servent-ils ?;À montrer la classification, aux personnes et aux systèmes.;cissp
+Que veut dire rémanence ?;Des données restent sur un support après effacement.;cissp
+Clearing, purging, destruction : quelle différence ?;"Clearing : réécrire
+Purging : irrécupérable même en labo
+Destruction : support détruit";cissp
+À quoi sert la démagnétisation (degaussing) ?;À effacer un support magnétique.;cissp
+La démagnétisation marche-t-elle sur un SSD ?;Non. Il faut le détruire, ou l'effacer par chiffrement.;cissp
+Qu'est-ce que le crypto-shredding ?;Détruire la clé pour rendre les données illisibles.;cissp
+Combien de temps garder les données ?;Le temps demandé par la loi et le besoin, pas plus.;cissp
+EOL et EOS : que veulent-ils dire ?;"EOL : fin de vente
+EOS : fin de support, plus de correctif";cissp
+Que veut dire DLP ?;Prévention des fuites de données.;cissp
+DRM : à quoi sert-il ?;À contrôler l'usage d'un contenu après sa diffusion.;cissp
+CASB : à quoi sert-il ?;À contrôler l'usage des services cloud.;cissp
+Scoping ou tailoring : quelle différence ?;"Scoping : retirer ce qui ne s'applique pas
+Tailoring : adapter les mesures";cissp
+Pourquoi faire un inventaire des actifs ?;On ne protège pas ce qu'on ne connaît pas.;cissp
+Tokenisation, masquage, anonymisation : quelle différence ?;"Tokenisation : jeton réversible
+Masquage : on cache une partie
+Anonymisation : irréversible";cissp
+Comment fixer la classe d'un système qui contient plusieurs données ?;On prend la classe la plus haute.;cissp
+Que cause la divulgation d'un Top Secret, Secret, Confidential ?;Dommage exceptionnellement grave, grave, simple dommage.;cissp
+Classer un actif matériel : selon quoi ?;Selon la donnée la plus sensible qu'il contient.;cissp
+Déclassification : pourquoi la prévoir ?;Une protection trop haute coûte cher pour rien.;cissp
+Marquage, manipulation, stockage, destruction : que fixe-t-on pour chaque classe ?;Les règles de traitement (handling).;cissp
+Actif matériel ou immatériel : un exemple de chaque ?;"Matériel : serveur
+Immatériel : brevet, réputation";cissp
+Cite les étapes du cycle de vie d'un actif.;Planifier, acquérir, déployer, gérer, retirer.;cissp
+Data owner : cite 3 tâches.;Classer, fixer les règles d'accès, approuver.;cissp
+Data custodian : cite 3 tâches.;Sauvegarder, protéger, appliquer les règles du propriétaire.;cissp
+System owner : de quoi est-il responsable ?;Du système qui traite les données, et de sa protection.;cissp
+Data steward : que fait-il ?;Il veille à la qualité et au sens des données.;cissp
+Cite les principes OCDE de vie privée les plus connus.;Collecte limitée, qualité, finalité, usage limité, sécurité, transparence, participation, responsabilité.;cissp
+Minimisation : que veut-elle dire ?;Ne collecter que le nécessaire.;cissp
+Souveraineté ou localisation des données : quelle différence ?;"Souveraineté : la loi du pays s'applique
+Localisation : la donnée doit rester dans le pays";cissp
+Legal hold : que faire ?;Suspendre toute destruction des données concernées.;cissp
+Garder les données trop longtemps : quel risque ?;Plus de données à voler, et à fournir en justice.;cissp
+Clearing ou purging : contre quoi protègent-ils ?;"Clearing : outils normaux
+Purging : techniques de laboratoire";cissp
+Comment détruire un SSD de façon sûre ?;Le broyer, ou détruire la clé s'il est chiffré.;cissp
+Pourquoi effacer un fichier ne suffit pas ?;Seul le lien est supprimé, les données restent.;cissp
+NIST SP 800-88 : de quoi parle-t-il ?;De l'effacement des supports.;cissp
+Fin de support (EOS) : que faire si on doit garder le système ?;L'isoler et ajouter des mesures compensatoires.;cissp
+Donnée en cours d'utilisation : comment la protéger ?;Enclave sécurisée, chiffrement homomorphe, accès limité.;cissp
+Link encryption ou end-to-end : quelle différence ?;"Lien : tout est chiffré, déchiffré à chaque nœud
+Bout en bout : en-têtes visibles, contenu jamais déchiffré en route";cissp
+Baseline, scoping, tailoring : dans quel ordre ?;Choisir la baseline, retirer l'inutile (scoping), ajuster (tailoring).;cissp
+CNAPP : que fait-il ?;Il protège les applications cloud, du code à l'exécution.;cissp
+Cite 3 types de DLP.;Réseau, poste, cloud.;cissp
+Pseudonymisation ou anonymisation : quelle différence ?;"Pseudonymisation : réversible avec une clé
+Anonymisation : irréversible";cissp

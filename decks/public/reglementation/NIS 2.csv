@@ -1,0 +1,107 @@
+#separator:Semicolon
+#html:false
+#deck:NIS 2
+#public tags:Réglementation UE
+#deck labels:couverture à vérifier
+#tags column:3
+Qu'est-ce que NIS 2 ?;Une directive européenne sur la cybersécurité.;nis2 bases
+Quel est le numéro de la directive NIS 2 ?;(UE) 2022/2555;nis2 bases
+Que veut dire NIS ?;Network and Information Security : sécurité des réseaux et de l'information.;nis2 bases
+Quelle directive NIS 2 remplace-t-elle ?;NIS 1 : la directive (UE) 2016/1148.;nis2 bases
+Quel est le but de NIS 2 ?;Un niveau commun élevé de cybersécurité dans toute l'Union.;nis2 bases
+Directive ou règlement : quelle différence ?;Une directive doit être transposée en loi nationale. Un règlement s'applique directement.;nis2 bases
+Avant quelle date les États devaient-ils transposer NIS 2 ?;Le 17 octobre 2024.;nis2 bases
+Un État peut-il être plus exigeant que NIS 2 ?;Oui. La directive est un minimum.;nis2 bases
+NIS 2 ou DORA : lequel s'applique à une banque pour les risques et les incidents ?;DORA, car c'est la loi spéciale du secteur financier.;nis2 bases
+Quand les règles d'un secteur remplacent-elles NIS 2 ?;Quand leur effet est au moins équivalent.;nis2 bases
+À quelle directive sur la résilience des entités critiques NIS 2 est-elle liée ?;La directive REC (en anglais CER), (UE) 2022/2557.;nis2 bases
+NIS 2 : qu'est-ce qu'un incident ?;Un événement qui compromet la disponibilité, l'authenticité, l'intégrité ou la confidentialité.;nis2 définitions
+NIS 2 : qu'est-ce qu'un incident évité ?;Un événement qui aurait pu être un incident, mais qui ne s'est pas réalisé.;nis2 définitions
+NIS 2 : qu'est-ce qu'un incident de cybersécurité majeur ?;Un incident qui dépasse la capacité d'un État, ou qui touche fortement au moins 2 États.;nis2 définitions
+NIS 2 : comment définit-elle le risque ?;L'ampleur de la perte combinée à sa probabilité.;nis2 définitions
+NIS 2 : qu'est-ce qu'une vulnérabilité ?;Une faiblesse d'un produit ou service TIC, qu'une menace peut exploiter.;nis2 définitions
+NIS 2 : que couvre le traitement des incidents ?;Prévenir, détecter, analyser, contenir, répondre et remédier.;nis2 définitions
+Quelles sont les 2 catégories d'entités de NIS 2 ?;Essentielles et importantes.;nis2 périmètre
+À partir de quelle taille NIS 2 s'applique-t-elle en général ?;À partir de la moyenne entreprise.;nis2 périmètre
+Dans l'Union, qu'est-ce qu'une moyenne entreprise ?;Moins de 250 personnes, et au plus 50 M€ de chiffre d'affaires ou 43 M€ de bilan.;nis2 périmètre
+Cite 3 types d'entités concernées quelle que soit leur taille.;Réseaux télécoms publics, services de confiance, DNS et registres de noms de domaine.;nis2 périmètre
+Annexe I de NIS 2 : que liste-t-elle ?;Les secteurs hautement critiques.;nis2 périmètre
+Annexe II de NIS 2 : que liste-t-elle ?;Les autres secteurs critiques.;nis2 périmètre
+Combien de secteurs dans l'annexe I ?;11;nis2 périmètre
+Combien de secteurs dans l'annexe II ?;7;nis2 périmètre
+Cite les 11 secteurs hautement critiques.;Énergie, transports, banque, marchés financiers, santé, eau potable, eaux usées, infrastructure numérique, services TIC, administration publique, espace.;nis2 périmètre
+Cite les 7 autres secteurs critiques.;Poste, déchets, chimie, alimentation, fabrication, fournisseurs numériques, recherche.;nis2 périmètre
+Énergie : cite les 5 sous-secteurs.;Électricité, chaleur et froid, pétrole, gaz, hydrogène.;nis2 périmètre
+Transports : cite les 4 sous-secteurs.;Air, rail, eau, route.;nis2 périmètre
+Fournisseurs numériques : quels sont les 3 types ?;Places de marché, moteurs de recherche, réseaux sociaux.;nis2 périmètre
+Grande entreprise de l'annexe I : essentielle ou importante ?;Essentielle.;nis2 périmètre
+Moyenne entreprise de l'annexe I : essentielle ou importante, en général ?;Importante.;nis2 périmètre
+Une entité critique au sens de la directive REC est-elle essentielle ?;Oui, toujours.;nis2 périmètre
+Les communes sont-elles concernées par NIS 2 ?;Seulement si l'État le décide.;nis2 périmètre
+La défense est-elle concernée par NIS 2 ?;Non. La sécurité nationale et la défense sont exclues.;nis2 périmètre
+Qui établit la liste des entités essentielles et importantes ?;Chaque État.;nis2 périmètre
+À quelle fréquence cette liste est-elle revue ?;Au moins tous les 2 ans.;nis2 périmètre
+Une entité change d'adresse : sous quel délai le signaler ?;2 semaines;nis2 périmètre
+De quel État dépend une entité ?;En général, celui où elle est établie.;nis2 périmètre
+Cloud, DNS, réseaux sociaux : de quel État dépendent-ils ?;Celui de leur établissement principal dans l'Union.;nis2 périmètre
+Qui approuve les mesures de cybersécurité dans l'entité ?;La direction.;nis2 gouvernance
+Quelles sont les 3 obligations de la direction ?;Approuver les mesures, surveiller leur mise en œuvre, se former.;nis2 gouvernance
+La direction peut-elle être tenue responsable ?;Oui, si l'entité ne respecte pas les mesures.;nis2 gouvernance
+Quel article liste les mesures de gestion des risques ?;L'article 21.;nis2 mesures
+Article 21 : qu'est-ce que l'approche « tous risques » ?;Protéger les systèmes, et aussi leur environnement physique.;nis2 mesures
+Combien de mesures minimales dans l'article 21 ?;10;nis2 mesures
+Article 21 : cite les mesures a à e.;"a. Analyse des risques
+b. Gestion des incidents
+c. Continuité et crise
+d. Chaîne d'approvisionnement
+e. Achat, développement, maintenance";nis2 mesures
+Article 21 : cite les mesures f à j.;"f. Évaluer l'efficacité
+g. Cyberhygiène et formation
+h. Cryptographie
+i. Personnel, accès, actifs
+j. Authentification forte et communications sécurisées";nis2 mesures
+Que comprend la continuité des activités dans NIS 2 ?;Les sauvegardes, la reprise et la gestion de crise.;nis2 mesures
+Chaîne d'approvisionnement : qui faut-il surveiller ?;Ses fournisseurs et prestataires directs.;nis2 mesures
+Les mesures doivent être proportionnées : à quoi ?;À l'exposition, à la taille, à la probabilité et à la gravité des incidents.;nis2 mesures
+Que veut dire MFA ?;Authentification à plusieurs facteurs.;nis2 mesures
+Un État peut-il imposer des produits certifiés ?;Oui, selon un schéma européen de certification.;nis2 mesures
+Quel article traite de la notification des incidents ?;L'article 23.;nis2 incidents
+À qui notifier un incident important ?;Au CSIRT ou à l'autorité compétente.;nis2 incidents
+Quand un incident est-il « important » ?;Il perturbe gravement le service, coûte cher, ou cause des dommages considérables à d'autres.;nis2 incidents
+Cite les 3 étapes de notification.;"1. Alerte précoce : 24 heures
+2. Notification : 72 heures
+3. Rapport final : 1 mois";nis2 incidents
+Que dit l'alerte précoce ?;Si l'incident semble malveillant, et s'il peut toucher d'autres pays.;nis2 incidents
+Que contient la notification à 72 heures ?;Une première évaluation : gravité, impact, indicateurs de compromission.;nis2 incidents
+Le délai d'un mois du rapport final part de quand ?;De la notification à 72 heures.;nis2 incidents
+Que contient le rapport final ?;Description, cause probable, mesures prises, impact dans d'autres pays.;nis2 incidents
+L'incident dure encore au bout d'un mois : que faire ?;Un rapport d'avancement, puis un rapport final 1 mois après la fin du traitement.;nis2 incidents
+Prestataire de services de confiance : quel délai de notification ?;24 heures, au lieu de 72.;nis2 incidents
+Sous quel délai le CSIRT répond-il, si possible ?;24 heures;nis2 incidents
+Faut-il prévenir les clients ?;Oui, si l'incident peut nuire au service.;nis2 incidents
+Notifier augmente-t-il la responsabilité de l'entité ?;Non.;nis2 incidents
+Peut-on signaler un incident évité ?;Oui, volontairement.;nis2 incidents
+Que veut dire CSIRT ?;Centre de réponse aux incidents de sécurité informatique.;nis2 acteurs
+Que fait un CSIRT ?;Il surveille, alerte et aide à répondre aux incidents.;nis2 acteurs
+Qu'est-ce que le point de contact unique ?;L'organisme qui fait le lien avec les autres États.;nis2 acteurs
+Que fait l'ENISA ?;C'est l'agence européenne de cybersécurité : elle aide les États et tient des registres.;nis2 acteurs
+Qu'est-ce qu'EU-CyCLONe ?;Le réseau européen qui gère les grandes crises cyber.;nis2 acteurs
+Groupe de coopération ou réseau des CSIRT : quelle différence ?;"Groupe : stratégie
+Réseau : opérationnel";nis2 acteurs
+Qu'est-ce que la divulgation coordonnée des vulnérabilités ?;Signaler une faille au fabricant avant de la rendre publique, avec l'aide d'un CSIRT.;nis2 acteurs
+Qui tient la base européenne des vulnérabilités ?;L'ENISA.;nis2 acteurs
+Que doit adopter chaque État ?;Une stratégie nationale de cybersécurité.;nis2 acteurs
+Les évaluations entre États sont-elles obligatoires ?;Non, elles sont volontaires.;nis2 acteurs
+Entités essentielles ou importantes : comment sont-elles contrôlées ?;"Essentielles : avant et après.
+Importantes : après, s'il y a un indice de manquement.";nis2 contrôles
+Cite 4 pouvoirs de contrôle sur une entité essentielle.;Inspection, audit, scan de sécurité, demande de preuves.;nis2 contrôles
+Qui paie un audit ciblé ?;L'entité contrôlée, en général.;nis2 contrôles
+Entité essentielle : quelle amende maximale ?;Au moins 10 M€ ou 2 % du chiffre d'affaires mondial. On retient le plus élevé.;nis2 contrôles
+Entité importante : quelle amende maximale ?;Au moins 7 M€ ou 1,4 % du chiffre d'affaires mondial. On retient le plus élevé.;nis2 contrôles
+Cite 4 sanctions autres que l'amende.;Avertissement, ordre de corriger, publication du manquement, suspension d'une certification.;nis2 contrôles
+NIS 2 et RGPD : peut-on payer deux amendes pour le même fait ?;Non, si l'autorité de protection des données a déjà infligé une amende.;nis2 contrôles
+Qui pilote NIS 2 en France ?;L'ANSSI.;nis2 france
+Comment s'appelle la loi française qui transpose NIS 2 ?;La loi Résilience.;nis2 france
+Loi Résilience : quand le Parlement l'a-t-il adoptée ?;Le 15 décembre 2026.;nis2 france
+Loi Résilience : quels 3 textes européens couvre-t-elle ?;NIS 2, REC et DORA.;nis2 france
+Qu'est-ce que le ReCyF ?;Le référentiel de mesures de l'ANSSI pour NIS 2.;nis2 france

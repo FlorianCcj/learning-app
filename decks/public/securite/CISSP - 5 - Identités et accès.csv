@@ -1,0 +1,87 @@
+#separator:Semicolon
+#html:false
+#deck:CISSP - 5 - Identités et accès
+#public tags:Sécurité SI, CISSP
+#deck labels:couverture à vérifier
+#tags column:3
+Cite les 4 étapes d'un accès.;Identification, authentification, autorisation, traçabilité.;cissp
+Cite les 3 facteurs d'authentification.;Ce que je sais, ce que j'ai, ce que je suis.;cissp
+Mot de passe + code PIN : est-ce du multifacteur ?;Non. C'est 2 fois le même facteur.;cissp
+FAR ou FRR : quelle différence ?;"FAR : accepte un intrus
+FRR : refuse un utilisateur légitime";cissp
+CER (ou EER) : que veut-il dire ?;Le point où FAR = FRR. Plus il est bas, mieux c'est.;cissp
+Quelle erreur biométrique est la plus dangereuse ?;La fausse acceptation (FAR).;cissp
+TOTP ou HOTP : quelle différence ?;"TOTP : basé sur l'heure
+HOTP : basé sur un compteur";cissp
+FIDO2 et passkeys : quel avantage ?;Ils résistent au phishing.;cissp
+SSO : quel avantage, quel risque ?;Une seule connexion, mais un seul compte volé ouvre tout.;cissp
+Kerberos : quels sont ses éléments ?;KDC (AS et TGS), tickets, TGT.;cissp
+Kerberos : de quoi dépend-il ?;D'horloges synchronisées.;cissp
+SAML, OAuth, OpenID Connect : à quoi servent-ils ?;"SAML : SSO d'entreprise
+OAuth : autorisation
+OIDC : authentification sur OAuth";cissp
+Fédération d'identité : que veut-elle dire ?;Utiliser son identité chez plusieurs organisations.;cissp
+IdP ou SP : quelle différence ?;"IdP : vérifie l'identité
+SP : fournit le service";cissp
+DAC : qui décide des accès ?;Le propriétaire de la ressource.;cissp
+MAC : qui décide des accès ?;Le système, avec des étiquettes et des habilitations.;cissp
+RBAC : sur quoi s'appuie-t-il ?;Le rôle de la personne.;cissp
+ABAC : sur quoi s'appuie-t-il ?;Des attributs : heure, lieu, service, appareil.;cissp
+Contrôle basé sur des règles : donne un exemple.;Un pare-feu.;cissp
+Contrôle basé sur le risque : que fait-il ?;Il demande plus de preuves si le contexte est suspect.;cissp
+PEP ou PDP : quelle différence ?;"PDP : décide
+PEP : applique";cissp
+Moindre privilège ou besoin d'en connaître ?;"Moindre privilège : droits d'action
+Besoin d'en connaître : accès à l'information";cissp
+Privilege creep : que veut-il dire ?;Accumuler des droits en changeant de poste.;cissp
+Comment éviter le privilege creep ?;Par une revue régulière des accès.;cissp
+Cite le cycle de vie d'un compte.;Création, revue, modification, suppression.;cissp
+PAM : à quoi sert-il ?;À gérer les comptes à hauts privilèges.;cissp
+Accès juste à temps (JIT) : que veut-il dire ?;Donner un droit élevé seulement pour un moment.;cissp
+Compte de service : quelle précaution ?;Droits minimaux, secret changé, pas de connexion humaine.;cissp
+Credential stuffing ou password spraying : quelle différence ?;"Stuffing : identifiants volés ailleurs
+Spraying : un mot de passe courant sur beaucoup de comptes";cissp
+Preuve d'identité (identity proofing) : que veut-elle dire ?;Vérifier qui est la personne avant de créer le compte.;cissp
+Sujet ou objet : quelle différence ?;"Sujet : demande l'accès
+Objet : est accédé";cissp
+Identification, authentification, autorisation, traçabilité : que fait chacune ?;Dire qui, le prouver, donner les droits, enregistrer.;cissp
+Contrôle d'accès physique : cite 4 exemples.;Badge, tourniquet, garde, sas.;cissp
+Groupe ou rôle : quelle différence ?;"Groupe : ensemble d'utilisateurs
+Rôle : ensemble de droits liés à un métier";cissp
+Matrice d'accès : que sont ses lignes et ses colonnes ?;"Lignes : capacités d'un sujet
+Colonnes : liste d'accès (ACL) d'un objet";cissp
+MFA résistante au phishing : laquelle choisir ?;FIDO2 / WebAuthn.;cissp
+Code par SMS : pourquoi est-ce faible ?;Échange de carte SIM (SIM swap) et interception.;cissp
+Fatigue MFA : qu'est-ce, et quelle défense ?;Des demandes répétées pour faire accepter. Défense : saisir un numéro affiché.;cissp
+Passkey : où reste la clé privée ?;Chez l'utilisateur. Le site n'a que la clé publique.;cissp
+Politique de mot de passe moderne (NIST) : que conseille-t-elle ?;Long, vérifié contre les listes volées, sans changement périodique forcé.;cissp
+Cite 5 techniques biométriques.;Empreinte, visage, iris, rétine, voix.;cissp
+Rétine ou iris : lequel est le plus intrusif ?;La rétine. Elle peut révéler une maladie.;cissp
+Enregistrement biométrique : quel problème si on le vole ?;On ne peut pas changer son empreinte.;cissp
+Session : cite 3 protections.;Délai d'inactivité, jeton aléatoire, nouveau jeton après connexion.;cissp
+Vol de session : comment le limiter ?;TLS partout, cookies Secure et HttpOnly.;cissp
+IAL, AAL, FAL : que mesurent-ils ?;"IAL : preuve d'identité
+AAL : authentification
+FAL : fédération";cissp
+Preuve d'identité à distance : donne 2 moyens.;Pièce d'identité avec visage, questions ou code envoyé.;cissp
+Coffre de mots de passe : quel intérêt ?;Secrets longs, uniques, chiffrés et suivis.;cissp
+Kerberos : cite les étapes.;Demande au AS, TGT, demande au TGS, ticket de service, accès.;cissp
+Kerberos : pourquoi l'heure compte-t-elle ?;Les tickets sont datés, 5 minutes d'écart au plus par défaut.;cissp
+Kerberos : quel est son point faible ?;Le KDC : point unique de panne et cible de choix.;cissp
+OAuth : donne-t-il une identité ?;Non, une autorisation. OpenID Connect ajoute l'identité.;cissp
+SAML : que contient une assertion ?;Authentification, attributs, autorisation.;cissp
+SCIM : à quoi sert-il ?;À créer et supprimer des comptes automatiquement entre systèmes.;cissp
+Fédération hybride : qu'est-ce ?;L'annuaire interne et le cloud partagent les identités.;cissp
+IDaaS : quel risque ?;Si le service tombe, plus personne ne se connecte.;cissp
+RAdAC : qu'est-ce ?;Un contrôle d'accès qui s'adapte au risque du moment.;cissp
+MAC : qui décide de l'accès ?;Le système, selon les étiquettes et habilitations.;cissp
+DAC : quel est son risque ?;Le propriétaire partage trop, ou un cheval de Troie use de ses droits.;cissp
+RBAC : quel problème évite-t-il ?;Le cumul de droits au fil des changements de poste.;cissp
+Revue des accès : qui la fait ?;Le propriétaire des données ou le manager, régulièrement.;cissp
+Compte administrateur : cite 4 règles.;Compte séparé, MFA, durée limitée, journalisation.;cissp
+sudo : quel avantage ?;Des droits élevés pour une commande, avec trace.;cissp
+Élévation verticale ou horizontale : quelle différence ?;"Verticale : plus de droits
+Horizontale : accès d'un autre utilisateur de même niveau";cissp
+Départ d'un salarié : désactiver ou supprimer le compte ?;Désactiver d'abord, pour garder les données et les clés.;cissp
+Compte de service : cite 3 règles.;Pas de connexion interactive, droits minimaux, secret changé.;cissp
+Compte partagé : quel problème ?;On ne sait plus qui a agi.;cissp

@@ -1,0 +1,90 @@
+#separator:Semicolon
+#html:false
+#deck:CISSP - 6 - Évaluation et tests
+#public tags:Sécurité SI, CISSP
+#deck labels:couverture à vérifier
+#tags column:3
+Test, évaluation, audit : quelle différence ?;"Test : vérifier une mesure
+Évaluation : juger l'ensemble
+Audit : regard indépendant avec preuves";cissp
+Audit interne, externe, tiers : quelle différence ?;"Interne : par l'organisation
+Externe : chez un partenaire
+Tiers : par un indépendant";cissp
+Scan de vulnérabilités ou test d'intrusion ?;"Scan : trouve des failles
+Intrusion : les exploite";cissp
+Que faut-il avant un test d'intrusion ?;Un accord écrit et des règles d'engagement.;cissp
+Cite les étapes d'un test d'intrusion.;Planifier, découvrir, scanner, exploiter, rapporter.;cissp
+Boîte noire, blanche, grise : quelle différence ?;"Noire : on ne sait rien
+Blanche : on sait tout
+Grise : un peu";cissp
+Red team, blue team, purple team ?;"Red : attaque
+Blue : défend
+Purple : les fait travailler ensemble";cissp
+BAS : que veut-il dire ?;Simulation automatique d'attaques.;cissp
+CVE, CVSS : quelle différence ?;"CVE : identifiant d'une faille
+CVSS : note de gravité, de 0 à 10";cissp
+Faux positif ou faux négatif : lequel est le plus dangereux ?;Le faux négatif : la faille n'est pas vue.;cissp
+Scan authentifié : quel avantage ?;Il voit plus de choses, avec moins de faux positifs.;cissp
+SAST ou DAST : quelle différence ?;"SAST : lit le code
+DAST : teste l'application qui tourne";cissp
+Fuzzing : que veut-il dire ?;Envoyer des données aléatoires pour faire planter.;cissp
+Test de régression : à quoi sert-il ?;À vérifier qu'un changement n'a rien cassé.;cissp
+Cas d'abus (misuse case) : que veut-il dire ?;Tester ce que ferait un attaquant.;cissp
+Couverture de test : que mesure-t-elle ?;La part du code ou des cas testés.;cissp
+Test d'interface : cite 3 interfaces.;API, interface utilisateur, interface physique.;cissp
+Supervision synthétique ou réelle (RUM) ?;"Synthétique : faux utilisateurs
+RUM : vrais utilisateurs";cissp
+SOC 1, SOC 2, SOC 3 : quelle différence ?;"SOC 1 : finance
+SOC 2 : sécurité, détaillé
+SOC 3 : résumé public";cissp
+SOC type 1 ou type 2 : quelle différence ?;"Type 1 : à une date
+Type 2 : sur une période, plus solide";cissp
+Cite les 5 critères d'un SOC 2.;Sécurité, disponibilité, intégrité du traitement, confidentialité, vie privée.;cissp
+À quoi sert la revue des journaux ?;À trouver incidents, fraudes et erreurs.;cissp
+Pourquoi utiliser NTP ?;Pour que les journaux aient la même heure.;cissp
+KPI ou KRI : quelle différence ?;"KPI : résultat obtenu
+KRI : risque à venir";cissp
+Que vérifier sur les sauvegardes ?;Qu'on peut vraiment restaurer.;cissp
+Divulgation responsable : que veut-elle dire ?;Prévenir l'éditeur avant de publier une faille.;cissp
+Cite les étapes d'une stratégie d'évaluation.;But, périmètre, méthode, exécution, rapport, suivi.;cissp
+Audit interne, externe, tiers : à qui profite chacun ?;"Interne : direction
+Externe : partenaires ou loi
+Tiers : évaluer un fournisseur";cissp
+Audit dans le cloud : quelle limite ?;On n'audite pas le fournisseur soi-même. On lit ses rapports SOC ou ISO.;cissp
+NIST SP 800-115 : de quoi parle-t-il ?;Des tests techniques de sécurité.;cissp
+Règles d'engagement : que contiennent-elles ?;Périmètre, dates, méthodes permises, contacts, données trouvées.;cissp
+Quel document protège le testeur ?;L'autorisation écrite de la direction.;cissp
+Test en aveugle ou double aveugle : quelle différence ?;"Aveugle : le testeur ne sait rien
+Double : la défense non plus n'est pas prévenue";cissp
+Cite 4 outils de scan et leur usage.;"Nmap : ports
+Nessus : failles
+Nikto ou ZAP : web
+Wireshark : trafic";cissp
+Nmap : que veulent dire open, closed, filtered ?;Ouvert, fermé, bloqué par un pare-feu.;cissp
+CVSS : quelles plages pour faible, moyen, élevé, critique ?;"0,1-3,9
+4,0-6,9
+7,0-8,9
+9,0-10";cissp
+CVSS ou EPSS : quelle différence ?;"CVSS : gravité
+EPSS : probabilité d'exploitation";cissp
+SCAP : à quoi sert-il ?;À échanger et automatiser les contrôles de sécurité.;cissp
+Journaux : cite 4 protections.;Copie centrale, accès limité, horodatage, intégrité.;cissp
+Transaction synthétique : qu'est-ce ?;Un scénario automatique qui imite un utilisateur.;cissp
+Revue de code de Fagan : cite les étapes.;Planification, présentation, préparation, inspection, reprise, suivi.;cissp
+IAST : qu'est-ce ?;Un test depuis l'intérieur de l'application pendant qu'elle tourne.;cissp
+Fuzzing par mutation ou par génération : quelle différence ?;"Mutation : modifie de vraies données
+Génération : crée selon le format";cissp
+Cite 4 critères de couverture.;Instructions, branches, conditions, chemins.;cissp
+Couverture : quelle formule ?;Cas testés / cas possibles;cissp
+Interface : cite 3 types à tester.;API, interface utilisateur, interface physique.;cissp
+Contrôle de conformité : que compare-t-on ?;La configuration réelle et la règle attendue.;cissp
+Cite 4 données de sécurité à collecter régulièrement.;Comptes, revues de direction, indicateurs, sauvegardes.;cissp
+Revue des comptes : que cherche-t-on ?;Comptes inactifs, droits en trop, comptes sans propriétaire.;cissp
+KPI ou KRI : un exemple de chaque ?;"KPI : délai de correction
+KRI : hausse des tentatives d'accès";cissp
+Rapport de test : que faut-il pour chaque faille ?;Preuve, gravité, impact, correction conseillée.;cissp
+Impossible de corriger une faille : que faire ?;Une exception écrite, limitée dans le temps, avec mesure compensatoire.;cissp
+Divulgation responsable : en quoi consiste-t-elle ?;Prévenir l'éditeur et lui laisser un délai avant de publier.;cissp
+SOC 2 type 2 : pourquoi est-il préféré ?;Il prouve l'efficacité sur plusieurs mois.;cissp
+Cite les étapes d'un audit.;Objectifs, périmètre, équipe, plan, conduite, rapport, suivi.;cissp
+L'auditeur corrige-t-il ce qu'il trouve ?;Non. Il resterait sinon juge et partie.;cissp

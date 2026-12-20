@@ -1,0 +1,193 @@
+#separator:Semicolon
+#html:false
+#deck:ISO 27001 - Mesures de l'annexe A
+#public tags:Sécurité SI, ISO 27001
+#deck labels:couverture à vérifier
+#tags column:3
+Comment lire ces cartes ?;Le numéro est celui de l'annexe A d'ISO 27001:2022. Les intitulés sont résumés.;iso-27001 bases
+Mesure 5.1 : quel est son sujet ?;"Politiques de sécurité
+Écrire, faire approuver et revoir les règles.";iso-27001 organisationnel
+Mesure 5.2 : quel est son sujet ?;"Rôles et responsabilités
+Dire qui fait quoi.";iso-27001 organisationnel
+Mesure 5.3 : quel est son sujet ?;"Séparation des tâches
+Ne pas donner à une seule personne des tâches incompatibles.";iso-27001 organisationnel
+Mesure 5.4 : quel est son sujet ?;"Responsabilités de la direction
+Demander à tous d'appliquer la sécurité.";iso-27001 organisationnel
+Mesure 5.5 : quel est son sujet ?;"Contacts avec les autorités
+Savoir qui prévenir.";iso-27001 organisationnel
+Mesure 5.6 : quel est son sujet ?;"Contacts avec des groupes spécialisés
+Échanger avec des experts.";iso-27001 organisationnel
+Mesure 5.7 : quel est son sujet ?;"Renseignement sur les menaces
+Suivre et analyser les menaces.";iso-27001 organisationnel
+Mesure 5.8 : quel est son sujet ?;"Sécurité dans les projets
+Intégrer la sécurité dans chaque projet.";iso-27001 organisationnel
+Mesure 5.9 : quel est son sujet ?;"Inventaire des actifs
+Lister les actifs et leur propriétaire.";iso-27001 organisationnel
+Mesure 5.10 : quel est son sujet ?;"Utilisation correcte des actifs
+Fixer les règles d'usage.";iso-27001 organisationnel
+Mesure 5.11 : quel est son sujet ?;"Restitution des actifs
+Rendre le matériel en partant.";iso-27001 organisationnel
+Mesure 5.12 : quel est son sujet ?;"Classification des informations
+Classer selon la sensibilité.";iso-27001 organisationnel
+Mesure 5.13 : quel est son sujet ?;"Marquage des informations
+Indiquer le niveau sur les documents.";iso-27001 organisationnel
+Mesure 5.14 : quel est son sujet ?;"Transfert des informations
+Protéger les échanges.";iso-27001 organisationnel
+Mesure 5.15 : quel est son sujet ?;"Contrôle d'accès
+Fixer les règles d'accès.";iso-27001 organisationnel
+Mesure 5.16 : quel est son sujet ?;"Gestion des identités
+Suivre une identité de sa création à sa fin.";iso-27001 organisationnel
+Mesure 5.17 : quel est son sujet ?;"Informations d'authentification
+Protéger les mots de passe.";iso-27001 organisationnel
+Mesure 5.18 : quel est son sujet ?;"Droits d'accès
+Donner, revoir et retirer les droits.";iso-27001 organisationnel
+Mesure 5.19 : quel est son sujet ?;"Sécurité avec les fournisseurs
+Gérer les risques liés aux fournisseurs.";iso-27001 organisationnel
+Mesure 5.20 : quel est son sujet ?;"Sécurité dans les contrats fournisseurs
+Écrire les exigences au contrat.";iso-27001 organisationnel
+Mesure 5.21 : quel est son sujet ?;"Chaîne d'approvisionnement TIC
+Gérer les risques des produits et services informatiques.";iso-27001 organisationnel
+Mesure 5.22 : quel est son sujet ?;"Suivi des fournisseurs
+Surveiller leurs services et leurs changements.";iso-27001 organisationnel
+Mesure 5.23 : quel est son sujet ?;"Services cloud
+Encadrer l'achat, l'usage et la sortie du cloud.";iso-27001 organisationnel
+Mesure 5.24 : quel est son sujet ?;"Préparation aux incidents
+Prévoir les rôles et les procédures.";iso-27001 organisationnel
+Mesure 5.25 : quel est son sujet ?;"Évaluation des événements
+Décider si c'est un incident.";iso-27001 organisationnel
+Mesure 5.26 : quel est son sujet ?;"Réponse aux incidents
+Réagir selon la procédure.";iso-27001 organisationnel
+Mesure 5.27 : quel est son sujet ?;"Leçons des incidents
+Tirer un retour d'expérience.";iso-27001 organisationnel
+Mesure 5.28 : quel est son sujet ?;"Collecte de preuves
+Recueillir et conserver les preuves.";iso-27001 organisationnel
+Mesure 5.29 : quel est son sujet ?;"Sécurité pendant une perturbation
+Garder la sécurité en période de crise.";iso-27001 organisationnel
+Mesure 5.30 : quel est son sujet ?;"Préparation des TIC à la continuité
+Tester la reprise informatique.";iso-27001 organisationnel
+Mesure 5.31 : quel est son sujet ?;"Exigences légales et contractuelles
+Connaître et suivre ses obligations.";iso-27001 organisationnel
+Mesure 5.32 : quel est son sujet ?;"Propriété intellectuelle
+Respecter les licences et les droits.";iso-27001 organisationnel
+Mesure 5.33 : quel est son sujet ?;"Protection des enregistrements
+Protéger les documents à conserver.";iso-27001 organisationnel
+Mesure 5.34 : quel est son sujet ?;"Vie privée et données personnelles
+Protéger les données personnelles.";iso-27001 organisationnel
+Mesure 5.35 : quel est son sujet ?;"Revue indépendante de la sécurité
+Faire vérifier par quelqu'un qui n'est pas juge et partie.";iso-27001 organisationnel
+Mesure 5.36 : quel est son sujet ?;"Conformité aux règles internes
+Vérifier que les règles sont suivies.";iso-27001 organisationnel
+Mesure 5.37 : quel est son sujet ?;"Procédures d'exploitation
+Écrire les procédures et les donner à ceux qui en ont besoin.";iso-27001 organisationnel
+Mesure 6.1 : quel est son sujet ?;"Sélection des candidats
+Vérifier avant l'embauche.";iso-27001 personnes
+Mesure 6.2 : quel est son sujet ?;"Conditions d'emploi
+Mettre la sécurité au contrat de travail.";iso-27001 personnes
+Mesure 6.3 : quel est son sujet ?;"Sensibilisation et formation
+Former le personnel.";iso-27001 personnes
+Mesure 6.4 : quel est son sujet ?;"Processus disciplinaire
+Prévoir une réponse aux manquements.";iso-27001 personnes
+Mesure 6.5 : quel est son sujet ?;"Fin ou changement de poste
+Garder les obligations après le départ.";iso-27001 personnes
+Mesure 6.6 : quel est son sujet ?;"Accords de confidentialité
+Faire signer des engagements.";iso-27001 personnes
+Mesure 6.7 : quel est son sujet ?;"Télétravail
+Protéger l'information hors des locaux.";iso-27001 personnes
+Mesure 6.8 : quel est son sujet ?;"Signalement des événements
+Pouvoir signaler vite un problème.";iso-27001 personnes
+Mesure 7.1 : quel est son sujet ?;"Périmètres de sécurité physique
+Délimiter les zones protégées.";iso-27001 physique
+Mesure 7.2 : quel est son sujet ?;"Entrées physiques
+Contrôler les accès aux locaux.";iso-27001 physique
+Mesure 7.3 : quel est son sujet ?;"Bureaux et salles
+Sécuriser les bureaux et équipements.";iso-27001 physique
+Mesure 7.4 : quel est son sujet ?;"Surveillance des locaux
+Détecter les entrées non autorisées.";iso-27001 physique
+Mesure 7.5 : quel est son sujet ?;"Menaces physiques et environnementales
+Se protéger du feu, de l'eau, des séismes.";iso-27001 physique
+Mesure 7.6 : quel est son sujet ?;"Travail dans les zones sécurisées
+Fixer des règles dans ces zones.";iso-27001 physique
+Mesure 7.7 : quel est son sujet ?;"Bureau propre et écran verrouillé
+Ne rien laisser traîner.";iso-27001 physique
+Mesure 7.8 : quel est son sujet ?;"Emplacement du matériel
+Placer et protéger le matériel.";iso-27001 physique
+Mesure 7.9 : quel est son sujet ?;"Actifs hors des locaux
+Protéger le matériel emporté.";iso-27001 physique
+Mesure 7.10 : quel est son sujet ?;"Supports de stockage
+Gérer clés, disques et papiers, jusqu'à la destruction.";iso-27001 physique
+Mesure 7.11 : quel est son sujet ?;"Services généraux
+Se protéger des pannes d'électricité ou d'eau.";iso-27001 physique
+Mesure 7.12 : quel est son sujet ?;"Sécurité du câblage
+Protéger les câbles.";iso-27001 physique
+Mesure 7.13 : quel est son sujet ?;"Maintenance du matériel
+Entretenir correctement.";iso-27001 physique
+Mesure 7.14 : quel est son sujet ?;"Mise au rebut du matériel
+Effacer les données avant de jeter ou réutiliser.";iso-27001 physique
+Mesure 8.1 : quel est son sujet ?;"Terminaux des utilisateurs
+Protéger PC et téléphones.";iso-27001 technologique
+Mesure 8.2 : quel est son sujet ?;"Accès privilégiés
+Limiter les droits d'administrateur.";iso-27001 technologique
+Mesure 8.3 : quel est son sujet ?;"Restriction d'accès à l'information
+Appliquer les règles d'accès.";iso-27001 technologique
+Mesure 8.4 : quel est son sujet ?;"Accès au code source
+Protéger le code et les outils.";iso-27001 technologique
+Mesure 8.5 : quel est son sujet ?;"Authentification sécurisée
+Choisir des connexions sûres.";iso-27001 technologique
+Mesure 8.6 : quel est son sujet ?;"Dimensionnement
+Prévoir les ressources nécessaires.";iso-27001 technologique
+Mesure 8.7 : quel est son sujet ?;"Protection contre les malwares
+Se protéger, et sensibiliser.";iso-27001 technologique
+Mesure 8.8 : quel est son sujet ?;"Vulnérabilités techniques
+Trouver et corriger les failles.";iso-27001 technologique
+Mesure 8.9 : quel est son sujet ?;"Gestion des configurations
+Définir et suivre les réglages.";iso-27001 technologique
+Mesure 8.10 : quel est son sujet ?;"Suppression des informations
+Effacer ce qui n'est plus utile.";iso-27001 technologique
+Mesure 8.11 : quel est son sujet ?;"Masquage des données
+Cacher les données sensibles.";iso-27001 technologique
+Mesure 8.12 : quel est son sujet ?;"Prévention des fuites de données
+Détecter et bloquer les fuites.";iso-27001 technologique
+Mesure 8.13 : quel est son sujet ?;"Sauvegarde
+Copier les données et tester la restauration.";iso-27001 technologique
+Mesure 8.14 : quel est son sujet ?;"Redondance
+Doubler les équipements importants.";iso-27001 technologique
+Mesure 8.15 : quel est son sujet ?;"Journalisation
+Enregistrer, protéger et analyser les traces.";iso-27001 technologique
+Mesure 8.16 : quel est son sujet ?;"Surveillance
+Repérer les comportements anormaux.";iso-27001 technologique
+Mesure 8.17 : quel est son sujet ?;"Synchronisation des horloges
+Mettre tous les systèmes à la même heure.";iso-27001 technologique
+Mesure 8.18 : quel est son sujet ?;"Programmes utilitaires privilégiés
+Contrôler les outils qui contournent la sécurité.";iso-27001 technologique
+Mesure 8.19 : quel est son sujet ?;"Installation de logiciels en production
+Contrôler ce qu'on installe.";iso-27001 technologique
+Mesure 8.20 : quel est son sujet ?;"Sécurité des réseaux
+Protéger et gérer les réseaux.";iso-27001 technologique
+Mesure 8.21 : quel est son sujet ?;"Sécurité des services réseau
+Fixer les exigences des services réseau.";iso-27001 technologique
+Mesure 8.22 : quel est son sujet ?;"Cloisonnement des réseaux
+Séparer les réseaux.";iso-27001 technologique
+Mesure 8.23 : quel est son sujet ?;"Filtrage web
+Bloquer les sites dangereux.";iso-27001 technologique
+Mesure 8.24 : quel est son sujet ?;"Cryptographie
+Définir les règles de chiffrement et de clés.";iso-27001 technologique
+Mesure 8.25 : quel est son sujet ?;"Cycle de développement sécurisé
+Intégrer la sécurité au développement.";iso-27001 technologique
+Mesure 8.26 : quel est son sujet ?;"Exigences de sécurité des applications
+Les définir avant de construire ou d'acheter.";iso-27001 technologique
+Mesure 8.27 : quel est son sujet ?;"Architecture sécurisée
+Suivre des principes de conception sûrs.";iso-27001 technologique
+Mesure 8.28 : quel est son sujet ?;"Codage sécurisé
+Suivre des règles de code qui évitent les failles.";iso-27001 technologique
+Mesure 8.29 : quel est son sujet ?;"Tests de sécurité
+Tester pendant le développement et avant la mise en service.";iso-27001 technologique
+Mesure 8.30 : quel est son sujet ?;"Développement externalisé
+Suivre les développeurs externes.";iso-27001 technologique
+Mesure 8.31 : quel est son sujet ?;"Séparation des environnements
+Séparer développement, test et production.";iso-27001 technologique
+Mesure 8.32 : quel est son sujet ?;"Gestion des changements
+Contrôler chaque changement.";iso-27001 technologique
+Mesure 8.33 : quel est son sujet ?;"Données de test
+Choisir et protéger les données de test.";iso-27001 technologique
+Mesure 8.34 : quel est son sujet ?;"Protection pendant les audits
+Ne pas perturber la production en la testant.";iso-27001 technologique

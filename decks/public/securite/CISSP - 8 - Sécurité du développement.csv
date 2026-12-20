@@ -1,0 +1,91 @@
+#separator:Semicolon
+#html:false
+#deck:CISSP - 8 - Sécurité du développement
+#public tags:Sécurité SI, CISSP
+#deck labels:couverture à vérifier
+#tags column:3
+Que veut dire SDLC ?;Cycle de vie du développement logiciel.;cissp
+Quand intégrer la sécurité au développement ?;Dès le début : c'est moins cher.;cissp
+Cascade ou agile : quelle différence ?;"Cascade : étapes fixes
+Agile : petits cycles";cissp
+Que veut dire DevSecOps ?;Développement, sécurité et exploitation ensemble, avec de l'automatisation.;cissp
+CI/CD : que veut-il dire ?;Intégration et livraison continues.;cissp
+CMMI : cite les 5 niveaux.;Initial, géré, défini, géré quantitativement, en optimisation.;cissp
+SAMM : à quoi sert-il ?;À mesurer la maturité de la sécurité logicielle.;cissp
+IPT : que veut-il dire ?;Une équipe intégrée, avec tous les métiers du projet.;cissp
+Compilé ou interprété : quelle différence ?;"Compilé : traduit avant
+Interprété : traduit pendant l'exécution";cissp
+Cite 4 idées de la programmation objet.;Encapsulation, héritage, polymorphisme, abstraction.;cissp
+Cohésion et couplage : que faut-il viser ?;Cohésion forte, couplage faible.;cissp
+Pourquoi vérifier les bibliothèques externes ?;Elles peuvent contenir des failles connues.;cissp
+SCA : que veut-il dire ?;Analyse des composants externes d'un logiciel.;cissp
+Comment protéger un dépôt de code ?;Accès limités, revue, pas de secret dans le code.;cissp
+Que publie l'OWASP ?;Le Top 10 des risques des applications web.;cissp
+Injection SQL : comment l'éviter ?;Requêtes préparées et validation des entrées.;cissp
+XSS : que veut-il dire ?;Injecter un script dans la page vue par d'autres.;cissp
+XSS : comment l'éviter ?;Encoder les sorties et valider les entrées.;cissp
+XSS ou CSRF : quelle différence ?;"XSS : abuse la confiance dans le site
+CSRF : abuse la confiance dans le navigateur";cissp
+CSRF : comment l'éviter ?;Un jeton anti-CSRF.;cissp
+SSRF : que veut-il dire ?;Forcer le serveur à appeler une adresse interne.;cissp
+Dépassement de tampon : que veut-il dire ?;Écrire plus de données que la place prévue.;cissp
+Race condition : que veut-elle dire ?;Le résultat dépend de l'ordre d'exécution.;cissp
+Où valider les entrées : client ou serveur ?;Toujours au serveur.;cissp
+Message d'erreur : que faut-il éviter ?;Donner des détails techniques à l'utilisateur.;cissp
+Porte dérobée (backdoor) : que veut-elle dire ?;Un accès caché qui évite la sécurité.;cissp
+Bombe logique : que veut-elle dire ?;Un code malveillant qui attend un événement.;cissp
+ACID : que veut-il dire pour une base de données ?;Atomicité, cohérence, isolation, durabilité.;cissp
+Agrégation ou inférence : quelle différence ?;"Agrégation : réunir des données
+Inférence : en déduire un secret";cissp
+Polyinstanciation : à quoi sert-elle ?;À avoir plusieurs versions d'une donnée selon l'habilitation.;cissp
+Logiciel acheté : que vérifier ?;Support, correctifs, tests indépendants, contrat.;cissp
+Séquestre de code (escrow) : à quoi sert-il ?;À obtenir le code si l'éditeur disparaît.;cissp
+API : cite 4 protections.;Authentification, autorisation par objet, limite de débit, validation.;cissp
+RASP : que veut-il dire ?;Une protection intégrée à l'application qui tourne.;cissp
+Infrastructure as code : quel avantage pour la sécurité ?;La configuration est versionnée, relue et testée.;cissp
+Cite les phases du SDLC.;Besoins, exigences, conception, développement, tests, déploiement, maintenance, retrait.;cissp
+Modèle en spirale : quel est son point fort ?;Une analyse de risque à chaque tour.;cissp
+Scrum : cite 3 rôles.;Product owner, scrum master, développeurs.;cissp
+SAFe : à quoi sert-il ?;À appliquer l'agile à de grandes organisations.;cissp
+Shift left : que veut-il dire ?;Tester et sécuriser plus tôt dans le projet.;cissp
+SSDF (NIST SP 800-218) : cite ses 4 groupes.;Préparer l'organisation, protéger le logiciel, produire un logiciel sûr, répondre aux failles.;cissp
+CMMI : cite ses 5 niveaux.;Initial, géré, défini, géré quantitativement, optimisé.;cissp
+SAMM : cite ses 5 domaines.;Gouvernance, conception, réalisation, vérification, exploitation.;cissp
+BSIMM ou SAMM : quelle différence ?;"BSIMM : décrit ce que font les entreprises
+SAMM : dit comment progresser";cissp
+Environnements de développement, test, production : pourquoi les séparer ?;Pour éviter erreurs, fuites et changements non approuvés.;cissp
+Peut-on tester avec de vraies données clients ?;Non. On les masque ou on en crée.;cissp
+Le développeur met-il lui-même en production ?;Non, par séparation des tâches.;cissp
+Langage à mémoire sûre : donne 3 exemples.;Rust, Go, Java.;cissp
+Pourquoi C et C++ sont-ils risqués ?;Le programmeur gère la mémoire : dépassements possibles.;cissp
+Encapsulation, héritage, polymorphisme : que veulent-ils dire ?;Cacher l'intérieur, reprendre d'une classe, répondre de plusieurs façons;cissp
+IDE : quel risque ?;Une extension malveillante ou un secret laissé dans le code.;cissp
+Cite 4 protections d'un pipeline CI/CD.;Moindre privilège, secrets dans un coffre, signature, tests automatiques.;cissp
+Typosquatting de paquets : qu'est-ce ?;Un faux paquet au nom presque identique.;cissp
+Confusion de dépendances : qu'est-ce ?;Un paquet public prend la place d'un paquet interne du même nom.;cissp
+Gestion de configuration logicielle : que garantit-elle ?;On sait qui a changé quoi, et on peut revenir en arrière.;cissp
+SAST, DAST, SCA, IAST : que teste chacun ?;Code, application en marche, bibliothèques, de l'intérieur à l'exécution;cissp
+COTS : comment l'évaluer ?;Certifications, historique de failles, support, tests.;cissp
+Open source : avantage et risque ?;"Code visible
+Maintenance parfois incertaine";cissp
+SaaS, PaaS, IaaS : qui corrige l'application ?;"SaaS : fournisseur
+PaaS et IaaS : client";cissp
+Cite 5 pratiques de codage sûr.;Valider les entrées, requêtes préparées, encoder les sorties, gérer les erreurs, pas de secret dans le code.;cissp
+Liste d'autorisation ou de refus pour une entrée : laquelle choisir ?;L'autorisation : n'accepter que le connu.;cissp
+OWASP Top 10 : quel risque vient en tête en 2021 et 2025 ?;Le contrôle d'accès défaillant.;cissp
+BOLA (ou IDOR) : qu'est-ce ?;Lire l'objet d'un autre en changeant son identifiant.;cissp
+Désérialisation non sûre : quel danger ?;Exécuter du code caché dans des données reçues.;cissp
+Traversée de répertoires : qu'est-ce ?;Utiliser « ../ » pour lire un fichier interdit.;cissp
+XSS stocké, réfléchi, DOM : quelle différence ?;"Stocké : dans le site
+Réfléchi : dans le lien
+DOM : dans le navigateur";cissp
+Base relationnelle : clé primaire ou étrangère ?;"Primaire : unique
+Étrangère : pointe vers une autre table";cissp
+Vue (view) : quel usage en sécurité ?;Montrer seulement une partie des données.;cissp
+Accès concurrents : quel mécanisme ?;Les verrous.;cissp
+Commit et rollback : que font-ils ?;"Commit : valide
+Rollback : annule";cissp
+Système expert : de quoi est-il fait ?;D'une base de connaissances et d'un moteur d'inférence.;cissp
+Software-defined security : qu'est-ce ?;Des règles de sécurité gérées par du code.;cissp
+Ver, virus macro, bombe logique : un déclencheur pour chacun ?;Réseau, ouverture d'un document, date ou événement;cissp
+Après un changement de code urgent, que faire ?;Le documenter, le tester et le faire approuver après coup.;cissp

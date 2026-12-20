@@ -1,0 +1,214 @@
+#separator:Semicolon
+#html:false
+#deck:AI Act
+#public tags:Réglementation UE
+#deck labels:couverture à vérifier
+#tags column:3
+Quel est le numéro officiel de l'AI Act ?;Règlement (UE) 2024/1689.;ai-act bases
+L'AI Act est-il une directive ou un règlement, et qu'est-ce que cela change ?;Un règlement : il s'applique directement dans tous les États membres, sans loi nationale de transposition.;ai-act bases
+Sur quelle logique l'AI Act fonde-t-il ses obligations ?;Sur le niveau de risque : pratiques interdites, systèmes à haut risque, obligations de transparence, et le reste presque sans contrainte.;ai-act bases
+Comment l'AI Act définit-il un risque (art. 3) ?;La combinaison de la probabilité d'un dommage et de sa gravité.;ai-act bases
+Quelle capacité distingue un « système d'IA » d'un logiciel classique (art. 3) ?;Il déduit, à partir des entrées reçues, comment produire des sorties (prédictions, contenus, recommandations, décisions), avec un certain degré d'autonomie.;ai-act bases
+L'AI Act s'applique-t-il à un fournisseur installé hors de l'Union ?;Oui, s'il met son système sur le marché de l'Union, ou si le résultat produit par le système est utilisé dans l'Union (art. 2).;ai-act bases
+Les systèmes d'IA à usage exclusivement militaire entrent-ils dans l'AI Act ?;Non. Les usages exclusivement militaires, de défense ou de sécurité nationale sont exclus (art. 2).;ai-act bases
+Une personne qui utilise une IA pour un usage personnel et non professionnel est-elle un « déployeur » ?;Non, cet usage est exclu de la définition (art. 3).;ai-act bases
+Qui est le « fournisseur » (provider) d'un système d'IA ?;Celui qui développe le système, ou le fait développer, et le met sur le marché ou en service sous son propre nom ou sa marque, même gratuitement.;ai-act acteurs
+Qui est le « déployeur » (deployer) ?;Celui qui utilise un système d'IA sous sa propre autorité, dans un cadre professionnel.;ai-act acteurs
+Qui est l'« importateur » au sens de l'AI Act ?;Une personne établie dans l'Union qui met sur le marché un système portant le nom ou la marque d'une personne établie dans un pays tiers.;ai-act acteurs
+Qui est le « distributeur » au sens de l'AI Act ?;Un acteur de la chaîne, autre que le fournisseur et l'importateur, qui rend le système disponible sur le marché de l'Union.;ai-act acteurs
+À quoi sert le « mandataire » (authorised representative) ?;Établi dans l'Union et muni d'un mandat écrit, il remplit les obligations du règlement au nom d'un fournisseur.;ai-act acteurs
+Dans quels trois cas un déployeur devient-il fournisseur d'un système à haut risque (art. 25) ?;"- il y appose son nom ou sa marque
+- il le modifie de façon substantielle
+- il change la destination d'un système, qui devient alors à haut risque";ai-act acteurs
+Différence entre « mise sur le marché » et « mise en service » ?;Mise sur le marché : première mise à disposition dans l'Union. Mise en service : fourniture pour une première utilisation par le déployeur, ou pour son propre usage.;ai-act acteurs
+Qu'est-ce que la « destination » (intended purpose) d'un système ?;L'usage prévu par le fournisseur, tel qu'il le décrit dans la notice, les documents commerciaux et la documentation technique.;ai-act acteurs
+Qu'est-ce qu'une « mauvaise utilisation raisonnablement prévisible » ?;Un usage non conforme à la destination, mais auquel on peut s'attendre vu le comportement humain ou l'interaction avec d'autres systèmes.;ai-act acteurs
+Quel article de l'AI Act liste les pratiques interdites ?;L'article 5.;ai-act interdictions
+Depuis quand les pratiques interdites d'origine le sont-elles ?;Depuis le 2 février 2025.;ai-act interdictions
+Qu'est-ce que la « notation sociale » interdite par l'article 5 ?;Évaluer des personnes dans la durée selon leur comportement social ou leur personnalité, avec un traitement défavorable hors contexte, injustifié ou disproportionné.;ai-act interdictions
+La manipulation subliminale par une IA est-elle toujours interdite ?;Elle l'est quand elle altère nettement le comportement et cause, ou risque fort de causer, un préjudice important.;ai-act interdictions
+Quelles vulnérabilités un système d'IA n'a-t-il pas le droit d'exploiter (art. 5) ?;Celles liées à l'âge, au handicap ou à une situation sociale ou économique particulière.;ai-act interdictions
+Peut-on prédire qu'une personne commettra un délit grâce à une IA ?;Interdit si la prédiction repose uniquement sur le profilage ou les traits de personnalité.;ai-act interdictions
+Peut-on constituer une base de reconnaissance faciale en aspirant des photos sur Internet ?;Non, la collecte non ciblée d'images sur Internet ou par vidéosurveillance est interdite (art. 5).;ai-act interdictions
+Dans quels deux lieux la reconnaissance des émotions est-elle interdite, et avec quelle exception ?;Au travail et dans l'enseignement, sauf pour des raisons médicales ou de sécurité.;ai-act interdictions
+Quel usage de la catégorisation biométrique est interdit ?;Déduire d'une personne sa race, ses opinions politiques, son appartenance syndicale, ses convictions religieuses ou philosophiques, sa vie ou son orientation sexuelle.;ai-act interdictions
+Pour quels trois objectifs la police peut-elle utiliser l'identification biométrique à distance en temps réel dans l'espace public ?;"- rechercher des victimes ou des personnes disparues
+- prévenir une menace grave et imminente ou un attentat
+- localiser un suspect de certaines infractions graves";ai-act interdictions
+En cas d'urgence, sous quel délai faut-il demander l'autorisation d'une identification biométrique en temps réel ?;Sous 24 heures au plus tard. En cas de refus, on arrête et on supprime les données.;ai-act interdictions
+Quelles pratiques ont été ajoutées aux interdictions par la réforme de 2026 ?;La génération d'images intimes sans consentement et de contenus pédocriminels, à partir du 2 décembre 2026 (règlement 2026/1744).;ai-act interdictions
+Par quelles deux voies un système devient-il « à haut risque » (art. 6) ?;"- il est un produit, ou le composant de sécurité d'un produit, couvert par l'annexe I
+- son usage figure dans l'annexe III";ai-act haut-risque
+Cite les huit domaines de l'annexe III (haut risque).;Biométrie, infrastructures critiques, éducation, emploi, services essentiels, répression, migration et frontières, justice et processus démocratiques.;ai-act haut-risque
+Un logiciel d'IA qui trie des CV est-il à haut risque ?;Oui, en principe : le recrutement et la sélection figurent à l'annexe III (emploi).;ai-act haut-risque
+Une IA qui évalue la solvabilité d'un particulier est-elle à haut risque ?;Oui, en principe (annexe III, point 5). Exception : la détection de la fraude financière.;ai-act haut-risque
+Dans quelles branches d'assurance la tarification par IA est-elle à haut risque ?;L'assurance vie et l'assurance santé, pour des personnes physiques.;ai-act haut-risque
+La vérification biométrique (« je suis bien moi ») est-elle à haut risque ?;Non. L'annexe III vise l'identification à distance, pas la simple confirmation d'identité.;ai-act haut-risque
+À quelle condition un système de l'annexe III peut-il échapper au haut risque ?;S'il ne présente pas de risque important, par exemple pour une tâche procédurale étroite ou purement préparatoire (art. 6).;ai-act haut-risque
+Quel traitement maintient toujours un système de l'annexe III en haut risque ?;Le profilage de personnes physiques.;ai-act haut-risque
+Que doit faire un fournisseur qui estime que son système de l'annexe III n'est pas à haut risque ?;Documenter son évaluation avant la mise sur le marché, et la fournir aux autorités si elles la demandent.;ai-act haut-risque
+Sur quelle durée porte le système de gestion des risques d'une IA à haut risque (art. 9) ?;Sur tout le cycle de vie : c'est un processus continu et répété, pas un contrôle unique.;ai-act exigences
+Que demande l'article 10 sur les jeux de données ?;Des données pertinentes, suffisamment représentatives, et autant que possible sans erreur et complètes, avec un examen des biais.;ai-act exigences
+Quand la documentation technique doit-elle être prête (art. 11) ?;Avant la mise sur le marché ou en service, puis elle est tenue à jour.;ai-act exigences
+Que doit permettre techniquement un système à haut risque selon l'article 12 ?;L'enregistrement automatique d'événements (logs) pendant toute sa durée de vie.;ai-act exigences
+Combien de temps au minimum conserver les journaux d'un système à haut risque ?;Au moins six mois, sauf règle contraire.;ai-act exigences
+Combien de temps le fournisseur garde-t-il la documentation technique ?;10 ans après la mise sur le marché ou en service (art. 18).;ai-act exigences
+Quel est le but du contrôle humain (art. 14) ?;Prévenir ou réduire les risques pour la santé, la sécurité et les droits fondamentaux.;ai-act exigences
+Qu'est-ce que le « biais d'automatisation » cité à l'article 14 ?;La tendance à se fier automatiquement, ou trop, aux résultats d'une machine.;ai-act exigences
+Que doit pouvoir faire la personne chargée du contrôle humain ?;Comprendre le système, interpréter ses sorties, les écarter ou les annuler, et arrêter le système.;ai-act exigences
+Combien de personnes doivent confirmer une identification biométrique à distance avant d'agir ?;Au moins deux personnes compétentes, séparément, sauf exceptions (art. 14).;ai-act exigences
+Quelles trois qualités techniques l'article 15 exige-t-il ?;Exactitude, robustesse et cybersécurité.;ai-act exigences
+Que doit faire un employeur avant d'utiliser une IA à haut risque au travail ?;Informer les représentants des travailleurs et les salariés concernés (art. 26).;ai-act déployeur
+Qu'est-ce qu'une analyse d'impact sur les droits fondamentaux (art. 27), et quand se fait-elle ?;L'étude des effets du système sur les personnes concernées. Elle se fait avant le déploiement.;ai-act déployeur
+Quels déployeurs doivent faire l'analyse d'impact sur les droits fondamentaux ?;Les organismes publics, les privés chargés de services publics, et ceux qui utilisent l'IA pour la solvabilité ou l'assurance vie et santé.;ai-act déployeur
+Que dit l'article 4 sur la maîtrise de l'IA (AI literacy) ?;Fournisseurs et déployeurs agissent pour que leur personnel soit formé à l'IA. Depuis la réforme de 2026, le texte précise qu'ils ne garantissent pas un niveau précis à chaque personne.;ai-act déployeur
+Quel article impose de dire à une personne qu'elle parle à une IA ?;L'article 50, sauf si c'est évident.;ai-act transparence
+Quelle obligation pèse sur le fournisseur d'une IA qui génère des images, du son ou du texte ?;Marquer les sorties dans un format lisible par machine, pour qu'on puisse les détecter comme artificielles.;ai-act transparence
+Qui doit signaler un hypertrucage (deepfake) ?;Le déployeur : il indique que le contenu est généré ou manipulé.;ai-act transparence
+Un texte d'intérêt public écrit par une IA doit-il toujours être signalé ?;Non, pas s'il a été relu par un humain et qu'une personne en assume la responsabilité éditoriale.;ai-act transparence
+Que signifie GPAI ?;General-purpose AI : un modèle d'IA à usage général, capable d'accomplir un large éventail de tâches distinctes.;ai-act modèles-gpai
+Quelles quatre obligations ont les fournisseurs de modèles à usage général (art. 53) ?;"- documentation technique
+- informations pour ceux qui intègrent le modèle
+- politique de respect du droit d'auteur
+- résumé public des contenus d'entraînement";ai-act modèles-gpai
+À partir de quelle puissance de calcul un modèle est-il présumé à fort impact ?;Plus de 10^25 opérations en virgule flottante (FLOPs) cumulées à l'entraînement.;ai-act modèles-gpai
+Quelles obligations s'ajoutent pour un modèle à risque systémique (art. 55) ?;Évaluations et tests adverses, réduction des risques systémiques, signalement des incidents graves, cybersécurité.;ai-act modèles-gpai
+Un modèle open source est-il dispensé de toutes les obligations de l'article 53 ?;Non. Il l'est des documentations, mais pas du droit d'auteur ni du résumé d'entraînement. Aucune dispense en cas de risque systémique.;ai-act modèles-gpai
+Qu'est-ce qu'un bac à sable réglementaire (regulatory sandbox) ?;Un cadre contrôlé, créé par les autorités, pour développer et tester une IA avant sa mise sur le marché.;ai-act gouvernance
+Sous quel délai signaler un incident grave, dans le cas général (art. 73) ?;Immédiatement, et au plus tard 15 jours après en avoir eu connaissance.;ai-act gouvernance
+Sous quel délai signaler un incident grave en cas de décès ?;Au plus tard 10 jours.;ai-act gouvernance
+Amende maximale pour une pratique interdite ?;35 millions d'euros ou 7 % du chiffre d'affaires annuel mondial, le montant le plus élevé.;ai-act sanctions
+Amende maximale pour un manquement aux obligations des opérateurs (art. 16, 26, 50…) ?;15 millions d'euros ou 3 % du chiffre d'affaires mondial, le montant le plus élevé.;ai-act sanctions
+Amende maximale pour des informations fausses données aux autorités ?;7,5 millions d'euros ou 1 % du chiffre d'affaires mondial, le montant le plus élevé.;ai-act sanctions
+Comment le plafond d'amende est-il adapté pour une PME ?;On retient le montant le plus bas des deux, au lieu du plus élevé (art. 99).;ai-act sanctions
+Quand l'AI Act est-il entré en vigueur ?;Le 1er août 2024, vingt jours après sa publication du 12 juillet 2024.;ai-act calendrier
+Depuis quand les obligations sur les modèles à usage général s'appliquent-elles ?;Depuis le 2 août 2025.;ai-act calendrier
+Quand s'appliquent les obligations des systèmes à haut risque de l'annexe III ?;Le 2 décembre 2027. La date d'origine, le 2 août 2026, a été reportée par le règlement 2026/1744.;ai-act calendrier
+Quand s'appliquent les obligations des systèmes à haut risque intégrés à des produits (annexe I) ?;Le 2 août 2028. La date d'origine, le 2 août 2027, a été reportée par le règlement 2026/1744.;ai-act calendrier
+Qui sont les « opérateurs » au sens de l'AI Act ?;Tous les acteurs : fournisseur, fabricant de produits, déployeur, mandataire, importateur et distributeur.;ai-act définitions
+Qu'est-ce que la « mise à disposition sur le marché » ?;La fourniture d'un système pour distribution ou usage dans l'Union, dans une activité commerciale, payante ou gratuite.;ai-act définitions
+Qu'est-ce qu'un « composant de sécurité » ?;Un composant qui remplit une fonction de sécurité, ou dont la panne met en danger des personnes ou des biens.;ai-act définitions
+Que contient la « notice d'utilisation » ?;Les informations du fournisseur au déployeur, surtout la destination et le bon usage du système.;ai-act définitions
+Différence entre « rappel » et « retrait » d'un système ?;Rappel : on récupère ou désactive un système déjà fourni aux déployeurs. Retrait : on empêche sa mise à disposition dans la chaîne.;ai-act définitions
+Qu'est-ce que l'« évaluation de la conformité » ?;Le processus qui montre qu'un système à haut risque respecte les exigences du règlement.;ai-act définitions
+Qu'est-ce qu'un « organisme notifié » ?;Un organisme tiers d'évaluation de la conformité, officiellement désigné par un État membre.;ai-act définitions
+Qu'est-ce qu'une « modification substantielle » ?;Un changement après mise sur le marché, non prévu au départ, qui touche la conformité ou change la destination.;ai-act définitions
+Qu'est-ce qu'une « norme harmonisée » ?;Une norme européenne demandée par la Commission. La suivre donne une présomption de conformité.;ai-act définitions
+À quoi servent les « spécifications communes » ?;À fournir des règles techniques adoptées par la Commission, quand les normes harmonisées manquent ou ne suffisent pas.;ai-act définitions
+Différence entre données d'entraînement, de validation et de test ?;Entraînement : ajuster les paramètres appris. Validation : régler le modèle. Test : évaluation indépendante avant la mise sur le marché.;ai-act définitions
+Que sont les « données d'entrée » ?;Les données fournies au système, ou captées par lui, à partir desquelles il produit une sortie.;ai-act définitions
+Que sont les « données biométriques » ?;Des données personnelles tirées de traits physiques, physiologiques ou comportementaux, comme le visage ou les empreintes.;ai-act définitions
+Différence entre identification et vérification biométriques ?;Identification : trouver qui est la personne dans une base. Vérification : confirmer qu'elle est bien celle qu'elle dit être (un contre un).;ai-act définitions
+Qu'est-ce qu'un système de reconnaissance des émotions ?;Une IA qui déduit les émotions ou les intentions d'une personne à partir de ses données biométriques.;ai-act définitions
+Qu'est-ce qu'un système de catégorisation biométrique ?;Une IA qui classe des personnes dans des catégories d'après leurs données biométriques.;ai-act définitions
+Différence entre identification à distance « en temps réel » et « a posteriori » ?;En temps réel : capture et identification sans délai notable. A posteriori : l'identification vient après coup.;ai-act définitions
+Une salle de concert payante est-elle un « espace accessible au public » ?;Oui : un lieu ouvert à un nombre indéterminé de personnes, même privé ou avec conditions d'accès.;ai-act définitions
+Qu'est-ce qu'un « incident grave » ?;"Un incident qui mène à :
+- un décès ou une atteinte grave à la santé
+- l'arrêt grave d'une infrastructure critique
+- une violation des droits fondamentaux
+- un dommage grave aux biens ou à l'environnement";ai-act définitions
+Qu'est-ce qu'un « hypertrucage » (deep fake) ?;Une image, un son ou une vidéo généré ou manipulé par IA, qui ressemble au réel et passerait à tort pour authentique.;ai-act définitions
+Que veut dire « maîtrise de l'IA » (AI literacy) ?;Les compétences et connaissances pour utiliser l'IA en connaissance de cause : ses possibilités, ses risques, ses dommages possibles.;ai-act définitions
+Qu'est-ce que le profilage ?;Un traitement automatisé de données personnelles pour évaluer des aspects d'une personne (définition du RGPD).;ai-act définitions
+La recherche scientifique entre-t-elle dans l'AI Act ?;Non, pour les systèmes et modèles conçus et utilisés uniquement pour la recherche et le développement scientifiques (art. 2).;ai-act champ
+L'AI Act s'applique-t-il pendant le développement, avant la vente ?;En principe non, sauf pour les essais en conditions réelles.;ai-act champ
+Un système open source échappe-t-il à l'AI Act ?;Oui en principe, sauf s'il est à haut risque, interdit, ou soumis à la transparence de l'article 50.;ai-act champ
+L'AI Act remplace-t-il le RGPD ?;Non. Les deux s'appliquent ensemble dès que des données personnelles sont traitées.;ai-act champ
+Annexe III, infrastructures critiques : que vise-t-on ?;Les composants de sécurité du numérique critique, du trafic routier, et de l'eau, du gaz, du chauffage ou de l'électricité.;ai-act haut-risque
+Annexe III, éducation : quels usages sont à haut risque ?;Admission et affectation, évaluation des acquis, choix du niveau d'enseignement, et surveillance de la triche aux examens.;ai-act haut-risque
+Annexe III, emploi : quels usages au-delà du recrutement ?;Promotion, rupture du contrat, répartition des tâches selon le comportement, et suivi ou évaluation des salariés.;ai-act haut-risque
+Annexe III, services essentiels : cite les quatre cas.;"- droit aux aides publiques
+- solvabilité
+- tarification en assurance vie et santé
+- tri des appels d'urgence";ai-act haut-risque
+Annexe III, répression : cite deux usages à haut risque.;Par exemple : risque d'être victime, polygraphe, fiabilité des preuves, risque de récidive, profilage lors d'une enquête.;ai-act haut-risque
+Annexe III, migration : cite deux usages à haut risque.;Par exemple : polygraphe, évaluation d'un risque (sécurité, santé, migration irrégulière), examen des demandes d'asile ou de visa.;ai-act haut-risque
+Annexe III, justice et démocratie : que vise-t-on ?;L'IA qui aide un juge à interpréter les faits ou le droit, et celle qui vise à influencer une élection ou un vote.;ai-act haut-risque
+Annexe III, biométrie : quels trois types de systèmes ?;Identification à distance, catégorisation selon des attributs sensibles, et reconnaissance des émotions.;ai-act haut-risque
+Quelles sont les quatre tâches qui peuvent sortir un système de l'annexe III du haut risque ?;"- tâche procédurale étroite
+- améliorer un travail humain déjà fait
+- repérer des écarts dans des décisions passées
+- tâche préparatoire";ai-act haut-risque
+Annexe I : quelles deux conditions rendent un système à haut risque ?;Il est un produit réglementé, ou son composant de sécurité, et ce produit doit être évalué par un tiers.;ai-act haut-risque
+Cite deux familles de produits visées par l'annexe I.;Par exemple : machines, jouets, ascenseurs, dispositifs médicaux, véhicules, aviation civile.;ai-act haut-risque
+Cite les quatre étapes de la gestion des risques (art. 9).;"- identifier et analyser les risques
+- les estimer et les évaluer, mauvaise utilisation comprise
+- ajouter les risques vus après la vente
+- adopter des mesures ciblées";ai-act exigences
+Qui la gestion des risques doit-elle particulièrement prendre en compte ?;Les personnes de moins de 18 ans et les autres groupes vulnérables (art. 9).;ai-act exigences
+Peut-on traiter des données sensibles pour corriger un biais (art. 10) ?;Oui, à titre exceptionnel, si c'est strictement nécessaire et avec des garanties fortes.;ai-act exigences
+Quelles pratiques la gouvernance des données couvre-t-elle (art. 10) ?;Choix de conception, collecte et origine, préparation, hypothèses, quantité, biais et lacunes des données.;ai-act exigences
+Quel allègement l'article 11 donne-t-il aux PME ?;Une documentation technique simplifiée, sur un formulaire de la Commission.;ai-act exigences
+Quelle annexe liste le contenu de la documentation technique ?;L'annexe IV.;ai-act exigences
+À quoi servent les journaux d'un système à haut risque ?;À repérer les risques et les modifications, à suivre le système après sa vente, et à surveiller son fonctionnement.;ai-act exigences
+Que doit contenir la notice d'un système à haut risque (art. 13) ?;Identité du fournisseur, destination, performances et limites, risques connus, contrôle humain, maintenance et journaux.;ai-act exigences
+Par quels deux moyens assure-t-on le contrôle humain ?;Des mesures intégrées au système par le fournisseur, et des mesures à mettre en place par le déployeur.;ai-act exigences
+Où le fournisseur déclare-t-il le niveau d'exactitude ?;Dans la notice d'utilisation (art. 15).;ai-act exigences
+Qu'est-ce qu'une boucle de rétroaction (feedback loop) ?;Un système qui continue d'apprendre à partir de ses propres sorties biaisées, et amplifie le biais.;ai-act exigences
+Cite trois attaques propres à l'IA citées à l'article 15.;Par exemple : empoisonnement des données, empoisonnement du modèle, exemples contradictoires, atteinte à la confidentialité.;ai-act exigences
+Cite cinq obligations du fournisseur d'un système à haut risque (art. 16).;Par exemple : respecter les exigences, système qualité, documentation, journaux, évaluation de conformité, déclaration UE, marquage CE, enregistrement.;ai-act fournisseur
+Que couvre le système de gestion de la qualité (art. 17) ?;Stratégie de conformité, conception, tests, données, risques, surveillance après vente, incidents, responsabilités.;ai-act fournisseur
+Que fait un fournisseur si son système n'est pas conforme (art. 20) ?;Il le corrige, le retire, le désactive ou le rappelle immédiatement, et prévient la chaîne.;ai-act fournisseur
+Que doit faire un fournisseur hors UE avant de vendre un système à haut risque ?;Nommer par écrit un mandataire établi dans l'Union (art. 22).;ai-act fournisseur
+Que vérifie un importateur (art. 23) ?;L'évaluation de conformité, la documentation technique, le marquage CE, la déclaration UE, la notice et le mandataire.;ai-act fournisseur
+Que vérifie un distributeur (art. 24) ?;Le marquage CE, la déclaration UE de conformité, la notice, et le respect des obligations en amont.;ai-act fournisseur
+Que fait un distributeur qui doute de la conformité ?;Il ne met pas le système à disposition tant qu'il n'est pas conforme.;ai-act fournisseur
+Que devient le fournisseur d'origine quand un autre acteur prend sa place (art. 25) ?;Il n'est plus fournisseur de ce système, mais il doit coopérer et donner les informations utiles.;ai-act fournisseur
+Cite quatre obligations du déployeur d'un système à haut risque (art. 26).;Par exemple : suivre la notice, confier le contrôle à des personnes formées, soigner les données d'entrée, surveiller, garder les journaux.;ai-act déployeur
+Que fait un déployeur qui découvre un risque ?;Il prévient le fournisseur ou le distributeur et l'autorité, et suspend l'utilisation.;ai-act déployeur
+Qui le déployeur prévient-il d'abord en cas d'incident grave ?;Le fournisseur, puis l'importateur ou le distributeur et les autorités.;ai-act déployeur
+Le déployeur doit-il prévenir les personnes visées par une décision de l'annexe III ?;Oui : il les informe qu'un système à haut risque est utilisé à leur sujet (art. 26).;ai-act déployeur
+Quelle autorisation faut-il pour une identification biométrique a posteriori ?;Une autorisation judiciaire ou administrative, demandée au plus tard sous 48 heures, sauf première identification d'un suspect.;ai-act déployeur
+Que contient l'analyse d'impact sur les droits fondamentaux ?;L'usage prévu, la durée et la fréquence, les personnes touchées, les risques, le contrôle humain, et les mesures si un risque se réalise.;ai-act déployeur
+À qui envoyer le résultat de cette analyse ?;À l'autorité de surveillance du marché (art. 27).;ai-act déployeur
+Que fait une « autorité notifiante » ?;Elle désigne et surveille les organismes d'évaluation de la conformité de son pays.;ai-act conformité
+Quelles deux procédures d'évaluation de conformité existent (art. 43) ?;Le contrôle interne (annexe VI) et l'évaluation par un organisme notifié (annexe VII).;ai-act conformité
+Quelle procédure s'applique aux points 2 à 8 de l'annexe III ?;Le contrôle interne, sans organisme notifié.;ai-act conformité
+Quand l'organisme notifié est-il obligatoire en biométrie ?;Quand le fournisseur n'applique pas, ou pas complètement, les normes harmonisées ou les spécifications communes.;ai-act conformité
+Quelle est la durée maximale d'un certificat ?;5 ans pour l'annexe I, 4 ans pour l'annexe III. Il est renouvelable (art. 44).;ai-act conformité
+Qu'est-ce que la déclaration UE de conformité (art. 47) ?;Le document signé où le fournisseur déclare le système conforme. Il la garde 10 ans.;ai-act conformité
+Comment appose-t-on le marquage CE d'une IA purement numérique ?;Par un marquage CE numérique, facile d'accès dans l'interface ou par un code (art. 48).;ai-act conformité
+Où enregistre-t-on un système de l'annexe III avant la vente ?;Dans la base de données de l'UE (art. 49 et 71).;ai-act conformité
+Quel domaine de l'annexe III s'enregistre au niveau national ?;Les infrastructures critiques (point 2).;ai-act conformité
+Quand faut-il refaire l'évaluation de conformité ?;Après toute modification substantielle du système.;ai-act conformité
+Que doit dire un déployeur qui utilise la reconnaissance des émotions ?;Il informe les personnes exposées et respecte le RGPD (art. 50).;ai-act transparence
+Un outil de correction d'orthographe doit-il marquer ses sorties ?;Non : l'aide à l'édition courante, qui ne change pas vraiment le contenu, est exemptée.;ai-act transparence
+Quelle règle pour un hypertrucage artistique ou satirique ?;Le signaler aussi, mais d'une façon qui ne gêne pas l'œuvre.;ai-act transparence
+Quand l'information de l'article 50 doit-elle être donnée ?;Au plus tard à la première interaction ou exposition, de façon claire.;ai-act transparence
+Depuis quand la transparence de l'article 50 s'applique-t-elle ?;Depuis le 2 août 2026.;ai-act transparence
+Quel délai pour marquer les sorties d'une IA générative déjà en vente avant août 2026 ?;Jusqu'au 2 décembre 2026 (règlement 2026/1744).;ai-act transparence
+Différence entre un modèle d'IA et un système d'IA ?;Le modèle est le moteur. Le système y ajoute d'autres composants, comme une interface.;ai-act modèles-gpai
+Par quelles deux voies un modèle est-il à « risque systémique » (art. 51) ?;Il a des capacités à fort impact, ou la Commission le désigne.;ai-act modèles-gpai
+Sous quel délai prévenir la Commission qu'un modèle atteint le seuil ?;Sous deux semaines (art. 52).;ai-act modèles-gpai
+Un fournisseur peut-il contester le classement en risque systémique ?;Oui, avec des arguments étayés. La Commission peut les accepter ou les rejeter.;ai-act modèles-gpai
+Que doit faire un fournisseur de modèle établi hors UE ?;Nommer un mandataire dans l'Union (art. 54), sauf modèle open source sans risque systémique.;ai-act modèles-gpai
+À quoi servent les codes de bonne pratique (art. 56) ?;À montrer le respect des obligations sur les modèles, en attendant des normes harmonisées.;ai-act modèles-gpai
+Qui contrôle les modèles à usage général ?;La Commission, par le Bureau de l'IA (AI Office).;ai-act modèles-gpai
+Quelle amende maximale pour un fournisseur de modèle à usage général ?;3 % du chiffre d'affaires mondial ou 15 millions d'euros, le plus élevé (art. 101).;ai-act modèles-gpai
+Combien de bacs à sable chaque État doit-il avoir ?;Au moins un au niveau national, seul ou avec d'autres États (art. 57).;ai-act innovation
+Jusqu'à quand les États ont-ils pour ouvrir leur bac à sable ?;Le 2 août 2027. La date d'origine, le 2 août 2026, a été reportée en 2026.;ai-act innovation
+Un participant de bonne foi à un bac à sable risque-t-il une amende ?;Non, s'il suit le plan et les consignes de l'autorité. Il reste responsable des dommages causés.;ai-act innovation
+Combien de temps peut durer un essai en conditions réelles (art. 60) ?;6 mois, renouvelable une fois pour 6 mois.;ai-act innovation
+Que faut-il obtenir des personnes avant un essai en conditions réelles ?;Leur consentement éclairé, qu'elles peuvent retirer à tout moment (art. 61).;ai-act innovation
+Quels avantages l'AI Act donne-t-il aux PME (art. 62) ?;Accès prioritaire aux bacs à sable, formations, canal de conseil et frais d'évaluation réduits.;ai-act innovation
+Quel est le rôle du Bureau de l'IA (AI Office) ?;C'est le service de la Commission qui développe l'expertise et contrôle les modèles à usage général.;ai-act gouvernance
+Qui siège au Comité européen de l'IA (Board) ?;Un représentant par État membre, pour 3 ans renouvelables une fois. Le CEPD est observateur.;ai-act gouvernance
+Que fait le Comité européen de l'IA ?;Il conseille la Commission et les États, pour une application cohérente du règlement.;ai-act gouvernance
+Qui compose le forum consultatif ?;Industrie, start-up, PME, société civile et monde universitaire, de façon équilibrée (art. 67).;ai-act gouvernance
+À quoi sert le groupe scientifique d'experts indépendants ?;À aider au contrôle, et à alerter sur les risques systémiques de modèles (art. 68).;ai-act gouvernance
+Quelles autorités chaque État doit-il désigner (art. 70) ?;Au moins une autorité notifiante et une autorité de surveillance du marché.;ai-act gouvernance
+Qui contrôle les IA des institutions européennes ?;Le Contrôleur européen de la protection des données (CEPD).;ai-act gouvernance
+Qu'est-ce que la surveillance après commercialisation (art. 72) ?;Le fournisseur collecte et analyse, toute la vie du système, des données sur ses performances et sa conformité.;ai-act gouvernance
+Sous quel délai signaler un incident grave sur une infrastructure critique ?;Au plus tard 2 jours. Même délai pour une infraction de grande ampleur (art. 73).;ai-act gouvernance
+Peut-on envoyer un premier signalement incomplet ?;Oui, puis on le complète (art. 73).;ai-act gouvernance
+Que peuvent faire les autorités de protection des droits fondamentaux (art. 77) ?;Demander la documentation d'un système de l'annexe III, et au besoin un test.;ai-act gouvernance
+Qu'est-ce qu'un système « présentant un risque » (art. 79) ?;Un système qui menace la santé, la sécurité ou les droits fondamentaux. L'autorité peut imposer correction, retrait ou rappel.;ai-act gouvernance
+Qui peut porter plainte pour une violation de l'AI Act ?;Toute personne ou organisation, auprès de l'autorité de surveillance du marché (art. 85).;ai-act droits
+Qu'est-ce que le droit à l'explication (art. 86) ?;Une personne touchée par une décision d'un système de l'annexe III peut demander le rôle de l'IA et les motifs principaux.;ai-act droits
+Les lanceurs d'alerte sont-ils protégés ?;Oui, la directive (UE) 2019/1937 s'applique (art. 87).;ai-act droits
+À quoi servent les codes de conduite (art. 95) ?;À appliquer volontairement les exigences du haut risque à des systèmes qui ne le sont pas.;ai-act droits
+Qui fixe les règles de sanction de l'AI Act ?;Chaque État membre, dans les plafonds du règlement (art. 99).;ai-act sanctions
+Cite trois critères pour fixer le montant d'une amende.;Par exemple : gravité et durée, faute volontaire ou non, taille de l'entreprise, coopération, amendes déjà reçues.;ai-act sanctions
+À quelle fréquence la Commission réexamine-t-elle la liste des interdictions et l'annexe III ?;Une fois par an (art. 112).;ai-act sanctions
+Quel règlement a modifié l'AI Act en 2026 ?;Le règlement (UE) 2026/1744, qui reporte surtout les dates du haut risque.;ai-act sanctions
