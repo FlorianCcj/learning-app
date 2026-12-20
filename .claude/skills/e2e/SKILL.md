@@ -12,7 +12,7 @@ Argument ($ARGUMENTS) : rien pour tout vérifier ; un numéro (`CA-12`) ou un mo
 ## 1. La liste de référence
 
 Deux sources, lues par le script, jamais recopiées ici :
-- les critères numérotés `CA-xx` de `docs/INTENT.md` ;
+- les critères numérotés `CA-xx` de `docs/INTENT.md`, sauf ceux marqués « (Plus tard) » ;
 - les cas d'usage de `docs/storyboards.html`, sauf « Plus tard » (`SB-<titre>`).
 
 ```bash

@@ -36,7 +36,7 @@ for ligne in re.findall(r"^- (.*)$", criteres, flags=re.M):
         erreurs.append(f"critère sans numéro : {ligne[:70]}")
     elif m[1] in attendus:
         erreurs.append(f"numéro en double : {m[1]}")
-    else:
+    elif not m[2].startswith("(Plus tard)"):
         attendus[m[1]] = ("Critères d'acceptation", m[2])
 
 # 2. Cas d'usage des storyboards, sauf ceux marqués « Plus tard »
