@@ -1,0 +1,48 @@
+# Learning App
+
+App de flash cards : des decks de cartes, une révision par répétition espacée, et le partage avec des personnes ou des groupes. Sans IA.
+
+Le projet en est au squelette : une API FastAPI et un site Next.js démarrent, aucune fonctionnalité n'est encore écrite.
+
+## Lancer l'app
+
+Il faut Docker et `make`.
+
+```bash
+make up
+```
+
+- Site : http://localhost:3000
+- API : http://localhost:8000, et son contrat sur http://localhost:8000/docs
+
+Pour changer les ports, copier `.env.example` en `.env`. Sans `make`, `docker compose up --build` marche aussi ; la version affichée est alors « dev ».
+
+## Vérifier
+
+| Commande | Ce qu'elle fait | Il faut |
+|----------|-----------------|---------|
+| `make install` | Installe les dépendances | `uv`, Node 26, `pnpm` |
+| `make check` | Style, règles de sécurité du code, types, tests, build du site | `make install` |
+| `make test-stack` | Démarre la stack Docker, la teste (réponses, en-têtes, conteneurs sans root, version), la supprime | Docker |
+| `make security` | Cherche secrets et failles connues : dépendances, Dockerfiles, images | Docker, [Trivy](https://trivy.dev) |
+
+La CI lance les mêmes commandes sur chaque PR, et chaque lundi.
+
+## Quelle version tourne ?
+
+Elle vient de git (tag, commit, « dirty » si du code n'est pas commité) et se lit à trois endroits :
+
+- en bas du site ;
+- dans l'API : `curl localhost:8000/version` ;
+- dans l'image : `docker image ls learning-app-api`, ou ses étiquettes `org.opencontainers.image.*`.
+
+## Documentation
+
+| Fichier | Contenu |
+|---------|---------|
+| [docs/INTENT.md](docs/INTENT.md) | Ce que l'app doit faire, et ses critères d'acceptation |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | Décisions et points ouverts |
+| [docs/storyboards.html](docs/storyboards.html) | Les écrans, cas par cas (à ouvrir dans un navigateur) |
+| [docs/progress.md](docs/progress.md) | Avancement du projet |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Branches, commits, PR, tests |
+| [AGENTS.md](AGENTS.md) | Consignes pour les agents IA |

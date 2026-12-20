@@ -46,6 +46,7 @@ Décisions produit et techniques. Une décision ne s'efface pas : elle est rempl
 | 1.37    | 2026-12-20 | D-118 : historique des notifications. |
 | 1.38    | 2026-12-20 | Relecture de l'intention (phase 1) : D-119 à D-121 précisent le lien de lecture, les invitations en attente et les places d'un lien. |
 | 1.39    | 2026-12-20 | D-122 : version lisible dans l'image Docker, l'API et l'écran. |
+| 1.40    | 2026-12-20 | D-123 : vérifications automatiques, sécurité comprise. |
 
 ## Décisions
 
@@ -173,6 +174,7 @@ Décisions produit et techniques. Une décision ne s'efface pas : elle est rempl
 | D-120 | Retrouver une invitation à un groupe (complète D-116) : « Moi > Groupes » liste les invitations en attente, avec leur date limite et les boutons Accepter et Refuser, que la notification ait été lue, désactivée ou non. | Validée |
 | D-121 | Places d'un lien d'invitation (complète D-95 et D-112) : une demande refusée ne compte pas dans le nombre d'utilisations, sa place est rendue. Une demande en attente occupe une place. | Validée |
 | D-122 | Connaître la version qui tourne : une seule source, le tag git, complété par le commit et la mention « modifié » si le code a des changements non commités (`git describe --tags --always --dirty`). Elle est fixée à la construction et lisible à trois endroits. **Image Docker** : tag de l'image et étiquettes standard OCI (version, commit, date). **API** : une route de version et le champ `version` du contrat OpenAPI. **Écran** : « Moi > Réglages », avec ou sans compte ; si le site et l'API n'ont pas la même version, les deux sont affichées. Sans information de construction, la version est « dev ». La version est publique : le dépôt l'est aussi. | Validée |
+| D-123 | Vérifications automatiques : `make check` (style, règles de sécurité du code, types, tests, build), `make test-stack` (stack Docker réelle) et `make security` (secrets, dépendances, Dockerfiles, images). Les mêmes commandes en local et dans GitHub Actions, sur chaque PR et chaque semaine. Une faille haute ou critique qui a un correctif bloque la PR. Chaque fonctionnalité arrive avec ses tests d'accès refusé. Les conteneurs tournent sans root. | Validée |
 
 ## Points ouverts
 

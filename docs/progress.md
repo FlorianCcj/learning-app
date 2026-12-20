@@ -5,9 +5,9 @@ Statuts : `fait` · `partiel` · `à faire` · `sans objet`. Le tableau se met �
 | N° | Phase | Statut | Date | Preuve |
 |----|-------|--------|------|--------|
 | 1 | Intention | fait | 2026-12-20 | `docs/INTENT.md` : 5 sections, 100 critères numérotés, dont 2 « plus tard » |
-| 2 | Outils, dépôt, CLAUDE.md | partiel | | Dépôt, branches `dev` et `main`, `CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`. Manque : commande de test, CI |
+| 2 | Outils, dépôt, CLAUDE.md | fait | 2026-12-20 | `make check`, `make test-stack`, `make security`, CI (`.github/workflows/ci.yml`), `README.md`, `CLAUDE.md` qui renvoie à l'intention |
 | 3 | CDC / TAD / CDR | à faire | | Intention et `docs/DECISIONS.md` seulement |
-| 4 | Architecture, design system, règles | partiel | | Thèmes (D-48, `web/app/themes.css`) et storyboards. Manque : couches, tests, règles adaptées au projet |
+| 4 | Architecture, design system, règles | partiel | | Thèmes (D-48, `web/app/themes.css`) et storyboards. Manque : couches, règles adaptées au projet |
 | 5 | Découpage en lots | à faire | | Pas de `lots.md` |
 | 6 | Lots | à faire | | |
 | 7 | Revue et sécurité | à faire | | Revue UX des storyboards faite (`docs/revues-ux/`) |
@@ -16,6 +16,13 @@ Statuts : `fait` · `partiel` · `à faire` · `sans objet`. Le tableau se met �
 ## Changelog
 
 Entrée la plus récente en premier. Une entrée passée ne se réécrit pas.
+
+### 2026-12-20 · Phase 2, outils et dépôt
+
+- Fait : commandes de vérification, CI, README, version lisible dans l'image, l'API et le site (D-122), conteneurs sans root, en-têtes de sécurité.
+- Décision : D-123. L'image du site passe d'Alpine à Debian (`node:26-slim`) : un correctif de `busybox` n'était pas encore publié pour Alpine 3.25.
+- Reste : la version s'affiche en bas du site en attendant l'écran « Moi > Réglages » (CA-100). La CSP autorise les scripts en ligne, à revoir dans le TAD.
+- Commit / PR : branche `chore/project-setup`. La phase 1 est fusionnée dans `dev` (FlorianCcj/learning-app#1).
 
 ### 2026-12-20 · Reprise du projet et phase 1, intention
 

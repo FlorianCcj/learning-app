@@ -31,7 +31,9 @@ Ce guide vaut pour tout le monde, avec ou sans assistant IA. Les consignes desti
 
 - Écris d'abord le test d'un critère d'acceptation, vois-le échouer, puis écris le code.
 - Les règles métier (révision, droits, lecture des imports) ont des tests unitaires sans base ni stockage.
-- Aucun framework de test n'est encore configuré : le premier lot qui ajoute du code métier le met en place.
+- Chaque fonctionnalité arrive avec ses tests de sécurité : pour chaque droit, un test qui montre que la personne sans ce droit est refusée par l'API, et, si des données personnelles sont en jeu, un test qui montre qu'elles ne sortent pas (par exemple : aucun e-mail dans une réponse).
+- `make check` passe avant chaque commit ; `make test-stack` aussi si le changement touche Docker, la configuration ou les en-têtes.
+- La CI relance ces commandes et `make security`. Une faille haute ou critique qui a un correctif bloque la PR : on corrige, on n'ignore pas.
 
 ## Configuration et secrets
 
