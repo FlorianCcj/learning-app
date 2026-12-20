@@ -9,3 +9,12 @@ Les consignes communes à tous les agents sont dans `AGENTS.md` ; le process de 
 @CONTRIBUTING.md
 
 @web/AGENTS.md
+
+## Project cycle
+
+Paramètres du skill `project-cycle` ; les autres gardent leur valeur par défaut.
+
+| Paramètre | Valeur |
+|-----------|--------|
+| `intent` | `docs/INTENT.md` |
+| `progress` | `docs/progress.md` |
