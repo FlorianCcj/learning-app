@@ -20,6 +20,7 @@ Une carte appartient à un seul deck. Trois types :
 Le contenu d'une carte est du texte mis en forme (Markdown). Je l'écris avec une barre d'outils ou directement en Markdown, et un aperçu montre les deux faces.
 La première version est en texte seul : images et sons viennent plus tard (voir Hors périmètre).
 Après avoir créé un deck, j'arrive directement sur sa première carte, et je peux en ajouter plusieurs à la suite.
+La page d'un deck permet de chercher dans ses cartes, de les filtrer et d'en sélectionner plusieurs pour les corriger, les déplacer, les étiqueter, les suspendre ou les supprimer. Une suppression de carte s'annule pendant un court délai. Déplacer une carte demande la gestion des deux decks.
 Je modifie une carte dans une fenêtre par-dessus la page. Si je change son type, l'app me prévient que la progression repartira de zéro.
 
 ### Révision espacée
@@ -29,7 +30,7 @@ Chaque carte à réviser a deux intervalles : un intervalle global, qui dit quel
 La première note du jour d'une carte nouvelle ou à échéance fait avancer l'intervalle global. Toute autre note ne touche que l'intervalle quotidien, que je peux remettre à zéro.
 Je choisis comment réviser :
 
-- Révision du jour : les cartes à échéance des decks que j'ai ajoutés à mes révisions ;
+- Révision du jour : les cartes à échéance des decks que j'ai ajoutés à mes révisions, par 20, par 50 ou toutes, les plus près d'être oubliées d'abord ; à la fin, l'app me propose d'apprendre 20 cartes nouvelles, un nombre que je peux régler ;
 - Apprendre : les cartes que je ne connais pas encore, nouvelles d'abord, puis celles que j'oublie ; je choisis la taille de la session ;
 - Examen : je donne une date et des decks ou des labels, et l'app répartit les cartes jusqu'à cette date ; elle m'annonce la charge par jour, puis les cartes reprennent leur rythme normal ;
 - Bachoter : toutes les cartes que je choisis, tout de suite, en boucle jusqu'à ce que je les sache, sans changer mon rythme à long terme.
@@ -37,11 +38,13 @@ Je choisis comment réviser :
 Si ce que je choisis de réviser présente 0 carte, l'intervalle quotidien de toutes ces cartes est remis à zéro et l'app me les propose : je peux ainsi réviser en avance.
 Je peux suspendre une carte pour moi. Avec le droit de gestion, je peux aussi la suspendre ou la réactiver pour tous ceux qui ont accès au deck ; la carte affiche alors qui l'a suspendue. Une carte réactivée reprend sa progression.
 Remettre ma progression à zéro ne vaut que pour moi, et pour toutes les cartes à réviser qui en découlent.
-Quand je modifie le contenu d'une carte, je choisis entre une correction mineure, qui garde la progression de chacun, et un changement de sens, qui la remet à zéro pour tous. L'app me dit combien de personnes révisent la carte.
+Quand je modifie le contenu d'une carte, je choisis entre une correction mineure, qui garde la progression de chacun, et un changement de sens, qui la remet à zéro pour tous. Le changement de sens est choisi par défaut, et l'app me rappelle combien de personnes repartiront de zéro avant que j'enregistre. Je peux corriger plusieurs cartes d'un coup, avec un seul enregistrement.
 Je révise un deck, les cartes qui portent un label ou dont le deck le porte, ou d'un coup tous les decks que j'ai ajoutés à mes révisions.
-Un deck partagé avec moi ou public n'entre dans mes révisions que si je l'y ajoute : ce n'est pas parce qu'un deck est public qu'il est dans mes révisions.
+Un deck partagé avec moi ou public n'entre dans mes révisions que si je l'y ajoute : ce n'est pas parce qu'un deck est public qu'il est dans mes révisions. Si j'ajoute un dossier, je le suis : un deck qu'on y range plus tard entre dans mes révisions, j'en suis prévenu et je peux le retirer.
 Je vois le recto, je demande le verso, puis je note ma réponse : à revoir, difficile, bien, facile. Sous chaque note, je vois quand la carte reviendrait. Sur ordinateur, je révise au clavier.
 Je peux annuler ma dernière note. Une carte qui entre dans une session par son deck et par un label n'y est comptée qu'une fois. À la fin, l'app me dit quand reviennent les prochaines cartes.
+Si le réseau coupe pendant une session, je continue : mes notes sont gardées sur l'appareil, puis envoyées une seule fois.
+Pour chaque deck, je vois combien de cartes sont nouvelles, fragiles et acquises.
 
 ### Partage et droits
 
@@ -65,7 +68,7 @@ Avant de supprimer un deck, l'app me propose de l'exporter ou de le transmettre.
 
 Partager, c'est donner un droit sur l'original à un utilisateur, ou à tous les utilisateurs qui portent un label : les modifications apparaissent à tous.
 Pour créer un compte, je déclare avoir au moins 15 ans (âge paramétrable) ; l'écran dit pourquoi et cite l'article de loi, avec un lien ; l'app ne me demande pas ma date de naissance.
-Je choisis un pseudonyme à ma première connexion. Il est unique, je peux le changer, et c'est lui que les autres voient partout. Mon adresse e-mail est obligatoire elle aussi ; mon nom et mon prénom sont facultatifs. Aucun des trois n'est montré aux autres. Je peux seulement choisir de montrer mon nom et mon prénom aux propriétaires et aux modérateurs des groupes dont je suis membre.
+Je choisis un pseudonyme à ma première connexion. Il est unique, je peux le changer, et c'est lui que les autres voient partout. Mon adresse e-mail est obligatoire elle aussi ; mon nom et mon prénom sont facultatifs. Aucun des trois n'est montré aux autres. À l'entrée dans un groupe, l'app me demande si je veux montrer mon nom et mon prénom à ses propriétaires et à ses modérateurs ; je peux changer d'avis à tout moment, groupe par groupe.
 Je désigne un utilisateur par son pseudonyme exact ou par son adresse e-mail exacte. Il n'y a pas d'annuaire des utilisateurs, mais l'app me propose les personnes que j'ai déjà désignées, par leur pseudonyme.
 Si l'adresse n'a pas de compte, le droit reste en attente et s'active à la première connexion avec cette adresse. L'app affiche le même message dans les deux cas et n'envoie pas d'e-mail. Cette invitation a une date de péremption : passé ce délai paramétrable, elle est effacée avec l'adresse. Personne d'autre que moi ne voit l'adresse que j'ai saisie.
 Quand je retire un droit à quelqu'un, l'app me dit s'il garde un accès par un deck ou par un label.
@@ -73,8 +76,9 @@ Je ne délègue jamais un droit supérieur au mien ; seul un propriétaire ajout
 Une carte se partage seule, en lecture ou en édition, par son créateur ou par quelqu'un qui gère son deck, sans donner accès au reste du deck.
 Les cartes partagées une à une avec moi forment un deck virtuel « Cartes partagées avec moi », que j'ajoute à mes révisions comme un deck.
 La liste des accès d'un deck, d'une carte ou d'un label montre tous les droits et leur origine : donnés directement, ou hérités d'un deck ou d'un label.
-Un deck public est visible en lecture par tout utilisateur connecté, depuis un catalogue avec recherche par nom et par labels partagés.
-Avant de publier, l'app me prévient que le pseudonyme du créateur sera visible de tous. Si quelqu'un d'autre publie mon deck, j'en suis prévenu.
+Un deck public est visible en lecture par tout utilisateur connecté, depuis un catalogue avec recherche par nom et filtres par matière, niveau et langue.
+Une personne qui gère un deck ou un dossier peut créer un lien de lecture : qui a le lien lit et révise sans compte. Le lien est limité en nombre d'utilisations ou en date, et peut être révoqué.
+Avant de publier, je peux indiquer la matière, le niveau et la langue du deck, sans y être obligé ; l'app me prévient que le pseudonyme du créateur sera visible de tous. Si quelqu'un d'autre publie mon deck, j'en suis prévenu.
 La fiche d'un deck public montre le nombre de cartes, la date de mise à jour et quelques cartes d'exemple.
 Quand je repasse un deck en privé, je choisis : en différé, ceux qui l'avaient ajouté ont un délai paramétrable pour le copier ; en immédiat, ils perdent l'accès tout de suite. Ils sont prévenus, et leur progression est gardée.
 Je peux copier un deck ou une carte que je peux lire : la copie m'appartient, ne suit plus l'original et n'emporte pas les labels personnels de son auteur. Une carte copiée va dans un de mes decks, que je choisis, depuis le menu de la carte. Elle garde la mention de son origine et démarre sans progression.
@@ -110,10 +114,16 @@ Les propriétaires et les modérateurs du label voient ses membres ; un membre n
 Le droit de modération d'un label permet de gérer ses membres : le poser sur des utilisateurs et le leur retirer. Les propriétaires du label l'ont ; un propriétaire ou un modérateur peut le donner à d'autres. Un propriétaire retire la modération à n'importe qui ; un modérateur, seulement à ceux qu'il a nommés. La modération ne donne aucun droit sur les decks et les cartes.
 Seuls les propriétaires et les modérateurs d'un groupe peuvent partager un deck, une carte ou un label avec lui ; en être membre ne suffit pas.
 On ajoute un membre par son pseudonyme exact ou son adresse e-mail exacte, ou plusieurs à la fois en collant une liste, avec un aperçu avant l'ajout. Chacun est prévenu et peut quitter le groupe.
+On peut aussi créer un lien ou un code d'invitation, limité en nombre d'utilisations, en date, ou les deux, et révocable. Un propriétaire ou un modérateur valide les demandes, une par une ou en bloc.
+Un propriétaire d'un groupe qui déclare explicitement y enseigner peut suivre la progression de la classe, globalement et élève par élève. Les membres voient qui a fait cette déclaration. Les modérateurs n'ont pas accès au suivi.
+Le suivi ne porte que sur les decks partagés avec ce groupe : ajouté ou non, cartes nouvelles, fragiles et acquises, date de la dernière révision. Il ne montre jamais les notes données.
+Le suivi se filtre par nom ou pseudonyme, deck ou dossier, ajout, part acquise et dernière révision ; la progression d'ensemble se recalcule sur les élèves filtrés.
+Chaque élève est informé, accepte ou refuse, peut changer d'avis, et voit sa ligne telle que l'enseignant la voit. Sans son accord, rien n'est montré de lui.
 Un utilisateur voit les labels posés sur lui et peut se les retirer : il perd alors les droits qu'ils lui donnaient.
 
 ### Modération et administration
 
+Quand je vois une erreur dans une carte que je ne peux pas modifier, je la signale avec un mot depuis son menu. Les personnes qui peuvent modifier la carte le reçoivent avec mon pseudonyme, et je suis prévenu de la suite.
 Un utilisateur signale un deck public depuis sa fiche ou pendant la révision, avec une catégorie (illicite, hors sujet, droit d'auteur, autre) et un texte libre.
 Il suit ses signalements : il revoit ce qu'il a envoyé, l'état et la décision, et peut ajouter un commentaire à tout moment. Il est prévenu quand l'état change ou qu'un administrateur lui répond. Le créateur du deck ne sait jamais qui a signalé.
 Un administrateur de l'instance traite les signalements et peut retirer un deck du catalogue : le deck redevient privé tout de suite. Son créateur en est prévenu avec le motif et peut contester une fois ; il ne republie le deck qu'avec l'accord d'un administrateur.
@@ -125,10 +135,10 @@ J'exporte un deck que je peux lire au format Anki `.apkg` : cartes, images, sons
 
 ### Usage anonyme
 
-Sans compte, je n'utilise que mes propres decks : je crée des decks et des cartes en texte, je les révise, je les trie avec des labels personnels, et j'importe des fichiers CSV, TSV ou Markdown.
+Sans compte, je n'utilise que mes propres decks, et ceux dont j'ai reçu un lien de lecture : je crée des decks et des cartes en texte, je les révise, je les trie avec des labels personnels, et j'importe des fichiers CSV, TSV ou Markdown.
 J'importe aussi un deck Anki, en texte seul : ses images et ses sons sont ignorés et signalés dans le rapport.
 Tout est gardé en base, rattaché à ma session anonyme ; aucun fichier n'est enregistré : pas d'image, pas de son, et un fichier importé est supprimé dès l'import terminé.
-Sans compte, je ne vois ni le catalogue public ni les decks des autres, je ne partage rien, je ne publie rien et je ne reçois aucun droit.
+Sans compte, je ne vois ni le catalogue public ni les decks des autres, sauf ceux dont j'ai reçu un lien de lecture ; je ne partage rien, je ne publie rien et je ne reçois aucun droit.
 Quand je me connecte, ce que la session anonyme a créé s'ajoute à mon compte, sans fusion. Une autre session anonyme, sur un autre appareil, reste à part.
 L'app m'avertit avant d'effacer une session inactive, et avant que j'atteigne le nombre maximal de cartes. Elle me dit une seule fois que vider le navigateur fait perdre mes decks.
 
@@ -152,7 +162,7 @@ Par défaut, l'app suit le mode clair ou sombre de mon système ; je peux forcer
 
 ### Navigation et langue
 
-L'app a cinq entrées : Réviser, Mes decks, Partagé, Catalogue et Moi. Les notifications s'ouvrent par une cloche, en haut de chaque écran.
+L'app a quatre entrées : Réviser, Decks, Catalogue et Moi. « Decks » réunit les miens et ceux qu'on partage avec moi, avec des filtres ; chaque deck affiche son nombre de cartes. Les notifications s'ouvrent par une cloche, en haut de chaque écran.
 L'app est en français ou en anglais : par défaut, elle suit la langue de mon navigateur, français s'il est en français, anglais sinon, sans jamais me localiser. Je peux changer de langue à tout moment, avec ou sans compte. Le contenu des decks n'est jamais traduit.
 L'app ne suppose jamais mon genre : elle nomme les droits (Propriété, Création) plutôt que les personnes.
 Je peux faire toute ma révision au clavier, et avec un lecteur d'écran.
@@ -188,72 +198,92 @@ Pas d'app mobile native : le site est responsive et installable en PWA.
 Pas de synchronisation avec Anki ou AnkiWeb ; la progression n'est ni reprise d'Anki, ni exportée vers Anki.
 Pas de fichier enregistré pour un usage anonyme.
 Pas de sous-decks.
-Pas encore d'indices sur les cartes : à traiter plus tard.
+Pas encore d'indices sur les cartes, de tutoriel, de FAQ ni de rappel de révision : à traiter plus tard.
 Pas encore d'images ni de sons : la première version est en texte seul. D'ici là, l'import Anki les ignore et les signale dans le rapport, et les exports n'en contiennent pas. Ce que ce document dit des images, des sons et des médias s'appliquera quand ils seront ajoutés.
 Pas de paiement.
 Plus de sources PDF découpées en sections ni de quiz à choix : la version précédente de cette intention est abandonnée (voir `DECISIONS.md`, D-01).
 
 ## Critères d'acceptation
 
-- Je crée un deck et j'y ajoute une carte recto/verso ; personne d'autre ne les voit.
-- Je révise une carte à trous qui a un complément : il n'apparaît qu'avec la réponse. Je l'importe d'Anki ou l'exporte vers Anki : le complément est conservé.
-- Une carte dans les deux sens donne deux cartes à réviser, planifiées séparément ; une carte à trous en donne une par trou.
-- La révision me montre le recto, puis le verso à ma demande ; je note à revoir, difficile, bien ou facile.
-- À état égal, une carte notée « à revoir » revient avant une carte notée « difficile », elle-même avant « bien », elle-même avant « facile » ; une carte notée « bien » ou « facile » revient après un intervalle plus long que le précédent.
-- Je suspends une carte pour moi : elle ne m'est plus proposée, les autres la révisent toujours. Je la réactive : elle reprend sa progression. Je remets son suivi à zéro : elle redevient nouvelle, pour moi seulement.
-- Avec le droit de gestion, je suspends une carte pour tous : elle n'est plus proposée à aucun de ceux qui ont accès au deck. Avec le seul droit d'édition, je ne peux la suspendre que pour moi.
-- J'annule ma dernière note : la carte me revient, avec ses intervalles d'avant.
-- Je demande à réviser un deck qui présente 0 carte : l'intervalle quotidien de ses cartes est remis à zéro et elles me sont proposées, sauf les cartes suspendues.
-- Je choisis « Apprendre » : l'app me propose les cartes nouvelles, puis les fragiles, dans la limite de la taille choisie.
-- Je bachote un deck : une carte notée « à revoir » ou « difficile » revient dans la session jusqu'à « bien » ou « facile ». L'intervalle global d'une carte qui n'était pas à échéance ne change pas.
-- Je crée un examen avec une date : l'app m'annonce la charge par jour, et aucune carte de l'examen n'est planifiée après la date. La date passée, les cartes reprennent leur rythme normal.
-- Un deck public ou partagé avec moi n'apparaît dans mes révisions que si je l'y ajoute.
-- Je partage un deck en lecture avec un utilisateur : il le révise avec sa propre progression, voit mes modifications, mais ne peut rien modifier.
-- Je modifie une carte en « correction mineure » : la progression de chacun est gardée. Je la modifie en « changement de sens » : elle repart de zéro pour tous ceux qui la révisent, moi compris.
-- Je change le type d'une carte déjà créée : un message me prévient pendant l'édition que la progression repartira de zéro.
-- Modérateur du label « prof-maths », je lui donne le droit d'édition sur mon deck : chaque utilisateur qui le porte peut modifier les cartes ; celui à qui on le retire, ou qui se le retire, perd ce droit.
-- Un utilisateur qui a le droit de gestion partage le deck, sans pouvoir donner plus que son propre droit ; seul un propriétaire ajoute un propriétaire, et seul le créateur supprime le deck.
-- Je partage une seule carte : le destinataire la trouve dans « Cartes partagées avec moi » et la révise, sans voir le reste du deck.
-- J'ouvre les accès d'une carte : je vois qui y a accès directement, par son deck ou par un label.
-- Je supprime un deck partagé en différé : ceux qui y avaient accès sont prévenus, le voient encore avec sa date d'effacement et peuvent le copier. Passé le délai, il est effacé ; les copies restent.
-- Je supprime un deck partagé tout de suite : plus personne n'y a accès. Une personne qui y avait ajouté ou modifié 6 cartes trouve dans sa corbeille un deck de ces 6 cartes, et peut le copier.
-- Je désactive un type de notification : l'app ne me montre plus les notifications de ce type. La transmission du rôle de créateur et le retrait du catalogue ne se désactivent pas.
-- J'importe deux fois le même fichier dans un deck : la seconde fois, aucune carte n'est ajoutée et le rapport signale les doublons.
-- Je mets un deck en public : tout utilisateur connecté le trouve dans le catalogue, peut l'ajouter à ses révisions et le copier. Je le repasse en privé : il disparaît du catalogue, les copies restent. En différé, ceux qui l'avaient ajouté y ont encore accès jusqu'à la date annoncée ; en immédiat, ils ne l'ont plus.
-- J'importe un fichier CSV : chaque ligne valide devient une carte, et le rapport liste les lignes refusées avec leur raison.
-- J'importe un second fichier dans un deck existant : ses cartes s'ajoutent aux autres, qui ne changent pas, et la progression de chacun est intacte. Sans le droit d'édition sur ce deck, l'import est refusé.
-- J'importe un deck Anki `.apkg` : ses cartes, avec images et sons, arrivent dans de nouveaux decks, un par sous-deck, et le rapport liste ce qui n'a pas pu être repris. Le résultat est le même que le fichier soit exporté dans le format actuel d'Anki ou dans l'ancien.
-- Après redémarrage de l'app, mes decks, mes cartes et ma progression sont toujours là.
-- Je range des decks dans le label « 2nde », je pose le label « élève-2nde » sur des utilisateurs, puis je donne la lecture sur « 2nde » aux porteurs de « élève-2nde » : ces utilisateurs voient ces decks. Un deck que je range plus tard dans « 2nde » leur apparaît ; un utilisateur à qui on retire « élève-2nde » ne les voit plus.
-- Je pose mon label personnel « à revoir » sur un deck partagé avec moi : son créateur et ses autres lecteurs ne le voient pas.
-- Je veux partager un label qui contient un deck que je ne gère pas : l'app refuse et me liste ce deck.
-- Je ne peux pas ranger dans un label partagé un deck que je ne gère pas, ni un deck quelconque si je n'ai pas le droit d'édition sur ce label.
-- Je donne à Hugo la gestion de mon dossier « Maths » : il le partage et modifie les cartes des decks rangés dedans, mais ne peut ni publier ces decks, ni les partager seuls, ni suspendre leurs cartes pour tous.
-- Je cesse de partager un label : ceux qui y avaient accès le perdent, et les decks qu'ils y avaient rangés en sortent.
-- Alice me partage son label « Maths » alors que j'ai le mien : je vois « Maths » et « @alice_d · Maths ».
-- J'ajoute un propriétaire à mon deck : il partage et ajoute des propriétaires, mais ne peut ni me retirer ni supprimer le deck.
-- Je suis le créateur d'un deck, d'une carte ou d'un label : personne ne peut me retirer ce rôle. Je ne le quitte qu'en le transmettant à un autre utilisateur ; il devient créateur quand il accepte. S'il refuse ou n'accepte pas dans le délai réglé, l'app m'indique la personne préconisée ; si je ne réponds pas à temps, le rôle lui est proposé automatiquement. Je garde le rôle et je peux annuler tant que personne n'a accepté.
-- Aucun écran ne me montre le nom ni l'adresse e-mail d'un autre utilisateur : je vois son pseudonyme. Deux exceptions : une adresse que j'ai saisie moi-même, et le nom d'un membre d'un groupe dont je suis propriétaire ou modérateur, s'il a choisi de le montrer.
-- Je partage un deck avec une adresse sans compte : l'app affiche le même message qu'avec un compte. À la première connexion avec cette adresse, la personne a accès au deck. Si l'invitation est périmée, elle n'y a pas accès et l'adresse est effacée.
-- Je me connecte pour la première fois : sans pseudonyme, ou avec un pseudonyme déjà pris, je ne peux pas continuer ; sans nom ni prénom, je peux.
-- Je ne déclare pas avoir l'âge minimum : aucun compte n'est créé, et l'app ne garde rien de mon compte Google.
-- Je colle une liste de 28 pseudonymes et adresses dans un groupe : l'aperçu montre les personnes à ajouter, les doublons et les lignes non reconnues, sans dire si une adresse a un compte. Je confirme : seules les lignes valides sont ajoutées.
-- Je change de pseudonyme : mes droits, mes decks et ma progression ne changent pas, et les autres voient le nouveau.
-- Je partage un deck en saisissant un pseudonyme exact : la personne y a accès, sans que je connaisse son e-mail.
-- Je donne le droit de modération du label « élève-2nde » à un utilisateur : il pose ce label sur des utilisateurs et le leur retire, ce qui leur ouvre ou leur ferme les decks partagés avec ce label ; il ne peut ni donner de droit sur ces decks, ni les modifier.
-- Un utilisateur qui n'a ni la propriété ni la modération d'un label ne peut pas le poser sur un autre utilisateur, ni partager un deck avec ses porteurs.
-- Je perds l'accès à un deck, puis il m'est rendu : j'ai été prévenu de la perte, et je retrouve ma progression.
-- Je révise uniquement les cartes qui portent un label donné, ou dont le deck le porte.
-- Je signale un deck public ; un administrateur le retire du catalogue. Son créateur reçoit le motif, sans savoir que c'est moi, et ne peut pas le republier sans l'accord d'un administrateur.
-- Je retrouve mon signalement dans « Mes signalements » : mon texte, son état et la décision. J'y ajoute un commentaire : l'administrateur le voit, pas le créateur du deck.
-- J'exporte mes données et je retrouve mes decks, mes cartes, mes médias, mes labels et ma progression dans le fichier.
-- J'exporte un deck au format `.apkg` : Anki l'importe avec ses cartes, ses images et ses sons.
-- Sans compte, je crée un deck et des cartes en texte et je les révise ; le catalogue public ne m'est pas accessible ; ajouter une image m'est refusé ; j'importe un deck Anki, ses cartes arrivent sans images ni sons, et le fichier n'est pas gardé. Je me connecte : mes decks et ma progression sont sur mon compte.
-- Je supprime mon compte, puis je me reconnecte avant la fin du délai et j'annule : mes decks, mes droits et ma progression sont intacts.
-- Je supprime mon compte et le délai passe : ma progression est effacée. Pour chaque deck dont je suis le créateur, le rôle passe au propriétaire que je désigne, sinon au plus ancien propriétaire, sinon à l'utilisateur qui y a accès depuis le plus longtemps, directement ou par un label, hors lecture publique. Chaque personne doit accepter dans le délai réglé, sinon le rôle passe à la suivante ; pendant l'attente, l'objet garde ses propriétaires et ses droits, et personne ne peut le supprimer. Pour chaque label, il passe au propriétaire que je désigne, sinon au plus ancien propriétaire, puis modérateur, puis gestionnaire, puis éditeur, puis lecteur du label. Un deck ou un label auquel personne d'autre n'a accès est effacé. Mes cartes suivent leur deck : elles passent à son créateur, ou sont effacées avec lui. Les copies faites par d'autres restent.
-- J'ouvre l'app sans avoir rien choisi : elle est en français si mon navigateur est en français, en anglais sinon. Je change de langue : toute l'interface suit, mes cartes ne changent pas, et mon choix est gardé.
-- Je révise une session entière au clavier ; un lecteur d'écran annonce la réponse quand je la demande.
-- Une enseignante importe ses decks, les range dans le dossier « 2nde », crée le groupe « élève-2nde » et lui partage le dossier en lecture : chaque élève retrouve les decks dans « Partagé » et les ajoute à ses révisions.
-- J'annule une suppression différée avant la date : le deck revient avec ses droits et la progression de chacun.
-- Je démarre l'app en production sans authentification, ou avec le mock Google : elle refuse de démarrer et dit pourquoi.
-- Je choisis le style Cahier et le mode sombre : l'app passe au tableau noir, sans flash au rechargement, et garde ce choix. En mode Système, elle suit le changement de thème de mon système.
+Chaque critère garde son numéro : un nouveau critère prend le suivant, un critère supprimé n'est pas remplacé. Les tests de bout en bout s'y rattachent (`.claude/skills/e2e`).
+
+- **CA-01** · Je crée un deck et j'y ajoute une carte recto/verso ; personne d'autre ne les voit.
+- **CA-02** · Je révise une carte à trous qui a un complément : il n'apparaît qu'avec la réponse. Je l'importe d'Anki ou l'exporte vers Anki : le complément est conservé.
+- **CA-03** · Une carte dans les deux sens donne deux cartes à réviser, planifiées séparément ; une carte à trous en donne une par trou.
+- **CA-04** · La révision me montre le recto, puis le verso à ma demande ; je note à revoir, difficile, bien ou facile.
+- **CA-05** · À état égal, une carte notée « à revoir » revient avant une carte notée « difficile », elle-même avant « bien », elle-même avant « facile » ; une carte notée « bien » ou « facile » revient après un intervalle plus long que le précédent.
+- **CA-06** · Je suspends une carte pour moi : elle ne m'est plus proposée, les autres la révisent toujours. Je la réactive : elle reprend sa progression. Je remets son suivi à zéro : elle redevient nouvelle, pour moi seulement.
+- **CA-07** · Avec le droit de gestion, je suspends une carte pour tous : elle n'est plus proposée à aucun de ceux qui ont accès au deck. Avec le seul droit d'édition, je ne peux la suspendre que pour moi.
+- **CA-08** · J'annule ma dernière note : la carte me revient, avec ses intervalles d'avant.
+- **CA-09** · Je demande à réviser un deck qui présente 0 carte : l'intervalle quotidien de ses cartes est remis à zéro et elles me sont proposées, sauf les cartes suspendues.
+- **CA-10** · Je choisis « Apprendre » : l'app me propose les cartes nouvelles, puis les fragiles, dans la limite de la taille choisie.
+- **CA-11** · Je bachote un deck : une carte notée « à revoir » ou « difficile » revient dans la session jusqu'à « bien » ou « facile ». L'intervalle global d'une carte qui n'était pas à échéance ne change pas.
+- **CA-12** · Je crée un examen avec une date : l'app m'annonce la charge par jour, et aucune carte de l'examen n'est planifiée après la date. La date passée, les cartes reprennent leur rythme normal.
+- **CA-13** · Un deck public ou partagé avec moi n'apparaît dans mes révisions que si je l'y ajoute, lui ou le dossier qui le contient.
+- **CA-14** · Je partage un deck en lecture avec un utilisateur : il le révise avec sa propre progression, voit mes modifications, mais ne peut rien modifier.
+- **CA-15** · Je modifie une carte en « correction mineure » : la progression de chacun est gardée. Je la modifie en « changement de sens » : elle repart de zéro pour tous ceux qui la révisent, moi compris.
+- **CA-16** · Je change le type d'une carte déjà créée : un message me prévient pendant l'édition que la progression repartira de zéro.
+- **CA-17** · Modérateur du label « prof-maths », je lui donne le droit d'édition sur mon deck : chaque utilisateur qui le porte peut modifier les cartes ; celui à qui on le retire, ou qui se le retire, perd ce droit.
+- **CA-18** · Un utilisateur qui a le droit de gestion partage le deck, sans pouvoir donner plus que son propre droit ; seul un propriétaire ajoute un propriétaire, et seul le créateur supprime le deck.
+- **CA-19** · Je partage une seule carte : le destinataire la trouve dans « Cartes partagées avec moi » et la révise, sans voir le reste du deck.
+- **CA-20** · J'ouvre les accès d'une carte : je vois qui y a accès directement, par son deck ou par un label.
+- **CA-21** · Je supprime un deck partagé en différé : ceux qui y avaient accès sont prévenus, le voient encore avec sa date d'effacement et peuvent le copier. Passé le délai, il est effacé ; les copies restent.
+- **CA-22** · Je supprime un deck partagé tout de suite : plus personne n'y a accès. Une personne qui y avait ajouté ou modifié 6 cartes trouve dans sa corbeille un deck de ces 6 cartes, et peut le copier.
+- **CA-23** · Je désactive un type de notification : l'app ne me montre plus les notifications de ce type. La transmission du rôle de créateur et le retrait du catalogue ne se désactivent pas.
+- **CA-24** · J'importe deux fois le même fichier dans un deck : la seconde fois, aucune carte n'est ajoutée et le rapport signale les doublons.
+- **CA-25** · Je mets un deck en public : tout utilisateur connecté le trouve dans le catalogue, peut l'ajouter à ses révisions et le copier. Je le repasse en privé : il disparaît du catalogue, les copies restent. En différé, ceux qui l'avaient ajouté y ont encore accès jusqu'à la date annoncée ; en immédiat, ils ne l'ont plus.
+- **CA-26** · J'importe un fichier CSV : chaque ligne valide devient une carte, et le rapport liste les lignes refusées avec leur raison.
+- **CA-27** · J'importe un second fichier dans un deck existant : ses cartes s'ajoutent aux autres, qui ne changent pas, et la progression de chacun est intacte. Sans le droit d'édition sur ce deck, l'import est refusé.
+- **CA-28** · J'importe un deck Anki `.apkg` : ses cartes, avec images et sons, arrivent dans de nouveaux decks, un par sous-deck, et le rapport liste ce qui n'a pas pu être repris. Le résultat est le même que le fichier soit exporté dans le format actuel d'Anki ou dans l'ancien.
+- **CA-29** · Après redémarrage de l'app, mes decks, mes cartes et ma progression sont toujours là.
+- **CA-30** · Je range des decks dans le label « 2nde », je pose le label « élève-2nde » sur des utilisateurs, puis je donne la lecture sur « 2nde » aux porteurs de « élève-2nde » : ces utilisateurs voient ces decks. Un deck que je range plus tard dans « 2nde » leur apparaît ; un utilisateur à qui on retire « élève-2nde » ne les voit plus.
+- **CA-31** · Je pose mon label personnel « à revoir » sur un deck partagé avec moi : son créateur et ses autres lecteurs ne le voient pas.
+- **CA-32** · Je veux partager un label qui contient un deck que je ne gère pas : l'app refuse et me liste ce deck.
+- **CA-33** · Je ne peux pas ranger dans un label partagé un deck que je ne gère pas, ni un deck quelconque si je n'ai pas le droit d'édition sur ce label.
+- **CA-34** · Je donne à Hugo la gestion de mon dossier « Maths » : il le partage et modifie les cartes des decks rangés dedans, mais ne peut ni publier ces decks, ni les partager seuls, ni suspendre leurs cartes pour tous.
+- **CA-35** · Je cesse de partager un label : ceux qui y avaient accès le perdent, et les decks qu'ils y avaient rangés en sortent.
+- **CA-36** · Alice me partage son label « Maths » alors que j'ai le mien : je vois « Maths » et « @alice_d · Maths ».
+- **CA-37** · J'ajoute un propriétaire à mon deck : il partage et ajoute des propriétaires, mais ne peut ni me retirer ni supprimer le deck.
+- **CA-38** · Je suis le créateur d'un deck, d'une carte ou d'un label : personne ne peut me retirer ce rôle. Je ne le quitte qu'en le transmettant à un autre utilisateur ; il devient créateur quand il accepte. S'il refuse ou n'accepte pas dans le délai réglé, l'app m'indique la personne préconisée ; si je ne réponds pas à temps, le rôle lui est proposé automatiquement. Je garde le rôle et je peux annuler tant que personne n'a accepté.
+- **CA-39** · Aucun écran ne me montre le nom ni l'adresse e-mail d'un autre utilisateur : je vois son pseudonyme. Deux exceptions : une adresse que j'ai saisie moi-même, et le nom d'un membre d'un groupe dont je suis propriétaire ou modérateur, s'il a choisi de le montrer.
+- **CA-40** · Je partage un deck avec une adresse sans compte : l'app affiche le même message qu'avec un compte. À la première connexion avec cette adresse, la personne a accès au deck. Si l'invitation est périmée, elle n'y a pas accès et l'adresse est effacée.
+- **CA-41** · Je me connecte pour la première fois : sans pseudonyme, ou avec un pseudonyme déjà pris, je ne peux pas continuer ; sans nom ni prénom, je peux.
+- **CA-42** · Je ne déclare pas avoir l'âge minimum : aucun compte n'est créé, et l'app ne garde rien de mon compte Google.
+- **CA-43** · Je colle une liste de 28 pseudonymes et adresses dans un groupe : l'aperçu montre les personnes à ajouter, les doublons et les lignes non reconnues, sans dire si une adresse a un compte. Je confirme : seules les lignes valides sont ajoutées.
+- **CA-44** · Je change de pseudonyme : mes droits, mes decks et ma progression ne changent pas, et les autres voient le nouveau.
+- **CA-45** · Je partage un deck en saisissant un pseudonyme exact : la personne y a accès, sans que je connaisse son e-mail.
+- **CA-46** · Je donne le droit de modération du label « élève-2nde » à un utilisateur : il pose ce label sur des utilisateurs et le leur retire, ce qui leur ouvre ou leur ferme les decks partagés avec ce label ; il ne peut ni donner de droit sur ces decks, ni les modifier.
+- **CA-47** · Un utilisateur qui n'a ni la propriété ni la modération d'un label ne peut pas le poser sur un autre utilisateur, ni partager un deck avec ses porteurs.
+- **CA-48** · Je perds l'accès à un deck, puis il m'est rendu : j'ai été prévenu de la perte, et je retrouve ma progression.
+- **CA-49** · Je révise uniquement les cartes qui portent un label donné, ou dont le deck le porte.
+- **CA-50** · Je signale un deck public ; un administrateur le retire du catalogue. Son créateur reçoit le motif, sans savoir que c'est moi, et ne peut pas le republier sans l'accord d'un administrateur.
+- **CA-51** · Je retrouve mon signalement dans « Mes signalements » : mon texte, son état et la décision. J'y ajoute un commentaire : l'administrateur le voit, pas le créateur du deck.
+- **CA-52** · J'exporte mes données et je retrouve mes decks, mes cartes, mes médias, mes labels et ma progression dans le fichier.
+- **CA-53** · J'exporte un deck au format `.apkg` : Anki l'importe avec ses cartes, ses images et ses sons.
+- **CA-54** · Sans compte, je crée un deck et des cartes en texte et je les révise ; le catalogue public ne m'est pas accessible ; ajouter une image m'est refusé ; j'importe un deck Anki, ses cartes arrivent sans images ni sons, et le fichier n'est pas gardé. Je me connecte : mes decks et ma progression sont sur mon compte.
+- **CA-55** · Je supprime mon compte, puis je me reconnecte avant la fin du délai et j'annule : mes decks, mes droits et ma progression sont intacts.
+- **CA-56** · Je supprime mon compte et le délai passe : ma progression est effacée. Pour chaque deck dont je suis le créateur, le rôle passe au propriétaire que je désigne, sinon au plus ancien propriétaire, sinon à l'utilisateur qui y a accès depuis le plus longtemps, directement ou par un label, hors lecture publique. Chaque personne doit accepter dans le délai réglé, sinon le rôle passe à la suivante ; pendant l'attente, l'objet garde ses propriétaires et ses droits, et personne ne peut le supprimer. Pour chaque label, il passe au propriétaire que je désigne, sinon au plus ancien propriétaire, puis modérateur, puis gestionnaire, puis éditeur, puis lecteur du label. Un deck ou un label auquel personne d'autre n'a accès est effacé. Mes cartes suivent leur deck : elles passent à son créateur, ou sont effacées avec lui. Les copies faites par d'autres restent.
+- **CA-57** · J'ouvre l'app sans avoir rien choisi : elle est en français si mon navigateur est en français, en anglais sinon. Je change de langue : toute l'interface suit, mes cartes ne changent pas, et mon choix est gardé.
+- **CA-58** · Je révise une session entière au clavier ; un lecteur d'écran annonce la réponse quand je la demande.
+- **CA-59** · Une enseignante importe ses decks, les range dans le dossier « 2nde », crée le groupe « élève-2nde » et lui partage le dossier en lecture : chaque élève retrouve les decks dans « Decks » et les ajoute à ses révisions.
+- **CA-60** · J'annule une suppression différée avant la date : le deck revient avec ses droits et la progression de chacun.
+- **CA-61** · Je démarre l'app en production sans authentification, ou avec le mock Google : elle refuse de démarrer et dit pourquoi.
+- **CA-62** · Je choisis le style Cahier et le mode sombre : l'app passe au tableau noir, sans flash au rechargement, et garde ce choix. En mode Système, elle suit le changement de thème de mon système.
+- **CA-63** · Je finis ma révision du jour : l'app me propose d'apprendre 20 cartes nouvelles. Si je n'ai que des cartes nouvelles, elle me le propose tout de suite. Je change ce nombre : il est repris la fois suivante.
+- **CA-64** · J'ai 300 cartes à échéance et je choisis une session de 20 : les plus près d'être oubliées me sont proposées, les 280 autres restent à échéance.
+- **CA-65** · J'ai ajouté un dossier à mes révisions ; on y range un nouveau deck : il entre dans mes révisions, j'en suis prévenu et je peux l'en retirer.
+- **CA-66** · Je crée un lien d'invitation limité à 30 utilisations et à 7 jours : la 31e personne est refusée, et tout le monde l'est après la date ou si je révoque le lien. Une personne n'entre dans le groupe qu'après validation.
+- **CA-67** · J'entre dans un groupe : l'app me demande si je montre mon nom, sans réponse cochée d'avance. Je change d'avis : les responsables de ce groupe ne voient plus que mon pseudonyme.
+- **CA-68** · J'ouvre un lien de lecture sans compte : je révise le deck et ma progression est gardée dans ma session. Je ne peux ni le modifier, ni voir le catalogue. Le lien révoqué, je n'y ai plus accès.
+- **CA-69** · Je cherche un mot dans un deck, je sélectionne trois cartes et je les supprime : elles reviennent si j'annule à temps. Une carte que je n'ai pas le droit de supprimer est gardée, avec la raison.
+- **CA-70** · Je déplace une carte entre deux decks que je gère : ceux qui ont accès aux deux gardent leur progression.
+- **CA-71** · Le réseau coupe pendant une session : je continue à noter. Au retour du réseau, chaque note est comptée une seule fois.
+- **CA-72** · Chaque deck de mes listes affiche son nombre de cartes ; sa page dit combien sont nouvelles, fragiles et acquises pour moi.
+- **CA-73** · Je publie un deck en choisissant « Maths » et « 2nde » : on le trouve en filtrant le catalogue sur cette matière et ce niveau.
+- **CA-74** · Je corrige cinq cartes d'un coup : « changement de sens » est choisi, et l'app me dit combien de personnes repartiront de zéro. Je choisis « correction mineure » pour l'une d'elles : sa progression est gardée pour tous.
+- **CA-75** · Je n'ai que la lecture d'un deck et je signale une erreur dans une carte, avec un mot : les personnes qui peuvent modifier la carte le reçoivent avec mon pseudonyme. Quand l'une d'elles le traite, j'en suis prévenu.
+- **CA-76** · Je suis propriétaire d'un groupe : sans déclarer que j'y enseigne, je ne vois aucun suivi. Je le déclare : les membres le voient, et je vois la progression de ceux qui ont accepté. Un modérateur ne voit jamais le suivi, API comprise.
+- **CA-77** · Je refuse le suivi, ou je n'ai pas répondu : l'enseignant ne voit rien de ma progression, API comprise. J'accepte, puis je change d'avis : ma progression n'est plus visible.
+- **CA-78** · Je filtre le suivi sur les élèves dont le nom ou le pseudonyme contient « a » : la liste et la progression d'ensemble ne portent que sur eux. J'ajoute le filtre « moins de 50 % acquis » : les deux filtres se combinent.
+- **CA-79** · Le suivi ne montre ni les notes données par un élève, ni ses decks qui ne sont pas partagés avec le groupe, API comprise.
+- **CA-80** · Je publie un deck sans matière ni niveau : il est publié, et on le trouve par son nom.
