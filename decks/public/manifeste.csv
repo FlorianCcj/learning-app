@@ -7,7 +7,7 @@ securite/EBIOS RM.csv;EBIOS RM;Sécurité SI;couverture à vérifier;;135;ebios-
 securite/ISO 27000.csv;ISO 27000;Sécurité SI;couverture à vérifier;;49;iso-27000/
 securite/ISO 27001.csv;ISO 27001;Sécurité SI, ISO 27001;couverture à vérifier;;82;iso-27000/
 securite/ISO 27001 - Mesures de l'annexe A.csv;ISO 27001 - Mesures de l'annexe A;Sécurité SI, ISO 27001;couverture à vérifier;;94;iso-27000/
-securite/ISO 42001.csv;ISO 42001;Sécurité SI;couverture à vérifier;;197;iso-42001/
+securite/ISO 42001.csv;ISO 42001;Sécurité SI;couverture à vérifier;;1049;iso-42001/
 securite/PCI DSS.csv;PCI DSS;Sécurité SI;couverture à vérifier;;76;PCI-DSS/
 securite/CISM.csv;CISM;Sécurité SI;couverture à vérifier;;241;cism/
 securite/CISSP - 0 - L'examen.csv;CISSP - 0 - L'examen;Sécurité SI, CISSP;couverture à vérifier;;21;cissp/
