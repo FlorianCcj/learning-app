@@ -23,7 +23,8 @@ Ce guide vaut pour tout le monde, avec ou sans assistant IA. Les consignes desti
 
 ## Commits
 
-- En anglais, au format `type(scope): description`.
+- En anglais, au format `type(scope): description [#ticket]`, par exemple `feat(decks): create a deck [#12]`.
+- `[#ticket]` est le numéro de l'issue GitHub que le commit traite. Sans issue, on l'omet : on n'invente pas de numéro.
 - Types : `feat`, `fix`, `docs`, `chore`, `refactor`, `test`.
 - Un commit par lot logique.
 
