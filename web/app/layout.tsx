@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import {
   Atkinson_Hyperlegible,
   Fraunces,
@@ -8,6 +9,7 @@ import {
   Nunito,
   Source_Sans_3,
 } from "next/font/google";
+import { AppVersion } from "./app-version";
 import { AppearancePicker } from "./appearance-picker";
 import { appearanceScript } from "./appearance";
 import "./globals.css";
@@ -68,6 +70,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <AppearancePicker />
         </header>
         {children}
+        <footer className="px-6 py-3 text-sm text-muted">
+          Version{" "}
+          <Suspense fallback="…">
+            <AppVersion />
+          </Suspense>
+        </footer>
       </body>
     </html>
   );
