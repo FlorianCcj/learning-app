@@ -20,4 +20,6 @@ L'en-tête `#deck labels` de chaque fichier dit où en est le deck :
 
 La mesure compare les mots de la source et des cartes : elle est indicative. `manifeste.csv`, dans chaque dossier, donne le chiffre, le nombre de cartes et la source. La suite du travail est notée en P-6 dans [docs/DECISIONS.md](../docs/DECISIONS.md).
 
+Pour créer un deck à partir d'un PDF avec Claude Code : skill [questionnaire-pdf](../.claude/skills/questionnaire-pdf/SKILL.md).
+
 Les cartes reformulent des textes officiels et des sources publiques. Elles ne remplacent ni une norme achetée, ni un texte de loi.
