@@ -16,7 +16,8 @@ VERSION = os.environ["APP_VERSION"]
 COMMIT = os.environ["APP_COMMIT"]
 API = f"http://localhost:{os.environ['API_PORT']}"
 WEB = f"http://localhost:{os.environ['WEB_PORT']}"
-SERVICES = ["api", "web"]
+SERVICES = ["migrate", "api", "web"]
+RUNNING = ["api", "web"]
 
 
 def docker(*args: str) -> str:
@@ -29,7 +30,7 @@ def docker(*args: str) -> str:
 
 
 def container(service: str) -> str:
-    return docker("compose", "-p", PROJECT, "ps", "-q", service)
+    return docker("compose", "-p", PROJECT, "ps", "-aq", service)
 
 
 @pytest.fixture(scope="module")
@@ -39,10 +40,33 @@ def home() -> httpx.Response:
 
 def test_api_and_site_answer(home: httpx.Response) -> None:
     assert home.status_code == 200
-    assert httpx.get(f"{API}/openapi.json").status_code == 200
+    assert httpx.get(f"{API}/api/openapi.json").status_code == 200
 
 
-@pytest.mark.parametrize("service", SERVICES)
+def test_database_is_up_to_date() -> None:
+    assert docker("inspect", "-f", "{{.State.ExitCode}}", container("migrate")) == "0"
+    assert httpx.get(f"{API}/api/health").json() == {"status": "ok"}
+
+
+def test_daily_run_is_closed_to_visitors() -> None:
+    assert httpx.get(f"{API}/api/internal/deadlines").status_code == 401
+
+
+def test_api_refuses_to_start_in_production_with_these_settings() -> None:
+    image = json.loads(docker("inspect", container("api")))[0]
+    settings = [f"--env={pair}" for pair in image["Config"]["Env"] if "=" in pair]
+    refused = subprocess.run(  # noqa: S603 - fixed command, no outside input
+        ["docker", "run", "--rm", *settings, "--env=APP_ENV=production", image["Image"]],  # noqa: S607
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+
+    assert refused.returncode != 0
+    assert "AUTH_MODE must be google in production" in refused.stderr
+
+
+@pytest.mark.parametrize("service", RUNNING)
 def test_container_does_not_run_as_root(service: str) -> None:
     assert docker("exec", container(service), "id", "-u") != "0"
 
@@ -90,5 +114,5 @@ def test_image_carries_version_and_commit(service: str) -> None:
 
 
 def test_api_and_site_show_the_same_version(home: httpx.Response) -> None:
-    assert httpx.get(f"{API}/version").json() == {"version": VERSION, "commit": COMMIT}
+    assert httpx.get(f"{API}/api/version").json() == {"version": VERSION, "commit": COMMIT}
     assert VERSION in home.text

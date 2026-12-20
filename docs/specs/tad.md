@@ -4,6 +4,7 @@ Comment l'app est construite. Ce qu'elle doit faire est dans [INTENT.md](../INTE
 
 | Version | Date | Changement |
 |---------|------|------------|
+| 0.5 | 2026-12-20 | Architecture de l'API en place : connexion directe à Turso (D-144), migrations dans `store/`, `DATABASE_AUTH_TOKEN`. |
 | 0.4 | 2026-12-20 | Vercel et Turso pour commencer (D-140 à D-143) : SQLite partout, plus de service d'entrée, de conteneur de base ni de travail en arrière-plan. |
 | 0.3 | 2026-12-20 | Vercel, Turso et Supabase étudiés. Évolution de chaque élève dans le suivi (D-139). Réglages incohérents refusés au démarrage. |
 | 0.2 | 2026-12-20 | Offres gratuites étudiées (D-135). Journée à 2 h UTC, progression du compte, historique d'un an (D-136 à D-138). Question Q-47. |
@@ -54,24 +55,25 @@ Le code est le même partout ; seules les variables changent. Les *services* de 
 ```
 api/
   src/learning_app_api/
+    asgi.py       point d'entrée du serveur
     main.py       assemble l'app
     config.py     lit les réglages, refuse de démarrer si l'un d'eux ouvre une faille (section 7)
     domain/       règles pures : review/, access/, cards/, imports/, succession/
     services/     cas d'usage : une transaction, les droits, les règles, la base
-    store/        tables SQLAlchemy et requêtes
+    store/        tables SQLAlchemy, requêtes et migrations (Alembic)
     routes/       routes FastAPI, modèles d'entrée et de réponse
-    auth/         Google, mock, sessions
+    auth/         Google, mock, sessions, et qui peut appeler chaque route
     deadlines/    passage quotidien
-  migrations/     Alembic
   tests/          même découpage que src/
 ```
 
 | Partie | Peut importer | N'importe jamais |
 |--------|---------------|------------------|
 | `domain` | rien d'autre que Python, `fsrs`, `markdown-it-py`, `nh3` | FastAPI, SQLAlchemy, `services`, `store`, `routes` |
-| `store` | `domain` | `services`, `routes` |
-| `services` | `domain`, `store` | `routes`, FastAPI |
-| `routes`, `deadlines`, `auth` | `services`, `domain` | `store` directement |
+| `store` | `domain`, `config` | `services`, `routes` |
+| `services` | `domain`, `store`, `config` | `routes`, FastAPI |
+| `auth` | `services`, `domain` | `store` directement, `routes` |
+| `routes`, `deadlines` | `auth`, `services`, `domain` | `store` directement |
 
 `import-linter` vérifie ce tableau dans `make check-api`. L'accès à la base est synchrone (SQLAlchemy 2) : plus simple à lire et à tester, et FastAPI exécute ces routes dans des threads.
 
@@ -103,11 +105,13 @@ Identifiants : UUID version 7, créés par Python 3.14 (`uuid.uuid7()`). Dates e
 **SQLite partout** (D-141). Essai du 2026-12-20, avec le même code, sur un fichier local et sur le serveur libre de Turso : transactions, clés étrangères, effacement en cascade, 20 entrées simultanées sur un lien de 5 places, recherche sans accents et migration donnent le même résultat. Reste à vérifier avec un vrai compte Turso : les temps de réponse et la durée maximale d'une transaction.
 
 Le connecteur est le point faible :
-- `sqlalchemy-libsql` date de mai 2025 et demande un petit adaptateur pour Python 3.14 ;
-- avec Python 3.14, il ne s'installe que sous Linux sur processeur Intel ou AMD, pas sur un Mac. Il ne sert donc que sur Vercel et dans la CI ; en local, Python lit directement le fichier ;
-- il signale une contrainte refusée par une erreur générique, que l'adaptateur traduit.
+- le connecteur publié, `sqlalchemy-libsql`, date de mai 2025 et ne s'installe pas avec Python 3.14 : notre code relie directement SQLAlchemy au pilote `libsql` (D-144) ;
+- ce pilote ne traite qu'un appel à la fois par processus : une seule écriture est lancée à la fois, sinon elles se bloquent ;
+- son serveur annule une transaction après 5 secondes (vérifié sur le serveur local) ; la durée d'un import de 10 000 cartes est à vérifier à ce lot ;
+- avec Python 3.14, le pilote ne s'installe que sous Linux sur processeur Intel ou AMD, pas sur un Mac. Il ne sert donc que sur Vercel et dans la CI ; en local, Python lit directement le fichier ;
+- il signale une contrainte refusée par une erreur générique, que notre code traduit.
 
-Tout cela tient dans `store/engine.py`. La CI lance les tests de la base deux fois : sur un fichier et sur le serveur de Turso.
+Tout cela tient dans `store/engine.py`. La CI lance les tests de l'API deux fois : sur un fichier et sur le serveur de Turso (`make test-turso`).
 
 **Écrire à plusieurs.** SQLite n'accepte qu'une écriture à la fois. Les transactions restent donc courtes, et une limite se vérifie dans la même instruction que l'écriture (« prends une place s'il en reste »).
 
@@ -370,7 +374,7 @@ Les secrets sont saisis à la main dans Vercel, jamais dans le dépôt.
 
 ### Surveillance
 
-Journaux en JSON sur la sortie standard. `GET /health` vérifie la base. Une sonde externe appelle cette route et prévient. Pas de service de métriques en première version.
+Journaux en JSON sur la sortie standard. `GET /api/health` vérifie la base et ses migrations. Une sonde externe appelle cette route et prévient. Pas de service de métriques en première version.
 
 ## 9. Valeurs par défaut
 
@@ -414,7 +418,7 @@ Chacune est une variable d'environnement, documentée dans `.env.example` (D-134
 
 Trois réglages doivent rester cohérents ; l'app refuse de démarrer sinon : `ACCOUNT_DELETION_DAYS` ≥ `BACKUP_DAYS`, `REVIEW_LOG_DAYS` ≥ `OFFLINE_RATING_MAX_DAYS`, et `DAY_START_HOUR_UTC` entre 0 et 23. Changer l'heure de début ne recalcule pas les journées passées.
 
-Sans valeur par défaut, car elles dépendent de l'instance : `PUBLIC_URL`, `DATABASE_URL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `SESSION_SECRET`, `CRON_SECRET`, `ADMIN_GOOGLE_IDS`. En local, Docker Compose leur donne une valeur de test.
+Sans valeur par défaut, car elles dépendent de l'instance : `PUBLIC_URL`, `DATABASE_URL`, `DATABASE_AUTH_TOKEN` (avec Turso), `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `SESSION_SECRET`, `CRON_SECRET`, `ADMIN_GOOGLE_IDS`. En local, Docker Compose leur donne une valeur de test.
 
 ## 10. Tests
 
@@ -437,11 +441,11 @@ Trois tests gardent l'ensemble : pas de route sans droit déclaré, pas de donn�
 ## 11. Ce qui change dans le dépôt
 
 À faire en phase 4, avant le premier lot :
-1. ajouter `migrate` et le volume de la base à `docker-compose.yml`, et la règle `/api` ;
-2. créer les dossiers de la section 2 et le contrôle `import-linter` ;
+1. ajouter `migrate` et le volume de la base à `docker-compose.yml` (fait), et la règle `/api` ;
+2. créer les dossiers de la section 2 et le contrôle `import-linter` (fait pour l'API) ;
 3. passer à la CSP à nonce et retirer `cacheComponents` et `partialPrefetching` ;
 4. mettre en place `next-intl` et les types générés ;
-5. écrire `config.py` et son refus de démarrer en production ;
+5. écrire `config.py` et son refus de démarrer en production (fait) ;
 6. préciser les dossiers dans `.claude/rules/`.
 
 ## 12. Questions ouvertes

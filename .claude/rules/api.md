@@ -5,7 +5,7 @@ paths:
 
 # API
 
-Le découpage en dossiers sera fixé par le document d'architecture. Ces règles valent déjà, où que soit le code.
+Le découpage en dossiers est dans `docs/specs/tad.md`, section 2 ; `make check-api` refuse un import interdit.
 
 - **Contrat d'abord** : chaque route a un modèle d'entrée et un modèle de réponse explicites. On ne renvoie jamais un objet de la base tel quel.
 - **Règles métier en code pur** : planification, droits effectifs et lecture des imports n'importent ni FastAPI, ni la base, ni le stockage d'objets. Une route lit la demande, appelle la règle, renvoie la réponse.

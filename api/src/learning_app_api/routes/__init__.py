@@ -1,0 +1,9 @@
+"""The API contract: reads the request, calls one service, shapes the answer (D-131)."""
+
+from fastapi import APIRouter
+
+from learning_app_api.routes import health, version
+
+router = APIRouter()
+router.include_router(health.router)
+router.include_router(version.router)

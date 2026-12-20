@@ -6,7 +6,7 @@ const API_TIMEOUT_MS = 2000;
 
 async function fetchApiVersion(): Promise<Version | null> {
   try {
-    const response = await fetch(`${API_URL}/version`, {
+    const response = await fetch(`${API_URL}/api/version`, {
       cache: "no-store",
       signal: AbortSignal.timeout(API_TIMEOUT_MS),
     });

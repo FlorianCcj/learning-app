@@ -5,7 +5,11 @@ description = "Learning App back-end (FastAPI)"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
+    "alembic>=1.20.1",
     "fastapi[standard]>=0.168.0",
+    "libsql>=0.1.11 ; platform_machine == 'x86_64' and sys_platform == 'linux'",
+    "pydantic-settings>=2.16.4",
+    "sqlalchemy>=2.1.10",
 ]
 
 [build-system]
@@ -14,10 +18,49 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "import-linter>=2.18",
     "pytest>=9.2.0",
     "ruff>=0.17.8",
 ]
 
+[tool.fastapi]
+entrypoint = "learning_app_api.asgi:app"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra --strict-markers"
+addopts = "-ra --strict-markers --import-mode=importlib"
+
+# Used by `make migration`; store/migrate.py applies the migrations.
+[tool.alembic]
+script_location = "learning_app_api.store:migrations"
+
+# Who may import what (TAD, section 2). `make check-api` fails on a forbidden import.
+[tool.importlinter]
+root_package = "learning_app_api"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Each layer only imports the layers below it"
+type = "layers"
+containers = ["learning_app_api"]
+exhaustive = true
+layers = ["asgi", "main", "routes | deadlines", "auth", "services", "store", "domain | config"]
+
+[[tool.importlinter.contracts]]
+name = "Business rules know neither the web nor the database"
+type = "forbidden"
+source_modules = ["learning_app_api.domain"]
+forbidden_modules = ["fastapi", "starlette", "sqlalchemy", "alembic", "pydantic_settings"]
+
+[[tool.importlinter.contracts]]
+name = "Services and the store do not know the web"
+type = "forbidden"
+source_modules = ["learning_app_api.services", "learning_app_api.store"]
+forbidden_modules = ["fastapi", "starlette"]
+
+[[tool.importlinter.contracts]]
+name = "Routes go through a service, never straight to the database"
+type = "forbidden"
+source_modules = ["learning_app_api.routes", "learning_app_api.deadlines", "learning_app_api.auth"]
+forbidden_modules = ["learning_app_api.store", "sqlalchemy", "alembic"]
+allow_indirect_imports = true

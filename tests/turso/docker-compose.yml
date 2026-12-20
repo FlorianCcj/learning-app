@@ -1,0 +1,31 @@
+# Runs the API tests on Turso's own database server (D-141). See `make test-turso`.
+services:
+  database:
+    image: ghcr.io/tursodatabase/libsql-server@sha256:df2fc3d8753aa096b0df0d1f2a16d6009442992f62b2bc6292d96b8a3f5f6de9
+    tmpfs: /var/lib/sqld
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/8080'"]
+      interval: 1s
+      retries: 30
+
+  tests:
+    image: ghcr.io/astral-sh/uv:0.13-python3.14-trixie-slim
+    # Turso's Python driver only exists for Linux on Intel or AMD; emulated on a Mac.
+    platform: linux/amd64
+    working_dir: /repo/api
+    command: ["uv", "run", "--frozen", "pytest", "-p", "no:cacheprovider"]
+    environment:
+      TEST_DATABASE_URL: http://database:8080
+      UV_PROJECT_ENVIRONMENT: /cache/venv
+      UV_CACHE_DIR: /cache/uv
+      UV_LINK_MODE: copy
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - ../..:/repo:ro
+      - cache:/cache
+    depends_on:
+      database:
+        condition: service_healthy
+
+volumes:
+  cache:

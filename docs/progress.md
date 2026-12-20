@@ -7,7 +7,7 @@ Statuts : `fait` · `partiel` · `à faire` · `sans objet`. Le tableau se met �
 | 1 | Intention | fait | 2026-12-20 | `docs/INTENT.md` : 5 sections, 103 critères numérotés, dont 2 « plus tard » |
 | 2 | Outils, dépôt, CLAUDE.md | fait | 2026-12-20 | `make check`, `make test-stack`, `make security`, CI (`.github/workflows/ci.yml`), `README.md`, `CLAUDE.md` qui renvoie à l'intention |
 | 3 | CDC / TAD / CDR | fait | 2026-12-20 | TAD 0.4 (`docs/specs/tad.md`). CDC et CDR sans objet (D-124) |
-| 4 | Architecture, design system, règles | partiel | | Thèmes (D-48, `web/app/themes.css`) et storyboards. Règles `.claude/rules/` pour l'API et le site. Manque : couches |
+| 4 | Architecture, design system, règles | partiel | | Thèmes (D-48, `web/app/themes.css`) et storyboards. Règles `.claude/rules/` pour l'API et le site. API : couches en place, un test par couche. Manque : site, composants, règles par couche |
 | 5 | Découpage en lots | à faire | | Pas de `lots.md` |
 | 6 | Lots | à faire | | |
 | 7 | Revue et sécurité | à faire | | Revue UX des storyboards faite (`docs/revues-ux/`) |
@@ -16,6 +16,13 @@ Statuts : `fait` · `partiel` · `à faire` · `sans objet`. Le tableau se met �
 ## Changelog
 
 Entrée la plus récente en premier. Une entrée passée ne se réécrit pas.
+
+### 2026-12-20 · Phase 4, étape 1 : architecture de l'API
+
+- Fait : couches du TAD, chacune avec un exemple et un test ; imports interdits contrôlés ; configuration qui refuse de démarrer si elle ouvre une faille ; base SQLite, migrations, `make test-turso` (mêmes tests sur le serveur de Turso).
+- Décision : D-144.
+- Reste : architecture du site, composants, règles par couche. Rien n'a été essayé avec un vrai compte Turso.
+- Commit / PR : branche `feat/foundations`.
 
 ### 2026-12-20 · Phase 3, architecture technique
 
