@@ -456,3 +456,43 @@ class RequestCount(Table):
     key: Mapped[str] = mapped_column(primary_key=True)
     count: Mapped[int]
     started_at: Mapped[datetime]
+
+
+class ReadingLink(Table):
+    """Read access without an account, to a deck or a folder: limited and revocable (D-97). Only
+    a fingerprint of its secret is kept."""
+
+    __tablename__ = "reading_links"
+    __table_args__ = (
+        CheckConstraint("(deck_id IS NULL) <> (label_id IS NULL)", name="one_object"),
+    )
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid7)
+    fingerprint: Mapped[str] = mapped_column(unique=True)
+    deck_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("decks.id", ondelete="CASCADE"), index=True
+    )
+    label_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("labels.id", ondelete="CASCADE"), index=True
+    )
+    created_by: Mapped[UUID | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), index=True
+    )
+    created_at: Mapped[datetime]
+    expires_at: Mapped[datetime] = mapped_column(index=True)
+    # None: as many people as want.
+    max_uses: Mapped[int | None]
+
+
+class ReadingLinkUse(Table):
+    """Who opened a link. The same person counts once (CA-68)."""
+
+    __tablename__ = "reading_link_uses"
+
+    link_id: Mapped[UUID] = mapped_column(
+        ForeignKey("reading_links.id", ondelete="CASCADE"), primary_key=True
+    )
+    user_id: Mapped[UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True, index=True
+    )
+    used_at: Mapped[datetime]

@@ -330,6 +330,12 @@
     "rating_not_last": "This card was rated again: only its last rating can be undone.",
     "rating_outdated": "This card has changed its meaning since your grade.",
     "rating_too_old": "This grade is more than {limit, number} days old: it does not count any more.",
+    "reading_link_days": "Between 1 and {limit} days.",
+    "reading_link_not_found": "This link does not exist, was revoked or has ended.",
+    "reading_link_target": "A reading link opens a deck or a folder.",
+    "reading_link_used_up": "This link was already opened by as many people as planned.",
+    "reading_link_uses": "Between 1 and {limit} people.",
+    "reading_links_disabled": "Reading links are turned off: use without an account is closed.",
     "right_too_low": "You are not allowed to do this here.",
     "separator_invalid": "This separator does not work: a single character, neither a letter nor a digit.",
     "share_with_creator": "This person created it: they already have every right.",
@@ -436,7 +442,8 @@
       "direct": "direct right",
       "invitation": "waiting",
       "folder": "through the folder “{via}”",
-      "deck": "through the deck “{via}”"
+      "deck": "through the deck “{via}”",
+      "link": "through a reading link"
     },
     "byMe": "added by you",
     "expires": "expires on {date}",
@@ -639,5 +646,24 @@
     "put": "Put it there",
     "notFollowed": "This folder is not in your reviews.",
     "followed": "The decks in this folder, and those put there later, are in your reviews."
+  },
+  "ReadingLinks": {
+    "title": "Reading link",
+    "about": "Anyone with this link can read and review, even without an account, until it ends. You can revoke it at any time.",
+    "maxUses": "At most this many people",
+    "maxUsesHint": "Leave empty for no limit.",
+    "create": "Create a link",
+    "created": "The link is created. Copy it now: it will not be shown again.",
+    "link": "Link",
+    "copy": "Copy the link",
+    "copied": "Link copied",
+    "expires": "Ends on {date}",
+    "uses": "{count, plural, =0 {Not opened yet} one {Opened by # person} other {Opened by # people}}",
+    "usesOf": "Opened by {count} of {most}",
+    "revoke": "Revoke",
+    "revokeWarning": "The link will no longer open, and those who opened it lose the access it gave.",
+    "opening": "Opening the link…",
+    "home": "Back to the home page",
+    "days": "Length in days"
   }
 }

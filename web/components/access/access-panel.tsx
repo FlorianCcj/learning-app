@@ -1,7 +1,8 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { getAccesses, getKnownPersons } from "@/app/decks/data";
+import { getAccesses, getInstance, getKnownPersons, getReadingLinks } from "@/app/decks/data";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { ReadingLinks } from "./reading-links";
 import { RemoveAccess } from "./remove-access";
 import { ShareForm } from "./share-form";
 import type { Access, Target } from "./types";
@@ -10,12 +11,16 @@ import type { Access, Target } from "./types";
 type Props = { target: Target; confirm?: { items: number } };
 
 export async function AccessPanel({ target, confirm }: Props) {
-  const [t, locale, { entries, giveable }, known] = await Promise.all([
+  const [t, locale, { entries, giveable }, known, instance] = await Promise.all([
     getTranslations("Access"),
     getLocale(),
     getAccesses(target),
     getKnownPersons(),
+    getInstance(),
   ]);
+  const { reading_link_days: days, reading_link_uses: uses } = instance;
+  // Un lien ouvre un deck ou un dossier, jamais une carte seule (D-97).
+  const links = target.kind !== "card" && days !== null && uses !== null;
   const date = new Intl.DateTimeFormat(locale, { dateStyle: "long" });
 
   function nameOf({ name, origin }: Access) {
@@ -61,6 +66,13 @@ export async function AccessPanel({ target, confirm }: Props) {
           ))}
         </ul>
       </section>
+      {links && (
+        <ReadingLinks
+          target={target}
+          links={await getReadingLinks(target)}
+          proposed={{ days, uses }}
+        />
+      )}
     </>
   );
 }

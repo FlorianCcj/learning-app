@@ -937,6 +937,67 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/accesses/{kind}/{target_id}/links": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Links
+         * @description For those who manage the deck or the folder.
+         */
+        get: operations["list_links_api_accesses__kind___target_id__links_get"];
+        put?: never;
+        /** Create Link */
+        post: operations["create_link_api_accesses__kind___target_id__links_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/reading-links/{link_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Revoke Link
+         * @description Who opened it loses the access it gave.
+         */
+        delete: operations["revoke_link_api_reading_links__link_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/reading-links/open": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Open Link
+         * @description Without an account, this opens a session: the progress is kept there.
+         */
+        post: operations["open_link_api_reading_links_open_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/selection/reviewers": {
         parameters: {
             query?: never;
@@ -1436,6 +1497,19 @@ export interface components {
              */
             id: string;
         };
+        /**
+         * CreatedLinkAnswer
+         * @description `token`: shown this once only.
+         */
+        CreatedLinkAnswer: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Token */
+            token: string;
+        };
         /** DeckAnswer */
         DeckAnswer: {
             /**
@@ -1708,6 +1782,10 @@ export interface components {
             fake_sign_in: boolean;
             /** Pseudonym Max Chars */
             pseudonym_max_chars: number;
+            /** Reading Link Days */
+            reading_link_days: number | null;
+            /** Reading Link Uses */
+            reading_link_uses: number | null;
         };
         /**
          * Kind
@@ -1789,6 +1867,28 @@ export interface components {
             deck_name: string | null;
             /** Front */
             front: string;
+        };
+        /** LinkAnswer */
+        LinkAnswer: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Max Uses */
+            max_uses: number | null;
+            /** Use Count */
+            use_count: number;
         };
         /** LoadAnswer */
         LoadAnswer: {
@@ -1894,6 +1994,17 @@ export interface components {
             /** Name */
             name: string;
         };
+        /**
+         * NewLink
+         * @description `max_uses`: null for as many browsers as want. The instance proposes values: see
+         *     `/api/instance`.
+         */
+        NewLink: {
+            /** Max Uses */
+            max_uses: number | null;
+            /** Days */
+            days: number;
+        };
         /** NewProfile */
         NewProfile: {
             /** Pseudonym */
@@ -1990,6 +2101,20 @@ export interface components {
          * @enum {string}
          */
         NotificationType: "share" | "access_lost" | "deck_deleted" | "deck_private" | "group_invitation" | "card_for_all" | "deck_published" | "report" | "card_error" | "transfer" | "catalog_removal" | "class_tracking";
+        /** OpenLink */
+        OpenLink: {
+            /** Token */
+            token: string;
+        };
+        /** OpenedLinkAnswer */
+        OpenedLinkAnswer: {
+            kind: components["schemas"]["TargetKind"];
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+        };
         /**
          * Opens
          * @description Where a notification leads.
@@ -2009,7 +2134,7 @@ export interface components {
          * Origin
          * @enum {string}
          */
-        Origin: "creator" | "direct" | "invitation" | "folder" | "deck";
+        Origin: "creator" | "direct" | "invitation" | "folder" | "deck" | "link";
         /** OutcomeAnswer */
         OutcomeAnswer: {
             /** Done */
@@ -5124,6 +5249,199 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    list_links_api_accesses__kind___target_id__links_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                kind: components["schemas"]["TargetKind"];
+                target_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LinkAnswer"][];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    create_link_api_accesses__kind___target_id__links_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                kind: components["schemas"]["TargetKind"];
+                target_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewLink"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreatedLinkAnswer"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    revoke_link_api_reading_links__link_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                link_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    open_link_api_reading_links_open_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpenLink"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpenedLinkAnswer"];
                 };
             };
             /** @description Not Found */

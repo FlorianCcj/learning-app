@@ -330,6 +330,12 @@
     "rating_not_last": "Cette carte a été notée de nouveau : seule sa dernière note s'annule.",
     "rating_outdated": "Cette carte a changé de sens depuis votre note.",
     "rating_too_old": "Cette note a plus de {limit, number} jours : elle ne compte plus.",
+    "reading_link_days": "Entre 1 et {limit} jours.",
+    "reading_link_not_found": "Ce lien n'existe pas, a été révoqué ou a pris fin.",
+    "reading_link_target": "Un lien de lecture s'ouvre sur un deck ou un dossier.",
+    "reading_link_used_up": "Ce lien a déjà été ouvert par le nombre de personnes prévu.",
+    "reading_link_uses": "Entre 1 et {limit} personnes.",
+    "reading_links_disabled": "Les liens de lecture sont désactivés : l'usage sans compte est fermé.",
     "right_too_low": "Vous n'avez pas le droit de faire cela ici.",
     "separator_invalid": "Ce séparateur ne convient pas : un seul caractère, ni lettre ni chiffre.",
     "share_with_creator": "Cette personne a créé l'objet : elle a déjà tous les droits.",
@@ -436,7 +442,8 @@
       "direct": "droit direct",
       "invitation": "en attente",
       "folder": "via le dossier « {via} »",
-      "deck": "via le deck « {via} »"
+      "deck": "via le deck « {via} »",
+      "link": "par un lien de lecture"
     },
     "byMe": "ajouté par vous",
     "expires": "périme le {date}",
@@ -639,5 +646,24 @@
     "put": "Ranger",
     "notFollowed": "Ce dossier n'est pas dans vos révisions.",
     "followed": "Les decks de ce dossier, et ceux qu'on y rangera, sont dans vos révisions."
+  },
+  "ReadingLinks": {
+    "title": "Lien de lecture",
+    "about": "Toute personne qui a ce lien peut lire et réviser, même sans compte, jusqu'à sa date de fin. Vous pouvez le révoquer à tout moment.",
+    "maxUses": "Nombre de personnes au plus",
+    "maxUsesHint": "Laissez vide pour ne pas limiter.",
+    "create": "Créer un lien",
+    "created": "Le lien est créé. Copiez-le maintenant : il ne sera plus affiché.",
+    "link": "Lien",
+    "copy": "Copier le lien",
+    "copied": "Lien copié",
+    "expires": "Fin le {date}",
+    "uses": "{count, plural, =0 {Pas encore ouvert} one {Ouvert par # personne} other {Ouvert par # personnes}}",
+    "usesOf": "Ouvert par {count} sur {most}",
+    "revoke": "Révoquer",
+    "revokeWarning": "Le lien ne s'ouvrira plus, et ceux qui l'ont ouvert perdent l'accès qu'il donnait.",
+    "opening": "Ouverture du lien…",
+    "home": "Revenir à l'accueil",
+    "days": "Durée en jours"
   }
 }

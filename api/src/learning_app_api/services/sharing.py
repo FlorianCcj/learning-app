@@ -79,7 +79,7 @@ def list_accesses(
 ) -> Accesses:
     """For those who manage the object only: it says who is who."""
     with context.database.read() as session:
-        target, mine = _reached(session, person, kind, target_id, Right.MANAGE)
+        target, mine = reached(session, person, kind, target_id, Right.MANAGE)
         entries = _entries(session, person, target, mine.right)
         deck = isinstance(target, Card) and deck_store.find_deck(session, target.deck_id)
         # Who reaches the deck is said to those who do too.
@@ -106,11 +106,11 @@ def share(
     that it does not tell who has one (D-62)."""
     with context.database.write() as session:
         me = require_account(session, person)
-        target, mine = _reached(session, person, kind, target_id, Right.MANAGE)
+        target, mine = reached(session, person, kind, target_id, Right.MANAGE)
         if not can_give(mine.right, right):
             raise Forbidden
         if isinstance(target, Label) and not store.is_shared(session, target, now):
-            _check_content(session, person, target)
+            check_content(session, person, target)
         if looks_like_email(to):
             email = clean_email(to)
             if email == me.email:
@@ -221,7 +221,7 @@ def take_out_others(session: Session, label: Label) -> None:
     label_store.remove_items_of_others(session, label)
 
 
-def _check_content(session: Session, person: UUID, label: Label) -> None:
+def check_content(session: Session, person: UUID, label: Label) -> None:
     """A tag can be on decks of others. Sharing it must not give access to those (D-39)."""
     deck_ids, card_ids = label_store.items_of(session, label.id)
     reach = reach_of(session, person)
@@ -241,7 +241,7 @@ def _check_content(session: Session, person: UUID, label: Label) -> None:
             raise Refused("label_holds_others")
 
 
-def _reached(
+def reached(
     session: Session, person: UUID | None, kind: TargetKind, target_id: UUID, at_least: Right
 ) -> tuple[Target, Path]:
     if kind is TargetKind.DECK:

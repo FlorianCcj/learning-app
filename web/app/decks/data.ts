@@ -138,6 +138,16 @@ export const getMe = cache(async () => {
 });
 
 /** Qui a accès à un objet que je gère. Sinon, la page n'existe pas pour moi. */
+export async function getReadingLinks({ kind, id }: Target) {
+  const { data, response } = await (
+    await personApi()
+  ).GET("/api/accesses/{kind}/{target_id}/links", {
+    params: { path: { kind, target_id: id } },
+  });
+  if (!data) throw new Error(`GET /api/accesses/links: ${response.status}`);
+  return data;
+}
+
 export async function getAccesses({ kind, id }: Target) {
   const { data, response } = await (
     await personApi()

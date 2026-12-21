@@ -20,6 +20,7 @@ from learning_app_api.services.context import AccountRequired, Forbidden, NotFou
 from learning_app_api.store import access as store
 from learning_app_api.store import accounts as account_store
 from learning_app_api.store import decks as deck_store
+from learning_app_api.store import links as link_store
 from learning_app_api.store.access import Target
 from learning_app_api.store.labels import OBJECTS
 from learning_app_api.store.tables import Card, Deck, Grant, Invitation, Label, User
@@ -59,6 +60,9 @@ def reach_of(session: Session, person: UUID | None, *, without: UUID | None = No
             _add_given(reach, grant, Origin.DIRECT)
     for invitation in invitations:
         _add_given(reach, invitation, Origin.INVITATION)
+    for link in link_store.links_of(session, person, now):
+        paths = reach.decks if link.deck_id else reach.labels
+        _add(paths, link.deck_id or link.label_id, Path(Right.READ, Origin.LINK))
     if reach.labels:
         for item in store.items_in(session, reach.labels):
             path = through_folder(reach.labels[item.label_id], item.label_id)

@@ -318,7 +318,7 @@ Parcours : je confie la gestion de mon dossier sans donner celle de mes decks. Q
 
 ## Lot 19 · Donner un lien de lecture
 
-- Statut : à faire
+- Statut : livré, en revue
 - Issue : aucune
 - Dépend de : lots 14 et 17
 - Exigences : CA-68, CA-102
@@ -326,10 +326,10 @@ Parcours : je confie la gestion de mon dossier sans donner celle de mes decks. Q
 
 Parcours : je crée un lien limité et révocable vers un deck ou un dossier. Celui qui l'ouvre révise sans compte, puis garde sa progression s'il se connecte.
 
-- [ ] Étant donné un lien de lecture, quand je l'ouvre sans compte, alors je révise le deck et ma progression est gardée dans ma session ; le modifier ou voir le catalogue est refusé, et le copier demande de se connecter. (CA-68)
-- [ ] Étant donné un lien limité en nombre d'utilisations, quand je reviens avec le même navigateur, alors cela ne compte pas une seconde fois. (CA-68)
-- [ ] Étant donné un lien révoqué ou périmé, ou l'usage sans compte désactivé, quand j'ouvre le lien, alors je n'ai pas accès au deck. (CA-68)
-- [ ] Étant donné une carte révisée par le lien et déjà révisée par mon compte, quand je me connecte, alors mon compte garde sa progression sur cette carte et reprend celle de la session sur les autres. (CA-102)
+- [x] Étant donné un lien de lecture, quand je l'ouvre sans compte, alors je révise le deck et ma progression est gardée dans ma session ; le modifier ou voir le catalogue est refusé, et le copier demande de se connecter. (CA-68)
+- [x] Étant donné un lien limité en nombre d'utilisations, quand je reviens avec le même navigateur, alors cela ne compte pas une seconde fois. (CA-68)
+- [x] Étant donné un lien révoqué ou périmé, ou l'usage sans compte désactivé, quand j'ouvre le lien, alors je n'ai pas accès au deck. (CA-68)
+- [x] Étant donné une carte révisée par le lien et déjà révisée par mon compte, quand je me connecte, alors mon compte garde sa progression sur cette carte et reprend celle de la session sur les autres. (CA-102)
 
 # V3 · La classe
 

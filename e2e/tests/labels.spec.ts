@@ -29,6 +29,8 @@ test("je pose une étiquette sur un deck et sur une carte d'un autre, puis je r�
   await cell.getByRole("button", { name: "Étiquettes" }).click();
   await dialog.getByRole("checkbox", { name: "Partiel" }).check();
   await dialog.getByRole("button", { name: "Enregistrer" }).click();
+  // La fenêtre contient aussi « Partiel » : attendre qu'elle se ferme, une fois enregistré.
+  await expect(dialog).toBeHidden();
   await expect(cell.getByText("Partiel")).toBeVisible();
 
   await page.goto("/decks");

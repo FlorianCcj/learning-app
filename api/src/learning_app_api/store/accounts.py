@@ -16,6 +16,7 @@ from learning_app_api.store.tables import (
     LabelItem,
     LoginSession,
     Rating,
+    ReadingLinkUse,
     User,
 )
 
@@ -76,7 +77,8 @@ def give_everything(session: Session, guest: UUID, account: UUID) -> int:
     _drop_known(session, CardProgress, ("card_id", "part"), guest, account)
     _drop_known(session, CardSuspension, ("card_id",), guest, account)
     _drop_known(session, Rating, ("id",), guest, account)
-    for table in (CardProgress, CardSuspension, Rating, Exam, ImportDraft):
+    _drop_known(session, ReadingLinkUse, ("link_id",), guest, account)
+    for table in (CardProgress, CardSuspension, Rating, Exam, ImportDraft, ReadingLinkUse):
         session.execute(update(table).where(table.user_id == guest).values(user_id=account))
     session.execute(update(LabelItem).where(LabelItem.added_by == guest).values(added_by=account))
     for table in (Label, Card):

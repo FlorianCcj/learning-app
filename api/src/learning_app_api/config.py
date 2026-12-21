@@ -62,6 +62,9 @@ class Settings(BaseSettings):
     card_error_max_chars: int = Field(default=1000, ge=1)
     card_undo_seconds: int = Field(default=10, ge=1)
     invitation_days: int = Field(default=30, ge=1)
+    reading_link_days: int = Field(default=30, ge=1)
+    # Proposed when a reading link is made: its author changes them (D-97).
+    reading_link_uses: int = Field(default=40, ge=1)
 
     deck_name_max_chars: int = Field(default=100, ge=1)
     card_field_max_chars: int = Field(default=10_000, ge=1)

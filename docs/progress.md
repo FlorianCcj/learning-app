@@ -9,13 +9,22 @@ Statuts : `fait` · `partiel` · `à faire` · `sans objet`. Le tableau se met �
 | 3 | CDC / TAD / CDR | fait | 2026-12-20 | TAD 0.8 (`docs/specs/tad.md`). CDC et CDR sans objet (D-124) |
 | 4 | Architecture, design system, règles | fait | 2026-12-20 | Thèmes (D-48, `web/app/themes.css`) et storyboards. API et site : couches en place, un test par couche. Composants dans les six thèmes. Une règle par couche dans `.claude/rules/`, chacune avec ses vérifications essayées |
 | 5 | Découpage en lots | fait | 2026-12-20 | `lots.md` : 29 lots en 4 versions, chacun des 104 critères de la première version dans un lot et un seul. Issues GitHub pour la V1 (lots 1 à 10) |
-| 6 | Lots | partiel | 2026-12-20 | 18 lots sur 29 livrés, en revue (lots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18) |
+| 6 | Lots | partiel | 2026-12-20 | 19 lots sur 29 livrés, en revue (lots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19) |
 | 7 | Revue et sécurité | à faire | | Revue UX des storyboards faite (`docs/revues-ux/`) |
 | 8 | Production | à faire | | |
 
 ## Changelog
 
 Entrée la plus récente en premier. Une entrée passée ne se réécrit pas.
+
+### 2026-12-20 · Lot 19 · Donner un lien de lecture
+
+- Lien de lecture sur un deck ou un dossier, par qui le gère : nombre de navigateurs et durée proposés par l'instance, modifiables ; le lien n'est montré qu'une fois.
+- Sans compte, le lien ouvre une session : lecture et révision, ni modification ni copie ; revenir avec le même navigateur ne compte pas deux fois.
+- Révoqué ou périmé : plus d'accès ; usage sans compte désactivé : le lien ne s'ouvre pas et ne se crée pas.
+- À la connexion, le compte garde sa progression sur les cartes qu'il connaissait (CA-102).
+- Test corrigé : `labels.spec.ts` attend la fermeture de la fenêtre d'étiquettes (échec intermittent, le test vérifiait un mot présent dans la fenêtre).
+- Tests : `tests/services/test_reading_links.py`, `tests/routes/test_reading_links.py`, `e2e/tests/reading-links.spec.ts`.
 
 ### 2026-12-20 · Lot 18 · Gérer et suivre un dossier
 

@@ -23,6 +23,8 @@ class Origin(StrEnum):
     INVITATION = "invitation"
     FOLDER = "folder"
     DECK = "deck"
+    # A reading link that the person opened (D-97).
+    LINK = "link"
 
 
 @dataclass(frozen=True)
