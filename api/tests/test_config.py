@@ -89,3 +89,21 @@ def test_every_setting_is_documented_and_passed_to_the_container(name: str) -> N
 
     assert re.search(rf"^(# )?{name}=", example, re.MULTILINE)
     assert name in compose
+
+
+@pytest.mark.parametrize(
+    "online",
+    [{"public_url": "https://example.org"}, {"vercel": True}],
+)
+def test_development_is_refused_once_online(make_settings, online) -> None:
+    """#34: a development mode online would open the fake Google login to anyone (D-85)."""
+    with pytest.raises(ValidationError, match="APP_ENV"):
+        make_settings(app_env="development", auth_mode="mock", **online)
+
+
+@pytest.mark.parametrize(
+    "url",
+    ["http://localhost:3000", "http://127.0.0.1:8000", "http://app.localhost", "http://a.test"],
+)
+def test_development_stays_on_this_machine(make_settings, url: str) -> None:
+    assert make_settings(app_env="development", auth_mode="mock", public_url=url).app_env

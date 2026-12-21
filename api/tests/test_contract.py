@@ -87,7 +87,7 @@ def test_interactive_documentation_is_only_for_development(
         "app_env": environment,
         "database_url": f"sqlite:///{tmp_path / 'docs.db'}",
         "auth_mode": "google",
-        "public_url": "https://example.org",
+        "public_url": "https://example.test",
         "google_client_id": "id",
         "google_client_secret": "secret",
         "session_secret": "x" * 40,
