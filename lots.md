@@ -521,7 +521,7 @@ Relevés par la revue ou le contrôle de sécurité. Un constat = une ligne.
 | 12 | 2026-12-21 | Sécurité avant production | Moyenne : la limite de débit dépend de `CLIENT_IP_HEADER`, facultatif en production ; une requête sans cet en-tête n'est pas comptée. Comportement de Vercel non vérifié. | `config.py`, `auth/limits.py` | #32 | corrigé |
 | 13 | 2026-12-21 | Sécurité avant production | Faible : une fois un deck supprimé, ses signalements redeviennent visibles de l'administrateur qui l'avait créé (D-73, D-151). | `store/reports.py`, `services/reports.py` | #33 | corrigé |
 | 14 | 2026-12-21 | Sécurité avant production | Faible : rien n'empêche de lancer l'app en ligne avec `APP_ENV=development`, qui lève toutes les protections de production. | `config.py` | #34 | corrigé |
-| 15 | 2026-12-21 | Sécurité avant production | Faible : le guide de déploiement ne nomme pas `ADMIN_GOOGLE_IDS` : l'app irait en ligne sans personne pour traiter les signalements. | `docs/deploiement.md` | #35 | ouvert |
+| 15 | 2026-12-21 | Sécurité avant production | Faible : le guide de déploiement ne nomme pas `ADMIN_GOOGLE_IDS` : l'app irait en ligne sans personne pour traiter les signalements. | `docs/deploiement.md` | #35 | corrigé |
 
 ## Idées hors lot
 

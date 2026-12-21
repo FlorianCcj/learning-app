@@ -142,6 +142,7 @@ Variables de l'environnement **Production** :
 | `GOOGLE_CLIENT_ID` | Étape 3 | Config |
 | `GOOGLE_CLIENT_SECRET` | Étape 3 | Secret |
 | `CLIENT_IP_HEADER` | `x-vercel-forwarded-for` | Config |
+| `ADMIN_GOOGLE_IDS` | Identifiants Google des administrateurs, séparés par des virgules : voir « Nommer les administrateurs », étape 6 | Config |
 
 `CLIENT_IP_HEADER` sert à limiter les requêtes par adresse ; sans lui, l'app refuse de démarrer en production (#32), et une écriture qui arrive sans cet en-tête est comptée avec toutes celles qui n'en ont pas. La documentation de Vercel ne garantit pas qu'un visiteur ne puisse pas écrire lui-même cet en-tête. À vérifier une fois en ligne : l'envoyer soi-même avec `curl`, 3 001 écritures avec des valeurs différentes doivent quand même être refusées.
 
@@ -201,6 +202,24 @@ curl -i https://mon-projet.vercel.app/api/health
 | `/api/docs` | `404` : la documentation de l'API est coupée en production |
 | Vercel, détail du déploiement | Les fonctions sont dans la région `dub1` |
 | `vercel crons run /api/internal/deadlines`, puis les journaux de l'API | Un appel, réponse `200` |
+
+### Nommer les administrateurs
+
+Sans `ADMIN_GOOGLE_IDS`, personne ne traite les signalements des decks publics (D-14, D-73). Il en faut **deux** : un administrateur ne voit pas les signalements des decks qu'il a créés, l'autre s'en charge (D-151). L'identifiant est celui que Google donne à un compte (`sub`), pas l'adresse e-mail. L'app ne le montre pas ; il se lit dans la base une fois la personne inscrite, en remplaçant le pseudonyme :
+
+```bash
+turso db shell learning-app "SELECT google_id FROM users WHERE pseudonym = 'mon_pseudo'"
+```
+
+Puis enregistrer la liste :
+
+```bash
+vercel env add ADMIN_GOOGLE_IDS --environment production --type config
+```
+
+Une variable n'est lue qu'au déploiement : redéployer la version en ligne depuis Vercel (« Redeploy » sur le dernier déploiement de production ; le chemin exact est à vérifier dans l'interface), plutôt que `vercel --prod`, qui enverrait les fichiers locaux sans passer par `main`.
+
+À vérifier : la page de modération s'ouvre pour l'un, et reste introuvable pour une personne qui n'est pas dans la liste.
 
 **Manque connu** : le site et `/api/version` affichent « dev ». La version vient de `APP_VERSION` et `APP_COMMIT`, que Vercel ne remplit pas ; il fournit `VERCEL_GIT_COMMIT_SHA`. D-122 demande donc un petit changement de code. En attendant, le commit en ligne se lit dans Vercel.
 
