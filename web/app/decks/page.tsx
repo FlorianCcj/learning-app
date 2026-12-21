@@ -16,11 +16,12 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function DecksPage({ searchParams }: PageProps<"/decks">) {
   const added = Number((await searchParams).added);
   const t = await getTranslations("Decks");
-  const [decks, labels, { guest }, account] = await Promise.all([
+  const [decks, labels, { guest }, account, access] = await Promise.all([
     getDecks(),
     getLabels(),
     getMe(),
     getTranslations("Account"),
+    getTranslations("Access"),
   ]);
 
   return (
@@ -37,7 +38,15 @@ export default async function DecksPage({ searchParams }: PageProps<"/decks">) {
                 <Link href={`/decks/${deck.id}`} className="font-semibold underline wrap-anywhere">
                   {deck.name}
                 </Link>
-                <span className="text-sm text-muted">{t("count", { count: deck.card_count })}</span>
+                <span className="text-sm text-muted">
+                  {[
+                    t("count", { count: deck.card_count }),
+                    deck.creator && t("by", { name: deck.creator }),
+                    deck.creator && access(`rights.${deck.right}`),
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </span>
               </Card>
             </li>
           ))}

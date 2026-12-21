@@ -24,6 +24,8 @@ ALLOWED: set[str] = {
     "MockPerson.email",
     "NewAccount.first_name",
     "NewAccount.last_name",
+    "NewProfile.first_name",
+    "NewProfile.last_name",
 }
 
 

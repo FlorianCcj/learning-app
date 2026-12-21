@@ -24,7 +24,8 @@ def test_a_visitor_imports_a_file(client: TestClient) -> None:
     )
     assert report.status_code == 200
     deck = report.json()["deck_id"]
-    assert client.get("/api/decks").json() == [{"id": deck, "name": "Été", "card_count": 1}]
+    (found,) = client.get("/api/decks").json()
+    assert (found["id"], found["name"], found["card_count"]) == (deck, "Été", 1)
 
 
 def test_a_file_that_is_too_big(make_client) -> None:

@@ -369,6 +369,165 @@
         }
       }
     },
+    "/api/decks/{deck_id}/review": {
+      "put": {
+        "summary": "Add To Review",
+        "operationId": "add_to_review_api_decks__deck_id__review_put",
+        "parameters": [
+          {
+            "name": "deck_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Deck Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Remove From Review",
+        "operationId": "remove_from_review_api_decks__deck_id__review_delete",
+        "parameters": [
+          {
+            "name": "deck_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Deck Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      },
+      "get": {
+        "summary": "Open Deck Review",
+        "operationId": "open_deck_review_api_decks__deck_id__review_get",
+        "parameters": [
+          {
+            "name": "deck_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Deck Id"
+            }
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/Mode",
+              "default": "due"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 1000,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewAnswer"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
     "/api/decks/{deck_id}/cards": {
       "get": {
         "summary": "List Cards",
@@ -457,6 +616,16 @@
                 }
               }
             }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
           },
           "404": {
             "content": {
@@ -1537,6 +1706,47 @@
         }
       }
     },
+    "/api/me/profile": {
+      "put": {
+        "summary": "Change Profile",
+        "operationId": "change_profile_api_me_profile_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewProfile"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/review": {
       "get": {
         "summary": "Open Review",
@@ -1581,83 +1791,6 @@
                 }
               }
             }
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorAnswer"
-                }
-              }
-            },
-            "description": "Unprocessable Content"
-          }
-        }
-      }
-    },
-    "/api/decks/{deck_id}/review": {
-      "get": {
-        "summary": "Open Deck Review",
-        "operationId": "open_deck_review_api_decks__deck_id__review_get",
-        "parameters": [
-          {
-            "name": "deck_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Deck Id"
-            }
-          },
-          {
-            "name": "mode",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "$ref": "#/components/schemas/Mode",
-              "default": "due"
-            }
-          },
-          {
-            "name": "size",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "integer",
-                  "maximum": 1000,
-                  "minimum": 1
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Size"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ReviewAnswer"
-                }
-              }
-            }
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorAnswer"
-                }
-              }
-            },
-            "description": "Not Found"
           },
           "422": {
             "content": {
@@ -2035,6 +2168,290 @@
         }
       }
     },
+    "/api/accesses/{kind}/{target_id}": {
+      "get": {
+        "summary": "List Accesses",
+        "operationId": "list_accesses_api_accesses__kind___target_id__get",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TargetKind"
+            }
+          },
+          {
+            "name": "target_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Target Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessesAnswer"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      },
+      "post": {
+        "summary": "Share",
+        "operationId": "share_api_accesses__kind___target_id__post",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TargetKind"
+            }
+          },
+          {
+            "name": "target_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Target Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewAccess"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/grants/{access_id}/right-left": {
+      "get": {
+        "summary": "Right Left",
+        "description": "What the person would keep if this access was taken back.",
+        "operationId": "right_left_api_grants__access_id__right_left_get",
+        "parameters": [
+          {
+            "name": "access_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Access Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RightLeft"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/grants/{access_id}": {
+      "delete": {
+        "summary": "Revoke",
+        "operationId": "revoke_api_grants__access_id__delete",
+        "parameters": [
+          {
+            "name": "access_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Access Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/known-persons": {
+      "get": {
+        "summary": "Known Persons",
+        "description": "Pseudonyms of the persons to whom I already gave something.",
+        "operationId": "known_persons_api_known_persons_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "title": "Response Known Persons Api Known Persons Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/version": {
       "get": {
         "summary": "Get Version",
@@ -2056,6 +2473,112 @@
   },
   "components": {
     "schemas": {
+      "AccessAnswer": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "right": {
+            "$ref": "#/components/schemas/RightName"
+          },
+          "origin": {
+            "$ref": "#/components/schemas/Origin"
+          },
+          "via": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Via"
+          },
+          "is_me": {
+            "type": "boolean",
+            "title": "Is Me"
+          },
+          "given_by_me": {
+            "type": "boolean",
+            "title": "Given By Me"
+          },
+          "removable": {
+            "type": "boolean",
+            "title": "Removable"
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "right",
+          "origin",
+          "via",
+          "is_me",
+          "given_by_me",
+          "removable",
+          "expires_at"
+        ],
+        "title": "AccessAnswer",
+        "description": "`name`: a pseudonym, or the address that the person who asks typed themselves; null for an\ninvitation sent by someone else."
+      },
+      "AccessesAnswer": {
+        "properties": {
+          "entries": {
+            "items": {
+              "$ref": "#/components/schemas/AccessAnswer"
+            },
+            "type": "array",
+            "title": "Entries"
+          },
+          "giveable": {
+            "items": {
+              "$ref": "#/components/schemas/RightName"
+            },
+            "type": "array",
+            "title": "Giveable"
+          }
+        },
+        "type": "object",
+        "required": [
+          "entries",
+          "giveable"
+        ],
+        "title": "AccessesAnswer"
+      },
       "CardAnswer": {
         "properties": {
           "id": {
@@ -2074,6 +2597,14 @@
             "type": "string",
             "title": "Back"
           },
+          "can_edit": {
+            "type": "boolean",
+            "title": "Can Edit"
+          },
+          "can_delete": {
+            "type": "boolean",
+            "title": "Can Delete"
+          },
           "suspended": {
             "type": "boolean",
             "title": "Suspended"
@@ -2089,6 +2620,8 @@
           "kind",
           "front",
           "back",
+          "can_edit",
+          "can_delete",
           "suspended",
           "started"
         ],
@@ -2287,13 +2820,34 @@
           "card_count": {
             "type": "integer",
             "title": "Card Count"
+          },
+          "right": {
+            "$ref": "#/components/schemas/RightName"
+          },
+          "creator": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Creator"
+          },
+          "in_review": {
+            "type": "boolean",
+            "title": "In Review"
           }
         },
         "type": "object",
         "required": [
           "id",
           "name",
-          "card_count"
+          "card_count",
+          "right",
+          "creator",
+          "in_review"
         ],
         "title": "DeckAnswer"
       },
@@ -2989,6 +3543,24 @@
         "title": "Mode",
         "description": "Three of the four modes of D-58. Exams come with their own feature."
       },
+      "NewAccess": {
+        "properties": {
+          "to": {
+            "type": "string",
+            "title": "To"
+          },
+          "right": {
+            "$ref": "#/components/schemas/RightName"
+          }
+        },
+        "type": "object",
+        "required": [
+          "to",
+          "right"
+        ],
+        "title": "NewAccess",
+        "description": "`to`: an exact pseudonym or an exact address."
+      },
       "NewAccount": {
         "properties": {
           "age_declared": {
@@ -3089,6 +3661,29 @@
         ],
         "title": "NewExam"
       },
+      "NewProfile": {
+        "properties": {
+          "pseudonym": {
+            "type": "string",
+            "title": "Pseudonym"
+          },
+          "first_name": {
+            "type": "string",
+            "title": "First Name",
+            "default": ""
+          },
+          "last_name": {
+            "type": "string",
+            "title": "Last Name",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "pseudonym"
+        ],
+        "title": "NewProfile"
+      },
       "NewRating": {
         "properties": {
           "id": {
@@ -3165,6 +3760,17 @@
         ],
         "title": "NoteAnswer",
         "description": "Something in the file that did not become a card, or that is good to know."
+      },
+      "Origin": {
+        "type": "string",
+        "enum": [
+          "creator",
+          "direct",
+          "invitation",
+          "folder",
+          "deck"
+        ],
+        "title": "Origin"
       },
       "OverviewAnswer": {
         "properties": {
@@ -3528,6 +4134,57 @@
         ],
         "title": "ReviewSettings"
       },
+      "RightLeft": {
+        "properties": {
+          "right": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RightName"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "origin": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Origin"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "via": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Via"
+          }
+        },
+        "type": "object",
+        "required": [
+          "right"
+        ],
+        "title": "RightLeft"
+      },
+      "RightName": {
+        "type": "string",
+        "enum": [
+          "read",
+          "edit",
+          "manage",
+          "own",
+          "create"
+        ],
+        "title": "RightName"
+      },
       "SignedInAnswer": {
         "properties": {
           "destination": {
@@ -3541,6 +4198,14 @@
         ],
         "title": "SignedInAnswer",
         "description": "The page where to go next."
+      },
+      "TargetKind": {
+        "type": "string",
+        "enum": [
+          "deck",
+          "card"
+        ],
+        "title": "TargetKind"
       },
       "Version": {
         "properties": {

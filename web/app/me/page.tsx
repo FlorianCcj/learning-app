@@ -13,10 +13,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** Ce qui me concerne : mon compte et les réglages pour l'instant (D-99). */
 export default async function MePage() {
-  const [nav, t, settings, { profile }] = await Promise.all([
+  const [nav, t, settings, profileTexts, { profile }] = await Promise.all([
     getTranslations("Nav"),
     getTranslations("Account"),
     getTranslations("Settings"),
+    getTranslations("Profile"),
     getMe(),
   ]);
   return (
@@ -33,7 +34,12 @@ export default async function MePage() {
           <SignInLink destination="/me" />
         </Card>
       )}
-      <div>
+      <div className="flex flex-wrap gap-3">
+        {profile && (
+          <ButtonLink href="/me/profile" variant="secondary">
+            {profileTexts("edit")}
+          </ButtonLink>
+        )}
         <ButtonLink href="/me/settings" variant="secondary">
           {settings("title")}
         </ButtonLink>

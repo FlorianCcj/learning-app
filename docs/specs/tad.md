@@ -4,6 +4,7 @@ Comment l'app est construite. Ce qu'elle doit faire est dans [INTENT.md](../INTE
 
 | Version | Date | Changement |
 |---------|------|------------|
+| 0.18 | 2026-12-20 | Lot 11 : tables `grants`, `invitations`, `review_sources` et `review_exclusions` ; une invitation par adresse reste en attente jusqu'à l'ouverture, avec ou sans compte |
 | 0.17 | 2026-12-20 | Lot 10 : connexion par `httpx` et `joserfc` au lieu d'`authlib` ; limites par minute, sur les écritures ; réglages `RATE_LIMIT_*`, `CLIENT_IP_HEADER`, `PSEUDONYM_MAX_CHARS` |
 | 0.16 | 2026-12-20 | Lot 8 : notes gardées sur l'appareil et envoyées avec leur âge (`age_seconds`) ; colonne `meaning_changed_at` ; manifeste et icônes |
 | 0.15 | 2026-12-20 | Lot 7 : examens (`exams`, `exam_targets`) : plan calculé par `domain/review/exam.py`, jamais enregistré ; `EXAM_MAX_DAYS` |

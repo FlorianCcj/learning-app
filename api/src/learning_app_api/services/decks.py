@@ -1,4 +1,4 @@
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from datetime import datetime
 from functools import partial
@@ -6,7 +6,7 @@ from uuid import UUID
 
 from sqlalchemy.orm import Session
 
-from learning_app_api.domain.access.right import Right, effective_right
+from learning_app_api.domain.access.right import Path, Right
 from learning_app_api.domain.cards.content import (
     Content,
     Faces,
@@ -18,13 +18,23 @@ from learning_app_api.domain.cards.content import (
     parts_of,
 )
 from learning_app_api.domain.cards.text import clean_line
+from learning_app_api.services.access import (
+    card_path,
+    reach_of,
+    reachable_decks,
+    reached_deck,
+    readable_card,
+    readable_deck,
+)
 from learning_app_api.services.accounts import check_room
-from learning_app_api.services.context import Context, Forbidden, NotFound, Refused
+from learning_app_api.services.context import Context, Forbidden, Refused
 from learning_app_api.services.sessions import open_guest_session
+from learning_app_api.services.sharing import accept_invitation
 from learning_app_api.services.text import accepted
+from learning_app_api.store import access as access_store
 from learning_app_api.store import decks as store
 from learning_app_api.store import review as review_store
-from learning_app_api.store.tables import Card, Deck
+from learning_app_api.store.tables import Deck
 
 
 @dataclass(frozen=True)
@@ -32,12 +42,18 @@ class DeckSummary:
     id: UUID
     name: str
     card_count: int
+    right: Right
+    # The pseudonym of who created it. None: the person who asks.
+    creator: str | None
+    in_review: bool
 
 
 @dataclass(frozen=True)
 class CardContent:
     id: UUID
     content: Content
+    can_edit: bool = True
+    can_delete: bool = True
     # For the person who asks: they set it aside; they already reviewed it.
     suspended: bool = False
     started: bool = False
@@ -67,33 +83,89 @@ def create_deck(context: Context, person: UUID | None, name: str, *, now: dateti
         if person is None:
             person, token = open_guest_session(context, session, now=now)
         deck = store.add_deck(session, person, name, now=now)
-        return CreatedDeck(DeckSummary(deck.id, deck.name, card_count=0), token)
+        return CreatedDeck(
+            DeckSummary(deck.id, deck.name, 0, Right.CREATE, None, in_review=True), token
+        )
 
 
 def list_decks(context: Context, person: UUID | None) -> list[DeckSummary]:
+    with context.database.read() as session:
+        return summaries(session, person, reachable_decks(session, person))
+
+
+def read_deck(
+    context: Context, person: UUID | None, deck_id: UUID, *, now: datetime
+) -> DeckSummary:
+    """Opening a deck accepts the invitation to it, if that is how the person got it."""
+    with context.database.read() as session:
+        deck, path = reached_deck(session, person, deck_id)
+        invited = deck.id in reach_of(session, person).invited
+        found = summaries(session, person, {deck: path})[0]
+    if invited:
+        with context.database.write() as session:
+            deck, _ = reached_deck(session, person, deck_id)
+            accept_invitation(session, person, deck, now=now)
+    return found
+
+
+def summaries(
+    session: Session, person: UUID | None, decks: Mapping[Deck, Path]
+) -> list[DeckSummary]:
     if person is None:
         return []
-    with context.database.read() as session:
-        decks = readable_decks(session, person)
-        counts = store.count_cards(session, [deck.id for deck in decks])
-        return [DeckSummary(deck.id, deck.name, counts.get(deck.id, 0)) for deck in decks]
+    counts = store.count_cards(session, [deck.id for deck in decks])
+    names = access_store.pseudonyms(session, {deck.creator_id for deck in decks})
+    in_review = {deck.id for deck in among_reviewed(session, person, decks)}
+    return [
+        DeckSummary(
+            deck.id,
+            deck.name,
+            counts.get(deck.id, 0),
+            path.right,
+            None if deck.creator_id == person else names.get(deck.creator_id),
+            deck.id in in_review,
+        )
+        for deck, path in decks.items()
+    ]
 
 
-def read_deck(context: Context, person: UUID | None, deck_id: UUID) -> DeckSummary:
-    with context.database.read() as session:
+def among_reviewed(session: Session, person: UUID, decks: Iterable[Deck]) -> list[Deck]:
+    """Those that the person reviews: their own, and the ones they added (D-50)."""
+    added, excluded = review_store.chosen_decks(session, person)
+    return [
+        deck
+        for deck in decks
+        if deck.id not in excluded and (deck.creator_id == person or deck.id in added)
+    ]
+
+
+def choose_for_review(
+    context: Context, person: UUID | None, deck_id: UUID, wanted: bool, *, now: datetime
+) -> None:
+    """Being able to read a deck is enough to add it to one's reviews, or to take it out."""
+    with context.database.write() as session:
         deck = readable_deck(session, person, deck_id)
-        count = store.count_cards(session, [deck.id]).get(deck.id, 0)
-        return DeckSummary(deck.id, deck.name, count)
+        review_store.choose_deck(
+            session, person, deck, wanted=wanted, own=deck.creator_id == person, now=now
+        )
 
 
 def list_cards(context: Context, person: UUID | None, deck_id: UUID) -> list[CardContent]:
     with context.database.read() as session:
         deck = readable_deck(session, person, deck_id)
+        reach = reach_of(session, person)
         progress, _ = review_store.progress_in(session, person, [deck.id], [])
         started = {card_id for card_id, _ in progress}
         suspended = review_store.suspended_in(session, person, [deck.id], [])
         return [
-            CardContent(card.id, store.content_of(card), card.id in suspended, card.id in started)
+            CardContent(
+                card.id,
+                store.content_of(card),
+                can_edit=card_path(person, card, deck, reach).right >= Right.EDIT,
+                can_delete=person in (card.creator_id, deck.creator_id),
+                suspended=card.id in suspended,
+                started=card.id in started,
+            )
             for card in store.cards_of(session, deck)
         ]
 
@@ -109,7 +181,7 @@ def add_card(
     now: datetime,
 ) -> CardContent:
     with context.database.write() as session:
-        deck = readable_deck(session, person, deck_id)
+        deck = readable_deck(session, person, deck_id, Right.EDIT)
         content = accepted_content(context, kind, front, back)
         check_room(context, session, person, 1)
         card = store.add_card(session, deck, person, content, now=now)
@@ -142,7 +214,7 @@ def edit_card(
 ) -> None:
     """A new meaning makes everyone start over (D-51). A new kind always is one."""
     with context.database.write() as session:
-        card, _ = readable_card(session, person, card_id)
+        card, _ = readable_card(session, person, card_id, Right.EDIT)
         content = accepted_content(context, kind, front, back)
         before = store.content_of(card)
         if content == before:
@@ -169,40 +241,6 @@ def delete_deck(context: Context, person: UUID | None, deck_id: UUID) -> None:
         if deck.creator_id != person:
             raise Forbidden
         store.delete(session, deck)
-
-
-def readable_decks(session: Session, person: UUID) -> list[Deck]:
-    return [deck for deck in store.decks_within_reach(session, person) if _right(person, deck)]
-
-
-def readable_decks_among(
-    session: Session, person: UUID | None, deck_ids: Iterable[UUID]
-) -> dict[UUID, Deck]:
-    decks = store.find_decks(session, list(deck_ids))
-    return {deck.id: deck for deck in decks if _right(person, deck)}
-
-
-def readable_deck(session: Session, person: UUID | None, deck_id: UUID) -> Deck:
-    """Same refusal for a deck that does not exist and for one that is not theirs, so that
-    nobody learns which identifiers are in use."""
-    deck = store.find_deck(session, deck_id)
-    if deck is None or _right(person, deck) is None:
-        raise NotFound("deck_not_found")
-    return deck
-
-
-def readable_card(session: Session, person: UUID | None, card_id: UUID) -> tuple[Card, Deck]:
-    card = store.find_card(session, card_id)
-    if card is None:
-        raise NotFound("card_not_found")
-    try:
-        return card, readable_deck(session, person, card.deck_id)
-    except NotFound:
-        raise NotFound("card_not_found") from None
-
-
-def _right(person: UUID | None, deck: Deck) -> Right | None:
-    return effective_right(person, creator_id=deck.creator_id)
 
 
 def accepted_content(context: Context, kind: Kind, front: str, back: str) -> Content:

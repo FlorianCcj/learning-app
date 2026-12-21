@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import type { RightName } from "@/components/access/types";
 import { Screen } from "@/components/screen";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
@@ -10,6 +11,10 @@ import { Tags } from "@/components/ui/tags";
 import { getCards, getDeck, getDeckLabels, getLabels, getReview } from "../data";
 import { CardActions } from "./card-actions";
 import { DeckActions } from "./deck-actions";
+import { ReviewChoice } from "./review-choice";
+
+/** Les droits qui permettent de partager (D-39). L'API refuse les autres. */
+const MANAGERS: RightName[] = ["manage", "own", "create"];
 
 export async function generateMetadata({ params }: PageProps<"/decks/[id]">): Promise<Metadata> {
   return { title: (await getDeck((await params).id)).name };
@@ -17,8 +22,9 @@ export async function generateMetadata({ params }: PageProps<"/decks/[id]">): Pr
 
 export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
   const { id } = await params;
-  const [t, decks, editor, deck, cards, allLabels, labels, { counts }] = await Promise.all([
+  const [t, access, decks, editor, deck, cards, allLabels, labels, { counts }] = await Promise.all([
     getTranslations("Deck"),
+    getTranslations("Access"),
     getTranslations("Decks"),
     getTranslations("CardEditor"),
     getDeck(id),
@@ -34,8 +40,10 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
     <Screen title={deck.name} back={{ href: "/decks", label: decks("title") }}>
       <div className="flex flex-wrap items-center gap-3">
         <span>{decks("count", { count: cards.length })}</span>
-        <Badge>{t("private")}</Badge>
+        <Badge>{deck.creator ? access(`rights.${deck.right}`) : t("private")}</Badge>
+        {deck.creator && <span>{t("by", { name: deck.creator })}</span>}
       </div>
+      {deck.creator && <ReviewChoice deckId={id} inReview={deck.in_review} />}
       {cards.length > 0 && (
         <p>
           {t("progress", { fresh: counts.new, fragile: counts.fragile, known: counts.known })}
@@ -54,15 +62,24 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
             </ButtonLink>
           </>
         )}
-        <ButtonLink
-          href={`/decks/${id}/cards/new`}
-          variant={cards.length > 0 ? "secondary" : "primary"}
-        >
-          {t("addCards")}
-        </ButtonLink>
-        <ButtonLink href={`/import?deck=${id}`} variant="secondary">
-          {t("importCards")}
-        </ButtonLink>
+        {deck.right !== "read" && (
+          <>
+            <ButtonLink
+              href={`/decks/${id}/cards/new`}
+              variant={cards.length > 0 ? "secondary" : "primary"}
+            >
+              {t("addCards")}
+            </ButtonLink>
+            <ButtonLink href={`/import?deck=${id}`} variant="secondary">
+              {t("importCards")}
+            </ButtonLink>
+          </>
+        )}
+        {MANAGERS.includes(deck.right) && (
+          <ButtonLink href={`/decks/${id}/access`} variant="secondary">
+            {t("share")}
+          </ButtonLink>
+        )}
         <LabelEditor
           target={{ deckId: id }}
           current={labels.deck.map(({ name }) => name)}
@@ -94,12 +111,14 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
                 started={card.started}
                 labels={labels.cards[card.id] ?? []}
                 mine={mine}
+                canEdit={card.can_edit}
+                canDelete={card.can_delete}
               />
             </Card>
           </li>
         ))}
       </ul>
-      <DeckActions deckId={id} cardCount={cards.length} />
+      {deck.right === "create" && <DeckActions deckId={id} cardCount={cards.length} />}
     </Screen>
   );
 }

@@ -1,11 +1,13 @@
 from typing import Literal
 
-from fastapi import APIRouter
+from fastapi import APIRouter, status
 from pydantic import BaseModel, ConfigDict
 
 from learning_app_api.auth.access import CurrentContext, Visitor
 from learning_app_api.auth.session import now
+from learning_app_api.routes.errors import errors
 from learning_app_api.services import accounts
+from learning_app_api.services.context import AccountRequired, Refused
 
 router = APIRouter(prefix="/me")
 
@@ -48,3 +50,18 @@ def read_me(context: CurrentContext, person: Visitor) -> MeAnswer:
     if found:
         return MeAnswer(kind="guest", guest=GuestLimitsAnswer.model_validate(found))
     return MeAnswer(kind="nobody")
+
+
+class NewProfile(BaseModel):
+    pseudonym: str
+    first_name: str = ""
+    last_name: str = ""
+
+
+@router.put(
+    "/profile",
+    status_code=status.HTTP_204_NO_CONTENT,
+    responses=errors(AccountRequired, Refused),
+)
+def change_profile(context: CurrentContext, person: Visitor, profile: NewProfile) -> None:
+    accounts.change_profile(context, person, **profile.model_dump())

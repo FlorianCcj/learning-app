@@ -21,7 +21,8 @@
     "count": "{count, plural, =0 {Aucune carte} one {# carte} other {# cartes}}",
     "new": "Nouveau deck",
     "import": "Importer un fichier",
-    "labels": "Étiquettes"
+    "labels": "Étiquettes",
+    "by": "de @{name}"
   },
   "NewDeck": {
     "title": "Nouveau deck",
@@ -31,14 +32,20 @@
     "cancel": "Annuler"
   },
   "Deck": {
-    "private": "Privé",
     "addCards": "Ajouter des cartes",
     "review": "Réviser",
     "cram": "Bachoter",
     "progress": "{fresh, plural, one {# nouvelle} other {# nouvelles}}, {fragile, plural, one {# fragile} other {# fragiles}}, {known, plural, one {# acquise} other {# acquises}}",
     "suspended": "Suspendue",
     "suspendedCount": "{count, plural, one {# suspendue} other {# suspendues}}",
-    "importCards": "Importer des cartes"
+    "importCards": "Importer des cartes",
+    "share": "Partager",
+    "addToReview": "Ajouter à mes révisions",
+    "removeFromReview": "Retirer de mes révisions",
+    "notInReview": "Ce deck n'est pas dans vos révisions.",
+    "by": "de @{name}",
+    "noCards": "Aucune carte pour l'instant.",
+    "private": "Privé"
   },
   "CardActions": {
     "title": "Actions",
@@ -248,6 +255,7 @@
     "eachCard": "Reprendre aussi les étiquettes de chaque carte : {names}"
   },
   "Errors": {
+    "access_not_found": "Cet accès n'existe plus.",
     "account_required": "Il faut un compte pour créer un deck ici.",
     "age_not_declared": "Il faut avoir {limit, number} ans ou plus pour créer un compte. Vous pouvez continuer sans compte.",
     "back_empty": "Écrivez le verso de la carte.",
@@ -278,6 +286,7 @@
     "name_empty": "Donnez un nom à ce deck.",
     "name_too_long": "Ce nom est trop long : {limit, number} caractères au plus.",
     "network": "Rien n'est enregistré : la connexion a échoué. Réessayez.",
+    "person_unknown": "Aucune personne n'a ce pseudonyme. Vérifiez-le, ou donnez une adresse e-mail complète.",
     "pseudonym_invalid": "De 3 à {limit, number} lettres, chiffres, points, tirets ou traits de soulignement.",
     "pseudonym_taken": "Ce pseudonyme est déjà pris.",
     "public_tag_too_long": "Une étiquette publique est trop longue : {limit, number} caractères au plus.",
@@ -287,6 +296,8 @@
     "rating_too_old": "Cette note a plus de {limit, number} jours : elle ne compte plus.",
     "right_too_low": "Vous n'avez pas le droit de faire cela ici.",
     "separator_invalid": "Ce séparateur ne convient pas : un seul caractère, ni lettre ni chiffre.",
+    "share_with_creator": "Cette personne a créé l'objet : elle a déjà tous les droits.",
+    "share_with_self": "C'est vous. Choisissez une autre personne.",
     "sign_in_expired": "La connexion a pris trop de temps. Recommencez.",
     "sign_in_failed": "La connexion avec Google n'a pas abouti. Réessayez.",
     "too_many_cards": "Ce fichier a trop de cartes : {limit, number} au plus. Découpez-le et importez-le en plusieurs fois.",
@@ -360,5 +371,54 @@
       "fr": "Français",
       "en": "English"
     }
+  },
+  "Access": {
+    "title": "Accès",
+    "to": "Pseudonyme ou e-mail",
+    "aboutTo": "Exactement comme la personne vous l'a donné.",
+    "right": "Droit",
+    "share": "Partager",
+    "shared": "Partage enregistré. Si cette adresse n'a pas encore de compte, l'accès s'ouvrira à sa première connexion. Prévenez la personne vous-même.",
+    "sharedWith": "Partagé avec @{name}.",
+    "rights": {
+      "read": "Lecture",
+      "edit": "Édition",
+      "manage": "Gestion",
+      "own": "Propriété",
+      "create": "Création"
+    },
+    "explained": {
+      "read": "Voir et réviser.",
+      "edit": "Voir, réviser, ajouter et modifier des cartes.",
+      "manage": "Modifier, et partager avec d'autres.",
+      "own": "Tout, sauf supprimer et vous retirer. Seul un propriétaire donne ce droit."
+    },
+    "who": "Qui y a accès",
+    "me": "vous",
+    "origins": {
+      "creator": "a créé",
+      "direct": "droit direct",
+      "invitation": "en attente",
+      "folder": "via le dossier « {via} »",
+      "deck": "via le deck « {via} »"
+    },
+    "byMe": "ajouté par vous",
+    "expires": "périme le {date}",
+    "hiddenInvitation": "Invitation en attente",
+    "onlyYou": "Adresse visible par vous seulement.",
+    "original": "C'est l'original qui est partagé : les autres voient vos modifications.",
+    "remove": "Retirer",
+    "cancel": "Annuler l'invitation",
+    "leave": "Quitter",
+    "removeWarning": "@{name} n'y aura plus accès. Sa progression est gardée si l'accès lui est rendu.",
+    "stillHas": "@{name} gardera ce droit : {right}, {origin}.",
+    "cancelWarning": "L'adresse sera effacée et l'accès ne s'ouvrira pas.",
+    "leaveWarning": "Vous n'y aurez plus accès."
+  },
+  "Profile": {
+    "edit": "Modifier mon profil",
+    "title": "Mon profil",
+    "save": "Enregistrer",
+    "about": "Changer de pseudonyme ne change ni vos droits, ni vos decks, ni votre progression. Les autres verront le nouveau."
   }
 }

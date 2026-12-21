@@ -6,7 +6,16 @@ from sqlalchemy.orm import Session
 
 from learning_app_api.domain.review.schedule import Grade, Progress
 from learning_app_api.store.decks import among
-from learning_app_api.store.tables import Card, CardProgress, CardSuspension, Rating, User
+from learning_app_api.store.tables import (
+    Card,
+    CardProgress,
+    CardSuspension,
+    Deck,
+    Rating,
+    ReviewExclusion,
+    ReviewSource,
+    User,
+)
 
 # What a person reviews: a card, and the part of it that is asked (D-147).
 type Key = tuple[UUID, str]
@@ -150,6 +159,26 @@ def resume(session: Session, person: UUID, card_id: UUID) -> None:
             CardSuspension.user_id == person, CardSuspension.card_id == card_id
         )
     )
+
+
+def chosen_decks(session: Session, person: UUID) -> tuple[set[UUID], set[UUID]]:
+    """The decks of others that a person added to their reviews, and those they took out."""
+    added = select(ReviewSource.deck_id).where(
+        ReviewSource.user_id == person, ReviewSource.deck_id.is_not(None)
+    )
+    excluded = select(ReviewExclusion.deck_id).where(ReviewExclusion.user_id == person)
+    return set(session.scalars(added)), set(session.scalars(excluded))
+
+
+def choose_deck(
+    session: Session, person: UUID, deck: Deck, *, wanted: bool, own: bool, now: datetime
+) -> None:
+    for table in (ReviewSource, ReviewExclusion):
+        session.execute(delete(table).where(table.user_id == person, table.deck_id == deck.id))
+    if not wanted:
+        session.add(ReviewExclusion(user_id=person, deck_id=deck.id))
+    elif not own:
+        session.add(ReviewSource(user_id=person, deck_id=deck.id, created_at=now))
 
 
 def find_new_cards_per_session(session: Session, person: UUID) -> int | None:

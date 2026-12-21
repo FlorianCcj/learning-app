@@ -2,6 +2,7 @@
 
 /** Un texte par code dans messages/, sous « Errors ». Un code inconnu devient `unexpected`. */
 export const ERROR_CODES = [
+  "access_not_found",
   "account_required",
   "age_not_declared",
   "back_empty",
@@ -32,6 +33,7 @@ export const ERROR_CODES = [
   "name_empty",
   "name_too_long",
   "network",
+  "person_unknown",
   "pseudonym_invalid",
   "pseudonym_taken",
   "public_tag_too_long",
@@ -41,6 +43,8 @@ export const ERROR_CODES = [
   "rating_too_old",
   "right_too_low",
   "separator_invalid",
+  "share_with_creator",
+  "share_with_self",
   "sign_in_expired",
   "sign_in_failed",
   "too_many_cards",

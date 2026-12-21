@@ -1,0 +1,209 @@
+"""Reads every path between a person and the objects. Decides nothing (TAD, section 4)."""
+
+from collections.abc import Iterable
+from datetime import datetime
+from uuid import UUID
+
+from sqlalchemy import CursorResult, delete, or_, select
+from sqlalchemy.orm import Session
+
+from learning_app_api.domain.access.right import Right
+from learning_app_api.store.tables import (
+    Card,
+    Deck,
+    Grant,
+    Invitation,
+    Label,
+    LabelItem,
+    User,
+)
+
+type Target = Deck | Card | Label
+
+
+def grants_to(session: Session, person: UUID) -> list[Grant]:
+    return list(session.scalars(select(Grant).where(Grant.user_id == person)))
+
+
+def invitations_to(session: Session, person: UUID, now: datetime) -> list[Invitation]:
+    """Those sent to the address of this person, as Google verified it."""
+    return list(
+        session.scalars(
+            select(Invitation)
+            .join(User, User.email == Invitation.email)
+            .where(User.id == person, Invitation.expires_at > now)
+        )
+    )
+
+
+def shared_labels_of(session: Session, person: UUID, now: datetime) -> set[UUID]:
+    """The labels created by this person that give a right to someone: folders."""
+    own = select(Label.id).where(Label.creator_id == person)
+    granted = select(Grant.label_id).distinct().where(Grant.label_id.in_(own))
+    invited = (
+        select(Invitation.label_id)
+        .distinct()
+        .where(Invitation.label_id.in_(own), Invitation.expires_at > now)
+    )
+    return {*session.scalars(granted), *session.scalars(invited)}
+
+
+def items_in(session: Session, label_ids: Iterable[UUID]) -> list[LabelItem]:
+    return list(session.scalars(select(LabelItem).where(LabelItem.label_id.in_(list(label_ids)))))
+
+
+def column(table: type[Grant] | type[Invitation], target: Target):
+    """Where this kind of object is written."""
+    if isinstance(target, Deck):
+        return table.deck_id
+    return table.card_id if isinstance(target, Card) else table.label_id
+
+
+def grants_on(session: Session, target: Target) -> list[Grant]:
+    return list(
+        session.scalars(
+            select(Grant).where(column(Grant, target) == target.id).order_by(Grant.created_at)
+        )
+    )
+
+
+def invitations_on(session: Session, target: Target, now: datetime) -> list[Invitation]:
+    return list(
+        session.scalars(
+            select(Invitation)
+            .where(column(Invitation, target) == target.id, Invitation.expires_at > now)
+            .order_by(Invitation.created_at)
+        )
+    )
+
+
+def find_grant(session: Session, grant_id: UUID) -> Grant | None:
+    return session.get(Grant, grant_id)
+
+
+def find_invitation(session: Session, invitation_id: UUID) -> Invitation | None:
+    return session.get(Invitation, invitation_id)
+
+
+def grant(
+    session: Session,
+    target: Target,
+    person: UUID,
+    right: Right,
+    *,
+    by: UUID | None,
+    now: datetime,
+) -> Grant:
+    """A person has one right at most on an object: this one replaces it."""
+    found = find_grant_of(session, target, person)
+    if found is None:
+        found = Grant(user_id=person, granted_by=by, created_at=now, **_object(target))
+        session.add(found)
+    found.right = int(right)
+    session.flush()
+    return found
+
+
+def invite(
+    session: Session,
+    target: Target,
+    email: str,
+    right: Right,
+    *,
+    by: UUID,
+    now: datetime,
+    expires_at: datetime,
+) -> None:
+    """Again to the same address: the new right and the new date replace the old ones. Only for
+    one's own invitations: the others do not know that this address has one already."""
+    found = session.scalar(
+        select(Invitation).where(
+            column(Invitation, target) == target.id,
+            Invitation.email == email,
+            Invitation.invited_by == by,
+        )
+    )
+    if found is None:
+        found = Invitation(email=email, invited_by=by, created_at=now, **_object(target))
+        session.add(found)
+    found.right, found.expires_at = int(right), expires_at
+
+
+def delete_row(session: Session, row: Grant | Invitation) -> None:
+    session.delete(row)
+    session.flush()
+
+
+def delete_invitations(session: Session, before: datetime) -> int:
+    """The address goes with the right (D-64)."""
+    found: CursorResult = session.execute(delete(Invitation).where(Invitation.expires_at <= before))
+    return found.rowcount
+
+
+def target_of(session: Session, row: Grant | Invitation) -> Target:
+    if row.deck_id:
+        return session.get_one(Deck, row.deck_id)
+    if row.card_id:
+        return session.get_one(Card, row.card_id)
+    return session.get_one(Label, row.label_id)
+
+
+def folders_of(session: Session, target: Deck | Card, now: datetime) -> list[Label]:
+    """The shared labels that this object carries."""
+    carried = LabelItem.deck_id if isinstance(target, Deck) else LabelItem.card_id
+    return list(
+        session.scalars(
+            select(Label)
+            .join(LabelItem, LabelItem.label_id == Label.id)
+            .where(
+                carried == target.id,
+                or_(
+                    Label.id.in_(select(Grant.label_id).where(Grant.label_id.is_not(None))),
+                    Label.id.in_(
+                        select(Invitation.label_id).where(
+                            Invitation.label_id.is_not(None), Invitation.expires_at > now
+                        )
+                    ),
+                ),
+            )
+            .order_by(Label.id)
+        )
+    )
+
+
+def pseudonyms(session: Session, persons: Iterable[UUID]) -> dict[UUID, str]:
+    """What the others see of them (D-60). A guest has none."""
+    rows = session.execute(
+        select(User.id, User.pseudonym).where(
+            User.id.in_(list(persons)), User.pseudonym.is_not(None)
+        )
+    )
+    return {person: name for person, name in rows}
+
+
+def known_to(session: Session, person: UUID) -> list[str]:
+    """The pseudonyms of the persons to whom this one already gave something."""
+    return list(
+        session.scalars(
+            select(User.pseudonym)
+            .where(
+                User.id.in_(select(Grant.user_id).where(Grant.granted_by == person)),
+                User.id != person,
+            )
+            .order_by(User.pseudonym_key)
+        )
+    )
+
+
+def _object(target: Target) -> dict[str, UUID]:
+    return {column(Grant, target).key: target.id}
+
+
+def find_grant_of(session: Session, target: Target, person: UUID) -> Grant | None:
+    return session.scalar(
+        select(Grant).where(column(Grant, target) == target.id, Grant.user_id == person)
+    )
+
+
+def label_name(session: Session, label_id: UUID) -> str:
+    return session.get_one(Label, label_id).name

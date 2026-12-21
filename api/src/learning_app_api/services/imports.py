@@ -9,6 +9,7 @@ from uuid import UUID
 
 from sqlalchemy.orm import Session
 
+from learning_app_api.domain.access.right import Right
 from learning_app_api.domain.cards.content import Content, Kind
 from learning_app_api.domain.cards.text import clean_line
 from learning_app_api.domain.imports.encoding import UnknownEncoding, decode
@@ -25,9 +26,9 @@ from learning_app_api.domain.imports.reading import (
 )
 from learning_app_api.domain.imports.table import is_separator, read_table
 from learning_app_api.domain.labels.names import clean_names
+from learning_app_api.services.access import readable_deck
 from learning_app_api.services.accounts import check_room
 from learning_app_api.services.context import Context, NotFound, Refused
-from learning_app_api.services.decks import readable_deck
 from learning_app_api.services.labels import accepted_public_tags, label_cards, set_labels
 from learning_app_api.services.sessions import open_guest_session
 from learning_app_api.services.text import accepted
@@ -135,7 +136,7 @@ def confirm_import(
         if draft.report is not None:
             return _report(draft.report)
         if deck_id:
-            deck = readable_deck(session, person, deck_id)
+            deck = readable_deck(session, person, deck_id, Right.EDIT)
         else:
             limit = context.settings.deck_name_max_chars
             name = accepted(clean_line, "name", deck_name or "", limit)
@@ -237,7 +238,9 @@ def _preview(
 ) -> Preview:
     if draft.report is not None:
         raise NotFound("import_not_found")
-    existing = _faces(session, readable_deck(session, person, deck_id)) if deck_id else []
+    existing = (
+        _faces(session, readable_deck(session, person, deck_id, Right.EDIT)) if deck_id else []
+    )
     cards, notes = _sorted_out(draft, existing, into_existing=bool(deck_id))
     return Preview(
         id=draft.id,

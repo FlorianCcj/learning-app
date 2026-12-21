@@ -6,6 +6,7 @@ import pytest
 from tests.services.conftest import NOW
 from tests.services.test_decks import new_deck, rows
 
+from learning_app_api.domain.access.right import Right
 from learning_app_api.domain.cards.content import Faces, Kind
 from learning_app_api.domain.review.schedule import Grade
 from learning_app_api.domain.review.session import Mode
@@ -21,6 +22,7 @@ from learning_app_api.services.decks import (
     read_card,
 )
 from learning_app_api.services.review import open_review, rate_card, reset_card, undo_rating
+from learning_app_api.services.sharing import TargetKind, share
 from learning_app_api.store import decks as store
 from learning_app_api.store import review as review_store
 
@@ -190,14 +192,13 @@ def test_someone_else_changes_and_deletes_nothing(
     assert list_cards(context, lea, deck)[0].content.front == "Q"
 
 
-def test_reading_a_deck_is_not_enough_to_delete_it(
-    context: Context, lea: UUID, hugo: UUID, deck: UUID, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    card = add_card(context, lea, deck, front="Q", back="R", now=NOW).id
-    monkeypatch.setattr("learning_app_api.services.decks._right", lambda *_: 4)  # an owner
+def test_owning_a_deck_is_not_enough_to_delete_it(context: Context, alice: UUID, sam: UUID) -> None:
+    deck = new_deck(context, alice)
+    card = add_card(context, alice, deck, front="Q", back="R", now=NOW).id
+    share(context, alice, TargetKind.DECK, deck, "sam_k", Right.OWN, now=NOW)
     with pytest.raises(Forbidden):
-        delete_deck(context, hugo, deck)
+        delete_deck(context, sam, deck)
     with pytest.raises(Forbidden):
-        delete_card(context, hugo, card)
+        delete_card(context, sam, card)
     with context.database.read() as session:
         assert store.find_card(session, card)

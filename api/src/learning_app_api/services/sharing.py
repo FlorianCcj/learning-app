@@ -1,0 +1,276 @@
+"""Giving a right to someone, and taking it back (D-39, D-53, D-62 to D-64)."""
+
+from dataclasses import dataclass, replace
+from datetime import datetime, timedelta
+from enum import StrEnum
+from uuid import UUID
+
+from sqlalchemy.orm import Session
+
+from learning_app_api.domain.access.right import (
+    Origin,
+    Path,
+    Right,
+    can_give,
+    can_take_back,
+    through_deck,
+    through_folder,
+)
+from learning_app_api.domain.accounts import clean_email, looks_like_email
+from learning_app_api.services import clock
+from learning_app_api.services.access import (
+    card_path,
+    deck_path,
+    reach_of,
+    reached_card,
+    reached_deck,
+)
+from learning_app_api.services.accounts import require_account
+from learning_app_api.services.context import Context, Forbidden, NotFound, Refused
+from learning_app_api.store import access as store
+from learning_app_api.store import accounts as account_store
+from learning_app_api.store import decks as deck_store
+from learning_app_api.store.access import Target
+from learning_app_api.store.tables import Card, Deck, Grant, Invitation
+
+
+class TargetKind(StrEnum):
+    DECK = "deck"
+    CARD = "card"
+
+
+@dataclass(frozen=True)
+class Access:
+    """Someone who reaches the object, and how."""
+
+    # None: nothing to take back here, the right comes from elsewhere.
+    id: UUID | None
+    # None: an invitation sent by someone else (D-64).
+    name: str | None
+    right: Right
+    origin: Origin
+    # The name of the folder or of the deck it comes from.
+    via: str | None
+    is_me: bool
+    given_by_me: bool
+    # The person who asks can take it back.
+    removable: bool
+    # Until when an invitation can be opened.
+    expires_at: datetime | None = None
+
+
+@dataclass(frozen=True)
+class Accesses:
+    entries: list[Access]
+    # The rights that the person who asks can give.
+    giveable: list[Right]
+
+
+def list_accesses(
+    context: Context, person: UUID | None, kind: TargetKind, target_id: UUID
+) -> Accesses:
+    """For those who manage the object only: it says who is who."""
+    with context.database.read() as session:
+        target, mine = _reached(session, person, kind, target_id, Right.MANAGE)
+        entries = _entries(session, person, target, mine.right)
+        if isinstance(target, Card):
+            deck = deck_store.find_deck(session, target.deck_id)
+            entries += [
+                _through_deck(entry, deck)
+                for entry in _entries(session, person, deck, Right.READ)
+                if entry.name is None or entry.name not in {found.name for found in entries}
+            ]
+        return Accesses(entries, [right for right in Right if can_give(mine.right, right)])
+
+
+def share(
+    context: Context,
+    person: UUID | None,
+    kind: TargetKind,
+    target_id: UUID,
+    to: str,
+    right: Right,
+    *,
+    now: datetime,
+) -> None:
+    """To a pseudonym, or to an address, with or without an account: the answer is the same, so
+    that it does not tell who has one (D-62)."""
+    with context.database.write() as session:
+        me = require_account(session, person)
+        target, mine = _reached(session, person, kind, target_id, Right.MANAGE)
+        if not can_give(mine.right, right):
+            raise Forbidden
+        if looks_like_email(to):
+            email = clean_email(to)
+            if email == me.email:
+                raise Refused("share_with_self")
+            expires_at = now + timedelta(days=context.settings.invitation_days)
+            store.invite(session, target, email, right, by=me.id, now=now, expires_at=expires_at)
+            return
+        found = account_store.find_by_pseudonym(session, to)
+        if found is None:
+            raise Refused("person_unknown")
+        if found.id == me.id:
+            raise Refused("share_with_self")
+        if found.id == target.creator_id:
+            raise Refused("share_with_creator")
+        held = store.find_grant_of(session, target, found.id)
+        if held and right < held.right and not can_take_back(mine.right, Right(held.right)):
+            raise Forbidden
+        if held is None or held.right != right:
+            store.grant(session, target, found.id, right, by=me.id, now=now)
+
+
+def revoke(context: Context, person: UUID | None, access_id: UUID) -> None:
+    """Takes back a right or an invitation, or leaves what was shared with oneself."""
+    with context.database.write() as session:
+        store.delete_row(session, _removable(session, person, access_id))
+
+
+def right_left(
+    context: Context, person: UUID | None, access_id: UUID
+) -> tuple[Right, Origin, str | None] | None:
+    """What someone would still have without this right, and where from (D-62)."""
+    with context.database.read() as session:
+        given = _removable(session, person, access_id)
+        if isinstance(given, Invitation):
+            return None
+        target = store.target_of(session, given)
+        path = _path_to(session, given.user_id, target, without=given.id)
+        return path and (path.right, path.origin, _name_of(session, path))
+
+
+def known_persons(context: Context, person: UUID | None) -> list[str]:
+    """To suggest the persons to whom I already gave something. There is no directory (D-63)."""
+    if person is None:
+        return []
+    with context.database.read() as session:
+        return store.known_to(session, person)
+
+
+def accept_invitation(session: Session, person: UUID, target: Target, *, now: datetime) -> None:
+    """The person opens the object: their pseudonym replaces the address (D-64)."""
+    for invitation in store.invitations_to(session, person, now):
+        if target.id in (invitation.deck_id, invitation.card_id, invitation.label_id):
+            held = store.find_grant_of(session, target, person)
+            if target.creator_id != person and (held is None or held.right < invitation.right):
+                store.grant(
+                    session,
+                    target,
+                    person,
+                    Right(invitation.right),
+                    by=invitation.invited_by,
+                    now=invitation.created_at,
+                )
+            store.delete_row(session, invitation)
+
+
+def delete_old_invitations(context: Context, now: datetime) -> int:
+    with context.database.write() as session:
+        return store.delete_invitations(session, now)
+
+
+def _reached(
+    session: Session, person: UUID | None, kind: TargetKind, target_id: UUID, at_least: Right
+) -> tuple[Target, Path]:
+    if kind is TargetKind.DECK:
+        return reached_deck(session, person, target_id, at_least)
+    card, _, path = reached_card(session, person, target_id, at_least)
+    return card, path
+
+
+def _path_to(
+    session: Session, person: UUID | None, target: Target, *, without: UUID | None = None
+) -> Path | None:
+    reach = reach_of(session, person, without=without)
+    if isinstance(target, Deck):
+        return deck_path(person, target, reach)
+    return card_path(person, target, deck_store.find_deck(session, target.deck_id), reach)
+
+
+def _removable(session: Session, person: UUID | None, access_id: UUID) -> Grant | Invitation:
+    given = store.find_grant(session, access_id) or store.find_invitation(session, access_id)
+    mine = given and _path_to(session, person, store.target_of(session, given))
+    if not mine:
+        raise NotFound("access_not_found")
+    if isinstance(given, Grant) and given.user_id == person:
+        return given
+    if not can_take_back(mine.right, Right(given.right)):
+        raise Forbidden
+    return given
+
+
+def _entries(
+    session: Session, person: UUID | None, target: Deck | Card, mine: Right
+) -> list[Access]:
+    """The creator first, then the rights given on the object, then through folders."""
+    now = clock.now()
+    grants = store.grants_on(session, target)
+    folders = store.folders_of(session, target, now)
+    by_folder = {folder: store.grants_on(session, folder) for folder in folders}
+    names = store.pseudonyms(
+        session,
+        {
+            target.creator_id,
+            *(folder.creator_id for folder in folders),
+            *(grant.user_id for grant in [*grants, *(g for gs in by_folder.values() for g in gs)]),
+        },
+    )
+
+    def entry(
+        user: UUID | None, right: Right, origin: Origin, given: Grant | None = None, via=None
+    ) -> Access:
+        mine_to_leave = given is not None and user == person
+        return Access(
+            id=given.id if given else None,
+            name=names.get(user),
+            right=right,
+            origin=origin,
+            via=via,
+            is_me=user == person,
+            given_by_me=given is not None and given.granted_by == person,
+            removable=given is not None and (mine_to_leave or can_take_back(mine, right)),
+        )
+
+    found = [entry(target.creator_id, Right.CREATE, Origin.CREATOR)]
+    found += [entry(grant.user_id, Right(grant.right), Origin.DIRECT, grant) for grant in grants]
+    found += [
+        Access(
+            id=invitation.id,
+            name=invitation.email if invitation.invited_by == person else None,
+            right=Right(invitation.right),
+            origin=Origin.INVITATION,
+            via=None,
+            is_me=False,
+            given_by_me=invitation.invited_by == person,
+            removable=can_take_back(mine, Right(invitation.right)),
+            expires_at=invitation.expires_at,
+        )
+        for invitation in store.invitations_on(session, target, now)
+    ]
+    for folder, given in by_folder.items():
+        held = [(folder.creator_id, Right.CREATE), *((g.user_id, Right(g.right)) for g in given)]
+        for user, right in held:
+            if user != target.creator_id:
+                path = through_folder(Path(right, Origin.DIRECT), folder.id)
+                found.append(entry(user, path.right, path.origin, via=folder.name))
+    return found
+
+
+def _through_deck(entry: Access, deck: Deck) -> Access:
+    path = through_deck(Path(entry.right, entry.origin), deck.id)
+    return replace(
+        entry,
+        id=None,
+        right=path.right,
+        origin=path.origin,
+        via=entry.via or deck.name,
+        removable=False,
+        expires_at=None,
+    )
+
+
+def _name_of(session: Session, path: Path) -> str | None:
+    if path.origin is Origin.DECK:
+        return deck_store.find_deck(session, path.via).name
+    return store.label_name(session, path.via) if path.origin is Origin.FOLDER else None

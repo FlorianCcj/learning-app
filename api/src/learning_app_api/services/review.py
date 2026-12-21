@@ -9,8 +9,9 @@ from sqlalchemy.orm import Session
 from learning_app_api.domain.cards.content import FRONT, Faces, Kind, faces_of, parts_of
 from learning_app_api.domain.review.schedule import Grade, Progress, Rules, rate, returns
 from learning_app_api.domain.review.session import Counts, Mode, count, next_return, select
+from learning_app_api.services.access import reachable_decks, readable_card, readable_deck
 from learning_app_api.services.context import AccountRequired, Context, NotFound, Refused
-from learning_app_api.services.decks import readable_card, readable_deck, readable_decks
+from learning_app_api.services.decks import among_reviewed
 from learning_app_api.services.labels import own_label, readable_items
 from learning_app_api.store import decks as deck_store
 from learning_app_api.store import review as store
@@ -77,7 +78,7 @@ def open_review(
     size: int | None = None,
     now: datetime,
 ) -> Review:
-    """The cards of one deck, of one label, or of all my decks."""
+    """The cards of one deck, of one label, or of all the decks I review."""
     with context.database.read() as session:
         alone: list[tuple[Card, Deck]] = []
         if deck_id:
@@ -85,7 +86,7 @@ def open_review(
         elif label_id:
             decks, alone = readable_items(session, person, own_label(session, person, label_id))
         else:
-            decks = readable_decks(session, person) if person else []
+            decks = _reviewed(session, person) if person else []
         if person is None:
             return Review([], None, True, Counts(), context.settings.new_cards_per_session)
         cards = person_cards(session, person, decks, alone)
@@ -177,7 +178,7 @@ def overview(context: Context, person: UUID | None, *, now: datetime) -> Overvie
         return Overview([], context.settings.new_cards_per_session)
     rules = rules_of(context)
     with context.database.read() as session:
-        decks = readable_decks(session, person)
+        decks = _reviewed(session, person)
         cards = person_cards(session, person, decks)
         found = []
         for deck in decks:
@@ -285,6 +286,10 @@ def rules_of(context: Context) -> Rules:
         settings.fsrs_retention,
         settings.fragile_below,
     )
+
+
+def _reviewed(session: Session, person: UUID) -> list[Deck]:
+    return among_reviewed(session, person, reachable_decks(session, person))
 
 
 def _new_cards(context: Context, session: Session, person: UUID) -> int:

@@ -16,6 +16,9 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
+# A deck, a card or a label, and only one of them.
+_ONE_OBJECT = "(deck_id IS NOT NULL) + (card_id IS NOT NULL) + (label_id IS NOT NULL) = 1"
+
 
 class UtcDateTime(TypeDecorator[datetime]):
     """SQLite has no time zone: store UTC, give UTC back, refuse a date that does not say."""
@@ -249,6 +252,101 @@ class ExamTarget(Table):
     )
     label_id: Mapped[UUID | None] = mapped_column(
         ForeignKey("labels.id", ondelete="CASCADE"), index=True
+    )
+
+
+class Grant(Table):
+    """A right given to a person, or to the members of a group, on one object (D-39)."""
+
+    __tablename__ = "grants"
+    __table_args__ = (
+        CheckConstraint("(user_id IS NULL) <> (group_id IS NULL)", name="one_subject"),
+        CheckConstraint(_ONE_OBJECT, name="one_object"),
+        UniqueConstraint("user_id", "deck_id"),
+        UniqueConstraint("user_id", "card_id"),
+        UniqueConstraint("user_id", "label_id"),
+        UniqueConstraint("group_id", "deck_id"),
+        UniqueConstraint("group_id", "card_id"),
+        UniqueConstraint("group_id", "label_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid7)
+    user_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    group_id: Mapped[UUID | None] = mapped_column(ForeignKey("labels.id", ondelete="CASCADE"))
+    deck_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("decks.id", ondelete="CASCADE"), index=True
+    )
+    card_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("cards.id", ondelete="CASCADE"), index=True
+    )
+    label_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("labels.id", ondelete="CASCADE"), index=True
+    )
+    right: Mapped[int]
+    granted_by: Mapped[UUID | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), index=True
+    )
+    created_at: Mapped[datetime]
+
+
+class Invitation(Table):
+    """A right given to an address. It waits here until its owner opens the object, whether or
+    not they already have an account: nobody can tell the difference (D-62, D-64)."""
+
+    __tablename__ = "invitations"
+    __table_args__ = (CheckConstraint(_ONE_OBJECT, name="one_object"),)
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid7)
+    email: Mapped[str] = mapped_column(index=True)
+    deck_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("decks.id", ondelete="CASCADE"), index=True
+    )
+    card_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("cards.id", ondelete="CASCADE"), index=True
+    )
+    label_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("labels.id", ondelete="CASCADE"), index=True
+    )
+    right: Mapped[int]
+    invited_by: Mapped[UUID | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), index=True
+    )
+    created_at: Mapped[datetime]
+    expires_at: Mapped[datetime] = mapped_column(index=True)
+
+
+class ReviewSource(Table):
+    """A deck of someone else, or a folder, that a person added to their reviews (D-50, D-94).
+    Kept when the access is lost: it comes back with it."""
+
+    __tablename__ = "review_sources"
+    __table_args__ = (
+        CheckConstraint("(deck_id IS NULL) <> (label_id IS NULL)", name="one_object"),
+        UniqueConstraint("user_id", "deck_id"),
+        UniqueConstraint("user_id", "label_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid7)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    deck_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("decks.id", ondelete="CASCADE"), index=True
+    )
+    label_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("labels.id", ondelete="CASCADE"), index=True
+    )
+    created_at: Mapped[datetime]
+
+
+class ReviewExclusion(Table):
+    """A deck taken out of one's reviews, although it is one's own or in a followed folder."""
+
+    __tablename__ = "review_exclusions"
+
+    user_id: Mapped[UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    deck_id: Mapped[UUID] = mapped_column(
+        ForeignKey("decks.id", ondelete="CASCADE"), primary_key=True, index=True
     )
 
 

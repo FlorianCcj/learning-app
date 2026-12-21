@@ -13,6 +13,7 @@ from learning_app_api.routes import (
     labels,
     me,
     review,
+    sharing,
     version,
 )
 
@@ -27,4 +28,5 @@ router.include_router(auth.router)
 router.include_router(labels.router)
 router.include_router(me.router)
 router.include_router(review.router)
+router.include_router(sharing.router)
 router.include_router(version.router)

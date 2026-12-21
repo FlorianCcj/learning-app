@@ -10,13 +10,14 @@ from sqlalchemy.orm import Session
 
 from learning_app_api.domain.cards.text import clean_line
 from learning_app_api.domain.labels.names import clean_names, key_of
-from learning_app_api.services.context import Context, NotFound, Refused
-from learning_app_api.services.decks import (
-    DeckSummary,
+from learning_app_api.services.access import (
+    reachable_decks,
     readable_card,
     readable_deck,
     readable_decks_among,
 )
+from learning_app_api.services.context import Context, NotFound, Refused
+from learning_app_api.services.decks import DeckSummary, summaries
 from learning_app_api.services.text import accepted
 from learning_app_api.store import decks as deck_store
 from learning_app_api.store import labels as store
@@ -60,11 +61,11 @@ def read_label(context: Context, person: UUID | None, label_id: UUID) -> LabelCo
     with context.database.read() as session:
         label = own_label(session, person, label_id)
         decks, cards = readable_items(session, person, label)
-        counts = deck_store.count_cards(session, [deck.id for deck in decks])
+        reachable = reachable_decks(session, person)
         return LabelContent(
             label.id,
             label.name,
-            [DeckSummary(deck.id, deck.name, counts.get(deck.id, 0)) for deck in decks],
+            summaries(session, person, {deck: reachable[deck] for deck in decks}),
             [LabelledCard(card.id, deck.name, card.front) for card, deck in cards],
         )
 

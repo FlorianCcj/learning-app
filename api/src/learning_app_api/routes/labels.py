@@ -1,4 +1,3 @@
-from dataclasses import asdict
 from uuid import UUID
 
 from fastapi import APIRouter, status
@@ -62,7 +61,13 @@ def list_labels(context: CurrentContext, person: Visitor) -> list[LabelSummaryAn
 
 @router.get("/labels/{label_id}", responses=errors(NotFound))
 def read_label(context: CurrentContext, person: Visitor, label_id: UUID) -> LabelContentAnswer:
-    return LabelContentAnswer.model_validate(asdict(labels.read_label(context, person, label_id)))
+    found = labels.read_label(context, person, label_id)
+    return LabelContentAnswer(
+        id=found.id,
+        name=found.name,
+        decks=[DeckAnswer.of(deck) for deck in found.decks],
+        cards=[LabelledCardAnswer.model_validate(card) for card in found.cards],
+    )
 
 
 @router.put(

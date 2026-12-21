@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { cache } from "react";
+import type { Target } from "@/components/access/types";
 import { personApi } from "@/lib/api/person";
 import { openSource } from "@/lib/review/open";
 import { SIZES, type Choice, type Mode, type Source } from "@/lib/review/types";
@@ -107,3 +108,19 @@ export const getMe = cache(async () => {
   if (!data) throw new Error(`GET /api/me: ${response.status}`);
   return data;
 });
+
+/** Qui a accès à un objet que je gère. Sinon, la page n'existe pas pour moi. */
+export async function getAccesses({ kind, id }: Target) {
+  const { data, response } = await (
+    await personApi()
+  ).GET("/api/accesses/{kind}/{target_id}", { params: { path: { kind, target_id: id } } });
+  if ([403, ...NO_DECK].includes(response.status)) notFound();
+  if (!data) throw new Error(`GET /api/accesses: ${response.status}`);
+  return data;
+}
+
+export async function getKnownPersons() {
+  const { data, response } = await (await personApi()).GET("/api/known-persons");
+  if (!data) throw new Error(`GET /api/known-persons: ${response.status}`);
+  return data;
+}

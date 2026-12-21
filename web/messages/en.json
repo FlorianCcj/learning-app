@@ -21,7 +21,8 @@
     "count": "{count, plural, =0 {No card} one {# card} other {# cards}}",
     "new": "New deck",
     "import": "Import a file",
-    "labels": "Tags"
+    "labels": "Tags",
+    "by": "by @{name}"
   },
   "NewDeck": {
     "title": "New deck",
@@ -31,14 +32,20 @@
     "cancel": "Cancel"
   },
   "Deck": {
-    "private": "Private",
     "addCards": "Add cards",
     "review": "Review",
     "cram": "Cram",
     "progress": "{fresh, plural, one {# new} other {# new}}, {fragile, plural, one {# fragile} other {# fragile}}, {known, plural, one {# known} other {# known}}",
     "suspended": "Suspended",
     "suspendedCount": "{count, plural, one {# suspended} other {# suspended}}",
-    "importCards": "Import cards"
+    "importCards": "Import cards",
+    "share": "Share",
+    "addToReview": "Add to my reviews",
+    "removeFromReview": "Remove from my reviews",
+    "notInReview": "This deck is not in your reviews.",
+    "by": "by @{name}",
+    "noCards": "No cards yet.",
+    "private": "Private"
   },
   "CardActions": {
     "title": "Actions",
@@ -248,6 +255,7 @@
     "eachCard": "Also keep the tags of each card: {names}"
   },
   "Errors": {
+    "access_not_found": "This access no longer exists.",
     "account_required": "You need an account to create a deck here.",
     "age_not_declared": "You must be {limit, number} or older to create an account. You can continue without one.",
     "back_empty": "Write the back of the card.",
@@ -278,6 +286,7 @@
     "name_empty": "Give this deck a name.",
     "name_too_long": "This name is too long: {limit, number} characters at most.",
     "network": "Nothing was saved: the connection failed. Try again.",
+    "person_unknown": "Nobody has this username. Check it, or enter a full email address.",
     "pseudonym_invalid": "From 3 to {limit, number} letters, digits, dots, hyphens or underscores.",
     "pseudonym_taken": "This username is already taken.",
     "public_tag_too_long": "A public tag is too long: {limit, number} characters at most.",
@@ -287,6 +296,8 @@
     "rating_too_old": "This grade is more than {limit, number} days old: it does not count any more.",
     "right_too_low": "You are not allowed to do this here.",
     "separator_invalid": "This separator does not work: a single character, neither a letter nor a digit.",
+    "share_with_creator": "This person created it: they already have every right.",
+    "share_with_self": "That is you. Choose someone else.",
     "sign_in_expired": "Signing in took too long. Start again.",
     "sign_in_failed": "Signing in with Google did not work. Try again.",
     "too_many_cards": "This file has too many cards: {limit, number} at most. Split it and import it in several parts.",
@@ -360,5 +371,54 @@
       "fr": "Français",
       "en": "English"
     }
+  },
+  "Access": {
+    "title": "Access",
+    "to": "Username or email",
+    "aboutTo": "Exactly as the person gave it to you.",
+    "right": "Right",
+    "share": "Share",
+    "shared": "Shared. If this address has no account yet, access will open the first time they sign in. Let the person know yourself.",
+    "sharedWith": "Shared with @{name}.",
+    "rights": {
+      "read": "Read",
+      "edit": "Edit",
+      "manage": "Manage",
+      "own": "Own",
+      "create": "Creator"
+    },
+    "explained": {
+      "read": "See and review.",
+      "edit": "See, review, add and edit cards.",
+      "manage": "Edit, and share with others.",
+      "own": "Everything except deleting and removing you. Only an owner gives this right."
+    },
+    "who": "Who has access",
+    "me": "you",
+    "origins": {
+      "creator": "created it",
+      "direct": "direct right",
+      "invitation": "waiting",
+      "folder": "through the folder “{via}”",
+      "deck": "through the deck “{via}”"
+    },
+    "byMe": "added by you",
+    "expires": "expires on {date}",
+    "hiddenInvitation": "Pending invitation",
+    "onlyYou": "Address visible to you only.",
+    "original": "The original is shared: others see your changes.",
+    "remove": "Remove",
+    "cancel": "Cancel the invitation",
+    "leave": "Leave",
+    "removeWarning": "@{name} will lose access. Their progress is kept if they get access again.",
+    "stillHas": "@{name} will keep this right: {right}, {origin}.",
+    "cancelWarning": "The address will be deleted and access will not open.",
+    "leaveWarning": "You will lose access."
+  },
+  "Profile": {
+    "edit": "Edit my profile",
+    "title": "My profile",
+    "save": "Save",
+    "about": "Changing your username does not change your rights, decks or progress. Others will see the new one."
   }
 }

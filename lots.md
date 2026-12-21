@@ -192,7 +192,7 @@ Parcours : j'ai essayé l'app sans compte et je veux garder mon travail. Je me c
 
 ## Lot 11 · Partager un deck avec une personne
 
-- Statut : à faire
+- Statut : livré, en revue
 - Issue : aucune
 - Dépend de : lots 4 et 10
 - Exigences : CA-13, CA-14, CA-40, CA-44, CA-45
@@ -200,11 +200,11 @@ Parcours : j'ai essayé l'app sans compte et je veux garder mon travail. Je me c
 
 Parcours : je partage un deck en lecture ou en édition, en saisissant un pseudonyme ou une adresse. La personne le trouve dans ses decks, l'ajoute à ses révisions et garde sa propre progression.
 
-- [ ] Étant donné un pseudonyme exact, quand je partage un deck avec lui, alors la personne y a accès et je ne vois pas son e-mail. (CA-45)
-- [ ] Étant donné un deck partagé avec moi en lecture, quand je l'ouvre, alors je le révise avec ma propre progression et je vois les modifications de son auteur ; toute modification de ma part est refusée, API comprise. (CA-14)
-- [ ] Étant donné un deck partagé avec moi, quand je ne l'ai pas ajouté à mes révisions, alors il n'y apparaît pas ; quand je l'ajoute, alors il y apparaît. (CA-13)
-- [ ] Étant donné une adresse sans compte, quand je partage un deck avec elle, alors le message est le même qu'avec un compte ; à sa première connexion, la personne a accès au deck, sauf si l'invitation est périmée, et l'adresse est alors effacée. (CA-40)
-- [ ] Étant donné des droits, des decks et une progression, quand je change de pseudonyme, alors ils ne changent pas et les autres voient le nouveau. (CA-44)
+- [x] Étant donné un pseudonyme exact, quand je partage un deck avec lui, alors la personne y a accès et je ne vois pas son e-mail. (CA-45)
+- [x] Étant donné un deck partagé avec moi en lecture, quand je l'ouvre, alors je le révise avec ma propre progression et je vois les modifications de son auteur ; toute modification de ma part est refusée, API comprise. (CA-14)
+- [x] Étant donné un deck partagé avec moi, quand je ne l'ai pas ajouté à mes révisions, alors il n'y apparaît pas ; quand je l'ajoute, alors il y apparaît. (CA-13)
+- [x] Étant donné une adresse sans compte, quand je partage un deck avec elle, alors le message est le même qu'avec un compte ; à sa première connexion, la personne a accès au deck, sauf si l'invitation est périmée, et l'adresse est alors effacée. (CA-40)
+- [x] Étant donné des droits, des decks et une progression, quand je change de pseudonyme, alors ils ne changent pas et les autres voient le nouveau. (CA-44)
 
 ## Lot 12 · Déléguer des droits sur un deck
 

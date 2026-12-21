@@ -11,8 +11,8 @@ from learning_app_api.domain.cards.text import clean_line
 from learning_app_api.domain.review.day import review_day
 from learning_app_api.domain.review.exam import Plan, days_left, last_round_starts, plan_exam
 from learning_app_api.domain.review.session import Counts
+from learning_app_api.services.access import readable_deck, readable_decks_among
 from learning_app_api.services.context import AccountRequired, Context, NotFound, Refused
-from learning_app_api.services.decks import readable_deck, readable_decks_among
 from learning_app_api.services.labels import own_label, readable_items
 from learning_app_api.services.review import (
     PersonCards,

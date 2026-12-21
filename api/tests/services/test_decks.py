@@ -51,7 +51,7 @@ def test_each_deck_says_how_many_cards_it_has(context: Context, lea: UUID) -> No
 
     counts = {found.name: found.card_count for found in list_decks(context, lea)}
     assert counts == {"Biologie": 3, "Vide": 0, "Premier deck": 0}
-    assert read_deck(context, lea, deck).card_count == 3
+    assert read_deck(context, lea, deck, now=NOW).card_count == 3
 
 
 def test_a_second_deck_does_not_open_a_second_session(context: Context, lea: UUID) -> None:
@@ -66,7 +66,7 @@ def test_another_person_does_not_see_my_decks(context: Context, lea: UUID, hugo:
 
 
 ACTIONS = {
-    "read": lambda context, who, deck: read_deck(context, who, deck),
+    "read": lambda context, who, deck: read_deck(context, who, deck, now=NOW),
     "list cards": lambda context, who, deck: list_cards(context, who, deck),
     "add a card": lambda context, who, deck: add_card(
         context, who, deck, front="Q", back="R", now=NOW
@@ -124,5 +124,5 @@ def test_everything_is_still_there_after_a_restart(context: Context, lea: UUID) 
     context.database.engine.dispose()
 
     restarted = Context.open(context.settings)
-    assert read_deck(restarted, lea, deck).name == "Biologie"
+    assert read_deck(restarted, lea, deck, now=NOW).name == "Biologie"
     assert [card.content.front for card in list_cards(restarted, lea, deck)] == ["ADN ?"]

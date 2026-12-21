@@ -19,9 +19,20 @@ type Props = {
   /** Mes étiquettes sur cette carte, puis toutes les miennes. */
   labels: string[];
   mine: string[];
+  /** Un confort : le refus vient de l'API. */
+  canEdit: boolean;
+  canDelete: boolean;
 };
 
-export function CardActions({ cardId, suspended, started, labels, mine }: Props) {
+export function CardActions({
+  cardId,
+  suspended,
+  started,
+  labels,
+  mine,
+  canEdit,
+  canDelete,
+}: Props) {
   const t = useTranslations("CardActions");
   const errors = useTranslations("Errors");
   const router = useRouter();
@@ -46,7 +57,7 @@ export function CardActions({ cardId, suspended, started, labels, mine }: Props)
       {refusal && (
         <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
       )}
-      <EditCard cardId={cardId} />
+      {canEdit && <EditCard cardId={cardId} />}
       <LabelEditor target={{ cardId }} current={labels} mine={mine} />
       {/* Suspendre et remettre à zéro ne valent que pour soi (D-50). */}
       <Button variant="secondary" onClick={() => run(suspended ? "resume" : "suspend")}>
@@ -57,9 +68,11 @@ export function CardActions({ cardId, suspended, started, labels, mine }: Props)
           {t("resetWarning")}
         </ConfirmButton>
       )}
-      <ConfirmButton label={t("delete")} onConfirm={() => change("delete")}>
-        {t("deleteWarning")}
-      </ConfirmButton>
+      {canDelete && (
+        <ConfirmButton label={t("delete")} onConfirm={() => change("delete")}>
+          {t("deleteWarning")}
+        </ConfirmButton>
+      )}
     </Menu>
   );
 }

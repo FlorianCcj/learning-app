@@ -6,7 +6,7 @@ from uuid import UUID
 
 from sqlalchemy.orm import Session
 
-from learning_app_api.domain.accounts import Identity, clean_pseudonym
+from learning_app_api.domain.accounts import Identity, clean_pseudonym, pseudonym_key
 from learning_app_api.domain.cards.text import clean_line
 from learning_app_api.services.context import AccountRequired, Context, Refused
 from learning_app_api.services.sessions import open_session
@@ -121,6 +121,23 @@ def read_profile(
             settings.guest_inactivity_days,
             nearly_deleted=warned is not None and now - warned < REMINDER,
         )
+
+
+def change_profile(
+    context: Context,
+    person: UUID | None,
+    *,
+    pseudonym: str,
+    first_name: str,
+    last_name: str,
+) -> None:
+    """Rights, decks and progress belong to the person, not to the name (CA-44)."""
+    with context.database.write() as session:
+        me = require_account(session, person)
+        name = free_pseudonym(context, session, pseudonym, holder=me.id)
+        me.first_name = _optional_name("first_name", first_name)
+        me.last_name = _optional_name("last_name", last_name)
+        me.pseudonym, me.pseudonym_key = name, pseudonym_key(name)
 
 
 def check_room(context: Context, session: Session, person: UUID, adding: int) -> None:

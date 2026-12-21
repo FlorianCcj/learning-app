@@ -31,5 +31,13 @@ def pseudonym_key(name: str) -> str:
     return key_of(name.strip().removeprefix("@"))
 
 
+# Google checks the addresses of those who sign in; this only tells an address from a pseudonym.
+EMAIL = re.compile(r"[^\s@]+@[^\s@]+\.[^\s@]+")
+
+
+def looks_like_email(text: str) -> bool:
+    return EMAIL.fullmatch(text.strip()) is not None
+
+
 def clean_email(address: str) -> str:
     return address.strip().casefold()

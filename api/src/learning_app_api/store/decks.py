@@ -1,3 +1,4 @@
+from collections.abc import Iterable
 from datetime import datetime
 from itertools import batched
 from uuid import UUID
@@ -33,11 +34,11 @@ def find_decks(session: Session, deck_ids: list[UUID]) -> list[Deck]:
     ]
 
 
-def decks_within_reach(session: Session, person: UUID) -> list[Deck]:
-    """The decks to which a path leads from this person, the newest first."""
-    return list(
-        session.scalars(select(Deck).where(Deck.creator_id == person).order_by(Deck.id.desc()))
-    )
+def decks_among_or_by(session: Session, deck_ids: Iterable[UUID], person: UUID) -> list[Deck]:
+    """These decks, and those that this person created. The newest first."""
+    own = session.scalars(select(Deck).where(Deck.creator_id == person))
+    found = {deck.id: deck for deck in [*own, *find_decks(session, list(deck_ids))]}
+    return [found[key] for key in sorted(found, reverse=True)]
 
 
 def count_cards(session: Session, deck_ids: list[UUID]) -> dict[UUID, int]:

@@ -1,0 +1,64 @@
+import { getLocale, getTranslations } from "next-intl/server";
+import { getAccesses, getKnownPersons } from "@/app/decks/data";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
+import { RemoveAccess } from "./remove-access";
+import { ShareForm } from "./share-form";
+import type { Access, Target } from "./types";
+
+/** Partager un objet, et voir qui y a accès et par quel chemin (D-53). */
+export async function AccessPanel({ target }: { target: Target }) {
+  const [t, locale, { entries, giveable }, known] = await Promise.all([
+    getTranslations("Access"),
+    getLocale(),
+    getAccesses(target),
+    getKnownPersons(),
+  ]);
+  const date = new Intl.DateTimeFormat(locale, { dateStyle: "long" });
+
+  function nameOf({ name, origin }: Access) {
+    if (name === null) return t("hiddenInvitation");
+    return origin === "invitation" ? name : `@${name}`;
+  }
+
+  return (
+    <>
+      <p>{t("original")}</p>
+      <ShareForm target={target} giveable={giveable} known={known} />
+      <section className="flex flex-col gap-3">
+        <h2 className="text-xl">{t("who")}</h2>
+        <ul className="flex flex-col gap-3">
+          {entries.map((entry, index) => (
+            <li key={entry.id ?? `${index}`}>
+              <Card className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex min-w-0 flex-col gap-1 wrap-anywhere">
+                  <span className="font-semibold">{nameOf(entry)}</span>
+                  <span className="text-sm text-muted">
+                    {[
+                      entry.is_me && t("me"),
+                      t(`origins.${entry.origin}`, { via: entry.via ?? "" }),
+                      entry.given_by_me && t("byMe"),
+                      entry.expires_at &&
+                        t("expires", { date: date.format(new Date(entry.expires_at)) }),
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </span>
+                  {entry.origin === "invitation" && entry.name && (
+                    <span className="text-sm text-muted">{t("onlyYou")}</span>
+                  )}
+                </div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Badge>{t(`rights.${entry.right}`)}</Badge>
+                  {entry.id && entry.removable && (
+                    <RemoveAccess access={{ ...entry, id: entry.id }} leaveTo="/decks" />
+                  )}
+                </div>
+              </Card>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
+  );
+}
