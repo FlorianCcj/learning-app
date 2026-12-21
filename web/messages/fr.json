@@ -8,7 +8,8 @@
     "title": "Navigation",
     "review": "Réviser",
     "decks": "Decks",
-    "me": "Moi"
+    "me": "Moi",
+    "catalog": "Catalogue"
   },
   "Home": {
     "withoutAccount": "Sans compte, vos decks restent liés à ce navigateur.",
@@ -291,6 +292,7 @@
     "card_not_found": "Cette carte n'est plus accessible.",
     "card_of_someone_else": "Seules la personne qui a créé la carte et celle qui a créé le deck peuvent la supprimer.",
     "deck_being_deleted": "Ce deck est supprimé : il ne change plus.",
+    "deck_deleted": "Ce deck est dans une corbeille.",
     "deck_not_found": "Ce deck n'est plus accessible.",
     "email_not_verified": "Google n'a pas vérifié cette adresse e-mail. Vérifiez-la, puis réessayez.",
     "encoding_unknown": "Ce fichier n'est pas un texte lisible. Enregistrez-le en UTF-8, puis réessayez.",
@@ -324,6 +326,7 @@
     "label_is_folder": "Ce nom est celui d'un de vos dossiers partagés. Rangez-y avec « Ranger dans un dossier ».",
     "label_not_found": "Cette étiquette n'existe plus.",
     "label_too_long": "Une étiquette est trop longue : {limit, number} caractères au plus.",
+    "language_not_valid": "Cette langue n'est pas reconnue.",
     "last_name_too_long": "{limit, number} caractères au plus.",
     "member_not_found": "Cette personne n'est plus dans le groupe.",
     "message_empty": "Écrivez un message.",
@@ -457,7 +460,8 @@
       "folder": "via le dossier « {via} »",
       "deck": "via le deck « {via} »",
       "link": "par un lien de lecture",
-      "group": "via le groupe « {via} »"
+      "group": "via le groupe « {via} »",
+      "public": "deck public"
     },
     "byMe": "ajouté par vous",
     "expires": "périme le {date}",
@@ -584,7 +588,10 @@
       "deck_kept": "{actor} a annulé la suppression du deck « {name} ».",
       "folder_deck_added": "{actor} a rangé « {name} » dans le dossier « {folder} » : il entre dans vos révisions.",
       "group_invited": "{actor} vous invite dans le groupe « {name} ».",
-      "class_tracking_started": "{actor} enseigne au groupe « {name} » : votre progression sur ses decks lui est visible. Vous pouvez arrêter le partage depuis la page du groupe."
+      "class_tracking_started": "{actor} enseigne au groupe « {name} » : votre progression sur ses decks lui est visible. Vous pouvez arrêter le partage depuis la page du groupe.",
+      "deck_published": "{actor} a publié votre deck « {name} » : il est au catalogue.",
+      "deck_private": "Le deck public « {name} » est redevenu privé : vous n'y avez plus accès. Votre progression est gardée.",
+      "deck_private_later": "Le deck public « {name} » redevient privé : vous le gardez {days} jours, le temps de le copier."
     },
     "types": {
       "share": "Partage reçu",
@@ -819,5 +826,37 @@
     "below": "Part de cartes acquises",
     "belowPercent": "moins de {percent} % acquis",
     "filter": "Filtrer"
+  },
+  "Catalog": {
+    "title": "Catalogue",
+    "about": "Les decks publics. Ouvrez-en un pour le lire, l'ajouter à vos révisions ou le copier.",
+    "accountNeeded": "Le catalogue demande un compte.",
+    "text": "Nom du deck",
+    "publicTags": "Étiquettes publiques",
+    "publicTagsHint": "Séparées par des virgules ; elles se combinent.",
+    "language": "Langue",
+    "anyLanguage": "Toutes les langues",
+    "search": "Chercher",
+    "found": "{count, plural, =0 {Aucun deck trouvé} one {# deck trouvé} other {# decks trouvés}}",
+    "by": "par {name}",
+    "suggestion": "{name} ({count, plural, =0 {aucun deck} one {# deck} other {# decks}})"
+  },
+  "Publish": {
+    "title": "Publication",
+    "publish": "Publier",
+    "public": "Public",
+    "publicTags": "Étiquettes publiques",
+    "publicTagsHint": "Facultatives, {most} au plus, séparées par des virgules. Tout utilisateur connecté les voit ; elles ne donnent aucun droit.",
+    "warning": "Une fois public, le deck est lisible par tout utilisateur connecté, et le pseudonyme de sa création est visible de tous. Vos étiquettes et dossiers restent privés.",
+    "isPublic": "Ce deck est public : il est au catalogue.",
+    "language": "Langue du deck",
+    "noLanguage": "Non précisée",
+    "save": "Enregistrer",
+    "private": "Repasser en privé",
+    "privateAbout": "Le deck quitte tout de suite le catalogue. Les copies restent, et chacun garde sa progression.",
+    "privateLater": "Dans {days} jours",
+    "privateLaterWarning": "Ceux qui l'ont ajouté à leurs révisions le gardent {days} jours, le temps de le copier. Ils sont prévenus.",
+    "privateNow": "Tout de suite",
+    "privateNowWarning": "Ceux qui l'ont ajouté à leurs révisions le perdent tout de suite. Ils sont prévenus."
   }
 }

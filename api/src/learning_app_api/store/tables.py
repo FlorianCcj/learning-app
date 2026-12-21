@@ -601,3 +601,30 @@ class ProgressStop(Table):
         ForeignKey("users.id", ondelete="CASCADE"), primary_key=True, index=True
     )
     stopped_at: Mapped[datetime]
+
+
+class DeckPublication(Table):
+    """A public deck: read by every account, in the catalog (D-46, D-71)."""
+
+    __tablename__ = "deck_publications"
+
+    deck_id: Mapped[UUID] = mapped_column(
+        ForeignKey("decks.id", ondelete="CASCADE"), primary_key=True
+    )
+    published_at: Mapped[datetime]
+    published_by: Mapped[UUID | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), index=True
+    )
+    # Optional, with its own filter (D-110).
+    language: Mapped[str | None]
+
+
+class DeckPrivateGrace(Table):
+    """A deck made private "later": those who had added it keep reading it until then (D-72)."""
+
+    __tablename__ = "deck_private_graces"
+
+    deck_id: Mapped[UUID] = mapped_column(
+        ForeignKey("decks.id", ondelete="CASCADE"), primary_key=True
+    )
+    until: Mapped[datetime] = mapped_column(index=True)

@@ -46,6 +46,11 @@ class NotificationKind(StrEnum):
     GROUP_INVITED = "group_invited"
     # A teacher now sees the progress of the members: always shown (D-115).
     CLASS_TRACKING_STARTED = "class_tracking_started"
+    # Someone who manages my deck made it public (D-71).
+    DECK_PUBLISHED = "deck_published"
+    # A public deck I added is private again: at once, or in a few days (D-72).
+    DECK_PRIVATE = "deck_private"
+    DECK_PRIVATE_LATER = "deck_private_later"
 
 
 TYPES: dict[NotificationKind, NotificationType] = {
@@ -63,4 +68,7 @@ TYPES: dict[NotificationKind, NotificationType] = {
     NotificationKind.FOLDER_DECK_ADDED: NotificationType.SHARE,
     NotificationKind.GROUP_INVITED: NotificationType.GROUP_INVITATION,
     NotificationKind.CLASS_TRACKING_STARTED: NotificationType.CLASS_TRACKING,
+    NotificationKind.DECK_PUBLISHED: NotificationType.DECK_PUBLISHED,
+    NotificationKind.DECK_PRIVATE: NotificationType.DECK_PRIVATE,
+    NotificationKind.DECK_PRIVATE_LATER: NotificationType.DECK_PRIVATE,
 }

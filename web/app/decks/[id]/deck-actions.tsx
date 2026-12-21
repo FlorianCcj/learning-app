@@ -21,7 +21,9 @@ export function DeckActions({ deckId }: { deckId: string }) {
   const [known, setKnown] = useState<Consequences>();
   const { run: ask, refusal } = useAction(async () => {
     const { data, refusal } = await attempt(
-      browserApi.GET("/api/decks/{deck_id}/deletion", { params: { path: { deck_id: deckId } } }),
+      browserApi.GET("/api/decks/{deck_id}/deletion", {
+        params: { path: { deck_id: deckId } },
+      }),
     );
     setKnown(data);
     return refusal;

@@ -53,7 +53,17 @@ type Props = {
 };
 
 /** Chercher des cartes, et agir sur une ou plusieurs à la fois (D-100). */
-export function CardList({ cards, labels, mine, shared, canEdit, canCopy, canReport, creators, moveTo }: Props) {
+export function CardList({
+  cards,
+  labels,
+  mine,
+  shared,
+  canEdit,
+  canCopy,
+  canReport,
+  creators,
+  moveTo,
+}: Props) {
   const t = useTranslations("CardList");
   const errors = useTranslations("Errors");
   const router = useRouter();
@@ -308,7 +318,7 @@ function CardRow({
           canDelete={card.can_delete}
           canShare={card.can_manage}
           canCopy={canCopy}
-              canReport={canReport}
+          canReport={canReport}
           forAll={
             card.can_manage && (shared || card.suspended_for_all)
               ? { suspended: card.suspended_for_all }

@@ -300,6 +300,342 @@
         }
       }
     },
+    "/api/decks/{deck_id}/publication": {
+      "put": {
+        "summary": "Publish Deck",
+        "description": "By who manages the deck: publishes it, or changes its public tags and language.",
+        "operationId": "publish_deck_api_decks__deck_id__publication_put",
+        "parameters": [
+          {
+            "name": "deck_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Deck Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewPublication"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Make Deck Private",
+        "description": "Later: those who added it keep it for a while (D-72).",
+        "operationId": "make_deck_private_api_decks__deck_id__publication_delete",
+        "parameters": [
+          {
+            "name": "deck_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Deck Id"
+            }
+          },
+          {
+            "name": "later",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Later"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      },
+      "get": {
+        "summary": "Read Publication",
+        "operationId": "read_publication_api_decks__deck_id__publication_get",
+        "parameters": [
+          {
+            "name": "deck_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Deck Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicationAnswer"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/catalog": {
+      "get": {
+        "summary": "List Catalog",
+        "description": "For accounts only (D-46). Personal tags never appear (D-69).",
+        "operationId": "list_catalog_api_catalog_get",
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 100,
+              "default": "",
+              "title": "Text"
+            }
+          },
+          {
+            "name": "tags",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 10,
+              "default": [],
+              "title": "Tags"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 20
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Language"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CatalogDeckAnswer"
+                  },
+                  "title": "Response List Catalog Api Catalog Get"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/catalog/tags": {
+      "get": {
+        "summary": "Suggest Public Tags",
+        "operationId": "suggest_public_tags_api_catalog_tags_get",
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 100,
+              "default": "",
+              "title": "Text"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TagSuggestionAnswer"
+                  },
+                  "title": "Response Suggest Public Tags Api Catalog Tags Get"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
     "/api/decks": {
       "get": {
         "summary": "List Decks",
@@ -6830,6 +7166,68 @@
         ],
         "title": "CardToEditAnswer"
       },
+      "CatalogDeckAnswer": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "creator": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Creator"
+          },
+          "card_count": {
+            "type": "integer",
+            "title": "Card Count"
+          },
+          "public_tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Public Tags"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language"
+          },
+          "published_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Published At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "creator",
+          "card_count",
+          "public_tags",
+          "language",
+          "published_at"
+        ],
+        "title": "CatalogDeckAnswer"
+      },
       "Choice": {
         "properties": {
           "value": {
@@ -8091,6 +8489,14 @@
           "invite_link_uses": {
             "type": "integer",
             "title": "Invite Link Uses"
+          },
+          "deck_private_grace_days": {
+            "type": "integer",
+            "title": "Deck Private Grace Days"
+          },
+          "public_tags_max": {
+            "type": "integer",
+            "title": "Public Tags Max"
           }
         },
         "type": "object",
@@ -8101,7 +8507,9 @@
           "reading_link_days",
           "reading_link_uses",
           "invite_link_days",
-          "invite_link_uses"
+          "invite_link_uses",
+          "deck_private_grace_days",
+          "public_tags_max"
         ],
         "title": "Instance",
         "description": "The settings of this instance that the site has to show. Nothing private."
@@ -8928,6 +9336,34 @@
         ],
         "title": "NewProfile"
       },
+      "NewPublication": {
+        "properties": {
+          "public_tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Public Tags",
+            "default": []
+          },
+          "language": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 20
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language"
+          }
+        },
+        "type": "object",
+        "title": "NewPublication",
+        "description": "`public_tags`: free, the same whatever the spelling (D-111). `language`: optional."
+      },
       "NewRating": {
         "properties": {
           "id": {
@@ -9093,7 +9529,10 @@
           "card_error_closed",
           "folder_deck_added",
           "group_invited",
-          "class_tracking_started"
+          "class_tracking_started",
+          "deck_published",
+          "deck_private",
+          "deck_private_later"
         ],
         "title": "NotificationKind",
         "description": "One sentence each, written by the site in the language of the person (D-86)."
@@ -9189,7 +9628,8 @@
           "folder",
           "deck",
           "group",
-          "link"
+          "link",
+          "public"
         ],
         "title": "Origin"
       },
@@ -9418,6 +9858,40 @@
         ],
         "title": "ProgressAnswer",
         "description": "Cards new, fragile and known (D-102). Never a grade (CA-79)."
+      },
+      "PublicationAnswer": {
+        "properties": {
+          "public": {
+            "type": "boolean",
+            "title": "Public"
+          },
+          "public_tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Public Tags"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language"
+          }
+        },
+        "type": "object",
+        "required": [
+          "public",
+          "public_tags",
+          "language"
+        ],
+        "title": "PublicationAnswer",
+        "description": "The public tags are shown to everyone once public; before, to who manages it (CA-105)."
       },
       "Reason": {
         "type": "string",
@@ -10087,6 +10561,24 @@
         ],
         "title": "StudentLineAnswer",
         "description": "`sharing` false: nothing else of them (D-115)."
+      },
+      "TagSuggestionAnswer": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "deck_count": {
+            "type": "integer",
+            "title": "Deck Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "deck_count"
+        ],
+        "title": "TagSuggestionAnswer"
       },
       "TargetKind": {
         "type": "string",

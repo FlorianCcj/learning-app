@@ -29,7 +29,8 @@ export function CorrectCards(props: Props) {
   const texts = useTranslations("CorrectCards");
   // Les cartes du moment où la fenêtre s'ouvre : une mise à jour de la page ne les change pas.
   const [cards, setCards] = useState<CardShown[]>();
-  if (props.cards.length > MAX_AT_ONCE) return <p>{texts("tooMany", { limit: MAX_AT_ONCE })}</p>;
+  if (props.cards.length > MAX_AT_ONCE)
+    return <p>{texts("tooMany", { limit: MAX_AT_ONCE })}</p>;
   return (
     <>
       <Button variant="secondary" onClick={() => setCards(props.cards)}>
@@ -82,7 +83,12 @@ function CorrectDialog({ cards, onSave, onClose }: Props & { onClose: () => void
   return (
     <Dialog title={t("title", { count: cards.length })} onClose={onClose}>
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
-        <ChoiceField label={t("forAll")} options={choices} value={forAll} onChange={setForAll} />
+        <ChoiceField
+          label={t("forAll")}
+          options={choices}
+          value={forAll}
+          onChange={setForAll}
+        />
         {cards.map(({ id, kind }, index) => {
           const isChanged = changed.some((card) => card.id === id);
           const cloze = kind === "cloze";

@@ -19,6 +19,9 @@ class Instance(BaseModel):
     # Proposed for a link to enter a group (D-95).
     invite_link_days: int
     invite_link_uses: int
+    # Told before making a public deck private "later" (D-72).
+    deck_private_grace_days: int
+    public_tags_max: int
 
 
 @router.get("/instance", dependencies=[Depends(anyone)])
@@ -32,4 +35,6 @@ def get_instance(context: CurrentContext) -> Instance:
         reading_link_uses=settings.reading_link_uses if settings.anonymous_enabled else None,
         invite_link_days=settings.invite_link_days,
         invite_link_uses=settings.invite_link_uses,
+        deck_private_grace_days=settings.deck_private_grace_days,
+        public_tags_max=settings.public_tags_max,
     )

@@ -27,6 +27,8 @@ class Origin(StrEnum):
     GROUP = "group"
     # A reading link that the person opened (D-97).
     LINK = "link"
+    # A public deck: read by every account (D-46).
+    PUBLIC = "public"
 
 
 @dataclass(frozen=True)

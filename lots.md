@@ -405,7 +405,7 @@ Parcours : je déclare que j'enseigne à un groupe et je vois où en est chaque 
 
 ## Lot 24 · Publier un deck et le trouver au catalogue
 
-- Statut : à faire
+- Statut : livré, en revue
 - Issue : aucune
 - Dépend de : lots 6, 12, 14 et 15
 - Exigences : CA-25, CA-73, CA-80, CA-105
@@ -413,12 +413,12 @@ Parcours : je déclare que j'enseigne à un groupe et je vois où en est chaque 
 
 Parcours : je publie un deck avec des étiquettes publiques. Toute personne connectée le trouve, le révise et le copie. Je peux le repasser en privé.
 
-- [ ] Étant donné un deck que je publie, quand une personne connectée ouvre le catalogue, alors elle le trouve, l'ajoute à ses révisions et le copie ; sans cet ajout, il n'entre pas dans ses révisions. (CA-13, CA-25)
-- [ ] Étant donné un deck public, quand je le repasse en privé, alors il quitte le catalogue et les copies restent ; en différé, ceux qui l'avaient ajouté y ont accès jusqu'à la date annoncée ; en immédiat, ils ne l'ont plus. (CA-25)
-- [ ] Étant donné un deck publié avec « Maths » et « 2nde », quand on filtre le catalogue sur ces deux étiquettes, alors on le trouve ; quand quelqu'un tape « maths », alors l'app propose « Maths », et c'est la même étiquette. Elles ne donnent aucun droit, et mes étiquettes personnelles restent invisibles. (CA-73)
-- [ ] Étant donné un deck publié sans étiquette publique ni langue, quand je cherche son nom, alors je le trouve. (CA-80)
-- [ ] Étant donné un fichier qui porte des étiquettes publiques, quand je l'importe, alors le deck reste privé et seuls ceux qui en ont la gestion voient ces étiquettes, API comprise ; quand je le publie, alors elles me sont proposées. (CA-105)
-- [ ] Étant donné une session sans compte, quand j'ouvre le catalogue, alors l'accès est refusé, API comprise. (CA-54)
+- [x] Étant donné un deck que je publie, quand une personne connectée ouvre le catalogue, alors elle le trouve, l'ajoute à ses révisions et le copie ; sans cet ajout, il n'entre pas dans ses révisions. (CA-13, CA-25)
+- [x] Étant donné un deck public, quand je le repasse en privé, alors il quitte le catalogue et les copies restent ; en différé, ceux qui l'avaient ajouté y ont accès jusqu'à la date annoncée ; en immédiat, ils ne l'ont plus. (CA-25)
+- [x] Étant donné un deck publié avec « Maths » et « 2nde », quand on filtre le catalogue sur ces deux étiquettes, alors on le trouve ; quand quelqu'un tape « maths », alors l'app propose « Maths », et c'est la même étiquette. Elles ne donnent aucun droit, et mes étiquettes personnelles restent invisibles. (CA-73)
+- [x] Étant donné un deck publié sans étiquette publique ni langue, quand je cherche son nom, alors je le trouve. (CA-80)
+- [x] Étant donné un fichier qui porte des étiquettes publiques, quand je l'importe, alors le deck reste privé et seuls ceux qui en ont la gestion voient ces étiquettes, API comprise ; quand je le publie, alors elles me sont proposées. (CA-105)
+- [x] Étant donné une session sans compte, quand j'ouvre le catalogue, alors l'accès est refusé, API comprise. (CA-54)
 
 ## Lot 25 · Signaler et modérer un deck public
 

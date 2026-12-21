@@ -56,7 +56,8 @@ export function CardActions({
     suspend: () => browserApi.PUT("/api/cards/{card_id}/suspension", { params }),
     resume: () => browserApi.DELETE("/api/cards/{card_id}/suspension", { params }),
     suspendForAll: () => browserApi.PUT("/api/cards/{card_id}/suspension-for-all", { params }),
-    resumeForAll: () => browserApi.DELETE("/api/cards/{card_id}/suspension-for-all", { params }),
+    resumeForAll: () =>
+      browserApi.DELETE("/api/cards/{card_id}/suspension-for-all", { params }),
     reset: () => browserApi.DELETE("/api/cards/{card_id}/progress", { params }),
   };
 

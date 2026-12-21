@@ -19,8 +19,10 @@ from learning_app_api.services import clock
 from learning_app_api.services.context import AccountRequired, Forbidden, NotFound
 from learning_app_api.store import access as store
 from learning_app_api.store import accounts as account_store
+from learning_app_api.store import catalog as catalog_store
 from learning_app_api.store import decks as deck_store
 from learning_app_api.store import links as link_store
+from learning_app_api.store import review as review_store
 from learning_app_api.store.access import Target
 from learning_app_api.store.labels import OBJECTS
 from learning_app_api.store.tables import Card, Deck, Grant, Invitation, Label, User
@@ -39,6 +41,8 @@ class Reach:
     labels: dict[UUID, Path] = field(default_factory=dict)
     # What was given to their address and that they have not opened yet.
     invited: frozenset[UUID] = frozenset()
+    # The public decks: read by any account, listed only once added (D-46).
+    public: frozenset[UUID] = frozenset()
 
 
 def reach_of(session: Session, person: UUID | None, *, without: UUID | None = None) -> Reach:
@@ -47,12 +51,20 @@ def reach_of(session: Session, person: UUID | None, *, without: UUID | None = No
         return Reach()
     now = clock.now()
     invitations = store.invitations_to(session, person, now)
+    account = account_store.is_account(session, person)
+    public = catalog_store.published_ids(session) if account else set()
     reach = Reach(
         invited=frozenset(
             invitation.deck_id or invitation.card_id or invitation.label_id
             for invitation in invitations
-        )
+        ),
+        public=frozenset(public),
     )
+    if account:
+        added, _ = review_store.chosen_decks(session, person)
+        # Made private "later": those who had added it keep it until then (D-72).
+        for deck_id in (added & public) | catalog_store.in_grace(session, added - public, now):
+            _add(reach.decks, deck_id, Path(Right.READ, Origin.PUBLIC))
     for label in store.shared_labels_of(session, person, now):
         _add(reach.labels, label, Path(Right.CREATE, Origin.CREATOR))
     for grant in store.grants_to(session, person):
@@ -76,6 +88,8 @@ def reach_of(session: Session, person: UUID | None, *, without: UUID | None = No
 def deck_path(person: UUID | None, deck: Deck, reach: Reach) -> Path | None:
     created = person is not None and deck.creator_id == person
     path = Path(Right.CREATE, Origin.CREATOR) if created else reach.decks.get(deck.id)
+    if path is None and deck.id in reach.public:
+        path = Path(Right.READ, Origin.PUBLIC)
     return _until_erased(path, deck)
 
 

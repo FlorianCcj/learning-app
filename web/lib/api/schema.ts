@@ -60,6 +60,68 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/decks/{deck_id}/publication": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Publication */
+        get: operations["read_publication_api_decks__deck_id__publication_get"];
+        /**
+         * Publish Deck
+         * @description By who manages the deck: publishes it, or changes its public tags and language.
+         */
+        put: operations["publish_deck_api_decks__deck_id__publication_put"];
+        post?: never;
+        /**
+         * Make Deck Private
+         * @description Later: those who added it keep it for a while (D-72).
+         */
+        delete: operations["make_deck_private_api_decks__deck_id__publication_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/catalog": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Catalog
+         * @description For accounts only (D-46). Personal tags never appear (D-69).
+         */
+        get: operations["list_catalog_api_catalog_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/catalog/tags": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Suggest Public Tags */
+        get: operations["suggest_public_tags_api_catalog_tags_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/decks": {
         parameters: {
             query?: never;
@@ -1868,6 +1930,29 @@ export interface components {
             /** Version */
             version: number;
         };
+        /** CatalogDeckAnswer */
+        CatalogDeckAnswer: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Creator */
+            creator: string | null;
+            /** Card Count */
+            card_count: number;
+            /** Public Tags */
+            public_tags: string[];
+            /** Language */
+            language: string | null;
+            /**
+             * Published At
+             * Format: date-time
+             */
+            published_at: string;
+        };
         /** Choice */
         Choice: {
             /** Value */
@@ -2375,6 +2460,10 @@ export interface components {
             invite_link_days: number;
             /** Invite Link Uses */
             invite_link_uses: number;
+            /** Deck Private Grace Days */
+            deck_private_grace_days: number;
+            /** Public Tags Max */
+            public_tags_max: number;
         };
         /**
          * InvitationState
@@ -2749,6 +2838,19 @@ export interface components {
              */
             last_name: string;
         };
+        /**
+         * NewPublication
+         * @description `public_tags`: free, the same whatever the spelling (D-111). `language`: optional.
+         */
+        NewPublication: {
+            /**
+             * Public Tags
+             * @default []
+             */
+            public_tags: string[];
+            /** Language */
+            language?: string | null;
+        };
         /** NewRating */
         NewRating: {
             /**
@@ -2823,7 +2925,7 @@ export interface components {
          * @description One sentence each, written by the site in the language of the person (D-86).
          * @enum {string}
          */
-        NotificationKind: "share_received" | "access_lost" | "deck_deleted_later" | "deck_deleted" | "deck_deleted_cards_kept" | "deck_kept" | "cards_reset" | "card_suspended" | "card_error" | "card_error_fixed" | "card_error_closed" | "folder_deck_added" | "group_invited" | "class_tracking_started";
+        NotificationKind: "share_received" | "access_lost" | "deck_deleted_later" | "deck_deleted" | "deck_deleted_cards_kept" | "deck_kept" | "cards_reset" | "card_suspended" | "card_error" | "card_error_fixed" | "card_error_closed" | "folder_deck_added" | "group_invited" | "class_tracking_started" | "deck_published" | "deck_private" | "deck_private_later";
         /**
          * NotificationType
          * @description What a person chooses to see or not.
@@ -2863,7 +2965,7 @@ export interface components {
          * Origin
          * @enum {string}
          */
-        Origin: "creator" | "direct" | "invitation" | "folder" | "deck" | "group" | "link";
+        Origin: "creator" | "direct" | "invitation" | "folder" | "deck" | "group" | "link" | "public";
         /** OutcomeAnswer */
         OutcomeAnswer: {
             /** Done */
@@ -2946,6 +3048,18 @@ export interface components {
             fragile: number;
             /** Known */
             known: number;
+        };
+        /**
+         * PublicationAnswer
+         * @description The public tags are shown to everyone once public; before, to who manages it (CA-105).
+         */
+        PublicationAnswer: {
+            /** Public */
+            public: boolean;
+            /** Public Tags */
+            public_tags: string[];
+            /** Language */
+            language: string | null;
         };
         /**
          * Reason
@@ -3186,6 +3300,13 @@ export interface components {
             progress: components["schemas"]["ProgressAnswer"] | null;
             /** Last Review */
             last_review: string | null;
+        };
+        /** TagSuggestionAnswer */
+        TagSuggestionAnswer: {
+            /** Name */
+            name: string;
+            /** Deck Count */
+            deck_count: number;
         };
         /**
          * TargetKind
@@ -3480,6 +3601,246 @@ export interface operations {
             };
             /** @description Not Found */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    read_publication_api_decks__deck_id__publication_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                deck_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicationAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    publish_deck_api_decks__deck_id__publication_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                deck_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewPublication"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    make_deck_private_api_decks__deck_id__publication_delete: {
+        parameters: {
+            query?: {
+                later?: boolean;
+            };
+            header?: never;
+            path: {
+                deck_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    list_catalog_api_catalog_get: {
+        parameters: {
+            query?: {
+                text?: string;
+                tags?: string[];
+                language?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogDeckAnswer"][];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    suggest_public_tags_api_catalog_tags_get: {
+        parameters: {
+            query?: {
+                text?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TagSuggestionAnswer"][];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
                 headers: {
                     [name: string]: unknown;
                 };

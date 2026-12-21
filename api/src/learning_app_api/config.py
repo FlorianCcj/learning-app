@@ -68,6 +68,8 @@ class Settings(BaseSettings):
     reading_link_uses: int = Field(default=40, ge=1)
     # Proposed when a link to enter a group is made (D-95).
     invite_link_days: int = Field(default=14, ge=1)
+    # Those who added a public deck made private "later" keep it so long (D-72).
+    deck_private_grace_days: int = Field(default=30, ge=1)
     invite_link_uses: int = Field(default=40, ge=1)
 
     deck_name_max_chars: int = Field(default=100, ge=1)

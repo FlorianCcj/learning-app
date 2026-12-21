@@ -116,3 +116,8 @@ def _drop_known(session: Session, table, columns: tuple[str, ...], guest: UUID, 
         .where(table.user_id == guest, exists().where(other.user_id == account, same))
         .execution_options(synchronize_session=False)
     )
+
+
+def is_account(session: Session, person: UUID) -> bool:
+    found = find_person(session, person)
+    return found is not None and found.kind == ACCOUNT

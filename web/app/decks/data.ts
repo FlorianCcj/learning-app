@@ -226,3 +226,22 @@ export async function getMyLine(group_id: string) {
   if (!data) throw new Error(`GET /api/groups/{group_id}/tracking/me: ${response.status}`);
   return data.line;
 }
+
+export type CatalogFilter = { text?: string; tags?: string[]; language?: string };
+
+export async function getCatalog(query: CatalogFilter) {
+  const { data, response } = await (
+    await personApi()
+  ).GET("/api/catalog", { params: { query } });
+  if (!data) throw new Error(`GET /api/catalog: ${response.status}`);
+  return data;
+}
+
+export async function getPublication(deck_id: string) {
+  const { data, response } = await (
+    await personApi()
+  ).GET("/api/decks/{deck_id}/publication", { params: { path: { deck_id } } });
+  if (NO_DECK.includes(response.status)) notFound();
+  if (!data) throw new Error(`GET /api/decks/{deck_id}/publication: ${response.status}`);
+  return data;
+}

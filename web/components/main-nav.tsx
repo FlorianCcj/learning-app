@@ -5,10 +5,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon } from "@/components/ui/icon";
 
-// Le catalogue (D-99) arrive avec son écran.
 const ENTRIES = [
   { href: "/review", icon: "review", text: "review" },
   { href: "/decks", icon: "decks", text: "decks" },
+  { href: "/catalog", icon: "catalog", text: "catalog" },
   { href: "/me", icon: "person", text: "me" },
 ] as const;
 

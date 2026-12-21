@@ -16,6 +16,7 @@ import {
   getDecks,
   getLabels,
   getMe,
+  getPublication,
   getReview,
 } from "../data";
 import { CancelDeletion } from "../cancel-deletion";
@@ -64,6 +65,8 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
     getTranslations("Trash"),
     getTranslations("Folders"),
   ]);
+  const publication = kind === "account" ? await getPublication(id) : null;
+  const publish = await getTranslations("Publish");
 
   const mine = allLabels.map(({ name }) => name);
 
@@ -82,7 +85,16 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
               : t("private")}
         </Badge>
         {deck.creator && <span>{t("by", { name: deck.creator })}</span>}
+        {publication?.public && <Badge icon="catalog">{publish("public")}</Badge>}
       </div>
+      {publication && publication.public_tags.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-sm text-muted">{publish("publicTags")}</span>
+          {publication.public_tags.map((tag) => (
+            <Badge key={tag}>{tag}</Badge>
+          ))}
+        </div>
+      )}
       {deck.erased_in_days !== null && (
         <Message kind="warning">
           {[
@@ -147,6 +159,13 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
             {t("share")}
           </ButtonLink>
         )}
+        {kind === "account" &&
+          MANAGERS.includes(deck.right) &&
+          deck.erased_in_days === null && (
+            <ButtonLink href={`/decks/${id}/publish`} variant="secondary" icon="catalog">
+              {publication?.public ? publish("title") : publish("publish")}
+            </ButtonLink>
+          )}
         <LabelEditor
           target={{ deckId: id }}
           current={labels.deck.map(({ name }) => name)}

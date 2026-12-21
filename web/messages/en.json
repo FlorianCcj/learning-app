@@ -8,7 +8,8 @@
     "title": "Navigation",
     "review": "Review",
     "decks": "Decks",
-    "me": "Me"
+    "me": "Me",
+    "catalog": "Catalog"
   },
   "Home": {
     "withoutAccount": "Without an account, your decks stay tied to this browser.",
@@ -291,6 +292,7 @@
     "card_not_found": "This card is no longer available.",
     "card_of_someone_else": "Only the person who created the card and the one who created the deck can delete it.",
     "deck_being_deleted": "This deck is deleted: it no longer changes.",
+    "deck_deleted": "This deck is in a trash.",
     "deck_not_found": "This deck is no longer available.",
     "email_not_verified": "Google has not verified this email address. Verify it, then try again.",
     "encoding_unknown": "This file is not readable text. Save it in UTF-8, then try again.",
@@ -324,6 +326,7 @@
     "label_is_folder": "This is the name of one of your shared folders. Use “Put in a folder” instead.",
     "label_not_found": "This tag does not exist any more.",
     "label_too_long": "A tag is too long: {limit, number} characters at most.",
+    "language_not_valid": "This language is not recognised.",
     "last_name_too_long": "{limit, number} characters at most.",
     "member_not_found": "This person is no longer in the group.",
     "message_empty": "Write a message.",
@@ -457,7 +460,8 @@
       "folder": "through the folder “{via}”",
       "deck": "through the deck “{via}”",
       "link": "through a reading link",
-      "group": "through the group “{via}”"
+      "group": "through the group “{via}”",
+      "public": "public deck"
     },
     "byMe": "added by you",
     "expires": "expires on {date}",
@@ -584,7 +588,10 @@
       "deck_kept": "{actor} cancelled the deletion of the deck “{name}”.",
       "folder_deck_added": "{actor} put “{name}” in the folder “{folder}”: it is now in your reviews.",
       "group_invited": "{actor} invites you to the group “{name}”.",
-      "class_tracking_started": "{actor} teaches the group “{name}”: your progress on its decks is visible to them. You can stop sharing from the group's page."
+      "class_tracking_started": "{actor} teaches the group “{name}”: your progress on its decks is visible to them. You can stop sharing from the group's page.",
+      "deck_published": "{actor} published your deck “{name}”: it is in the catalog.",
+      "deck_private": "The public deck “{name}” is private again: you no longer have access. Your progress is kept.",
+      "deck_private_later": "The public deck “{name}” is becoming private: you keep it {days} days, time to copy it."
     },
     "types": {
       "share": "Something shared with you",
@@ -819,5 +826,37 @@
     "below": "Share of known cards",
     "belowPercent": "less than {percent}% known",
     "filter": "Filter"
+  },
+  "Catalog": {
+    "title": "Catalog",
+    "about": "Public decks. Open one to read it, add it to your reviews or copy it.",
+    "accountNeeded": "The catalog needs an account.",
+    "text": "Name of the deck",
+    "publicTags": "Public tags",
+    "publicTagsHint": "Separated by commas; they add up.",
+    "language": "Language",
+    "anyLanguage": "All languages",
+    "search": "Search",
+    "found": "{count, plural, =0 {No decks found} one {# deck found} other {# decks found}}",
+    "by": "by {name}",
+    "suggestion": "{name} ({count, plural, =0 {no decks} one {# deck} other {# decks}})"
+  },
+  "Publish": {
+    "title": "Publication",
+    "publish": "Publish",
+    "public": "Public",
+    "publicTags": "Public tags",
+    "publicTagsHint": "Optional, {most} at most, separated by commas. Every signed-in user sees them; they give no right.",
+    "warning": "Once public, the deck can be read by every signed-in user, and the pseudonym of its creator is visible to all. Your tags and folders stay private.",
+    "isPublic": "This deck is public: it is in the catalog.",
+    "language": "Language of the deck",
+    "noLanguage": "Not given",
+    "save": "Save",
+    "private": "Make private again",
+    "privateAbout": "The deck leaves the catalog at once. Copies stay, and everyone keeps their progress.",
+    "privateLater": "In {days} days",
+    "privateLaterWarning": "Those who added it to their reviews keep it {days} days, time to copy it. They are told.",
+    "privateNow": "At once",
+    "privateNowWarning": "Those who added it to their reviews lose it at once. They are told."
   }
 }
