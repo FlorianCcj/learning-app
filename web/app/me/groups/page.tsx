@@ -84,9 +84,12 @@ export default async function MyGroupsPage() {
             ))}
           </ul>
         )}
-        <div>
+        <div className="flex flex-wrap gap-3">
           <ButtonLink href="/groups/new" icon="group">
             {t("new")}
+          </ButtonLink>
+          <ButtonLink href="/join" variant="secondary">
+            {t("enterWithCode")}
           </ButtonLink>
         </div>
       </section>

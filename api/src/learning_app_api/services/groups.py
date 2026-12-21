@@ -127,7 +127,7 @@ def invite(
     """How many invitations were sent. Those responsible only (CA-46, CA-47)."""
     with context.database.write() as session:
         me = require_account(session, person)
-        group, _ = _responsible(session, me.id, group_id)
+        group, _ = responsible(session, me.id, group_id)
         return _invite(context, session, me, group, invitees, now=now)
 
 
@@ -139,7 +139,7 @@ def list_groups(context: Context, person: UUID | None) -> list[GroupSummary]:
         counts = store.member_counts(session, [group.id for group in groups])
         found = [
             GroupSummary(
-                group.id, group.name, _role(session, person, group), counts.get(group.id, 0)
+                group.id, group.name, role_of(session, person, group), counts.get(group.id, 0)
             )
             for group in groups
         ]
@@ -227,7 +227,7 @@ def cancel_invitation(context: Context, person: UUID | None, invitation_id: UUID
         invitation = store.find_invitation(session, invitation_id)
         if invitation is None or person is None:
             raise NotFound("invitation_not_found")
-        _responsible(session, person, invitation.group_id)
+        responsible(session, person, invitation.group_id)
         session.delete(invitation)
 
 
@@ -237,7 +237,7 @@ def set_moderator(
     """By the owner only."""
     with context.database.write() as session:
         membership = _membership(session, person, membership_id)
-        if _role(session, person, store.find_group(session, membership.group_id)) != Role.OWNER:
+        if role_of(session, person, store.find_group(session, membership.group_id)) != Role.OWNER:
             raise Forbidden
         membership.moderator = moderator
 
@@ -246,7 +246,7 @@ def remove_member(context: Context, person: UUID | None, membership_id: UUID) ->
     """A moderator removes members, not other moderators."""
     with context.database.write() as session:
         membership = _membership(session, person, membership_id)
-        role = _role(session, person, store.find_group(session, membership.group_id))
+        role = role_of(session, person, store.find_group(session, membership.group_id))
         if role not in RESPONSIBLE or (membership.moderator and role != Role.OWNER):
             raise Forbidden
         session.delete(membership)
@@ -340,7 +340,7 @@ def _read(context: Context, session: Session, text: str):
     return read_invitees(text, known, max_lines=max_lines)
 
 
-def _role(session: Session, person: UUID | None, group: Label | None) -> Role | None:
+def role_of(session: Session, person: UUID | None, group: Label | None) -> Role | None:
     if person is None or group is None:
         return None
     if group.creator_id == person:
@@ -355,7 +355,7 @@ def _seen_by(
     session: Session, person: UUID | None, group_id: UUID, now: datetime
 ) -> tuple[Label, Role, GroupInvitation | None]:
     group = store.find_group(session, group_id)
-    role = _role(session, person, group)
+    role = role_of(session, person, group)
     if group and role:
         return group, role, None
     if group and person:
@@ -366,9 +366,9 @@ def _seen_by(
     raise NotFound("group_not_found")
 
 
-def _responsible(session: Session, person: UUID, group_id: UUID) -> tuple[Label, Role]:
+def responsible(session: Session, person: UUID, group_id: UUID) -> tuple[Label, Role]:
     group = store.find_group(session, group_id)
-    role = _role(session, person, group)
+    role = role_of(session, person, group)
     if group is None or role is None:
         raise NotFound("group_not_found")
     if role not in RESPONSIBLE:
@@ -378,7 +378,7 @@ def _responsible(session: Session, person: UUID, group_id: UUID) -> tuple[Label,
 
 def _owned(session: Session, person: UUID | None, group_id: UUID) -> Label:
     group = store.find_group(session, group_id)
-    role = _role(session, person, group)
+    role = role_of(session, person, group)
     if group is None or role is None:
         raise NotFound("group_not_found")
     if role != Role.OWNER:
@@ -389,7 +389,7 @@ def _owned(session: Session, person: UUID | None, group_id: UUID) -> Label:
 def _membership(session: Session, person: UUID | None, membership_id: UUID):
     membership = store.find_membership_by_id(session, membership_id)
     group = membership and store.find_group(session, membership.group_id)
-    if membership is None or _role(session, person, group) is None:
+    if membership is None or role_of(session, person, group) is None:
         raise NotFound("member_not_found")
     return membership
 
@@ -403,12 +403,15 @@ def _invitation_to(
     raise NotFound("invitation_not_found")
 
 
+def full_name(user: User) -> str | None:
+    return " ".join(filter(None, [user.first_name, user.last_name])) or None
+
+
 def _member(membership, user: User, person: UUID | None) -> Member:
-    name = " ".join(filter(None, [user.first_name, user.last_name])) or None
     return Member(
         membership.id,
         user.pseudonym or "",
-        name if membership.show_name else None,
+        full_name(user) if membership.show_name else None,
         membership.moderator,
         user.id == person,
     )

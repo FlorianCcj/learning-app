@@ -4,6 +4,7 @@ Comment l'app est construite. Ce qu'elle doit faire est dans [INTENT.md](../INTE
 
 | Version | Date | Changement |
 |---------|------|------------|
+| 0.29 | 2026-12-20 | Lot 22 : liens d'entrée dans un groupe (`group_links`, `group_link_uses`, `services/group_links.py`) : code de 8 caractères sans ambiguïté lu en code pur (`domain/groups/codes.py`), limité en utilisations, en jours ou les deux, avec ou sans validation ; réglages `INVITE_LINK_DAYS`, `INVITE_LINK_USES` |
 | 0.28 | 2026-12-20 | Lot 21 : partage avec un groupe : `grants.group_id`, droit atteint par l'appartenance (`Origin.GROUP`), seul un responsable du groupe qui gère l'objet partage ; la modération ne donne aucun droit sur les objets |
 | 0.27 | 2026-12-20 | Lot 20 : groupes (`memberships`, `group_invitations`, `services/groups.py`) : responsables = créateur et modérateurs, liste collée lue en code pur (`domain/groups/invitees.py`), invitation acceptée ou sans suite ; réglage `GROUP_INVITEES_MAX` |
 | 0.26 | 2026-12-20 | Lot 19 : liens de lecture (`reading_links`, `reading_link_uses`, `services/reading_links.py`) : empreinte du secret seulement, chemin de lecture `link` dans `reach_of`, désactivés avec l'usage sans compte ; réglages `READING_LINK_DAYS` et `READING_LINK_USES` |

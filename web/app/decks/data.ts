@@ -183,3 +183,11 @@ export const getGroup = cache(async (group_id: string) => {
   if (!data) throw new Error(`GET /api/groups/{group_id}: ${response.status}`);
   return data;
 });
+
+export async function getGroupLinks(group_id: string) {
+  const { data, response } = await (
+    await personApi()
+  ).GET("/api/groups/{group_id}/links", { params: { path: { group_id } } });
+  if (!data) throw new Error(`GET /api/groups/{group_id}/links: ${response.status}`);
+  return data;
+}

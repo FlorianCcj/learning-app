@@ -16,6 +16,9 @@ class Instance(BaseModel):
     # Proposed for a reading link; null when there are none (D-97, D-119).
     reading_link_days: int | None
     reading_link_uses: int | None
+    # Proposed for a link to enter a group (D-95).
+    invite_link_days: int
+    invite_link_uses: int
 
 
 @router.get("/instance", dependencies=[Depends(anyone)])
@@ -27,4 +30,6 @@ def get_instance(context: CurrentContext) -> Instance:
         pseudonym_max_chars=settings.pseudonym_max_chars,
         reading_link_days=settings.reading_link_days if settings.anonymous_enabled else None,
         reading_link_uses=settings.reading_link_uses if settings.anonymous_enabled else None,
+        invite_link_days=settings.invite_link_days,
+        invite_link_uses=settings.invite_link_uses,
     )

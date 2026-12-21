@@ -1,7 +1,6 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useState } from "react";
 import { focusProfile, ProfileFields, readProfile } from "@/components/account/profile-fields";
 import { Button } from "@/components/ui/button";
 import { CheckboxField } from "@/components/ui/field";
@@ -14,12 +13,13 @@ type Props = { pending: components["schemas"]["Pending"]; maxChars: number };
 
 export function WelcomeForm({ pending, maxChars }: Props) {
   const t = useTranslations("Account");
-  const [oldEnough, setOldEnough] = useState(false);
-
   const { onSubmit, refusal } = useSend(async ({ currentTarget: form }) => {
     const { data, refusal } = await attempt(
       browserApi.POST("/api/auth/account", {
-        body: { age_declared: oldEnough, ...readProfile(form) },
+        body: {
+          age_declared: (form.elements.namedItem("age_declared") as HTMLInputElement).checked,
+          ...readProfile(form),
+        },
       }),
     );
     if (refusal) {
@@ -33,11 +33,7 @@ export function WelcomeForm({ pending, maxChars }: Props) {
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
       <div className="flex flex-col gap-2">
         {/* Vide au départ : la personne déclare elle-même son âge (D-89). */}
-        <CheckboxField
-          label={t("oldEnough", { age: pending.min_age })}
-          checked={oldEnough}
-          onChange={({ target }) => setOldEnough(target.checked)}
-        />
+        <CheckboxField label={t("oldEnough", { age: pending.min_age })} name="age_declared" />
         <p className="text-sm text-muted">
           {t("whyAge", { age: pending.min_age })}{" "}
           <a

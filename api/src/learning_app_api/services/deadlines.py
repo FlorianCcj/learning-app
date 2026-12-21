@@ -5,6 +5,7 @@ from datetime import datetime
 
 from learning_app_api.services.accounts import delete_inactive_guests
 from learning_app_api.services.context import Context
+from learning_app_api.services.group_links import delete_old_group_links
 from learning_app_api.services.groups import delete_old_group_invitations
 from learning_app_api.services.imports import delete_old_drafts
 from learning_app_api.services.limits import forget_requests
@@ -27,6 +28,7 @@ STEPS: dict[str, Callable[[Context, datetime], int]] = {
     "invitations": delete_old_invitations,
     "group_invitations": delete_old_group_invitations,
     "reading_links": delete_old_links,
+    "group_links": delete_old_group_links,
     "notifications": forget_old_notifications,
     "request_counts": forget_requests,
 }

@@ -533,3 +533,42 @@ class GroupInvitation(Table):
     created_at: Mapped[datetime]
     expires_at: Mapped[datetime] = mapped_column(index=True)
     declined_at: Mapped[datetime | None]
+
+
+class GroupLink(Table):
+    """A link with a short code to show in class (D-95). Limited in uses, in time or both, and
+    revocable. With approval, those responsible let each person in (D-112)."""
+
+    __tablename__ = "group_links"
+    __table_args__ = (
+        CheckConstraint("expires_at IS NOT NULL OR max_uses IS NOT NULL", name="limited"),
+    )
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid7)
+    group_id: Mapped[UUID] = mapped_column(ForeignKey("labels.id", ondelete="CASCADE"), index=True)
+    # Eight characters that cannot be mistaken for one another, to type in class.
+    code: Mapped[str] = mapped_column(unique=True)
+    created_by: Mapped[UUID | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), index=True
+    )
+    created_at: Mapped[datetime]
+    expires_at: Mapped[datetime | None] = mapped_column(index=True)
+    max_uses: Mapped[int | None]
+    needs_approval: Mapped[bool] = mapped_column(default=True)
+
+
+class GroupLinkUse(Table):
+    """A person who used a link. A waiting request takes a place; a declined one gives it back
+    (D-121)."""
+
+    __tablename__ = "group_link_uses"
+    __table_args__ = (UniqueConstraint("link_id", "user_id"),)
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid7)
+    link_id: Mapped[UUID] = mapped_column(ForeignKey("group_links.id", ondelete="CASCADE"))
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    # Chosen when asking to enter, kept once accepted (D-96).
+    show_name: Mapped[bool]
+    used_at: Mapped[datetime]
+    # Until someone responsible lets them in.
+    waiting: Mapped[bool]

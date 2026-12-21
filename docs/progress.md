@@ -9,13 +9,20 @@ Statuts : `fait` · `partiel` · `à faire` · `sans objet`. Le tableau se met �
 | 3 | CDC / TAD / CDR | fait | 2026-12-20 | TAD 0.8 (`docs/specs/tad.md`). CDC et CDR sans objet (D-124) |
 | 4 | Architecture, design system, règles | fait | 2026-12-20 | Thèmes (D-48, `web/app/themes.css`) et storyboards. API et site : couches en place, un test par couche. Composants dans les six thèmes. Une règle par couche dans `.claude/rules/`, chacune avec ses vérifications essayées |
 | 5 | Découpage en lots | fait | 2026-12-20 | `lots.md` : 29 lots en 4 versions, chacun des 104 critères de la première version dans un lot et un seul. Issues GitHub pour la V1 (lots 1 à 10) |
-| 6 | Lots | partiel | 2026-12-20 | 21 lots sur 29 livrés, en revue (lots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21) |
+| 6 | Lots | partiel | 2026-12-20 | 22 lots sur 29 livrés, en revue (lots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22) |
 | 7 | Revue et sécurité | à faire | | Revue UX des storyboards faite (`docs/revues-ux/`) |
 | 8 | Production | à faire | | |
 
 ## Changelog
 
 Entrée la plus récente en premier. Une entrée passée ne se réécrit pas.
+
+### 2026-12-20 · Lot 22 · Entrer dans un groupe par un lien ou un code
+
+- Page du groupe : créer un lien et son code (limites, validation), le copier, le révoquer, changer la validation ; demandes à faire entrer une à une ou toutes ensemble ; une demande refusée rend sa place.
+- « Entrer dans un groupe » (`/join`, `/join/<code>`) : le code, puis sur la même page le nom du groupe et le choix de montrer son nom, rien de coché d'avance ; un code faux, périmé ou révoqué ne dit rien du groupe.
+- Correction : la case d'âge cochée avant le chargement complet de la page n'était plus décochée par React (cause d'un test e2e intermittent).
+- Tests : `tests/domain/test_codes.py`, `tests/services/test_group_links.py`, `tests/routes/test_group_links.py`, `e2e/tests/group-links.spec.ts`.
 
 ### 2026-12-20 · Lot 21 · Partager avec un groupe
 

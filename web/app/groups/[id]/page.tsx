@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { getGroup } from "@/app/decks/data";
+import { getGroup, getGroupLinks, getInstance } from "@/app/decks/data";
+import { GroupLinks } from "@/components/groups/group-links";
 import { InvitationAnswer } from "@/components/groups/invitation-answer";
 import { InviteesForm } from "@/components/groups/invitees-form";
 import { Screen } from "@/components/screen";
@@ -19,6 +20,9 @@ export default async function GroupPage({ params }: PageProps<"/groups/[id]">) {
   const { id } = await params;
   const [t, group] = await Promise.all([getTranslations("Groups"), getGroup(id)]);
   const responsible = group.role === "owner" || group.role === "moderator";
+  const [links, instance] = responsible
+    ? await Promise.all([getGroupLinks(id), getInstance()])
+    : [undefined, undefined];
 
   return (
     <Screen title={group.name} back={{ href: "/me/groups", label: t("title") }}>
@@ -46,6 +50,13 @@ export default async function GroupPage({ params }: PageProps<"/groups/[id]">) {
             <h2 className="text-xl">{t("inviteTitle")}</h2>
             <InviteesForm groupId={id} />
           </section>
+          {links && instance && (
+            <GroupLinks
+              groupId={id}
+              found={links}
+              proposed={{ days: instance.invite_link_days, uses: instance.invite_link_uses }}
+            />
+          )}
           <section className="flex flex-col gap-3">
             <h2 className="text-xl">{t("membersTitle")}</h2>
             {group.members.length === 0 ? (

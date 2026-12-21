@@ -7,6 +7,7 @@ from learning_app_api.routes import (
     cards,
     decks,
     exams,
+    group_links,
     groups,
     health,
     imports,
@@ -30,6 +31,7 @@ router.include_router(imports.router)
 router.include_router(instance.router)
 router.include_router(exams.router)
 router.include_router(groups.router)
+router.include_router(group_links.router)
 router.include_router(auth.router)
 router.include_router(labels.router)
 router.include_router(me.router)

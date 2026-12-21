@@ -368,7 +368,7 @@ Parcours : je range mes decks dans le dossier « 2nde » et je le donne au group
 
 ## Lot 22 · Entrer dans un groupe par un lien ou un code
 
-- Statut : à faire
+- Statut : livré, en revue
 - Issue : aucune
 - Dépend de : lot 20
 - Exigences : CA-39, CA-66, CA-67, CA-81
@@ -376,12 +376,12 @@ Parcours : je range mes decks dans le dossier « 2nde » et je le donne au group
 
 Parcours : j'affiche un code en classe, les élèves le saisissent et entrent dans le groupe sur une seule page. Chacun choisit s'il montre son nom aux responsables.
 
-- [ ] Étant donné un groupe, quand je crée un lien depuis sa page, alors je le limite en utilisations, en date ou les deux, et je peux le révoquer. (CA-66, CA-82)
-- [ ] Étant donné un lien limité à 30 utilisations et à 7 jours, quand une 31e personne l'ouvre, ou quelqu'un après la date ou la révocation, alors l'entrée est refusée. (CA-66)
-- [ ] Étant donné un lien « avec validation », quand une personne l'utilise, alors elle n'entre qu'après l'accord d'un responsable, et une demande refusée rend sa place ; « sans validation », elle entre tout de suite. (CA-66)
-- [ ] Étant donné un code valide, quand je le saisis, alors la même page montre le nom du groupe et me demande si je montre mon nom, sans réponse cochée d'avance ; avec un code périmé, le nom du groupe n'est pas montré. (CA-67, CA-81)
-- [ ] Étant donné un membre qui montrait son nom, quand il change d'avis, alors les responsables ne voient plus que son pseudonyme. (CA-67)
-- [ ] Étant donné tous les écrans et toutes les réponses de l'API, quand je regarde un autre utilisateur, alors je ne vois que son pseudonyme, sauf une adresse que j'ai saisie et le nom qu'un membre montre aux responsables de son groupe. (CA-39)
+- [x] Étant donné un groupe, quand je crée un lien depuis sa page, alors je le limite en utilisations, en date ou les deux, et je peux le révoquer. (CA-66, CA-82)
+- [x] Étant donné un lien limité à 30 utilisations et à 7 jours, quand une 31e personne l'ouvre, ou quelqu'un après la date ou la révocation, alors l'entrée est refusée. (CA-66)
+- [x] Étant donné un lien « avec validation », quand une personne l'utilise, alors elle n'entre qu'après l'accord d'un responsable, et une demande refusée rend sa place ; « sans validation », elle entre tout de suite. (CA-66)
+- [x] Étant donné un code valide, quand je le saisis, alors la même page montre le nom du groupe et me demande si je montre mon nom, sans réponse cochée d'avance ; avec un code périmé, le nom du groupe n'est pas montré. (CA-67, CA-81)
+- [x] Étant donné un membre qui montrait son nom, quand il change d'avis, alors les responsables ne voient plus que son pseudonyme. (CA-67)
+- [x] Étant donné tous les écrans et toutes les réponses de l'API, quand je regarde un autre utilisateur, alors je ne vois que son pseudonyme, sauf une adresse que j'ai saisie et le nom qu'un membre montre aux responsables de son groupe. (CA-39)
 
 ## Lot 23 · Suivre la progression de la classe
 
