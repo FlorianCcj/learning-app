@@ -2,7 +2,7 @@
 
 App de flash cards : des decks de cartes, une révision par répétition espacée, et le partage avec des personnes ou des groupes. Sans IA.
 
-Le projet en est au squelette : une API FastAPI, sa base SQLite et un site Next.js démarrent, aucune fonctionnalité n'est encore écrite.
+Pour l'instant, on crée des decks et leurs cartes, sans compte, et on les révise. La suite est dans [lots.md](lots.md).
 
 ## Lancer l'app
 
@@ -21,10 +21,11 @@ Pour changer les ports, copier `.env.example` en `.env`. Sans `make`, `docker co
 
 | Commande | Ce qu'elle fait | Il faut |
 |----------|-----------------|---------|
-| `make install` | Installe les dépendances | `uv`, Node 26, `pnpm` |
+| `make install` | Installe les dépendances, et le navigateur des tests (Chromium) | `uv`, Node 26, `pnpm` |
 | `make check` | Style, règles de sécurité du code, types, tests, build du site | `make install` |
 | `make test-turso` | Relance les tests de l'API sur le serveur de base de données de Turso | Docker |
 | `make test-stack` | Démarre la stack Docker, la teste (réponses, en-têtes, conteneurs sans root, version), la supprime | Docker |
+| `make test-e2e` | Démarre l'app comme `make up`, s'en sert dans un vrai navigateur, sur ordinateur et sur téléphone, puis la supprime | Docker, `make install` |
 | `make security` | Cherche secrets et failles connues : dépendances, Dockerfiles, images | Docker, [Trivy](https://trivy.dev) |
 
 La CI lance les mêmes commandes sur chaque PR, et chaque lundi.

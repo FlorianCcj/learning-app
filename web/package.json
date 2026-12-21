@@ -15,10 +15,13 @@
     "next-intl": "4.17.4",
     "openapi-fetch": "0.17.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
+    "remark-breaks": "4.0.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
+    "@types/mdast": "^4",
     "@types/node": "^26.6.12",
     "@types/react": "^19",
     "@types/react-dom": "^19",

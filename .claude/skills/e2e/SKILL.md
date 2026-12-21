@@ -34,7 +34,7 @@ API_PORT=18000 WEB_PORT=13000 docker compose -p learning-app-e2e --env-file .env
 
 ## 3. Compléter les tests manquants
 
-Les tests vivent dans `e2e/` (Playwright, TypeScript). Si le dossier n'existe pas encore, proposer de le créer avec le premier lot qui a un écran ; ne pas l'installer sans accord.
+Les tests vivent dans `e2e/` (Playwright, TypeScript) ; `make install` les prépare.
 
 ```ts
 test("une carte suspendue pour soi reste proposée aux autres",
@@ -50,10 +50,10 @@ test("une carte suspendue pour soi reste proposée aux autres",
 
 ## 4. Lancer
 
-Supprimer d'abord `e2e/resultats.json` : un ancien rapport fausserait le verdict.
+Supprimer d'abord `e2e/resultats.json` : un ancien rapport fausserait le verdict. `make test-e2e` démarre la stack de la section 2, lance les tests et supprime la stack.
 
 ```bash
-E2E_BASE_URL=http://localhost:13000 PLAYWRIGHT_JSON_OUTPUT_NAME=resultats.json pnpm --dir e2e exec playwright test --reporter=json,list
+PLAYWRIGHT_JSON_OUTPUT_NAME=resultats.json make test-e2e E2E_FLAGS=--reporter=json,list
 ```
 
 ```bash

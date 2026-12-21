@@ -4,6 +4,36 @@ Comment l'app est construite. Ce qu'elle doit faire est dans [INTENT.md](../INTE
 
 | Version | Date | Changement |
 |---------|------|------------|
+| 0.38 | 2026-12-21 | Contrôle de sécurité, #26 : l'analyse d'un fichier importé croît avec sa longueur, jamais avec son carré ; une collection Anki n'est lue que dans ses tables, sans fonction de schéma non sûre, et dans un temps limité (`IMPORT_MAX_SECONDS`, code `anki_too_slow` au-delà) ; sans usage anonyme, la personne est contrôlée avant la lecture du fichier. |
+| 0.37 | 2026-12-21 | Revue de la PR 20 : une étiquette qu'un lien de lecture montre compte comme un dossier partagé (#21) ; retour en arrière des migrations 0013 et 0016 qui efface aussi ce qui dépend des lignes effacées (`store/cascade.py`, #22) ; exporter demande un compte (D-148, #23) ; le paquet Anki (zip, zstd, base SQLite) passe dans `store/anki_package.py`, `domain` ne garde que ce qui devient une carte, et les codes de groupe reçoivent leur hasard (#25). |
+| 0.36 | 2026-12-20 | Lot 29 : suppression de compte en deux temps (`account_deletions`, `services/account_deletion.py`) : compte déconnecté partout et désactivé (`visitor` refuse `account_being_deleted`, seul `leaving_visitor` lit le profil et annule) ; à la fin du délai `ACCOUNT_DELETION_DAYS`, étape quotidienne `accounts` : lignes personnelles effacées d'après les clés étrangères, compte gardé comme pierre tombale sans donnée personnelle, succession proposée tout de suite à la personne suivante (`transfers.succession`), objet effacé si personne ne reste ; affichage « barré, suppression en cours » et « succession en cours » (D-80) non fait |
+| 0.35 | 2026-12-20 | Lot 28 : transmission du rôle de créateur (`transfers`, `services/transfers.py`, ordre de succession en code pur `domain/access/succession.py`) : le destinataire accepte, le créateur garde le rôle et peut annuler jusque-là, puis reste propriétaire ; après un refus ou un délai dépassé, la personne préconisée est indiquée puis sollicitée d'office ; réglages `TRANSFER_ACCEPT_DAYS` et `TRANSFER_CREATOR_REPLY_DAYS` ; délai par deck ou par label (D-67) non fait, la valeur de l'instance s'applique |
+| 0.34 | 2026-12-20 | Lot 27 : exports (`services/exports.py`, `domain/exports/anki.py`) : mes données en JSON envoyé au fil de l'eau (`GET /api/me/export`), un deck lisible en `.apkg` de l'ancien format (`GET /api/decks/{id}/anki`) ; fabriqués à la demande, jamais gardés ; relus par notre propre lecteur Anki dans les tests, pas encore par le vrai Anki |
+| 0.33 | 2026-12-20 | Lot 26 : import Anki (`domain/imports/anki.py`, `POST /api/imports/anki`) : trois versions du `.apkg` lues avec la bibliothèque standard (`zipfile`, `compression.zstd`, `sqlite3` en lecture seule), taille décompressée limitée par `IMPORT_MAX_UNPACKED_MB` ; types de notes reconnus à leur structure ; un deck par sous-deck, créé tout de suite, sans aperçu ; paquets d'essai écrits par `tests/anki_files.py`, pas encore un vrai fichier d'Anki |
+| 0.32 | 2026-12-20 | Lot 25 : signalements et modération (`reports`, `report_comments`, `catalog_removals`, `services/reports.py`) : administrateurs par `ADMIN_GOOGLE_IDS`, seul rôle d'instance, sans droit sur les decks privés ; le créateur ne voit jamais l'auteur ni le texte d'un signalement ; réglage `REPORT_DAYS` |
+| 0.31 | 2026-12-20 | Lot 24 : decks publics (`deck_publications`, `deck_private_graces`, `services/catalog.py`) : lecture par tout compte (`Origin.PUBLIC`), listé seulement une fois ajouté, retour en privé différé ou immédiat ; recherche du catalogue sans majuscules ni accents faite en Python sur les decks publics, pas en FTS5 ; réglage `DECK_PRIVATE_GRACE_DAYS` |
+| 0.30 | 2026-12-20 | Lot 23 : suivi de classe (`group_teachers`, `progress_stops`, `services/class_tracking.py`) : déclaration du propriétaire, progression partagée par défaut et arrêtable, évolution semaine par semaine recalculée depuis l'historique des notes en code pur (`domain/review/history.py`), jamais une note ; le réglage de la liste collée prend le nom du TAD, `MEMBER_LIST_MAX` |
+| 0.29 | 2026-12-20 | Lot 22 : liens d'entrée dans un groupe (`group_links`, `group_link_uses`, `services/group_links.py`) : code de 8 caractères sans ambiguïté lu en code pur (`domain/groups/codes.py`), limité en utilisations, en jours ou les deux, avec ou sans validation ; réglages `INVITE_LINK_DAYS`, `INVITE_LINK_USES` |
+| 0.28 | 2026-12-20 | Lot 21 : partage avec un groupe : `grants.group_id`, droit atteint par l'appartenance (`Origin.GROUP`), seul un responsable du groupe qui gère l'objet partage ; la modération ne donne aucun droit sur les objets |
+| 0.27 | 2026-12-20 | Lot 20 : groupes (`memberships`, `group_invitations`, `services/groups.py`) : responsables = créateur et modérateurs, liste collée lue en code pur (`domain/groups/invitees.py`), invitation acceptée ou sans suite ; réglage `GROUP_INVITEES_MAX` |
+| 0.26 | 2026-12-20 | Lot 19 : liens de lecture (`reading_links`, `reading_link_uses`, `services/reading_links.py`) : empreinte du secret seulement, chemin de lecture `link` dans `reach_of`, désactivés avec l'usage sans compte ; réglages `READING_LINK_DAYS` et `READING_LINK_USES` |
+| 0.25 | 2026-12-20 | Lot 18 : suivre un dossier (`review_sources.label_id`) : ses decks entrent dans les révisions tant qu'on l'atteint, notification `folder_deck_added` |
+| 0.24 | 2026-12-20 | Lot 17 : dossiers : étiquette partagée (`services/folders.py`), ranger exige la gestion de l'objet et l'édition du dossier, refus `label_holds_others`, sortie des objets rangés par d'autres quand le partage cesse, un nom ne range jamais dans un dossier (`label_is_folder`) |
+| 0.23 | 2026-12-20 | Lot 16 : `decks.erase_at` et `decks.kept` ; un deck supprimé ne se lit plus passé sa date, même avant la tâche quotidienne |
+| 0.22 | 2026-12-20 | Lot 15 : `notifications` (type et paramètres, jamais une phrase), `notification_settings`, `card_error_reports` ; effacées après `NOTIFICATION_DAYS` |
+| 0.21 | 2026-12-20 | Lot 14 : `cards.copied_from`, `decks.copied_from`, `users.shared_cards_added_at` ; une carte partagée seule ne montre jamais le nom de son deck |
+| 0.20 | 2026-12-20 | Lot 13 : tables `card_editors` et `card_deletions`, colonnes `cards.version` et `cards.deleted_at` ; une carte supprimée n'est vue par aucune requête (`store/session.py`) |
+| 0.19 | 2026-12-20 | Lot 12 : table `shared_suspensions` ; une carte suspendue pour tous n'entre dans aucun mode |
+| 0.18 | 2026-12-20 | Lot 11 : tables `grants`, `invitations`, `review_sources` et `review_exclusions` ; une invitation par adresse reste en attente jusqu'à l'ouverture, avec ou sans compte |
+| 0.17 | 2026-12-20 | Lot 10 : connexion par `httpx` et `joserfc` au lieu d'`authlib` ; limites par minute, sur les écritures ; réglages `RATE_LIMIT_*`, `CLIENT_IP_HEADER`, `PSEUDONYM_MAX_CHARS` |
+| 0.16 | 2026-12-20 | Lot 8 : notes gardées sur l'appareil et envoyées avec leur âge (`age_seconds`) ; colonne `meaning_changed_at` ; manifeste et icônes |
+| 0.15 | 2026-12-20 | Lot 7 : examens (`exams`, `exam_targets`) : plan calculé par `domain/review/exam.py`, jamais enregistré ; `EXAM_MAX_DAYS` |
+| 0.14 | 2026-12-20 | Lot 6 : étiquettes personnelles (`labels`, `label_items`), étiquettes publiques préparées (`public_tags`), source de révision « étiquette » |
+| 0.13 | 2026-12-20 | Lot 5 : types de cartes (colonne `kind`), parties déduites du texte ; pour une carte à trous, le verso porte le complément ; `react-markdown` et `remark-breaks` affichent les cartes |
+| 0.12 | 2026-12-20 | Lot 3 : import CSV, TSV et Markdown ; table `import_drafts` ; `IMPORT_MAX_MB` de 1 à 10, car le relais du site coupe à 10 Mo ; le HTML d'un fichier est converti par la bibliothèque standard, qui n'en garde que le texte et quelques marques |
+| 0.11 | 2026-12-20 | Lot 4 : révision du jour, apprendre, bachoter ; cartes suspendues ; nombre de cartes nouvelles gardé sur la personne. Une session compte 1 000 cartes au plus quand on en choisit la taille. |
+| 0.10 | 2026-12-20 | Lot 2 : planification des cartes, notes et annulation. Plus de table `review_items` (D-147) ; l'identifiant d'une note est unique par personne. |
+| 0.9 | 2026-12-20 | Lot 1 : premières tables, session sans compte, contrôle de l'origine d'une écriture, tests dans un navigateur (`make test-e2e`). `DECK_NAME_MAX_CHARS` ajouté. |
 | 0.8 | 2026-12-20 | Lignes d'en-tête des fichiers CSV (D-146), voir [format-import.md](format-import.md). |
 | 0.7 | 2026-12-20 | Retour en arrière d'une migration (D-145). Règles par couche dans `.claude/rules/`. |
 | 0.6 | 2026-12-20 | Architecture du site en place : `/api` relayé par `proxy.ts`, CSP à nonce, `next-intl`, types générés. |
@@ -72,7 +102,7 @@ api/
 
 | Partie | Peut importer | N'importe jamais |
 |--------|---------------|------------------|
-| `domain` | rien d'autre que Python, `fsrs`, `markdown-it-py`, `nh3` | FastAPI, SQLAlchemy, `services`, `store`, `routes` |
+| `domain` | rien d'autre que Python, `fsrs`, `charset-normalizer` | FastAPI, SQLAlchemy, `services`, `store`, `routes` |
 | `store` | `domain`, `config` | `services`, `routes` |
 | `services` | `domain`, `store`, `config` | `routes`, FastAPI |
 | `auth` | `services`, `domain` | `store` directement, `routes` |
@@ -122,7 +152,7 @@ Tout cela tient dans `store/engine.py`. La CI lance les tests de l'API deux fois
 | Domaine | Tables | À retenir |
 |---------|--------|-----------|
 | Personnes | `users`, `sessions` | Une session sans compte est une ligne `users` de type `guest`, sans profil. Elle crée et révise avec le même code qu'un compte |
-| Contenu | `decks`, `cards`, `card_editors`, `review_items` | `creator_id` sur chaque objet, toujours rempli. Une carte donne une ou plusieurs `review_items` (recto, verso, un par trou) : c'est elles qu'on révise |
+| Contenu | `decks`, `cards`, `card_editors` | `creator_id` sur chaque objet, toujours rempli. Une carte donne une ou plusieurs cartes à réviser (recto, verso, une par trou), désignées par la carte et sa partie (D-147) |
 | Révision | `progress`, `review_log`, `card_suspensions`, `review_sources`, `review_exclusions`, `exams`, `exam_targets` | `progress` a une ligne par personne et par carte à réviser. Pas de ligne : carte nouvelle. Remettre à zéro : supprimer la ligne |
 | Droits | `grants` | Un sujet (personne ou groupe), un droit, un objet (deck, carte ou label), qui l'a donné et quand |
 | Labels | `labels`, `label_items`, `memberships`, `moderators`, `class_tracking` | `labels.kind` vaut `objects` ou `people`, et ne change jamais. Un label d'objets est un dossier dès qu'un droit est donné dessus ; ce n'est pas stocké, donc jamais faux |
@@ -176,7 +206,7 @@ Règles d'application :
 | Notion | Règle |
 |--------|-------|
 | Jour | Le même pour tous : il commence à 2 h UTC (défaut, D-136), soit 3 h en France l'hiver et 4 h l'été. L'app n'a pas à connaître le fuseau de la personne |
-| Intervalle global | FSRS, en jours entiers. N'avance qu'à la première note du jour d'une carte nouvelle ou à échéance (D-58) |
+| Intervalle global | FSRS, en jours entiers, comptés de journée en journée et non par blocs de 24 heures. Après l'arrondi, « bien » et « facile » dépassent toujours d'au moins un jour l'intervalle précédent, et « difficile », « bien », « facile » tombent des jours différents (CA-05). N'avance qu'à la première note du jour d'une carte nouvelle ou à échéance (D-58) |
 | Intervalle quotidien | « À revoir » : 10 minutes (défaut). Les autres notes : terminé pour aujourd'hui. S'il ne reste que ces cartes, elles reviennent sans attendre |
 | Fragile | Dernière note « à revoir », ou probabilité de s'en souvenir sous 70 % (défaut). Exemple : une carte notée « bien » une seule fois devient fragile après 22 jours sans révision |
 | Ordre du jour | De la plus faible probabilité de s'en souvenir à la plus forte (D-93) |
@@ -197,15 +227,17 @@ sequenceDiagram
   participant A as API
   N->>A: ouvrir une session
   A-->>N: cartes, états, 4 intervalles possibles par carte
-  Note over N: note donnée : identifiant unique + heure,<br/>gardée sur l'appareil (IndexedDB)
+  Note over N: note donnée : identifiant unique + heure,<br/>gardée sur l'appareil (localStorage)
   N--xA: envoi impossible
   Note over N: « 3 notes en attente »
   N->>A: envoi des notes, au retour du réseau
   A-->>N: reçue, déjà reçue, ou refusée avec un code
 ```
 
-- L'identifiant est la clé de `review_log` : une note renvoyée ne compte qu'une fois.
-- L'API refait le calcul avec l'heure de la note, bornée entre l'ouverture de la session et maintenant.
+- L'identifiant, avec la personne, est la clé de `review_log` : une note renvoyée ne compte qu'une fois, et personne n'apprend quels identifiants les autres ont utilisés.
+- Le navigateur envoie l'âge de la note, en secondes, et non son heure : l'horloge d'un téléphone peut être fausse. L'API refait le calcul au moment où la note a été donnée.
+- Sans réponse au bout de 8 secondes, le réseau est considéré comme coupé. Les notes repartent dans l'ordre : au retour du réseau, au chargement d'une page, sinon toutes les 15 secondes.
+- Sans réseau, l'app n'annonce pas quand une carte ratée reviendra : seule l'API le calcule.
 - Note écartée, et la personne en est informée : accès perdu entre-temps, carte changée de sens depuis, ou note trop ancienne (défaut : 30 jours).
 - « Annuler la dernière note » rétablit l'état d'avant, gardé dans `review_log`.
 
@@ -220,7 +252,7 @@ sequenceDiagram
 Le fichier n'est donc jamais conservé, avec ou sans compte. Le site vérifie sa taille avant l'envoi, pour donner la limite réelle. Un deck Anki dépasse souvent 4 Mo à cause de ses images et de ses sons, que l'app ignore : le message propose de le réexporter sans « Inclure les médias ».
 
 Un fichier est hostile par principe :
-- Anki : seule la base de la collection est extraite, dans un fichier temporaire, avec une taille décompressée limitée, puis ouverte en lecture seule. Son HTML est nettoyé (`nh3`), puis converti en Markdown.
+- Anki : seule la base de la collection est extraite, dans un fichier temporaire, avec une taille décompressée limitée, puis ouverte en lecture seule. Son HTML est converti en Markdown par la bibliothèque standard : seules quelques marques passent, le reste disparaît.
 - Texte : UTF-8, sinon encodage reconnu par `charset-normalizer`, sinon refus.
 
 L'export `.apkg` s'écrit avec la bibliothèque standard, dans l'ancien format (D-91). À vérifier en réimportant le fichier dans Anki.
@@ -265,7 +297,7 @@ Une échéance dépassée compte tout de suite, même avant ce passage : les ser
 
 ### Connexion
 
-- **Google** par OpenID Connect (`authlib`), avec PKCE, et les seules portées `openid email`. Nom et photo ne sont pas demandés (D-63). Une adresse non vérifiée par Google est refusée.
+- **Google** par OpenID Connect (`httpx` et `joserfc`), avec PKCE, et les seules portées `openid email`. Nom et photo ne sont pas demandés (D-63). Une adresse non vérifiée par Google est refusée.
 - **Première connexion** : rien n'est écrit en base avant l'âge déclaré et le pseudonyme choisi (D-89). D'ici là, l'identité tient dans un cookie chiffré de 15 minutes.
 - **Session** : un identifiant aléatoire de 256 bits dans un cookie `HttpOnly`, `Secure`, `SameSite=Lax`. La base n'en garde que l'empreinte. Se déconnecter la supprime.
 - **Requêtes venues d'un autre site** : toute écriture exige un en-tête `Origin` identique à l'adresse de l'app.
@@ -404,6 +436,7 @@ Chacune est une variable d'environnement, documentée dans `.env.example` (D-134
 | `GUEST_MAX_CARDS` | 500 | Cartes sans compte, alerte à 90 % (D-77) |
 | `IMPORT_MAX_MB` | 4 | Taille d'un fichier ; pas plus sur Vercel (D-142) |
 | `IMPORT_MAX_UNPACKED_MB` | 200 | Collection Anki décompressée (D-91) |
+| `IMPORT_MAX_SECONDS` | 10 | Lecture d'une collection Anki : au-delà, elle est refusée (#26) |
 | `IMPORT_MAX_CARDS` | 10000 | Cartes par import |
 | `IMPORT_DRAFT_HOURS` | 24 | Brouillon d'import |
 | `NOTIFICATION_DAYS` | 180 | Historique des notifications (D-118) |
@@ -412,6 +445,7 @@ Chacune est une variable d'environnement, documentée dans `.env.example` (D-134
 | `OFFLINE_RATING_MAX_DAYS` | 30 | Note renvoyée après une coupure |
 | `CARD_UNDO_SECONDS` | 10 | Annuler la suppression d'une carte (D-100) |
 | `CARD_FIELD_MAX_CHARS` | 10000 | Longueur d'une face |
+| `DECK_NAME_MAX_CHARS` | 100 | Longueur du nom d'un deck |
 | `CATALOG_SAMPLE_CARDS` | 5 | Cartes d'exemple (D-71) |
 | `PUBLIC_TAGS_MAX`, `PUBLIC_TAG_MAX_CHARS` | 5, 30 | Étiquettes publiques (D-111) |
 | `NEW_CARDS_PER_SESSION` | 20 | Proposition de départ, réglable par chacun (D-93) |
@@ -420,7 +454,11 @@ Chacune est une variable d'environnement, documentée dans `.env.example` (D-134
 | `FSRS_RETENTION` | 0.9 | Part de cartes dont on veut se souvenir |
 | `FRAGILE_BELOW` | 0.7 | Seuil de « fragile » |
 | `EXAM_FINAL_DAYS` | 3 | Derniers jours d'un examen |
+| `EXAM_MAX_DAYS` | 730 | Date d'examen la plus lointaine |
 | `SESSION_DAYS` | 30 | Session sans visite |
+| `RATE_LIMIT_SESSION`, `RATE_LIMIT_ADDRESS` | 300, 3000 | Écritures par minute, par navigateur et par adresse (D-134) |
+| `CLIENT_IP_HEADER` | vide | En-tête où le proxy écrit l'adresse du visiteur |
+| `PSEUDONYM_MAX_CHARS` | 30 | Longueur d'un pseudonyme |
 | `MIN_AGE`, `MIN_AGE_LAW`, `MIN_AGE_LAW_URL` | 15, article 45, son lien | Âge minimum (D-89, D-90) |
 | `BACKUP_DAYS` | 1 | Conservation des sauvegardes ; 1 jour chez Turso gratuit |
 
@@ -436,7 +474,7 @@ Sans valeur par défaut, car elles dépendent de l'instance : `PUBLIC_URL`, `DAT
 | Services et routes | Vraie base : un fichier SQLite par test, et le serveur de Turso en CI | `pytest` | `make check` |
 | Site | Fonctions pures | `node --test` | `make check` |
 | Stack | Conteneurs, en-têtes, version | `pytest` | `make test-stack` |
-| Parcours | Chaque critère CA-xx | Playwright et `axe` (accessibilité) | skill `e2e` |
+| Parcours | Chaque critère CA-xx | Playwright et `axe` (accessibilité) | `make test-e2e`, skill `e2e` |
 
 Propriétés vérifiées sur des cas tirés au hasard :
 - personne ne donne plus que son propre droit ;
@@ -450,7 +488,7 @@ Trois tests gardent l'ensemble : pas de route sans droit déclaré, pas de donn�
 
 À faire en phase 4, avant le premier lot :
 1. ajouter `migrate` et le volume de la base à `docker-compose.yml` et relayer `/api` (fait) ;
-2. créer les dossiers de la section 2 et le contrôle `import-linter` (fait ; `lib/offline` viendra avec son contenu) ;
+2. créer les dossiers de la section 2 et le contrôle `import-linter` (fait ; les notes hors réseau sont dans `lib/review/outbox.ts`) ;
 3. passer à la CSP à nonce et retirer `cacheComponents` et `partialPrefetching` (fait) ;
 4. mettre en place `next-intl` et les types générés (fait) ;
 5. écrire `config.py` et son refus de démarrer en production (fait) ;

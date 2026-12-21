@@ -15,7 +15,7 @@ Lis `docs/INTENT.md` avant tout travail.
 
 App de flash cards multi-utilisateur : decks de cartes, révision par répétition espacée, partage de decks et de cartes avec des utilisateurs ou des labels d'utilisateurs (pas de groupes), decks publics, usage anonyme sans fichier, rôle de créateur, délégation de droits, labels servant de dossiers et de groupes (modèle ReBAC), modération, export des données, import de fichiers (CSV/TSV, Markdown), import et export de decks Anki (`.apkg`). **Sans IA**.
 
-`docs/INTENT.md` est la référence produit : périmètre, contraintes, hors-périmètre et critères d'acceptation. Lis-le avant toute fonctionnalité. `docs/DECISIONS.md` tient les décisions (D-xx) et les points ouverts (Q-x). Le dépôt n'est pour l'instant qu'un squelette : une API FastAPI en couches, sans fonctionnalité (version, santé), et le template `create-next-app` avec les thèmes.
+`docs/INTENT.md` est la référence produit : périmètre, contraintes, hors-périmètre et critères d'acceptation. Lis-le avant toute fonctionnalité. `docs/DECISIONS.md` tient les décisions (D-xx) et les points ouverts (Q-x). `lots.md` dit ce qui est livré et ce qui reste à faire.
 
 ## Commandes
 
@@ -26,6 +26,7 @@ make up              # construit et démarre, avec la version tirée de git
 make check           # avant chaque commit : style, sécurité du code, types, tests, build (-j2 : plus rapide)
 make test-turso      # tests de l'API sur le serveur de Turso : si le changement touche la base
 make test-stack      # démarre une stack jetable (ports 18000 et 13000), la teste, la supprime
+make test-e2e        # même stack, mêmes ports, dans un vrai navigateur : si le changement touche un écran
 make security        # secrets, dépendances, Dockerfiles et images (Trivy)
 ```
 
@@ -52,7 +53,7 @@ pnpm build
 pnpm lint      # eslint (next core-web-vitals + typescript)
 ```
 
-Tests : `pytest` (`api/tests/`, et `tests/stack/` sur la stack Docker), `node --test` (`web/**/*.test.ts`). Style Python : `ruff`, configuré dans `ruff.toml`, règles de sécurité comprises. Pas encore de test dans un vrai navigateur.
+Tests : `pytest` (`api/tests/`, et `tests/stack/` sur la stack Docker), `node --test` (`web/**/*.test.ts`), Playwright et axe (`e2e/`, sur la stack Docker, étiquetés `@CA-xx`). Style Python : `ruff`, configuré dans `ruff.toml`, règles de sécurité comprises.
 
 ## Architecture cible
 
@@ -74,7 +75,7 @@ Règles métier qui ne s'inventent pas (voir `docs/INTENT.md` et `docs/DECISIONS
 - Label sur des decks et des cartes : personnel par défaut (tri, invisible des autres, simple lecture de l'objet suffit) ; une fois partagé, c'est un dossier qui donne accès à ce qu'il contient, et y ranger un objet demande la gestion de l'objet et l'édition du label. Partage refusé s'il contient un objet que l'on ne gère pas. Label sur des utilisateurs : jamais personnel, c'est un groupe ; la modération gère ses membres sans droit sur les objets (D-39).
 - Modèle ReBAC : droit effectif = le plus haut des droits obtenus par un chemin de relations (utilisateur ou label porté → deck, carte ou label ; deck → ses cartes ; label → objets qui le portent), et de la lecture publique. Pas de règle d'accès, pas de plafond (D-39).
 - Signalement d'un deck public : son auteur le suit et le commente ; le créateur du deck ne doit jamais pouvoir l'identifier, ni lire son texte, API comprise (D-73).
-- Interface en français et en anglais : aucun texte d'interface en dur, l'API renvoie des codes que le client traduit (D-86). Langue par défaut : celle du navigateur, jamais de localisation par l'adresse IP (D-87). À l'écran, des mots neutres : on nomme le droit (Propriété, Création), jamais « créatrice » (D-82).
+- Interface en français et en anglais : aucun texte d'interface en dur, l'API renvoie des codes que le client traduit (D-86). Langue par défaut : celle du navigateur, jamais de localisation par l'adresse IP (D-87). Les nouveaux textes ne sont plus tenus d'être neutres (D-149, remplace D-82). Chaque erreur affichée montre son code (D-150) : on passe par `useErrorText`.
 - En production, l'app refuse de démarrer sans authentification ou avec le mock Google (D-85).
 - Algorithme de révision : FSRS (D-12). Modifier le contenu d'une carte : « correction mineure » garde la progression de chacun, « changement de sens », choisi par défaut, la remet à zéro pour tous (D-51, D-104).
 - Partager donne accès à l'original ; copier crée un objet indépendant.

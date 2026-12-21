@@ -7,6 +7,7 @@ and ports, then removes it.
 import json
 import os
 import re
+import secrets
 import subprocess
 
 import httpx
@@ -117,10 +118,12 @@ def test_each_page_has_its_own_nonce(home: httpx.Response) -> None:
 
 
 def test_a_visitor_cannot_choose_the_nonce() -> None:
-    page = httpx.get(WEB, headers={"x-nonce": "chosen", "content-security-policy": "x"})
+    # A value found nowhere else: an ordinary word can be in the texts sent with the page.
+    chosen = f"n{secrets.token_hex(12)}"
+    page = httpx.get(WEB, headers={"x-nonce": chosen, "content-security-policy": "x"})
 
-    assert "chosen" not in page.text
-    assert nonce(page) != "chosen"
+    assert chosen not in page.text
+    assert nonce(page) != chosen
 
 
 @pytest.mark.parametrize("path", ["/", "/missing"])
@@ -173,6 +176,8 @@ def test_image_carries_version_and_commit(service: str) -> None:
     assert labels["org.opencontainers.image.created"]
 
 
-def test_api_and_site_show_the_same_version(home: httpx.Response) -> None:
+def test_api_and_site_show_the_same_version() -> None:
     assert httpx.get(f"{API}/api/version").json() == {"version": VERSION, "commit": COMMIT}
-    assert VERSION in home.text
+    settings = httpx.get(f"{WEB}/me/settings").text
+    assert VERSION in settings
+    assert COMMIT in settings

@@ -7,8 +7,7 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 
 COPY . .
-# public/ has no file yet, so git does not keep it.
-RUN mkdir -p public && pnpm build
+RUN pnpm build
 
 # Final image: only the traced files, no package manager, and an unprivileged user.
 FROM node:26-slim

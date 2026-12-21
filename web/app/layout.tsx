@@ -1,8 +1,10 @@
+import { getMe } from "@/app/decks/data";
+import { LeavingScreen } from "@/components/account/leaving-screen";
 import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { headers } from "next/headers";
-import { Suspense } from "react";
+import Link from "next/link";
 import {
   Atkinson_Hyperlegible,
   Fraunces,
@@ -12,10 +14,10 @@ import {
   Nunito,
   Source_Sans_3,
 } from "next/font/google";
-import { AppVersion } from "./app-version";
-import { AppearancePicker } from "./appearance-picker";
+import { Bell } from "@/components/notifications/bell";
+import { RatingsStatus } from "@/components/review/ratings-status";
+import { AppearanceKeeper } from "./appearance-keeper";
 import { appearanceScript } from "./appearance";
-import { LanguagePicker } from "./language-picker";
 import "./globals.css";
 
 // Polices auto-hébergées par next/font : aucun appel à Google à l'exécution (D-48).
@@ -44,7 +46,12 @@ const fontVariables = [fraunces, sourceSans, geistMono, kalam, atkinson, fredoka
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("App");
-  return { title: t("name"), description: t("description") };
+  return {
+    title: { default: t("name"), template: `%s · ${t("name")}` },
+    description: t("description"),
+    // Sur iPhone, une app installée s'ouvre sans la barre de Safari.
+    appleWebApp: { capable: true, title: t("name") },
+  };
 }
 
 // Couleur de la barre du navigateur : fond du style Fiche, clair ou sombre.
@@ -56,7 +63,12 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const t = await getTranslations("App");
+  const [t, settings, me] = await Promise.all([
+    getTranslations("App"),
+    getTranslations("Settings"),
+    getMe().catch(() => undefined),
+  ]);
+  const eraseAt = me?.profile?.erase_at;
   // Posé par proxy.ts. Lire les en-têtes garantit aussi une page calculée à chaque visite.
   const nonce = (await headers()).get("x-nonce") ?? undefined;
 
@@ -77,20 +89,21 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="min-h-full flex flex-col">
+        <AppearanceKeeper />
         <NextIntlClientProvider>
           <header className="flex flex-wrap items-center justify-between gap-4 border-b border-border px-6 py-3">
-            <span className="font-head text-xl">{t("name")}</span>
-            <div className="flex flex-wrap items-center gap-3">
-              <LanguagePicker />
-              <AppearancePicker />
+            <Link href="/" className="font-head text-xl">
+              {t("name")}
+            </Link>
+            <div className="flex flex-wrap items-center gap-x-5">
+              <Bell />
+              <Link href="/me/settings" className="inline-flex min-h-11 items-center underline">
+                {settings("title")}
+              </Link>
             </div>
           </header>
-          {children}
-          <footer className="px-6 py-3 text-sm text-muted">
-            <Suspense fallback="…">
-              <AppVersion />
-            </Suspense>
-          </footer>
+          <RatingsStatus />
+          {eraseAt ? <LeavingScreen eraseAt={eraseAt} /> : children}
         </NextIntlClientProvider>
       </body>
     </html>

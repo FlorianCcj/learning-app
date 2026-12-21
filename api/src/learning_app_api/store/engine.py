@@ -17,6 +17,8 @@ from sqlalchemy.engine import URL, make_url
 from sqlalchemy.orm import Session
 from sqlalchemy.pool import NullPool
 
+from learning_app_api.store.session import AppSession
+
 LOCK_WAIT_SECONDS = 10
 
 
@@ -28,7 +30,7 @@ class Database:
     @contextmanager
     def read(self) -> Iterator[Session]:
         """One consistent view of the data. Nothing written here is kept."""
-        with Session(self.engine) as session:
+        with AppSession(self.engine) as session:
             yield session
 
     @contextmanager
@@ -41,7 +43,7 @@ class Database:
         Our own lock comes first: Turso's driver runs one call at a time per process, so a
         thread waiting for the database's lock would keep its holder from finishing.
         """
-        with self._one_writer, Session(writer(self.engine)) as session, session.begin():
+        with self._one_writer, AppSession(writer(self.engine)) as session, session.begin():
             yield session
 
 

@@ -62,3 +62,20 @@ export function ButtonLink({
     </Link>
   );
 }
+
+/** Télécharge un fichier fabriqué par l'API : un vrai lien, que le routeur du site ne suit pas. */
+export function ButtonDownload({
+  variant = "secondary",
+  icon,
+  className: added,
+  children,
+  ...link
+}: Look & Omit<ComponentProps<"a">, "download"> & { href: string }) {
+  return (
+    <a {...link} download className={className(variant, added)}>
+      <Content variant={variant} icon={icon}>
+        {children}
+      </Content>
+    </a>
+  );
+}

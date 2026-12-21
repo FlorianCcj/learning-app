@@ -58,6 +58,8 @@ def make_settings(monkeypatch: pytest.MonkeyPatch) -> MakeSettings:
     def make(**changes: object) -> Settings:
         defaults = {
             "app_env": "development",
+            # `account(context, "admin")` in the services, `join("admin")` in the routes.
+            "admin_google_ids": "google-admin,mock:admin@example.com",
             "auth_mode": "mock",
             "public_url": "http://localhost:3000",
             "database_url": "sqlite:///unused.db",
@@ -75,7 +77,9 @@ def context(make_settings: MakeSettings, database_url: str) -> Context:
 @pytest.fixture
 def make_client(make_settings: MakeSettings, database_url: str) -> Callable[..., TestClient]:
     def make(**changes: object) -> TestClient:
-        return TestClient(create_app(make_settings(**{"database_url": database_url} | changes)))
+        app = create_app(make_settings(**{"database_url": database_url} | changes))
+        # What a browser sends with every write made from the site.
+        return TestClient(app, headers={"origin": "http://localhost:3000"})
 
     return make
 

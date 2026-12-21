@@ -2,6 +2,8 @@
 
 Mettre en ligne le site, l'API et la base, puis vérifier, revenir en arrière et dépanner. Le pourquoi est dans [DECISIONS.md](DECISIONS.md) (D-140 à D-145), l'architecture dans le [TAD](specs/tad.md), sections 1 et 8.
 
+> **`docker-compose.yml` ne sert pas à déployer.** Il lance l'app pour cette machine, en développement, avec le faux Google et un administrateur de test, ports ouverts sur `127.0.0.1` seulement (`BIND_ADDRESS`, #30). Le déploiement passe par Vercel et Turso, comme ci-dessous.
+
 > **Comptes de test seulement.** Les offres gratuites de Vercel et de Turso n'ont pas de contrat de traitement des données, et celle de Vercel exclut l'usage commercial. Avant d'accueillir une vraie personne, voir le TAD, section 8.
 
 ## Ce qui est essayé, ce qui ne l'est pas
@@ -112,7 +114,7 @@ turso db show learning-app --url
 
 Dans Google Cloud, « API et services », « Identifiants » : un client OAuth de type « Application Web », avec l'adresse du site comme origine autorisée.
 
-La connexion n'est pas encore codée. L'adresse de retour à déclarer sera ajoutée ici avec elle. D'ici là, l'API exige seulement que les deux valeurs soient remplies pour démarrer.
+Adresse de retour (« URI de redirection autorisé ») : l'adresse du site suivie de `/api/auth/callback`. Les portées demandées sont `openid` et `email`, rien d'autre.
 
 ## 4. Créer le projet Vercel et ses variables
 
@@ -139,6 +141,11 @@ Variables de l'environnement **Production** :
 | `CRON_SECRET` | Aléatoire, 32 caractères au moins, différent du précédent | Secret |
 | `GOOGLE_CLIENT_ID` | Étape 3 | Config |
 | `GOOGLE_CLIENT_SECRET` | Étape 3 | Secret |
+| `CLIENT_IP_HEADER` | `x-vercel-forwarded-for` | Config |
+
+`CLIENT_IP_HEADER` sert à limiter les requêtes par adresse. La documentation de Vercel ne garantit pas qu'un visiteur ne puisse pas écrire lui-même cet en-tête. À vérifier une fois en ligne : l'envoyer soi-même avec `curl`, 3 001 écritures avec des valeurs différentes doivent quand même être refusées.
+
+En-têtes de sécurité (#29) : sur Vercel, `/api` va droit à l'API, qui envoie elle-même `Content-Security-Policy`, `X-Content-Type-Options`, `Referrer-Policy` et, en production, `Strict-Transport-Security`. Le site envoie aussi `Strict-Transport-Security`. À vérifier une fois en ligne : `curl -sI https://<adresse>/api/version` et `curl -sI https://<adresse>/` montrent ces en-têtes.
 
 Ne pas définir `APP_ENV` ni `AUTH_MODE` : leurs valeurs par défaut, `production` et `google`, sont les seules acceptées en ligne (D-85). Les autres réglages de [`.env.example`](../.env.example) sont facultatifs ; les ports n'y servent pas.
 

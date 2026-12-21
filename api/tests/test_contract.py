@@ -14,7 +14,19 @@ from learning_app_api.main import PREFIX
 # Another person is shown by their pseudonym (D-60). An exception (D-64, D-66, D-96) is
 # written here as "Model.field", with its decision.
 PERSONAL_FIELDS = {"email", "first_name", "last_name", "full_name", "google_id"}
-ALLOWED: set[str] = set()
+ALLOWED: set[str] = {
+    # One's own, given to nobody else (D-63).
+    "Pending.email",
+    "ProfileAnswer.email",
+    "ProfileAnswer.first_name",
+    "ProfileAnswer.last_name",
+    # Sent by the person, never answered.
+    "MockPerson.email",
+    "NewAccount.first_name",
+    "NewAccount.last_name",
+    "NewProfile.first_name",
+    "NewProfile.last_name",
+}
 
 
 def calls(dependant: Dependant) -> Iterator[object]:
