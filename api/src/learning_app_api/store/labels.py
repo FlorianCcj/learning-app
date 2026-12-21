@@ -82,9 +82,12 @@ def items_of(session: Session, label_id: UUID) -> tuple[list[UUID], list[UUID]]:
 
 
 def count_items(session: Session, label_ids: list[UUID]) -> dict[UUID, int]:
+    """Without what is deleted."""
     rows = session.execute(
         select(LabelItem.label_id, func.count())
-        .where(LabelItem.label_id.in_(label_ids))
+        .outerjoin(Deck, Deck.id == LabelItem.deck_id)
+        .outerjoin(Card, Card.id == LabelItem.card_id)
+        .where(LabelItem.label_id.in_(label_ids), Deck.id.is_not(None) | Card.id.is_not(None))
         .group_by(LabelItem.label_id)
     )
     return {label: count for label, count in rows}

@@ -32,10 +32,18 @@ def test_i_review_change_then_delete_a_card(client: TestClient) -> None:
     assert client.post("/api/ratings", json=rating).json()["part"] == "c2"
 
     url = f"/api/cards/{card['id']}"
-    assert client.get(url).json() == {"id": card["id"], "deck_id": deck, "reviewers": 1, **CLOZE}
+    assert client.get(url).json() == {
+        "id": card["id"],
+        "deck_id": deck,
+        "reviewers": 1,
+        "version": 1,
+        **CLOZE,
+    }
     change = {"kind": "one_way", "front": "Q", "back": "R"}
     assert client.put(url, json=change).status_code == 204
     assert client.get(url).json()["reviewers"] == 0
+    stale = client.put(url, json={**CLOZE, "version": 1})
+    assert (stale.status_code, stale.json()["detail"]) == (409, "card_changed")
     assert client.delete(url).status_code == 204
     assert client.get(url).status_code == 404
     assert client.delete(f"/api/decks/{deck}").status_code == 204

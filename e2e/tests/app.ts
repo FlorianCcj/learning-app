@@ -37,6 +37,8 @@ export async function fillCard(page: Page, front: string, back: string) {
 
 /** Écran lisible par tous : sans défaut connu d'accessibilité ni défilement horizontal. */
 export async function expectReadable(page: Page) {
+  // Le titre est remis un instant après une mise à jour de la page.
+  await expect(page).toHaveTitle(/./);
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(violations.map(({ id, nodes }) => [id, nodes.map((node) => node.html)])).toEqual([]);
   const overflow = await page.evaluate(

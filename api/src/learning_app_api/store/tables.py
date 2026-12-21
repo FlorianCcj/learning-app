@@ -109,6 +109,37 @@ class Card(Table):
     created_at: Mapped[datetime]
     # Ratings given before are about another card: they do not count any more.
     meaning_changed_at: Mapped[datetime | None]
+    # Goes up with each change: two people cannot overwrite each other without knowing.
+    version: Mapped[int] = mapped_column(default=1, server_default="1")
+    # Deleted a moment ago, until it can no longer be undone (D-100). No query sees it any more:
+    # `store/session.py` leaves it out of all of them.
+    deleted_at: Mapped[datetime | None] = mapped_column(index=True)
+
+
+class CardDeletion(Table):
+    """Who deleted a card a moment ago: only they can bring it back."""
+
+    __tablename__ = "card_deletions"
+
+    card_id: Mapped[UUID] = mapped_column(
+        ForeignKey("cards.id", ondelete="CASCADE"), primary_key=True
+    )
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+
+
+class CardEditor(Table):
+    """Someone who changed a card of another person: they get it back if the deck disappears
+    (D-56)."""
+
+    __tablename__ = "card_editors"
+
+    card_id: Mapped[UUID] = mapped_column(
+        ForeignKey("cards.id", ondelete="CASCADE"), primary_key=True
+    )
+    user_id: Mapped[UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True, index=True
+    )
+    created_at: Mapped[datetime]
 
 
 class CardProgress(Table):

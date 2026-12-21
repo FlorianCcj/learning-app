@@ -103,7 +103,7 @@ def test_reading_gives_a_progress_of_ones_own_and_nothing_to_change(
         lambda: edit_card(
             context, sam, card, kind=Kind.ONE_WAY, front="Q", back="R", new_meaning=False, now=NOW
         ),
-        lambda: delete_card(context, sam, card),
+        lambda: delete_card(context, sam, card, now=NOW),
         lambda: delete_deck(context, sam, deck),
         lambda: give(context, sam, deck, "alice_d"),
         lambda: list_accesses(context, sam, DECK, deck),
@@ -124,8 +124,8 @@ def test_editing_adds_and_corrects_but_deletes_only_ones_own_cards(
     added = add_card(context, sam, deck, front="Q", back="R", now=NOW).id
     edit_card(context, sam, card, kind=Kind.ONE_WAY, front="a", back="b", new_meaning=True, now=NOW)
     with pytest.raises(Forbidden):
-        delete_card(context, sam, card)
-    delete_card(context, sam, added)
+        delete_card(context, sam, card, now=NOW)
+    delete_card(context, sam, added, now=NOW)
     assert len(list_cards(context, alice, deck)) == 1
 
 

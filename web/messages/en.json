@@ -57,7 +57,7 @@
     "reset": "Start over",
     "resetWarning": "The card becomes new again, for you only.",
     "delete": "Delete",
-    "deleteWarning": "The card disappears, with its progress. This is final.",
+    "deleteWarning": "The card disappears, with its progress. You can undo this for a few seconds.",
     "suspendForAll": "Suspend for everyone",
     "resumeForAll": "Resume for everyone",
     "suspendForAllWarning": "This card will no longer be offered to anyone who has access to the deck. Everyone keeps their progress."
@@ -266,7 +266,9 @@
     "age_not_declared": "You must be {limit, number} or older to create an account. You can continue without one.",
     "back_empty": "Write the back of the card.",
     "back_too_long": "The back is too long: {limit, number} characters at most.",
+    "card_changed": "Someone changed this card in the meantime. Copy your text, then open the card again to see its new version.",
     "card_not_found": "This card is no longer available.",
+    "card_of_someone_else": "Only the person who created the card and the one who created the deck can delete it.",
     "deck_not_found": "This deck is no longer available.",
     "email_not_verified": "Google has not verified this email address. Verify it, then try again.",
     "encoding_unknown": "This file is not readable text. Save it in UTF-8, then try again.",
@@ -427,5 +429,54 @@
     "title": "My profile",
     "save": "Save",
     "about": "Changing your username does not change your rights, decks or progress. Others will see the new one."
+  },
+  "CardList": {
+    "search": "Search the cards",
+    "show": "Show",
+    "filters": {
+      "all": "All",
+      "new": "New",
+      "due": "To review",
+      "suspended": "Suspended"
+    },
+    "found": "{count, plural, =0 {No card found.} one {# card found.} other {# cards found.}}",
+    "more": "Show more",
+    "choose": "Choose cards",
+    "chooseThis": "Choose this card",
+    "chosen": "{count, plural, =0 {No card chosen} one {# card chosen} other {# cards chosen}}",
+    "chooseAll": "Choose all",
+    "stop": "Done",
+    "correct": "Correct",
+    "move": "Move to…",
+    "suspend": "Suspend",
+    "delete": "Delete",
+    "deleteWarning": "{count, plural, one {The card disappears} other {The # cards disappear}}, with their progress. You can undo this for a few seconds.",
+    "done": {
+      "delete": "{count, plural, one {# card deleted.} other {# cards deleted.}}",
+      "restore": "{count, plural, one {# card restored.} other {# cards restored.}}",
+      "move": "{count, plural, one {# card moved.} other {# cards moved.}}",
+      "suspend": "{count, plural, one {# card suspended} other {# cards suspended}}, for you only.",
+      "correct": "{count, plural, one {# card corrected.} other {# cards corrected.}}"
+    },
+    "kept": "{count, plural, one {# card left as it was.} other {# cards left as they were.}} {reason}",
+    "undo": "Undo the deletion",
+    "suspendWarning": "{count, plural, one {This card will no longer be offered to you.} other {These # cards will no longer be offered to you.}} Nothing changes for others."
+  },
+  "MoveCards": {
+    "title": "Move to",
+    "deck": "Deck",
+    "none": "You do not manage any other deck.",
+    "progress": "Progress is kept for those who have access to both decks.",
+    "move": "Move"
+  },
+  "CorrectCards": {
+    "title": "{count, plural, one {Correct # card} other {Correct # cards}}",
+    "card": "Card {position}",
+    "changed": "Changed",
+    "forAll": "What you are changing, for all",
+    "forThis": "For this card",
+    "nothing": "No card changed yet.",
+    "save": "{count, plural, =0 {Save the cards} one {Save the card} other {Save the # cards}}",
+    "tooMany": "Up to {limit} cards at a time to correct."
   }
 }

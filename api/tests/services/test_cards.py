@@ -1,5 +1,6 @@
 """CA-02, CA-03, CA-16 and D-21: the kinds of cards, changing one, deleting it."""
 
+from datetime import timedelta
 from uuid import UUID, uuid7
 
 import pytest
@@ -22,6 +23,7 @@ from learning_app_api.services.decks import (
     read_card,
 )
 from learning_app_api.services.review import open_review, rate_card, reset_card, undo_rating
+from learning_app_api.services.selection import erase_deleted_cards
 from learning_app_api.services.sharing import TargetKind, share
 from learning_app_api.store import decks as store
 from learning_app_api.store import review as review_store
@@ -157,8 +159,10 @@ def test_i_delete_my_card_then_my_deck(context: Context, lea: UUID, deck: UUID) 
     for card in cards:
         rate(context, lea, card, "front")
 
-    delete_card(context, lea, cards[0])
+    delete_card(context, lea, cards[0], now=NOW)
     assert [card.id for card in list_cards(context, lea, deck)] == cards[1:]
+    # What was deleted can come back for a few seconds (D-100), then nothing is left of it.
+    assert erase_deleted_cards(context, NOW + timedelta(minutes=1)) == 1
     assert rows(context, "progress") == rows(context, "review_log") == 1
 
     delete_deck(context, lea, deck)
@@ -173,7 +177,7 @@ def test_someone_else_changes_and_deletes_nothing(
     for who in (hugo, None):
         for action in (
             lambda who: read_card(context, who, card),
-            lambda who: delete_card(context, who, card),
+            lambda who: delete_card(context, who, card, now=NOW),
             lambda who: edit_card(
                 context,
                 who,
@@ -199,6 +203,6 @@ def test_owning_a_deck_is_not_enough_to_delete_it(context: Context, alice: UUID,
     with pytest.raises(Forbidden):
         delete_deck(context, sam, deck)
     with pytest.raises(Forbidden):
-        delete_card(context, sam, card)
+        delete_card(context, sam, card, now=NOW)
     with context.database.read() as session:
         assert store.find_card(session, card)

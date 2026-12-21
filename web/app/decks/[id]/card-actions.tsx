@@ -8,7 +8,7 @@ import { ConfirmButton } from "@/components/ui/confirm";
 import { Menu } from "@/components/ui/menu";
 import { Message } from "@/components/ui/message";
 import { browserApi } from "@/lib/api/browser";
-import { refused } from "@/lib/api/refusal";
+import { refused, type Refusal } from "@/lib/api/refusal";
 import { useAction } from "@/lib/use-send";
 import { EditCard } from "./edit-card";
 
@@ -24,6 +24,7 @@ type Props = {
   canDelete: boolean;
   /** Absent sans le droit de gestion, ou si personne d'autre n'a accès au deck (D-59). */
   forAll?: { suspended: boolean };
+  onDelete: () => Promise<Refusal | undefined>;
 };
 
 export function CardActions({
@@ -35,6 +36,7 @@ export function CardActions({
   canEdit,
   canDelete,
   forAll,
+  onDelete,
 }: Props) {
   const t = useTranslations("CardActions");
   const errors = useTranslations("Errors");
@@ -46,7 +48,6 @@ export function CardActions({
     suspendForAll: () => browserApi.PUT("/api/cards/{card_id}/suspension-for-all", { params }),
     resumeForAll: () => browserApi.DELETE("/api/cards/{card_id}/suspension-for-all", { params }),
     reset: () => browserApi.DELETE("/api/cards/{card_id}/progress", { params }),
-    delete: () => browserApi.DELETE("/api/cards/{card_id}", { params }),
   };
 
   async function change(action: keyof typeof ACTIONS) {
@@ -88,7 +89,7 @@ export function CardActions({
         </ConfirmButton>
       )}
       {canDelete && (
-        <ConfirmButton label={t("delete")} onConfirm={() => change("delete")}>
+        <ConfirmButton label={t("delete")} onConfirm={onDelete}>
           {t("deleteWarning")}
         </ConfirmButton>
       )}

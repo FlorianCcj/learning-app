@@ -131,9 +131,10 @@ def delete_everyones_progress(session: Session, card_id: UUID) -> None:
     session.execute(delete(CardProgress).where(CardProgress.card_id == card_id))
 
 
-def count_reviewers(session: Session, card_id: UUID) -> int:
+def count_reviewers(session: Session, card_ids: list[UUID]) -> int:
+    """How many people know at least one of these cards."""
     return session.scalar(
-        select(func.count(distinct(CardProgress.user_id))).where(CardProgress.card_id == card_id)
+        select(func.count(distinct(CardProgress.user_id))).where(CardProgress.card_id.in_(card_ids))
     )
 
 

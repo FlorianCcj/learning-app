@@ -9,13 +9,18 @@ Statuts : `fait` · `partiel` · `à faire` · `sans objet`. Le tableau se met �
 | 3 | CDC / TAD / CDR | fait | 2026-12-20 | TAD 0.8 (`docs/specs/tad.md`). CDC et CDR sans objet (D-124) |
 | 4 | Architecture, design system, règles | fait | 2026-12-20 | Thèmes (D-48, `web/app/themes.css`) et storyboards. API et site : couches en place, un test par couche. Composants dans les six thèmes. Une règle par couche dans `.claude/rules/`, chacune avec ses vérifications essayées |
 | 5 | Découpage en lots | fait | 2026-12-20 | `lots.md` : 29 lots en 4 versions, chacun des 104 critères de la première version dans un lot et un seul. Issues GitHub pour la V1 (lots 1 à 10) |
-| 6 | Lots | partiel | 2026-12-20 | 12 lots sur 29 livrés, en revue (lots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12) |
+| 6 | Lots | partiel | 2026-12-20 | 13 lots sur 29 livrés, en revue (lots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13) |
 | 7 | Revue et sécurité | à faire | | Revue UX des storyboards faite (`docs/revues-ux/`) |
 | 8 | Production | à faire | | |
 
 ## Changelog
 
 Entrée la plus récente en premier. Une entrée passée ne se réécrit pas.
+
+### 2026-12-20 · Lot 13 · Corriger des cartes que d'autres révisent
+
+- Recherche et filtres dans un deck ; correction, déplacement, étiquetage, suspension et suppression de plusieurs cartes à la fois.
+- Une suppression s'annule pendant 10 secondes (réglable) ; deux personnes ne s'écrasent pas l'une l'autre.
 
 ### 2026-12-20 · Lot 12 · Déléguer des droits sur un deck
 

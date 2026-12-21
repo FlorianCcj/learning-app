@@ -7,6 +7,7 @@ from pydantic import BaseModel
 
 from learning_app_api.services.context import (
     AccountRequired,
+    Conflict,
     Forbidden,
     NotFound,
     Refused,
@@ -18,6 +19,7 @@ STATUS = {
     AccountRequired: status.HTTP_401_UNAUTHORIZED,
     Forbidden: status.HTTP_403_FORBIDDEN,
     NotFound: status.HTTP_404_NOT_FOUND,
+    Conflict: status.HTTP_409_CONFLICT,
     Refused: status.HTTP_422_UNPROCESSABLE_CONTENT,
     TooManyRequests: status.HTTP_429_TOO_MANY_REQUESTS,
 }

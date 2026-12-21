@@ -126,6 +126,26 @@
           "204": {
             "description": "Successful Response"
           },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
           "404": {
             "content": {
               "application/json": {
@@ -2272,6 +2292,312 @@
         }
       }
     },
+    "/api/selection/reviewers": {
+      "post": {
+        "summary": "Count Reviewers",
+        "operationId": "count_reviewers_api_selection_reviewers_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Selected"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Reviewers"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/selection/correct": {
+      "post": {
+        "summary": "Correct",
+        "operationId": "correct_api_selection_correct_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Corrections"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutcomeAnswer"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/selection/delete": {
+      "post": {
+        "summary": "Delete",
+        "operationId": "delete_api_selection_delete_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Selected"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Deleted"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/selection/restore": {
+      "post": {
+        "summary": "Restore",
+        "operationId": "restore_api_selection_restore_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Selected"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutcomeAnswer"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/selection/move": {
+      "post": {
+        "summary": "Move",
+        "operationId": "move_api_selection_move_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SelectedToMove"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutcomeAnswer"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/selection/suspend": {
+      "post": {
+        "summary": "Suspend",
+        "operationId": "suspend_api_selection_suspend_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Selected"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutcomeAnswer"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/selection/label": {
+      "post": {
+        "summary": "Label",
+        "operationId": "label_api_selection_label_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SelectedToLabel"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutcomeAnswer"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/accesses/{kind}/{target_id}": {
       "get": {
         "summary": "List Accesses",
@@ -2717,6 +3043,14 @@
             "type": "boolean",
             "title": "Started"
           },
+          "due": {
+            "type": "boolean",
+            "title": "Due"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
           "can_manage": {
             "type": "boolean",
             "title": "Can Manage"
@@ -2747,6 +3081,8 @@
           "can_delete",
           "suspended",
           "started",
+          "due",
+          "version",
           "can_manage",
           "suspended_for_all",
           "suspended_by"
@@ -2770,6 +3106,17 @@
             "type": "boolean",
             "title": "New Meaning",
             "default": true
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
           }
         },
         "type": "object",
@@ -2779,6 +3126,50 @@
           "back"
         ],
         "title": "CardChange"
+      },
+      "CardCorrection": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/Kind"
+          },
+          "front": {
+            "type": "string",
+            "title": "Front"
+          },
+          "back": {
+            "type": "string",
+            "title": "Back"
+          },
+          "new_meaning": {
+            "type": "boolean",
+            "title": "New Meaning",
+            "default": true
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "front",
+          "back"
+        ],
+        "title": "CardCorrection"
       },
       "CardDraft": {
         "properties": {
@@ -2828,6 +3219,10 @@
           "reviewers": {
             "type": "integer",
             "title": "Reviewers"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
           }
         },
         "type": "object",
@@ -2837,7 +3232,8 @@
           "kind",
           "front",
           "back",
-          "reviewers"
+          "reviewers",
+          "version"
         ],
         "title": "CardToEditAnswer"
       },
@@ -2884,6 +3280,24 @@
         "type": "object",
         "title": "Confirmation",
         "description": "`deck_id`: a deck that exists. Otherwise `deck_name` names a new one."
+      },
+      "Corrections": {
+        "properties": {
+          "cards": {
+            "items": {
+              "$ref": "#/components/schemas/CardCorrection"
+            },
+            "type": "array",
+            "maxItems": 500,
+            "minItems": 1,
+            "title": "Cards"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cards"
+        ],
+        "title": "Corrections"
       },
       "CountsAnswer": {
         "properties": {
@@ -3039,6 +3453,36 @@
           "counts"
         ],
         "title": "DeckProgressAnswer"
+      },
+      "Deleted": {
+        "properties": {
+          "done": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Done"
+          },
+          "refused": {
+            "items": {
+              "$ref": "#/components/schemas/RefusedCard"
+            },
+            "type": "array",
+            "title": "Refused"
+          },
+          "undo_seconds": {
+            "type": "integer",
+            "title": "Undo Seconds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "done",
+          "refused",
+          "undo_seconds"
+        ],
+        "title": "Deleted"
       },
       "ErrorAnswer": {
         "properties": {
@@ -3328,6 +3772,19 @@
         ],
         "title": "GuestLimitsAnswer",
         "description": "Without an account. `nearly_deleted`: they came back just before everything was."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
       },
       "Health": {
         "type": "string",
@@ -3903,6 +4360,31 @@
         ],
         "title": "Origin"
       },
+      "OutcomeAnswer": {
+        "properties": {
+          "done": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Done"
+          },
+          "refused": {
+            "items": {
+              "$ref": "#/components/schemas/RefusedCard"
+            },
+            "type": "array",
+            "title": "Refused"
+          }
+        },
+        "type": "object",
+        "required": [
+          "done",
+          "refused"
+        ],
+        "title": "OutcomeAnswer"
+      },
       "OverviewAnswer": {
         "properties": {
           "decks": {
@@ -4091,6 +4573,37 @@
         ],
         "title": "Reason"
       },
+      "RefusedCard": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limit"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "code",
+          "limit"
+        ],
+        "title": "RefusedCard"
+      },
       "ReportAnswer": {
         "properties": {
           "deck_id": {
@@ -4265,6 +4778,19 @@
         ],
         "title": "ReviewSettings"
       },
+      "Reviewers": {
+        "properties": {
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "count"
+        ],
+        "title": "Reviewers"
+      },
       "RightLeft": {
         "properties": {
           "right": {
@@ -4316,6 +4842,77 @@
         ],
         "title": "RightName"
       },
+      "Selected": {
+        "properties": {
+          "card_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "maxItems": 500,
+            "minItems": 1,
+            "title": "Card Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "card_ids"
+        ],
+        "title": "Selected"
+      },
+      "SelectedToLabel": {
+        "properties": {
+          "card_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "maxItems": 500,
+            "minItems": 1,
+            "title": "Card Ids"
+          },
+          "names": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Names"
+          }
+        },
+        "type": "object",
+        "required": [
+          "card_ids",
+          "names"
+        ],
+        "title": "SelectedToLabel"
+      },
+      "SelectedToMove": {
+        "properties": {
+          "card_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "maxItems": 500,
+            "minItems": 1,
+            "title": "Card Ids"
+          },
+          "deck_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Deck Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "card_ids",
+          "deck_id"
+        ],
+        "title": "SelectedToMove"
+      },
       "SignedInAnswer": {
         "properties": {
           "destination": {
@@ -4337,6 +4934,46 @@
           "card"
         ],
         "title": "TargetKind"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
       },
       "Version": {
         "properties": {

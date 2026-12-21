@@ -4,6 +4,7 @@ Comment l'app est construite. Ce qu'elle doit faire est dans [INTENT.md](../INTE
 
 | Version | Date | Changement |
 |---------|------|------------|
+| 0.20 | 2026-12-20 | Lot 13 : tables `card_editors` et `card_deletions`, colonnes `cards.version` et `cards.deleted_at` ; une carte supprimée n'est vue par aucune requête (`store/session.py`) |
 | 0.19 | 2026-12-20 | Lot 12 : table `shared_suspensions` ; une carte suspendue pour tous n'entre dans aucun mode |
 | 0.18 | 2026-12-20 | Lot 11 : tables `grants`, `invitations`, `review_sources` et `review_exclusions` ; une invitation par adresse reste en attente jusqu'à l'ouverture, avec ou sans compte |
 | 0.17 | 2026-12-20 | Lot 10 : connexion par `httpx` et `joserfc` au lieu d'`authlib` ; limites par minute, sur les écritures ; réglages `RATE_LIMIT_*`, `CLIENT_IP_HEADER`, `PSEUDONYM_MAX_CHARS` |

@@ -53,12 +53,16 @@ class NotFound(UseCaseError):
 class Forbidden(UseCaseError):
     """The person can see the object, but not do this to it."""
 
-    def __init__(self) -> None:
-        super().__init__("right_too_low")
+    def __init__(self, code: str = "right_too_low") -> None:
+        super().__init__(code)
 
 
 class Refused(UseCaseError):
     """What was sent cannot be accepted as it is."""
+
+
+class Conflict(UseCaseError):
+    """Someone changed the object since the person saw it."""
 
 
 class TooManyRequests(UseCaseError):

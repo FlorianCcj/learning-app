@@ -74,7 +74,7 @@ def test_the_names_given_replace_the_others(context: Context, lea: UUID) -> None
     on_deck, on_cards = deck_labels(context, lea, deck)
     assert sorted(label.name for label in on_deck) == ["b", "c"]
     assert on_cards == {adn: ["a"]}
-    delete_card(context, lea, adn)
+    delete_card(context, lea, adn, now=NOW)
     assert names(context, lea) == [("a", 0), ("b", 1), ("c", 1)]
 
 

@@ -224,7 +224,7 @@ Parcours : je confie la gestion ou la propriété de mon deck à quelqu'un, qui 
 
 ## Lot 13 · Corriger des cartes que d'autres révisent
 
-- Statut : à faire
+- Statut : livré, en revue
 - Issue : aucune
 - Dépend de : lot 11
 - Exigences : CA-15, CA-69, CA-70, CA-74
@@ -232,10 +232,10 @@ Parcours : je confie la gestion ou la propriété de mon deck à quelqu'un, qui 
 
 Parcours : je cherche des cartes dans mon deck, j'en sélectionne plusieurs et je les corrige, je les déplace ou je les supprime. Avant d'enregistrer, l'app me dit qui repartira de zéro.
 
-- [ ] Étant donné une carte que d'autres révisent, quand je l'enregistre en « correction mineure », alors chacun garde sa progression ; en « changement de sens », alors elle repart de zéro pour tous, moi compris. (CA-15)
-- [ ] Étant donné cinq cartes sélectionnées, quand je les corrige d'un coup, alors « changement de sens » est choisi et l'app dit combien de personnes repartiront de zéro ; je peux choisir « correction mineure » pour l'une d'elles. (CA-74)
-- [ ] Étant donné trois cartes trouvées par une recherche, quand je les supprime, alors elles reviennent si j'annule à temps ; une carte que je n'ai pas le droit de supprimer est gardée, avec la raison. (CA-69)
-- [ ] Étant donné deux decks que je gère, quand je déplace une carte de l'un à l'autre, alors ceux qui ont accès aux deux gardent leur progression. (CA-70)
+- [x] Étant donné une carte que d'autres révisent, quand je l'enregistre en « correction mineure », alors chacun garde sa progression ; en « changement de sens », alors elle repart de zéro pour tous, moi compris. (CA-15)
+- [x] Étant donné cinq cartes sélectionnées, quand je les corrige d'un coup, alors « changement de sens » est choisi et l'app dit combien de personnes repartiront de zéro ; je peux choisir « correction mineure » pour l'une d'elles. (CA-74)
+- [x] Étant donné trois cartes trouvées par une recherche, quand je les supprime, alors elles reviennent si j'annule à temps ; une carte que je n'ai pas le droit de supprimer est gardée, avec la raison. (CA-69)
+- [x] Étant donné deux decks que je gère, quand je déplace une carte de l'un à l'autre, alors ceux qui ont accès aux deux gardent leur progression. (CA-70)
 
 ## Lot 14 · Partager une carte, copier un deck
 

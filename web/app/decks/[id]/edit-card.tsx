@@ -58,7 +58,7 @@ function EditDialog({ card, onClose }: { card: CardToEdit; onClose: () => void }
           const refusal = await refused(
             browserApi.PUT("/api/cards/{card_id}", {
               params: { path: { card_id: card.id } },
-              body: { ...draft, new_meaning: startsOver },
+              body: { ...draft, new_meaning: startsOver, version: card.version },
             }),
           );
           if (refusal) return refusal;

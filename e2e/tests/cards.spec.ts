@@ -126,7 +126,7 @@ test("je supprime une carte, puis le deck @SB-supprimer-un-deck", async ({ page 
   await page.getByText("Actions", { exact: true }).first().click();
   await page.getByRole("button", { name: "Supprimer", exact: true }).first().click();
   const dialog = page.getByRole("dialog");
-  await expect(dialog).toContainText("C'est définitif");
+  await expect(dialog).toContainText("annuler pendant quelques secondes");
   await expectReadable(page);
   await dialog.getByRole("button", { name: "Annuler" }).click();
   await expect(page.getByText("Q1")).toBeVisible();

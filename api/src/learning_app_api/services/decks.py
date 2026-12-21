@@ -18,6 +18,7 @@ from learning_app_api.domain.cards.content import (
     parts_of,
 )
 from learning_app_api.domain.cards.text import clean_line
+from learning_app_api.domain.review.day import review_day
 from learning_app_api.services import clock
 from learning_app_api.services.access import (
     card_path,
@@ -28,7 +29,7 @@ from learning_app_api.services.access import (
     readable_deck,
 )
 from learning_app_api.services.accounts import check_room
-from learning_app_api.services.context import Context, Forbidden, Refused
+from learning_app_api.services.context import Conflict, Context, Forbidden, Refused
 from learning_app_api.services.sessions import open_guest_session
 from learning_app_api.services.sharing import accept_invitation
 from learning_app_api.services.text import accepted
@@ -61,6 +62,9 @@ class CardContent:
     # For the person who asks: they set it aside; they already reviewed it.
     suspended: bool = False
     started: bool = False
+    version: int = 1
+    # Some of it is to review today.
+    due: bool = False
     # For everyone, and the pseudonym of who did it when they have one.
     suspended_for_all: bool = False
     suspended_by: str | None = None
@@ -73,6 +77,7 @@ class CardToEdit:
     content: Content
     # How many people would start over (D-104).
     reviewers: int
+    version: int
 
 
 @dataclass(frozen=True)
@@ -166,6 +171,8 @@ def list_cards(context: Context, person: UUID | None, deck_id: UUID) -> list[Car
         reach = reach_of(session, person)
         progress, _ = review_store.progress_in(session, person, [deck.id], [])
         started = {card_id for card_id, _ in progress}
+        today = review_day(clock.now(), context.settings.day_start_hour_utc)
+        due = {card_id for (card_id, _), known in progress.items() if known.due_on <= today}
         suspended = review_store.suspended_in(session, person, [deck.id], [])
         for_all = review_store.suspended_for_all(session, [deck.id], [])
         names = access_store.pseudonyms(session, set(filter(None, for_all.values())))
@@ -180,6 +187,8 @@ def list_cards(context: Context, person: UUID | None, deck_id: UUID) -> list[Car
                 can_manage=rights[card.id] >= Right.MANAGE,
                 suspended=card.id in suspended,
                 started=card.id in started,
+                due=card.id in due,
+                version=card.version,
                 suspended_for_all=card.id in for_all,
                 suspended_by=names.get(for_all.get(card.id)),
             )
@@ -214,8 +223,8 @@ def preview_card(context: Context, kind: Kind, front: str, back: str) -> list[Fa
 def read_card(context: Context, person: UUID | None, card_id: UUID) -> CardToEdit:
     with context.database.read() as session:
         card, _ = readable_card(session, person, card_id)
-        reviewers = review_store.count_reviewers(session, card.id)
-        return CardToEdit(card.id, card.deck_id, store.content_of(card), reviewers)
+        reviewers = review_store.count_reviewers(session, [card.id])
+        return CardToEdit(card.id, card.deck_id, store.content_of(card), reviewers, card.version)
 
 
 def edit_card(
@@ -227,28 +236,66 @@ def edit_card(
     front: str,
     back: str,
     new_meaning: bool,
+    version: int | None = None,
     now: datetime,
 ) -> None:
-    """A new meaning makes everyone start over (D-51). A new kind always is one."""
     with context.database.write() as session:
-        card, _ = readable_card(session, person, card_id, Right.EDIT)
-        content = accepted_content(context, kind, front, back)
-        before = store.content_of(card)
-        if content == before:
-            return
-        if new_meaning or content.kind is not before.kind:
-            review_store.delete_everyones_progress(session, card.id)
-            card.meaning_changed_at = now
-        card.kind, card.front, card.back = content.kind, content.front, content.back
+        change_card(
+            context,
+            session,
+            person,
+            card_id,
+            kind=kind,
+            front=front,
+            back=back,
+            new_meaning=new_meaning,
+            version=version,
+            now=now,
+        )
 
 
-def delete_card(context: Context, person: UUID | None, card_id: UUID) -> None:
-    """By the creator of the card, or of its deck (D-21)."""
+def change_card(
+    context: Context,
+    session: Session,
+    person: UUID | None,
+    card_id: UUID,
+    *,
+    kind: Kind,
+    front: str,
+    back: str,
+    new_meaning: bool,
+    version: int | None,
+    now: datetime,
+) -> None:
+    """A new meaning makes everyone start over (D-51). A new kind always is one. `version`: the
+    one that the person saw; refused if someone changed the card since."""
+    card, _ = readable_card(session, person, card_id, Right.EDIT)
+    content = accepted_content(context, kind, front, back)
+    before = store.content_of(card)
+    if content == before:
+        return
+    if version is not None and version != card.version:
+        raise Conflict("card_changed")
+    if new_meaning or content.kind is not before.kind:
+        review_store.delete_everyones_progress(session, card.id)
+        card.meaning_changed_at = now
+    card.kind, card.front, card.back = content.kind, content.front, content.back
+    card.version += 1
+    if card.creator_id != person:
+        store.add_editor(session, card.id, person, now=now)
+
+
+def delete_card(context: Context, person: UUID | None, card_id: UUID, *, now: datetime) -> None:
     with context.database.write() as session:
-        card, deck = readable_card(session, person, card_id)
-        if person not in (card.creator_id, deck.creator_id):
-            raise Forbidden
-        store.delete(session, card)
+        put_aside(session, person, card_id, now=now)
+
+
+def put_aside(session: Session, person: UUID | None, card_id: UUID, *, now: datetime) -> None:
+    """By the creator of the card, or of its deck (D-21). It can come back for a few seconds."""
+    card, deck = readable_card(session, person, card_id)
+    if person not in (card.creator_id, deck.creator_id):
+        raise Forbidden("card_of_someone_else")
+    store.put_aside(session, card, person, now=now)
 
 
 def delete_deck(context: Context, person: UUID | None, deck_id: UUID) -> None:

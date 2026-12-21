@@ -4,12 +4,10 @@ import type { RightName } from "@/components/access/types";
 import { Screen } from "@/components/screen";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { LabelEditor } from "@/components/labels/label-editor";
-import { Markdown } from "@/components/ui/markdown";
 import { Tags } from "@/components/ui/tags";
-import { getCards, getDeck, getDeckLabels, getLabels, getReview } from "../data";
-import { CardActions } from "./card-actions";
+import { getCards, getDeck, getDeckLabels, getDecks, getLabels, getReview } from "../data";
+import { CardList } from "./card-list";
 import { DeckActions } from "./deck-actions";
 import { ReviewChoice } from "./review-choice";
 
@@ -22,11 +20,11 @@ export async function generateMetadata({ params }: PageProps<"/decks/[id]">): Pr
 
 export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
   const { id } = await params;
-  const [t, access, decks, editor, deck, cards, allLabels, labels, { counts }] = await Promise.all([
+  const [t, access, decks, allDecks, deck, cards, allLabels, labels, { counts }] = await Promise.all([
     getTranslations("Deck"),
     getTranslations("Access"),
     getTranslations("Decks"),
-    getTranslations("CardEditor"),
+    getDecks(),
     getDeck(id),
     getCards(id),
     getLabels(),
@@ -86,52 +84,23 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
           mine={mine}
         />
       </div>
-      <ul className="flex flex-col gap-3 wrap-anywhere">
-        {cards.map((card) => (
-          <li key={card.id}>
-            <Card className="flex flex-col gap-2">
-              {card.suspended && (
-                <div>
-                  <Badge>{t("suspended")}</Badge>
-                </div>
-              )}
-              {card.suspended_for_all && (
-                <div>
-                  <Badge>
-                    {card.suspended_by
-                      ? t("suspendedForAllBy", { name: card.suspended_by })
-                      : t("suspendedForAll")}
-                  </Badge>
-                </div>
-              )}
-              {card.kind !== "one_way" && (
-                <div>
-                  <Badge>{editor(`kinds.${card.kind}`)}</Badge>
-                </div>
-              )}
-              <div className="font-semibold">
-                <Markdown>{card.front}</Markdown>
-              </div>
-              {card.back && <Markdown>{card.back}</Markdown>}
-              <Tags tags={(labels.cards[card.id] ?? []).map((name) => ({ name }))} />
-              <CardActions
-                cardId={card.id}
-                suspended={card.suspended}
-                started={card.started}
-                labels={labels.cards[card.id] ?? []}
-                mine={mine}
-                canEdit={card.can_edit}
-                canDelete={card.can_delete}
-                forAll={
-                  card.can_manage && (deck.shared || card.suspended_for_all)
-                    ? { suspended: card.suspended_for_all }
-                    : undefined
-                }
-              />
-            </Card>
-          </li>
-        ))}
-      </ul>
+      {cards.length > 0 && (
+        <CardList
+          cards={cards}
+          labels={labels.cards}
+          mine={mine}
+          shared={deck.shared}
+          canEdit={deck.right !== "read"}
+          // Déplacer demande la gestion des deux decks (D-100).
+          moveTo={
+            MANAGERS.includes(deck.right)
+              ? allDecks
+                  .filter((other) => other.id !== id && MANAGERS.includes(other.right))
+                  .map(({ id, name }) => ({ id, name }))
+              : undefined
+          }
+        />
+      )}
       {deck.right === "create" && <DeckActions deckId={id} cardCount={cards.length} />}
     </Screen>
   );

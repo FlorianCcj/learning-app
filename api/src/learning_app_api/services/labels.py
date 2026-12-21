@@ -162,6 +162,21 @@ def set_labels(
     store.add_items(session, new, person, now=now)
 
 
+def add_labels(
+    context: Context,
+    session: Session,
+    person: UUID | None,
+    found: Deck | Card,
+    names: Iterable[str],
+    now: datetime,
+) -> None:
+    """These names too."""
+    labels = store.labels_named(session, person, _accepted_names(context, names), now=now)
+    current = store.labels_on(session, found)
+    new = [(label, found) for label in labels.values() if label.id not in current]
+    store.add_items(session, new, person, now=now)
+
+
 def label_cards(
     context: Context,
     session: Session,

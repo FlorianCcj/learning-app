@@ -57,6 +57,7 @@ class Settings(BaseSettings):
     )
     pseudonym_max_chars: int = Field(default=30, ge=3)
 
+    card_undo_seconds: int = Field(default=10, ge=1)
     invitation_days: int = Field(default=30, ge=1)
 
     deck_name_max_chars: int = Field(default=100, ge=1)

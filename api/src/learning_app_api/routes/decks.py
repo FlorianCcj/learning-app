@@ -51,6 +51,8 @@ class CardAnswer(BaseModel):
     can_delete: bool
     suspended: bool
     started: bool
+    due: bool
+    version: int
     can_manage: bool
     suspended_for_all: bool
     suspended_by: str | None

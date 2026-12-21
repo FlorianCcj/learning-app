@@ -3,11 +3,12 @@ from datetime import datetime
 from itertools import batched
 from uuid import UUID
 
-from sqlalchemy import ColumnElement, case, func, select
+from sqlalchemy import ColumnElement, CursorResult, case, func, select
+from sqlalchemy import delete as delete_rows
 from sqlalchemy.orm import Session
 
 from learning_app_api.domain.cards.content import Content, Kind, parts_of
-from learning_app_api.store.tables import Card, Deck
+from learning_app_api.store.tables import Card, CardDeletion, CardEditor, Deck
 
 # SQLite limits the number of values in a query.
 IDS_PER_QUERY = 500
@@ -125,3 +126,33 @@ def find_card(session: Session, card_id: UUID) -> Card | None:
 
 def cards_of(session: Session, deck: Deck) -> list[Card]:
     return list(session.scalars(select(Card).where(Card.deck_id == deck.id).order_by(Card.id)))
+
+
+def put_aside(session: Session, card: Card, person: UUID, *, now: datetime) -> None:
+    card.deleted_at = now
+    session.add(CardDeletion(card_id=card.id, user_id=person))
+
+
+def put_back(session: Session, person: UUID, card_id: UUID, since: datetime) -> bool:
+    """False if this person did not delete this card, or too long ago."""
+    query = (
+        select(Card)
+        .join(CardDeletion, CardDeletion.card_id == Card.id)
+        .where(Card.id == card_id, CardDeletion.user_id == person, Card.deleted_at >= since)
+    )
+    card = session.scalar(query.execution_options(with_deleted=True))
+    if card is None:
+        return False
+    card.deleted_at = None
+    session.execute(delete_rows(CardDeletion).where(CardDeletion.card_id == card_id))
+    return True
+
+
+def erase_cards(session: Session, before: datetime) -> int:
+    found: CursorResult = session.execute(delete_rows(Card).where(Card.deleted_at < before))
+    return found.rowcount
+
+
+def add_editor(session: Session, card_id: UUID, person: UUID, *, now: datetime) -> None:
+    if session.get(CardEditor, (card_id, person)) is None:
+        session.add(CardEditor(card_id=card_id, user_id=person, created_at=now))

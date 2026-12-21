@@ -57,7 +57,7 @@
     "reset": "Remettre à zéro",
     "resetWarning": "La carte redevient nouvelle, pour vous seulement.",
     "delete": "Supprimer",
-    "deleteWarning": "La carte disparaît, avec sa progression. C'est définitif.",
+    "deleteWarning": "La carte disparaît, avec sa progression. Vous pourrez annuler pendant quelques secondes.",
     "suspendForAll": "Suspendre pour tous",
     "resumeForAll": "Réactiver pour tous",
     "suspendForAllWarning": "Cette carte ne sera plus proposée à aucune des personnes qui ont accès au deck. Chacun garde sa progression."
@@ -266,7 +266,9 @@
     "age_not_declared": "Il faut avoir {limit, number} ans ou plus pour créer un compte. Vous pouvez continuer sans compte.",
     "back_empty": "Écrivez le verso de la carte.",
     "back_too_long": "Le verso est trop long : {limit, number} caractères au plus.",
+    "card_changed": "Quelqu'un a modifié cette carte entre-temps. Copiez votre texte, puis rouvrez la carte pour voir sa nouvelle version.",
     "card_not_found": "Cette carte n'est plus accessible.",
+    "card_of_someone_else": "Seules la personne qui a créé la carte et celle qui a créé le deck peuvent la supprimer.",
     "deck_not_found": "Ce deck n'est plus accessible.",
     "email_not_verified": "Google n'a pas vérifié cette adresse e-mail. Vérifiez-la, puis réessayez.",
     "encoding_unknown": "Ce fichier n'est pas un texte lisible. Enregistrez-le en UTF-8, puis réessayez.",
@@ -427,5 +429,54 @@
     "title": "Mon profil",
     "save": "Enregistrer",
     "about": "Changer de pseudonyme ne change ni vos droits, ni vos decks, ni votre progression. Les autres verront le nouveau."
+  },
+  "CardList": {
+    "search": "Chercher dans les cartes",
+    "show": "Afficher",
+    "filters": {
+      "all": "Toutes",
+      "new": "Nouvelles",
+      "due": "À réviser",
+      "suspended": "Suspendues"
+    },
+    "found": "{count, plural, =0 {Aucune carte trouvée.} one {# carte trouvée.} other {# cartes trouvées.}}",
+    "more": "Afficher la suite",
+    "choose": "Choisir des cartes",
+    "chooseThis": "Choisir cette carte",
+    "chosen": "{count, plural, =0 {Aucune carte choisie} one {# carte choisie} other {# cartes choisies}}",
+    "chooseAll": "Tout choisir",
+    "stop": "Terminer",
+    "correct": "Corriger",
+    "move": "Déplacer vers…",
+    "suspend": "Suspendre",
+    "delete": "Supprimer",
+    "deleteWarning": "{count, plural, one {La carte disparaît} other {Les # cartes disparaissent}}, avec leur progression. Vous pourrez annuler pendant quelques secondes.",
+    "done": {
+      "delete": "{count, plural, one {# carte supprimée.} other {# cartes supprimées.}}",
+      "restore": "{count, plural, one {# carte remise.} other {# cartes remises.}}",
+      "move": "{count, plural, one {# carte déplacée.} other {# cartes déplacées.}}",
+      "suspend": "{count, plural, one {# carte suspendue} other {# cartes suspendues}}, pour vous seulement.",
+      "correct": "{count, plural, one {# carte corrigée.} other {# cartes corrigées.}}"
+    },
+    "kept": "{count, plural, one {# carte laissée telle quelle.} other {# cartes laissées telles quelles.}} {reason}",
+    "undo": "Annuler la suppression",
+    "suspendWarning": "{count, plural, one {Cette carte ne vous sera plus proposée.} other {Ces # cartes ne vous seront plus proposées.}} Rien ne change pour les autres."
+  },
+  "MoveCards": {
+    "title": "Déplacer vers",
+    "deck": "Deck",
+    "none": "Vous ne gérez aucun autre deck.",
+    "progress": "La progression est gardée pour ceux qui ont accès aux deux decks.",
+    "move": "Déplacer"
+  },
+  "CorrectCards": {
+    "title": "{count, plural, one {Corriger # carte} other {Corriger # cartes}}",
+    "card": "Carte {position}",
+    "changed": "Modifiée",
+    "forAll": "Ce que vous changez, pour toutes",
+    "forThis": "Pour cette carte",
+    "nothing": "Aucune carte modifiée pour l'instant.",
+    "save": "{count, plural, =0 {Enregistrer les cartes} one {Enregistrer la carte} other {Enregistrer les # cartes}}",
+    "tooMany": "{limit} cartes au plus à la fois pour corriger."
   }
 }

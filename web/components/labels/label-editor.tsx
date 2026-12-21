@@ -8,12 +8,14 @@ import { Dialog } from "@/components/ui/dialog";
 import { CheckboxField, TextField } from "@/components/ui/field";
 import { Message } from "@/components/ui/message";
 import { browserApi } from "@/lib/api/browser";
-import { refused } from "@/lib/api/refusal";
+import { refused, type Refusal } from "@/lib/api/refusal";
 import { splitNames } from "@/lib/names";
 import { useSend } from "@/lib/use-send";
 
+type Save = (names: string[]) => Promise<Refusal | undefined>;
 type Props = {
-  target: { deckId: string } | { cardId: string };
+  /** `save` : pour plusieurs cartes, dont on ne fait qu'ajouter des étiquettes. */
+  target: { deckId: string } | { cardId: string } | { save: Save };
   /** Celles que porte l'objet. */
   current: string[];
   /** Toutes les miennes. */
@@ -34,6 +36,21 @@ export function LabelEditor(props: Props) {
   );
 }
 
+async function save(target: Props["target"], names: string[]) {
+  if ("save" in target) return target.save(names);
+  return refused(
+    "deckId" in target
+      ? browserApi.PUT("/api/decks/{deck_id}/labels", {
+          params: { path: { deck_id: target.deckId } },
+          body: { names },
+        })
+      : browserApi.PUT("/api/cards/{card_id}/labels", {
+          params: { path: { card_id: target.cardId } },
+          body: { names },
+        }),
+  );
+}
+
 function LabelDialog({ target, current, mine, onClose }: Props & { onClose: () => void }) {
   const t = useTranslations("Labels");
   const errors = useTranslations("Errors");
@@ -42,18 +59,7 @@ function LabelDialog({ target, current, mine, onClose }: Props & { onClose: () =
   const added = useRef<HTMLInputElement>(null);
 
   const { onSubmit, refusal } = useSend(async () => {
-    const body = { names: [...kept, ...splitNames(added.current?.value ?? "")] };
-    const refusal = await refused(
-      "deckId" in target
-        ? browserApi.PUT("/api/decks/{deck_id}/labels", {
-            params: { path: { deck_id: target.deckId } },
-            body,
-          })
-        : browserApi.PUT("/api/cards/{card_id}/labels", {
-            params: { path: { card_id: target.cardId } },
-            body,
-          }),
-    );
+    const refusal = await save(target, [...kept, ...splitNames(added.current?.value ?? "")]);
     if (refusal) return refusal;
     onClose();
     router.refresh();

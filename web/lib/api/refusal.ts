@@ -7,7 +7,9 @@ export const ERROR_CODES = [
   "age_not_declared",
   "back_empty",
   "back_too_long",
+  "card_changed",
   "card_not_found",
+  "card_of_someone_else",
   "deck_not_found",
   "email_not_verified",
   "encoding_unknown",
@@ -61,6 +63,11 @@ type Answer<Data> = { data?: Data; error?: { detail?: string; limit?: number | n
 const isKnown = (code: string | undefined): code is ErrorCode =>
   ERROR_CODES.some((known) => known === code);
 
+export const toRefusal = (error: Answer<never>["error"]): Refusal => ({
+  code: isKnown(error?.detail) ? error.detail : "unexpected",
+  limit: error?.limit ?? 0,
+});
+
 /** Attend la réponse. Une coupure du réseau est un refus comme un autre : rien n'est perdu. */
 export async function attempt<Data>(
   call: Promise<Answer<Data>>,
@@ -72,10 +79,7 @@ export async function attempt<Data>(
     return { refusal: { code: "network", limit: 0 } };
   }
   if (answer.data !== undefined) return { data: answer.data };
-  const code = answer.error?.detail;
-  return {
-    refusal: { code: isKnown(code) ? code : "unexpected", limit: answer.error?.limit ?? 0 },
-  };
+  return { refusal: toRefusal(answer.error) };
 }
 
 /** Pour un appel qui ne renvoie rien quand il réussit. */
