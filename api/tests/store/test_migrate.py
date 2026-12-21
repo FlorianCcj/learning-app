@@ -109,3 +109,33 @@ def test_every_migration_can_be_undone(empty_database_url: str, before: str, aft
     with open_engine(empty_database_url).connect() as connection:
         assert compare_metadata(MigrationContext.configure(connection), original) == []
     migrate(empty_database_url, target=after)
+
+
+def test_undoing_erases_what_depends_on_the_rows_it_deletes(context, database_url: str) -> None:
+    """0016 and 0013 forget deleted decks and cards: their cards and progress go with them
+    (#22). The migrations run without foreign keys, so nothing cascades by itself."""
+    from uuid import uuid7  # noqa: PLC0415
+
+    from tests.services.conftest import NOW, account  # noqa: PLC0415
+
+    from learning_app_api.domain.review.schedule import Grade  # noqa: PLC0415
+    from learning_app_api.services.decks import add_card, create_deck, delete_card  # noqa: PLC0415
+    from learning_app_api.services.review import rate_card  # noqa: PLC0415
+    from learning_app_api.services.trash import delete_later  # noqa: PLC0415
+
+    lea = account(context, "lea")
+    for name in ("Corbeille", "Gardé"):
+        deck = create_deck(context, lea, name, now=NOW).deck.id
+        card = add_card(context, lea, deck, front="f", back="b", now=NOW).id
+        rate_card(context, lea, uuid7(), card_id=card, grade=Grade.GOOD, now=NOW)
+    delete_later(context, lea, deck, now=NOW)
+    kept = create_deck(context, lea, "Cartes", now=NOW).deck.id
+    card = add_card(context, lea, kept, front="f", back="b", now=NOW).id
+    rate_card(context, lea, uuid7(), card_id=card, grade=Grade.GOOD, now=NOW)
+    delete_card(context, lea, card, now=NOW)
+
+    undo(database_url, target="0012")
+
+    with open_engine(database_url).connect() as connection:
+        count = lambda table: connection.exec_driver_sql(f"SELECT count(*) FROM {table}").scalar()  # noqa: E731, S608
+        assert (count("decks"), count("cards"), count("progress")) == (2, 1, 1)

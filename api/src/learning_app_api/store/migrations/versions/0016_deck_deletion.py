@@ -4,6 +4,8 @@ adds."""
 import sqlalchemy as sa
 from alembic import op
 
+from learning_app_api.store.cascade import delete_rows
+
 revision = "0016"
 down_revision = "0015"
 branch_labels = None
@@ -18,7 +20,7 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     # The previous version would show what was deleted as if it were not.
-    op.execute("DELETE FROM decks WHERE erase_at IS NOT NULL")
+    delete_rows(op.get_bind(), "decks", "erase_at IS NOT NULL")
     op.drop_index("ix_decks_erase_at", "decks")
     op.drop_column("decks", "kept")
     op.drop_column("decks", "erase_at")

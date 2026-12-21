@@ -4,6 +4,8 @@ the previous version would show again a card deleted during the few seconds of a
 import sqlalchemy as sa
 from alembic import op
 
+from learning_app_api.store.cascade import delete_rows
+
 revision = "0013"
 down_revision = "0012"
 branch_labels = None
@@ -45,7 +47,7 @@ def upgrade() -> None:
 def downgrade() -> None:
     op.drop_table("card_editors")
     op.drop_table("card_deletions")
-    op.execute("DELETE FROM cards WHERE deleted_at IS NOT NULL")
+    delete_rows(op.get_bind(), "cards", "deleted_at IS NOT NULL")
     op.drop_index("ix_cards_deleted_at", "cards")
     for name in ("deleted_at", "version"):
         op.drop_column("cards", name)
