@@ -32,8 +32,11 @@ export default async function DecksPage() {
           ))}
         </ul>
       )}
-      <div>
+      <div className="flex flex-wrap gap-3">
         <ButtonLink href="/decks/new">{t("new")}</ButtonLink>
+        <ButtonLink href="/import" variant="secondary">
+          {t("import")}
+        </ButtonLink>
       </div>
     </Screen>
   );

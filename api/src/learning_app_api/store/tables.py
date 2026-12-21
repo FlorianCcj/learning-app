@@ -1,6 +1,7 @@
 """Every table. Each one arrives with the feature that needs it (TAD, section 3)."""
 
 from datetime import UTC, date, datetime
+from typing import Any
 from uuid import UUID, uuid7
 
 from sqlalchemy import JSON, DateTime, Dialect, ForeignKey, MetaData, TypeDecorator
@@ -135,3 +136,16 @@ class CardSuspension(Table):
         ForeignKey("cards.id", ondelete="CASCADE"), primary_key=True, index=True
     )
     created_at: Mapped[datetime]
+
+
+class ImportDraft(Table):
+    """A file once read, waiting for its owner to confirm. The file itself is never kept."""
+
+    __tablename__ = "import_drafts"
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid7)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    created_at: Mapped[datetime]
+    content: Mapped[dict[str, Any]] = mapped_column(JSON)
+    # Set once imported. The cards then leave `content`.
+    report: Mapped[dict[str, Any] | None] = mapped_column(JSON(none_as_null=True))

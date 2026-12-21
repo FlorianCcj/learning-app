@@ -39,7 +39,7 @@ class CreatedDeck:
 
 def create_deck(context: Context, person: UUID | None, name: str, *, now: datetime) -> CreatedDeck:
     """The first deck of a visitor opens their session: a simple visit writes nothing."""
-    name = _accepted(clean_line, "name", name, context.settings.deck_name_max_chars)
+    name = accepted(clean_line, "name", name, context.settings.deck_name_max_chars)
     token = None
     with context.database.write() as session:
         if person is None:
@@ -81,8 +81,8 @@ def add_card(
     limit = context.settings.card_field_max_chars
     with context.database.write() as session:
         deck = readable_deck(session, person, deck_id)
-        front = _accepted(clean_text, "front", front, limit)
-        back = _accepted(clean_text, "back", back, limit)
+        front = accepted(clean_text, "front", front, limit)
+        back = accepted(clean_text, "back", back, limit)
         return _content(store.add_card(session, deck, person, front=front, back=back, now=now))
 
 
@@ -103,7 +103,7 @@ def _right(person: UUID | None, deck: Deck) -> Right | None:
     return effective_right(person, creator_id=deck.creator_id)
 
 
-def _accepted(clean, field: str, text: str, limit: int) -> str:
+def accepted(clean, field: str, text: str, limit: int) -> str:
     try:
         return clean(text, max_chars=limit)
     except TextRefused as refusal:

@@ -45,6 +45,10 @@ class Settings(BaseSettings):
     fsrs_retention: float = Field(default=0.9, ge=0.7, le=0.97)
     fragile_below: float = Field(default=0.7, gt=0, lt=1)
     new_cards_per_session: int = Field(default=20, ge=1, le=1000)
+    # The site's proxy cuts what it forwards at 10 MB, and Vercel at 4.5 MB (D-142).
+    import_max_mb: int = Field(default=4, ge=1, le=10)
+    import_max_cards: int = Field(default=10_000, ge=1)
+    import_draft_hours: int = Field(default=24, ge=1)
     account_deletion_days: int = Field(default=30, ge=0)
     backup_days: int = Field(default=1, ge=0)
     review_log_days: int = Field(default=365, ge=1)

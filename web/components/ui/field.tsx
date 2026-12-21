@@ -61,3 +61,22 @@ export function SelectField({ label, hint, error, inline, ...select }: Control<"
   const field = useField({ label, hint, error, inline });
   return field.frame(<select {...select} {...field.control} />);
 }
+
+/** On peut aussi déposer un fichier dessus. */
+export function FileField({ label, hint, error, inline, ...input }: Control<"input">) {
+  const field = useField({ label, hint, error, inline });
+  return field.frame(<input {...input} type="file" {...field.control} />);
+}
+
+/** La case et son texte forment une seule cible, assez grande pour un doigt. */
+export function CheckboxField({
+  label,
+  ...input
+}: { label: ReactNode } & Omit<ComponentProps<"input">, "type" | "className">) {
+  return (
+    <label className="flex min-h-11 items-center gap-3">
+      <input {...input} type="checkbox" className="size-5 shrink-0 accent-primary" />
+      {label}
+    </label>
+  );
+}

@@ -74,6 +74,74 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/imports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start Import */
+        post: operations["start_import_api_imports_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/imports/{import_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Preview Import */
+        get: operations["preview_import_api_imports__import_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/imports/{import_id}/confirmation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm Import */
+        post: operations["confirm_import_api_imports__import_id__confirmation_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/instance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Instance */
+        get: operations["get_instance_api_instance_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/review": {
         parameters: {
             query?: never;
@@ -254,6 +322,21 @@ export interface components {
             /** Started */
             started: boolean;
         };
+        /**
+         * Confirmation
+         * @description `deck_id`: a deck that exists. Otherwise `deck_name` names a new one.
+         */
+        Confirmation: {
+            /** Deck Id */
+            deck_id?: string | null;
+            /** Deck Name */
+            deck_name?: string | null;
+            /**
+             * Keep Duplicates
+             * @default false
+             */
+            keep_duplicates: boolean;
+        };
         /** CountsAnswer */
         CountsAnswer: {
             /** Due */
@@ -313,6 +396,23 @@ export interface components {
         HealthAnswer: {
             status: components["schemas"]["Health"];
         };
+        /** ImportedCardAnswer */
+        ImportedCardAnswer: {
+            /** Line */
+            line: number;
+            /** Front */
+            front: string;
+            /** Back */
+            back: string;
+        };
+        /**
+         * Instance
+         * @description The settings of this instance that the site has to show. Nothing private.
+         */
+        Instance: {
+            /** Import Max Mb */
+            import_max_mb: number;
+        };
         /**
          * Mode
          * @description Three of the four modes of D-58. Exams come with their own feature.
@@ -352,12 +452,66 @@ export interface components {
             /** Count */
             count: number;
         };
+        /**
+         * NoteAnswer
+         * @description Something in the file that did not become a card, or that is good to know.
+         */
+        NoteAnswer: {
+            reason: components["schemas"]["Reason"];
+            /** Line */
+            line: number;
+            /** Text */
+            text: string;
+        };
         /** OverviewAnswer */
         OverviewAnswer: {
             /** Decks */
             decks: components["schemas"]["DeckProgressAnswer"][];
             /** New Cards Per Session */
             new_cards_per_session: number;
+        };
+        /** PreviewAnswer */
+        PreviewAnswer: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Deck Name */
+            deck_name: string;
+            /** Separator */
+            separator: string | null;
+            /** Converted */
+            converted: boolean;
+            /** To Create */
+            to_create: number;
+            /** Duplicates */
+            duplicates: number;
+            /** First Cards */
+            first_cards: components["schemas"]["ImportedCardAnswer"][];
+            /** Notes */
+            notes: components["schemas"]["NoteAnswer"][];
+        };
+        /**
+         * Reason
+         * @enum {string}
+         */
+        Reason: "front_empty" | "front_too_long" | "back_empty" | "back_too_long" | "line_unreadable" | "comment_line" | "duplicate" | "same_front" | "header_unknown" | "header_invalid" | "header_not_applied" | "column_not_imported" | "labels_not_imported" | "text_outside_cards";
+        /** ReportAnswer */
+        ReportAnswer: {
+            /**
+             * Deck Id
+             * Format: uuid
+             */
+            deck_id: string;
+            /** Deck Name */
+            deck_name: string;
+            /** Card Count */
+            card_count: number;
+            /** Created */
+            created: number;
+            /** Notes */
+            notes: components["schemas"]["NoteAnswer"][];
         };
         /** Returns */
         Returns: {
@@ -639,6 +793,168 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HealthAnswer"];
+                };
+            };
+        };
+    };
+    start_import_api_imports_post: {
+        parameters: {
+            query?: {
+                separator?: string | null;
+                deck_id?: string | null;
+            };
+            header: {
+                "x-file-name": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/octet-stream": string;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PreviewAnswer"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    preview_import_api_imports__import_id__get: {
+        parameters: {
+            query?: {
+                deck_id?: string | null;
+            };
+            header?: never;
+            path: {
+                import_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PreviewAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    confirm_import_api_imports__import_id__confirmation_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                import_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Confirmation"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    get_instance_api_instance_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Instance"];
                 };
             };
         };

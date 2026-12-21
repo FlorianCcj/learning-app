@@ -48,6 +48,20 @@ def add_card(
     return card
 
 
+def add_cards(
+    session: Session, deck: Deck, creator_id: UUID, faces: list[tuple[str, str]], *, now: datetime
+) -> None:
+    session.add_all(
+        Card(deck_id=deck.id, creator_id=creator_id, front=front, back=back, created_at=now)
+        for front, back in faces
+    )
+
+
+def faces_of(session: Session, deck: Deck) -> list[tuple[str, str]]:
+    rows = session.execute(select(Card.front, Card.back).where(Card.deck_id == deck.id))
+    return [(front, back) for front, back in rows]
+
+
 def decks_of_cards(session: Session, deck_ids: list[UUID]) -> dict[UUID, UUID]:
     """The deck of each card, in the order in which the cards were created."""
     rows = session.execute(

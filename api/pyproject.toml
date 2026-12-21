@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
     "alembic>=1.20.1",
+    "charset-normalizer>=3.5.3",
     "fastapi[standard]>=0.168.0",
     "fsrs>=6.3.4",
     "libsql>=0.1.11 ; platform_machine == 'x86_64' and sys_platform == 'linux'",

@@ -50,6 +50,9 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
         >
           {t("addCards")}
         </ButtonLink>
+        <ButtonLink href={`/import?deck=${id}`} variant="secondary">
+          {t("importCards")}
+        </ButtonLink>
       </div>
       {/* Le texte s'affiche tel qu'il est écrit ; sa mise en forme arrive avec l'éditeur (lot 5). */}
       <ul className="flex flex-col gap-3 wrap-anywhere">

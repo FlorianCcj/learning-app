@@ -9,13 +9,21 @@ Statuts : `fait` · `partiel` · `à faire` · `sans objet`. Le tableau se met �
 | 3 | CDC / TAD / CDR | fait | 2026-12-20 | TAD 0.8 (`docs/specs/tad.md`). CDC et CDR sans objet (D-124) |
 | 4 | Architecture, design system, règles | fait | 2026-12-20 | Thèmes (D-48, `web/app/themes.css`) et storyboards. API et site : couches en place, un test par couche. Composants dans les six thèmes. Une règle par couche dans `.claude/rules/`, chacune avec ses vérifications essayées |
 | 5 | Découpage en lots | fait | 2026-12-20 | `lots.md` : 29 lots en 4 versions, chacun des 104 critères de la première version dans un lot et un seul. Issues GitHub pour la V1 (lots 1 à 10) |
-| 6 | Lots | partiel | 2026-12-20 | 3 lots sur 29 livrés, en revue (lots 1, 2 et 4). Le lot 3 attend la validation de D-146 |
+| 6 | Lots | partiel | 2026-12-20 | 4 lots sur 29 livrés, en revue (lots 1, 2, 3, 4) |
 | 7 | Revue et sécurité | à faire | | Revue UX des storyboards faite (`docs/revues-ux/`) |
 | 8 | Production | à faire | | |
 
 ## Changelog
 
 Entrée la plus récente en premier. Une entrée passée ne se réécrit pas.
+
+### 2026-12-20 · Lot 3 · Importer un fichier CSV ou Markdown
+
+- Fait : import CSV, TSV et Markdown avec aperçu, dans un nouveau deck ou un deck existant ; doublons laissés de côté ; rapport à télécharger ; encodages d'Excel convertis.
+- Codé selon D-146, encore « Proposée ».
+- Les étiquettes du fichier sont signalées, pas reprises : lot 6.
+- Nouveaux réglages : `IMPORT_MAX_MB`, `IMPORT_MAX_CARDS`, `IMPORT_DRAFT_HOURS`.
+- Commit / PR : `feat(imports): import CSV and Markdown files [#11]`.
 
 ### 2026-12-20 · Lot 4 · Choisir sa session de révision
 

@@ -9,7 +9,7 @@ def test_runs_with_the_secret(make_client) -> None:
     client = make_client(cron_secret=SECRET)
     response = client.get("/api/internal/deadlines", headers={"Authorization": f"Bearer {SECRET}"})
 
-    assert (response.status_code, response.json()) == (200, {})
+    assert (response.status_code, response.json()) == (200, {"import_drafts": 0})
 
 
 @pytest.mark.parametrize("header", [None, "", "Bearer ", "Bearer wrong", SECRET, "Bearer é"])

@@ -1,0 +1,113 @@
+"""What every format gives once read: cards, and why the rest is not one."""
+
+from collections.abc import Iterable
+from dataclasses import dataclass, field
+from enum import StrEnum
+
+from learning_app_api.domain.cards.text import TextRefused, clean_line, clean_text
+
+# A report quotes the file to help find the line, not to keep it.
+QUOTE_MAX_CHARS = 80
+
+
+class Reason(StrEnum):
+    FRONT_EMPTY = "front_empty"
+    FRONT_TOO_LONG = "front_too_long"
+    BACK_EMPTY = "back_empty"
+    BACK_TOO_LONG = "back_too_long"
+    LINE_UNREADABLE = "line_unreadable"
+    COMMENT_LINE = "comment_line"
+    DUPLICATE = "duplicate"
+    # The card is imported; these only warn.
+    SAME_FRONT = "same_front"
+    HEADER_UNKNOWN = "header_unknown"
+    HEADER_INVALID = "header_invalid"
+    HEADER_NOT_APPLIED = "header_not_applied"
+    COLUMN_NOT_IMPORTED = "column_not_imported"
+    LABELS_NOT_IMPORTED = "labels_not_imported"
+    TEXT_OUTSIDE_CARDS = "text_outside_cards"
+
+
+# These lines did not become a card.
+REFUSALS = frozenset(
+    {
+        Reason.FRONT_EMPTY,
+        Reason.FRONT_TOO_LONG,
+        Reason.BACK_EMPTY,
+        Reason.BACK_TOO_LONG,
+        Reason.LINE_UNREADABLE,
+        Reason.COMMENT_LINE,
+        Reason.DUPLICATE,
+    }
+)
+
+
+@dataclass(frozen=True)
+class Note:
+    reason: Reason
+    line: int
+    text: str = ""
+
+
+@dataclass(frozen=True)
+class ImportedCard:
+    line: int
+    front: str
+    back: str
+
+
+@dataclass(frozen=True)
+class Limits:
+    name_chars: int
+    card_chars: int
+
+
+@dataclass
+class Reading:
+    deck_name: str | None = None
+    separator: str | None = None
+    cards: list[ImportedCard] = field(default_factory=list)
+    notes: list[Note] = field(default_factory=list)
+
+    def note(self, reason: Reason, line: int, text: str = "") -> None:
+        self.notes.append(Note(reason, line, " ".join(text.split())[:QUOTE_MAX_CHARS]))
+
+    def add(self, line: int, front: str, back: str, limits: Limits) -> None:
+        """Same rules as a card typed on screen."""
+        faces = {}
+        for name, text in (("front", front), ("back", back)):
+            try:
+                faces[name] = clean_text(text, max_chars=limits.card_chars)
+            except TextRefused as refused:
+                self.note(Reason(f"{name}_{refused.problem}"), line, front or back)
+                return
+        self.cards.append(ImportedCard(line, **faces))
+
+
+def deck_name_from(file_name: str, limits: Limits) -> str | None:
+    """The name of the file, without its extension."""
+    name = file_name.rpartition(".")[0] or file_name
+    try:
+        return clean_line(name[: limits.name_chars], max_chars=limits.name_chars)
+    except TextRefused:
+        return None
+
+
+def without_duplicates(
+    cards: Iterable[ImportedCard], existing: Iterable[tuple[str, str]]
+) -> tuple[list[ImportedCard], list[Note]]:
+    """The cards to add, and what to say about the others (D-76): an identical card is left
+    out, a card with the same front and another back is imported and pointed out."""
+    known = set(existing)
+    fronts = {front for front, _ in known}
+    fresh, notes = [], []
+    for card in cards:
+        if (card.front, card.back) in known:
+            notes.append(Note(Reason.DUPLICATE, card.line, card.front[:QUOTE_MAX_CHARS]))
+            continue
+        if card.front in fronts:
+            notes.append(Note(Reason.SAME_FRONT, card.line, card.front[:QUOTE_MAX_CHARS]))
+        known.add((card.front, card.back))
+        fronts.add(card.front)
+        fresh.append(card)
+    return fresh, notes

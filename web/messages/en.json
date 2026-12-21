@@ -18,7 +18,8 @@
     "title": "Decks",
     "none": "No deck yet.",
     "count": "{count, plural, =0 {No card} one {# card} other {# cards}}",
-    "new": "New deck"
+    "new": "New deck",
+    "import": "Import a file"
   },
   "NewDeck": {
     "title": "New deck",
@@ -34,7 +35,8 @@
     "cram": "Cram",
     "progress": "{fresh, plural, one {# new} other {# new}}, {fragile, plural, one {# fragile} other {# fragile}}, {known, plural, one {# known} other {# known}}",
     "suspended": "Suspended",
-    "suspendedCount": "{count, plural, one {# suspended} other {# suspended}}"
+    "suspendedCount": "{count, plural, one {# suspended} other {# suspended}}",
+    "importCards": "Import cards"
   },
   "CardActions": {
     "title": "Actions",
@@ -99,19 +101,78 @@
     "cramNote": "Every card, until \"good\" or \"easy\". The rhythm of those that were not due today does not change.",
     "finish": "Finish"
   },
+  "Import": {
+    "title": "Import cards",
+    "file": "File",
+    "formats": "CSV, TSV or Markdown, {limit, number} MB at most. The file is not kept.",
+    "howTable": "CSV or TSV: one card per line, the front then the back.",
+    "howMarkdown": "Markdown: # names the deck, each ## is a front, and the text that follows is its back.",
+    "example": "Download {name}",
+    "before": "Before importing",
+    "converted": "This file is not in UTF-8. We converted it: check the accents.",
+    "separator": "Separator",
+    "separators": {
+      "semicolon": "Semicolon",
+      "comma": "Comma",
+      "tab": "Tab"
+    },
+    "toCreate": "{count, plural, =0 {No card to create} one {# card to create} other {# cards to create}}",
+    "others": "{count, plural, one {and # more} other {and # more}}",
+    "toKnow": "Good to know",
+    "lines": "{count, plural, one {(line {lines})} other {(lines {lines})}}",
+    "line": "Line {line, number}",
+    "reasons": {
+      "front_empty": "{count, plural, one {# line refused: empty front} other {# lines refused: empty front}}",
+      "front_too_long": "{count, plural, one {# line refused: front too long} other {# lines refused: front too long}}",
+      "back_empty": "{count, plural, one {# line refused: empty back} other {# lines refused: empty back}}",
+      "back_too_long": "{count, plural, one {# line refused: back too long} other {# lines refused: back too long}}",
+      "line_unreadable": "{count, plural, one {# line refused: quotes not closed} other {# lines refused: quotes not closed}}",
+      "comment_line": "{count, plural, one {# line ignored: it starts with #} other {# lines ignored: they start with #}}",
+      "duplicate": "{count, plural, one {# duplicate: identical card, left out} other {# duplicates: identical cards, left out}}",
+      "same_front": "{count, plural, one {# card imported, but its front already exists} other {# cards imported, but their front already exists}}",
+      "header_unknown": "{count, plural, one {# unknown header, ignored} other {# unknown headers, ignored}}",
+      "header_invalid": "{count, plural, one {# unusable header, ignored} other {# unusable headers, ignored}}",
+      "header_not_applied": "The deck keeps its name: the one in the file is not used",
+      "column_not_imported": "{count, plural, one {# column left out} other {# columns left out}}",
+      "labels_not_imported": "The tags of the file are not imported yet",
+      "text_outside_cards": "{count, plural, one {# line ignored: it belongs to no card} other {# lines ignored: they belong to no card}}"
+    },
+    "keepDuplicates": "{count, plural, one {Import # duplicate too} other {Import the # duplicates too}}",
+    "where": "Import into",
+    "newDeck": "New deck",
+    "onlyAdds": "Importing adds cards. Those of the deck and your progress do not change.",
+    "name": "Name",
+    "import": "Import",
+    "add": "Add to the deck",
+    "otherFile": "Choose another file",
+    "report": "Import report",
+    "created": "{count, plural, one {# card created} other {# cards created}} in “{deck}”.",
+    "total": "{count, plural, one {The deck now has #.} other {The deck now has #.}}",
+    "openDeck": "Open the deck",
+    "again": "Import another file here",
+    "download": "Download the list",
+    "reportFile": "import-report.txt"
+  },
   "Errors": {
     "account_required": "You need an account to create a deck here.",
     "back_empty": "Write the back of the card.",
     "back_too_long": "The back is too long: {limit, number} characters at most.",
     "card_not_found": "This card is no longer available.",
     "deck_not_found": "This deck is no longer available.",
+    "encoding_unknown": "This file is not readable text. Save it in UTF-8, then try again.",
+    "file_too_big": "This file is too big: {limit, number} MB at most. Split it and import it in several parts.",
+    "format_not_supported": "Format not supported. Accepted formats: CSV, TSV and Markdown.",
     "front_empty": "Write the front of the card.",
     "front_too_long": "The front is too long: {limit, number} characters at most.",
+    "import_empty": "There is no card to import.",
+    "import_not_found": "This import has expired. Choose the file again.",
     "name_empty": "Give this deck a name.",
     "name_too_long": "This name is too long: {limit, number} characters at most.",
     "network": "Nothing was saved: the connection failed. Try again.",
     "rating_not_found": "This rating no longer exists.",
     "rating_not_last": "This card was rated again: only its last rating can be undone.",
+    "separator_invalid": "This separator does not work: a single character, neither a letter nor a digit.",
+    "too_many_cards": "This file has too many cards: {limit, number} at most. Split it and import it in several parts.",
     "unexpected": "Nothing was saved: something went wrong. Try again."
   },
   "Failure": {
@@ -125,12 +186,23 @@
   },
   "Appearance": {
     "style": "Style",
-    "styles": { "fiche": "Index card", "cahier": "Notebook", "jeu": "Game" },
+    "styles": {
+      "fiche": "Index card",
+      "cahier": "Notebook",
+      "jeu": "Game"
+    },
     "mode": "Mode",
-    "modes": { "system": "System", "light": "Light", "dark": "Dark" }
+    "modes": {
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    }
   },
   "Language": {
     "label": "Language",
-    "names": { "fr": "Français", "en": "English" }
+    "names": {
+      "fr": "Français",
+      "en": "English"
+    }
   }
 }

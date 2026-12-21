@@ -263,6 +263,254 @@
         }
       }
     },
+    "/api/imports": {
+      "post": {
+        "summary": "Start Import",
+        "operationId": "start_import_api_imports_post",
+        "parameters": [
+          {
+            "name": "separator",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Separator"
+            }
+          },
+          {
+            "name": "deck_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Deck Id"
+            }
+          },
+          {
+            "name": "x-file-name",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "X-File-Name"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreviewAnswer"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/imports/{import_id}": {
+      "get": {
+        "summary": "Preview Import",
+        "operationId": "preview_import_api_imports__import_id__get",
+        "parameters": [
+          {
+            "name": "import_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Import Id"
+            }
+          },
+          {
+            "name": "deck_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Deck Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreviewAnswer"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/imports/{import_id}/confirmation": {
+      "post": {
+        "summary": "Confirm Import",
+        "operationId": "confirm_import_api_imports__import_id__confirmation_post",
+        "parameters": [
+          {
+            "name": "import_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Import Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Confirmation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportAnswer"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/instance": {
+      "get": {
+        "summary": "Get Instance",
+        "operationId": "get_instance_api_instance_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Instance"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/review": {
       "get": {
         "summary": "Open Review",
@@ -738,6 +986,41 @@
         ],
         "title": "CardAnswer"
       },
+      "Confirmation": {
+        "properties": {
+          "deck_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deck Id"
+          },
+          "deck_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deck Name"
+          },
+          "keep_duplicates": {
+            "type": "boolean",
+            "title": "Keep Duplicates",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "Confirmation",
+        "description": "`deck_id`: a deck that exists. Otherwise `deck_name` names a new one."
+      },
       "CountsAnswer": {
         "properties": {
           "due": {
@@ -878,6 +1161,43 @@
         ],
         "title": "HealthAnswer"
       },
+      "ImportedCardAnswer": {
+        "properties": {
+          "line": {
+            "type": "integer",
+            "title": "Line"
+          },
+          "front": {
+            "type": "string",
+            "title": "Front"
+          },
+          "back": {
+            "type": "string",
+            "title": "Back"
+          }
+        },
+        "type": "object",
+        "required": [
+          "line",
+          "front",
+          "back"
+        ],
+        "title": "ImportedCardAnswer"
+      },
+      "Instance": {
+        "properties": {
+          "import_max_mb": {
+            "type": "integer",
+            "title": "Import Max Mb"
+          }
+        },
+        "type": "object",
+        "required": [
+          "import_max_mb"
+        ],
+        "title": "Instance",
+        "description": "The settings of this instance that the site has to show. Nothing private."
+      },
       "Mode": {
         "type": "string",
         "enum": [
@@ -961,6 +1281,29 @@
         ],
         "title": "NextReturn"
       },
+      "NoteAnswer": {
+        "properties": {
+          "reason": {
+            "$ref": "#/components/schemas/Reason"
+          },
+          "line": {
+            "type": "integer",
+            "title": "Line"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reason",
+          "line",
+          "text"
+        ],
+        "title": "NoteAnswer",
+        "description": "Something in the file that did not become a card, or that is good to know."
+      },
       "OverviewAnswer": {
         "properties": {
           "decks": {
@@ -981,6 +1324,125 @@
           "new_cards_per_session"
         ],
         "title": "OverviewAnswer"
+      },
+      "PreviewAnswer": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "deck_name": {
+            "type": "string",
+            "title": "Deck Name"
+          },
+          "separator": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Separator"
+          },
+          "converted": {
+            "type": "boolean",
+            "title": "Converted"
+          },
+          "to_create": {
+            "type": "integer",
+            "title": "To Create"
+          },
+          "duplicates": {
+            "type": "integer",
+            "title": "Duplicates"
+          },
+          "first_cards": {
+            "items": {
+              "$ref": "#/components/schemas/ImportedCardAnswer"
+            },
+            "type": "array",
+            "title": "First Cards"
+          },
+          "notes": {
+            "items": {
+              "$ref": "#/components/schemas/NoteAnswer"
+            },
+            "type": "array",
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "deck_name",
+          "separator",
+          "converted",
+          "to_create",
+          "duplicates",
+          "first_cards",
+          "notes"
+        ],
+        "title": "PreviewAnswer"
+      },
+      "Reason": {
+        "type": "string",
+        "enum": [
+          "front_empty",
+          "front_too_long",
+          "back_empty",
+          "back_too_long",
+          "line_unreadable",
+          "comment_line",
+          "duplicate",
+          "same_front",
+          "header_unknown",
+          "header_invalid",
+          "header_not_applied",
+          "column_not_imported",
+          "labels_not_imported",
+          "text_outside_cards"
+        ],
+        "title": "Reason"
+      },
+      "ReportAnswer": {
+        "properties": {
+          "deck_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Deck Id"
+          },
+          "deck_name": {
+            "type": "string",
+            "title": "Deck Name"
+          },
+          "card_count": {
+            "type": "integer",
+            "title": "Card Count"
+          },
+          "created": {
+            "type": "integer",
+            "title": "Created"
+          },
+          "notes": {
+            "items": {
+              "$ref": "#/components/schemas/NoteAnswer"
+            },
+            "type": "array",
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "deck_id",
+          "deck_name",
+          "card_count",
+          "created",
+          "notes"
+        ],
+        "title": "ReportAnswer"
       },
       "Returns": {
         "properties": {

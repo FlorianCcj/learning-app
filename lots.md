@@ -60,7 +60,7 @@ Parcours : je lance la révision d'un deck. Je vois le recto, je demande le vers
 
 ## Lot 3 · Importer un fichier CSV ou Markdown
 
-- Statut : à faire
+- Statut : livré, en revue
 - Issue : [#11](https://github.com/FlorianCcj/learning-app/issues/11)
 - Dépend de : lot 1 ; D-146 validée
 - Exigences : CA-24, CA-26, CA-27, CA-92, CA-93
@@ -68,13 +68,13 @@ Parcours : je lance la révision d'un deck. Je vois le recto, je demande le vers
 
 Parcours : je choisis un fichier, l'app m'en montre un aperçu, je confirme, et un rapport me dit ce qui a été créé ou refusé. Je peux importer dans un nouveau deck ou compléter un deck existant. Les étiquettes du fichier sont signalées comme non reprises ; le lot 6 les reprendra. Format : [docs/specs/format-import.md](docs/specs/format-import.md).
 
-- [ ] Étant donné un fichier CSV avec des lignes valides et des lignes fausses, quand je l'importe, alors chaque ligne valide devient une carte et le rapport liste les lignes refusées avec leur raison. (CA-26)
-- [ ] Étant donné un fichier CSV avec des lignes d'en-tête, quand j'ouvre l'aperçu, alors il propose le nom du deck et le séparateur lus dans le fichier, que je peux changer, et aucun en-tête ne devient une carte. (CA-104)
-- [ ] Étant donné un deck qui a déjà des cartes et une progression, quand j'y importe un second fichier, alors ses cartes s'ajoutent, et ni les cartes déjà là ni la progression ne changent. (CA-27)
-- [ ] Étant donné un deck que je ne peux pas modifier, quand j'essaie d'y importer un fichier, alors l'import est refusé, API comprise. (CA-27)
-- [ ] Étant donné un fichier déjà importé, quand je l'importe de nouveau dans le même deck, alors aucune carte n'est ajoutée et le rapport signale les doublons. (CA-24)
-- [ ] Étant donné un fichier Markdown, quand je l'importe, alors chaque `##` devient un recto et le texte qui suit son verso, sous-titres compris ; le `#` est proposé comme nom du deck et le texte avant le premier `##` est signalé. (CA-92)
-- [ ] Étant donné un fichier trop gros ou dans un autre encodage, quand je l'importe, alors le premier est refusé avec la limite réelle ; le second est converti, accents compris, ou refusé avec une explication s'il n'est pas reconnu. (CA-93)
+- [x] Étant donné un fichier CSV avec des lignes valides et des lignes fausses, quand je l'importe, alors chaque ligne valide devient une carte et le rapport liste les lignes refusées avec leur raison. (CA-26)
+- [x] Étant donné un fichier CSV avec des lignes d'en-tête, quand j'ouvre l'aperçu, alors il propose le nom du deck et le séparateur lus dans le fichier, que je peux changer, et aucun en-tête ne devient une carte. (CA-104)
+- [x] Étant donné un deck qui a déjà des cartes et une progression, quand j'y importe un second fichier, alors ses cartes s'ajoutent, et ni les cartes déjà là ni la progression ne changent. (CA-27)
+- [x] Étant donné un deck que je ne peux pas modifier, quand j'essaie d'y importer un fichier, alors l'import est refusé, API comprise. (CA-27)
+- [x] Étant donné un fichier déjà importé, quand je l'importe de nouveau dans le même deck, alors aucune carte n'est ajoutée et le rapport signale les doublons. (CA-24)
+- [x] Étant donné un fichier Markdown, quand je l'importe, alors chaque `##` devient un recto et le texte qui suit son verso, sous-titres compris ; le `#` est proposé comme nom du deck et le texte avant le premier `##` est signalé. (CA-92)
+- [x] Étant donné un fichier trop gros ou dans un autre encodage, quand je l'importe, alors le premier est refusé avec la limite réelle ; le second est converti, accents compris, ou refusé avec une explication s'il n'est pas reconnu. (CA-93)
 
 ## Lot 4 · Choisir sa session de révision
 

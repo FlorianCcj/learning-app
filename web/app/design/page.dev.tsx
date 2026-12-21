@@ -3,7 +3,7 @@ import { STYLES } from "@/app/appearance";
 import { Badge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { SelectField, TextAreaField, TextField } from "@/components/ui/field";
+import { CheckboxField, FileField, SelectField, TextAreaField, TextField } from "@/components/ui/field";
 import { Icon, ICON_NAMES } from "@/components/ui/icon";
 import { Menu } from "@/components/ui/menu";
 import { Message } from "@/components/ui/message";
@@ -40,6 +40,8 @@ function Components() {
         <option value="read">Lecture</option>
         <option value="edit">Édition</option>
       </SelectField>
+      <FileField label="Fichier" />
+      <CheckboxField label="Importer aussi les doublons" />
       <Menu title="Actions">
         <Button variant="secondary">Suspendre</Button>
       </Menu>

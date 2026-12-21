@@ -18,7 +18,8 @@
     "title": "Decks",
     "none": "Aucun deck pour l'instant.",
     "count": "{count, plural, =0 {Aucune carte} one {# carte} other {# cartes}}",
-    "new": "Nouveau deck"
+    "new": "Nouveau deck",
+    "import": "Importer un fichier"
   },
   "NewDeck": {
     "title": "Nouveau deck",
@@ -34,7 +35,8 @@
     "cram": "Bachoter",
     "progress": "{fresh, plural, one {# nouvelle} other {# nouvelles}}, {fragile, plural, one {# fragile} other {# fragiles}}, {known, plural, one {# acquise} other {# acquises}}",
     "suspended": "Suspendue",
-    "suspendedCount": "{count, plural, one {# suspendue} other {# suspendues}}"
+    "suspendedCount": "{count, plural, one {# suspendue} other {# suspendues}}",
+    "importCards": "Importer des cartes"
   },
   "CardActions": {
     "title": "Actions",
@@ -99,19 +101,78 @@
     "cramNote": "Toutes les cartes, jusqu'à « bien » ou « facile ». Le rythme de celles qui n'étaient pas à réviser aujourd'hui ne change pas.",
     "finish": "Terminer"
   },
+  "Import": {
+    "title": "Importer des cartes",
+    "file": "Fichier",
+    "formats": "CSV, TSV ou Markdown, {limit, number} Mo au plus. Le fichier n'est pas conservé.",
+    "howTable": "CSV ou TSV : une carte par ligne, le recto puis le verso.",
+    "howMarkdown": "Markdown : # donne le nom du deck, chaque ## un recto, et le texte qui suit le verso.",
+    "example": "Télécharger {name}",
+    "before": "Avant l'import",
+    "converted": "Ce fichier n'est pas en UTF-8. Nous l'avons converti : vérifiez les accents.",
+    "separator": "Séparateur",
+    "separators": {
+      "semicolon": "Point-virgule",
+      "comma": "Virgule",
+      "tab": "Tabulation"
+    },
+    "toCreate": "{count, plural, =0 {Aucune carte à créer} one {# carte à créer} other {# cartes à créer}}",
+    "others": "{count, plural, one {et # autre} other {et # autres}}",
+    "toKnow": "À savoir",
+    "lines": "{count, plural, one {(ligne {lines})} other {(lignes {lines})}}",
+    "line": "Ligne {line, number}",
+    "reasons": {
+      "front_empty": "{count, plural, one {# ligne refusée : recto vide} other {# lignes refusées : recto vide}}",
+      "front_too_long": "{count, plural, one {# ligne refusée : recto trop long} other {# lignes refusées : recto trop long}}",
+      "back_empty": "{count, plural, one {# ligne refusée : verso vide} other {# lignes refusées : verso vide}}",
+      "back_too_long": "{count, plural, one {# ligne refusée : verso trop long} other {# lignes refusées : verso trop long}}",
+      "line_unreadable": "{count, plural, one {# ligne refusée : guillemets mal fermés} other {# lignes refusées : guillemets mal fermés}}",
+      "comment_line": "{count, plural, one {# ligne ignorée : elle commence par #} other {# lignes ignorées : elles commencent par #}}",
+      "duplicate": "{count, plural, one {# doublon : carte identique, non reprise} other {# doublons : cartes identiques, non reprises}}",
+      "same_front": "{count, plural, one {# carte importée, mais son recto existe déjà} other {# cartes importées, mais leur recto existe déjà}}",
+      "header_unknown": "{count, plural, one {# en-tête inconnu, ignoré} other {# en-têtes inconnus, ignorés}}",
+      "header_invalid": "{count, plural, one {# en-tête inutilisable, ignoré} other {# en-têtes inutilisables, ignorés}}",
+      "header_not_applied": "Le deck garde son nom : celui du fichier n'est pas repris",
+      "column_not_imported": "{count, plural, one {# colonne non reprise} other {# colonnes non reprises}}",
+      "labels_not_imported": "Les étiquettes du fichier ne sont pas encore reprises",
+      "text_outside_cards": "{count, plural, one {# ligne ignorée : elle n'appartient à aucune carte} other {# lignes ignorées : elles n'appartiennent à aucune carte}}"
+    },
+    "keepDuplicates": "{count, plural, one {Importer aussi # doublon} other {Importer aussi les # doublons}}",
+    "where": "Où importer",
+    "newDeck": "Nouveau deck",
+    "onlyAdds": "L'import ajoute des cartes. Celles du deck et votre progression ne changent pas.",
+    "name": "Nom",
+    "import": "Importer",
+    "add": "Ajouter au deck",
+    "otherFile": "Choisir un autre fichier",
+    "report": "Rapport d'import",
+    "created": "{count, plural, one {# carte créée} other {# cartes créées}} dans « {deck} ».",
+    "total": "{count, plural, one {Le deck en compte #.} other {Le deck en compte #.}}",
+    "openDeck": "Ouvrir le deck",
+    "again": "Importer un autre fichier ici",
+    "download": "Télécharger la liste",
+    "reportFile": "rapport-import.txt"
+  },
   "Errors": {
     "account_required": "Il faut un compte pour créer un deck ici.",
     "back_empty": "Écrivez le verso de la carte.",
     "back_too_long": "Le verso est trop long : {limit, number} caractères au plus.",
     "card_not_found": "Cette carte n'est plus accessible.",
     "deck_not_found": "Ce deck n'est plus accessible.",
+    "encoding_unknown": "Ce fichier n'est pas un texte lisible. Enregistrez-le en UTF-8, puis réessayez.",
+    "file_too_big": "Ce fichier est trop gros : {limit, number} Mo au plus. Découpez-le et importez-le en plusieurs fois.",
+    "format_not_supported": "Format non pris en charge. Formats acceptés : CSV, TSV et Markdown.",
     "front_empty": "Écrivez le recto de la carte.",
     "front_too_long": "Le recto est trop long : {limit, number} caractères au plus.",
+    "import_empty": "Il n'y a aucune carte à importer.",
+    "import_not_found": "Cet import a expiré. Choisissez de nouveau le fichier.",
     "name_empty": "Donnez un nom à ce deck.",
     "name_too_long": "Ce nom est trop long : {limit, number} caractères au plus.",
     "network": "Rien n'est enregistré : la connexion a échoué. Réessayez.",
     "rating_not_found": "Cette note n'existe plus.",
     "rating_not_last": "Cette carte a été notée de nouveau : seule sa dernière note s'annule.",
+    "separator_invalid": "Ce séparateur ne convient pas : un seul caractère, ni lettre ni chiffre.",
+    "too_many_cards": "Ce fichier a trop de cartes : {limit, number} au plus. Découpez-le et importez-le en plusieurs fois.",
     "unexpected": "Rien n'est enregistré : un problème est survenu. Réessayez."
   },
   "Failure": {
@@ -125,12 +186,23 @@
   },
   "Appearance": {
     "style": "Style",
-    "styles": { "fiche": "Fiche", "cahier": "Cahier", "jeu": "Jeu" },
+    "styles": {
+      "fiche": "Fiche",
+      "cahier": "Cahier",
+      "jeu": "Jeu"
+    },
     "mode": "Mode",
-    "modes": { "system": "Système", "light": "Clair", "dark": "Sombre" }
+    "modes": {
+      "system": "Système",
+      "light": "Clair",
+      "dark": "Sombre"
+    }
   },
   "Language": {
     "label": "Langue",
-    "names": { "fr": "Français", "en": "English" }
+    "names": {
+      "fr": "Français",
+      "en": "English"
+    }
   }
 }

@@ -57,3 +57,10 @@ export function readChoice(mode: string | string[] | undefined) {
   const query: Choice = asked === "cram" ? { mode: "cram" } : { mode: "due", size: SIZES[0] };
   return { mode: asked, query };
 }
+
+/** Les réglages de l'instance que le site montre. */
+export async function getInstance() {
+  const { data, response } = await (await personApi()).GET("/api/instance");
+  if (!data) throw new Error(`GET /api/instance: ${response.status}`);
+  return data;
+}
