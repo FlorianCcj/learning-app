@@ -9,13 +9,20 @@ Statuts : `fait` · `partiel` · `à faire` · `sans objet`. Le tableau se met �
 | 3 | CDC / TAD / CDR | fait | 2026-12-20 | TAD 0.8 (`docs/specs/tad.md`). CDC et CDR sans objet (D-124) |
 | 4 | Architecture, design system, règles | fait | 2026-12-20 | Thèmes (D-48, `web/app/themes.css`) et storyboards. API et site : couches en place, un test par couche. Composants dans les six thèmes. Une règle par couche dans `.claude/rules/`, chacune avec ses vérifications essayées |
 | 5 | Découpage en lots | fait | 2026-12-20 | `lots.md` : 29 lots en 4 versions, chacun des 104 critères de la première version dans un lot et un seul. Issues GitHub pour la V1 (lots 1 à 10) |
-| 6 | Lots | partiel | 2026-12-20 | 24 lots sur 29 livrés, en revue (lots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24) |
+| 6 | Lots | partiel | 2026-12-20 | 25 lots sur 29 livrés, en revue (lots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25) |
 | 7 | Revue et sécurité | à faire | | Revue UX des storyboards faite (`docs/revues-ux/`) |
 | 8 | Production | à faire | | |
 
 ## Changelog
 
 Entrée la plus récente en premier. Une entrée passée ne se réécrit pas.
+
+### 2026-12-20 · Lot 25 · Signaler et modérer un deck public
+
+- Signaler un deck public d'un autre (motif et texte) ; « Mes signalements » montre le texte, l'état, la décision et les échanges, et accepte un commentaire même après la décision.
+- Modération (administrateurs seulement, refusée par l'API aux autres) : prendre en charge, garder, retirer du catalogue avec un motif, répondre, autoriser une republication.
+- Retrait : le deck redevient privé tout de suite, ceux qui l'avaient ajouté sont prévenus ; le créateur reçoit le motif, conteste une fois, et ne republie qu'avec l'accord d'un administrateur.
+- Tests : `tests/services/test_reports.py`, `tests/routes/test_reports.py`, `e2e/tests/moderation.spec.ts`.
 
 ### 2026-12-20 · Lot 24 · Publier un deck et le trouver au catalogue
 

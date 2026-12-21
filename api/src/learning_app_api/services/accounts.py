@@ -49,6 +49,7 @@ class Profile:
     first_name: str | None
     last_name: str | None
     unread_notifications: int
+    admin: bool = False
 
 
 def sign_in(
@@ -123,6 +124,7 @@ def read_profile(
                 found.first_name,
                 found.last_name,
                 count_unread(session, person),
+                found.google_id in settings.admins if found.google_id else False,
             )
         warned = found.nearly_deleted_at
         return GuestLimits(

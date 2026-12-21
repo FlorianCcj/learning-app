@@ -4,6 +4,7 @@ Comment l'app est construite. Ce qu'elle doit faire est dans [INTENT.md](../INTE
 
 | Version | Date | Changement |
 |---------|------|------------|
+| 0.32 | 2026-12-20 | Lot 25 : signalements et modération (`reports`, `report_comments`, `catalog_removals`, `services/reports.py`) : administrateurs par `ADMIN_GOOGLE_IDS`, seul rôle d'instance, sans droit sur les decks privés ; le créateur ne voit jamais l'auteur ni le texte d'un signalement ; réglage `REPORT_DAYS` |
 | 0.31 | 2026-12-20 | Lot 24 : decks publics (`deck_publications`, `deck_private_graces`, `services/catalog.py`) : lecture par tout compte (`Origin.PUBLIC`), listé seulement une fois ajouté, retour en privé différé ou immédiat ; recherche du catalogue sans majuscules ni accents faite en Python sur les decks publics, pas en FTS5 ; réglage `DECK_PRIVATE_GRACE_DAYS` |
 | 0.30 | 2026-12-20 | Lot 23 : suivi de classe (`group_teachers`, `progress_stops`, `services/class_tracking.py`) : déclaration du propriétaire, progression partagée par défaut et arrêtable, évolution semaine par semaine recalculée depuis l'historique des notes en code pur (`domain/review/history.py`), jamais une note ; le réglage de la liste collée prend le nom du TAD, `MEMBER_LIST_MAX` |
 | 0.29 | 2026-12-20 | Lot 22 : liens d'entrée dans un groupe (`group_links`, `group_link_uses`, `services/group_links.py`) : code de 8 caractères sans ambiguïté lu en code pur (`domain/groups/codes.py`), limité en utilisations, en jours ou les deux, avec ou sans validation ; réglages `INVITE_LINK_DAYS`, `INVITE_LINK_USES` |

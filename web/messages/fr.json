@@ -285,6 +285,7 @@
     "access_not_found": "Cet accès n'existe plus.",
     "account_required": "Il faut un compte pour créer un deck ici.",
     "age_not_declared": "Il faut avoir {limit, number} ans ou plus pour créer un compte. Vous pouvez continuer sans compte.",
+    "already_contested": "Ce retrait a déjà été contesté.",
     "back_empty": "Écrivez le verso de la carte.",
     "back_too_long": "Le verso est trop long : {limit, number} caractères au plus.",
     "card_changed": "Quelqu'un a modifié cette carte entre-temps. Copiez votre texte, puis rouvrez la carte pour voir sa nouvelle version.",
@@ -294,6 +295,7 @@
     "deck_being_deleted": "Ce deck est supprimé : il ne change plus.",
     "deck_deleted": "Ce deck est dans une corbeille.",
     "deck_not_found": "Ce deck n'est plus accessible.",
+    "deck_not_public": "Seul un deck public d'un autre se signale.",
     "email_not_verified": "Google n'a pas vérifié cette adresse e-mail. Vérifiez-la, puis réessayez.",
     "encoding_unknown": "Ce fichier n'est pas un texte lisible. Enregistrez-le en UTF-8, puis réessayez.",
     "exam_date_missing": "Donnez la date de l'examen.",
@@ -351,6 +353,9 @@
     "reading_link_used_up": "Ce lien a déjà été ouvert par le nombre de personnes prévu.",
     "reading_link_uses": "Entre 1 et {limit} personnes.",
     "reading_links_disabled": "Les liens de lecture sont désactivés : l'usage sans compte est fermé.",
+    "removal_not_found": "Ce deck n'a pas été retiré.",
+    "report_not_found": "Ce signalement n'existe pas.",
+    "republish_needs_admin": "Ce deck a été retiré du catalogue : il faut l'accord d'un administrateur pour le republier.",
     "right_too_low": "Vous n'avez pas le droit de faire cela ici.",
     "separator_invalid": "Ce séparateur ne convient pas : un seul caractère, ni lettre ni chiffre.",
     "share_with_creator": "Cette personne a créé l'objet : elle a déjà tous les droits.",
@@ -591,7 +596,10 @@
       "class_tracking_started": "{actor} enseigne au groupe « {name} » : votre progression sur ses decks lui est visible. Vous pouvez arrêter le partage depuis la page du groupe.",
       "deck_published": "{actor} a publié votre deck « {name} » : il est au catalogue.",
       "deck_private": "Le deck public « {name} » est redevenu privé : vous n'y avez plus accès. Votre progression est gardée.",
-      "deck_private_later": "Le deck public « {name} » redevient privé : vous le gardez {days} jours, le temps de le copier."
+      "deck_private_later": "Le deck public « {name} » redevient privé : vous le gardez {days} jours, le temps de le copier.",
+      "report_updated": "Votre signalement du deck « {name} » a changé d'état.",
+      "report_answered": "Un administrateur a répondu à votre signalement du deck « {name} ».",
+      "catalog_removed": "Votre deck « {name} » a été retiré du catalogue. Ouvrez-le pour lire le motif."
     },
     "types": {
       "share": "Partage reçu",
@@ -858,5 +866,56 @@
     "privateLaterWarning": "Ceux qui l'ont ajouté à leurs révisions le gardent {days} jours, le temps de le copier. Ils sont prévenus.",
     "privateNow": "Tout de suite",
     "privateNowWarning": "Ceux qui l'ont ajouté à leurs révisions le perdent tout de suite. Ils sont prévenus."
+  },
+  "Reports": {
+    "title": "Mes signalements",
+    "report": "Signaler",
+    "none": "Vous n'avez rien signalé.",
+    "private": "Le créateur du deck ne saura jamais que c'est vous et ne lira pas votre texte. Un administrateur de l'instance le traite.",
+    "category": "Motif",
+    "categories": {
+      "illegal": "Contenu illicite",
+      "off_topic": "Hors sujet",
+      "copyright": "Droit d'auteur",
+      "other": "Autre"
+    },
+    "text": "Ce qui pose problème",
+    "send": "Envoyer le signalement",
+    "states": {
+      "sent": "Envoyé",
+      "in_progress": "En cours",
+      "done": "Traité"
+    },
+    "decisions": {
+      "removed": "Retiré du catalogue",
+      "kept": "Gardé au catalogue"
+    },
+    "fromAdmin": "Administrateur",
+    "fromReporter": "Vous",
+    "comment": "Ajouter un commentaire",
+    "sendComment": "Envoyer le commentaire",
+    "answer": "Répondre",
+    "sendAnswer": "Envoyer la réponse",
+    "removed": "Ce deck a été retiré du catalogue. Motif : {reason}.",
+    "republishNeedsAdmin": "Il ne peut être republié qu'avec l'accord d'un administrateur.",
+    "republishAllowed": "Un administrateur a autorisé sa republication.",
+    "contest": "Contester le retrait (une seule fois)",
+    "sendContest": "Envoyer la contestation",
+    "contested": "Votre contestation a été envoyée."
+  },
+  "Moderation": {
+    "title": "Modération",
+    "reports": "{count, plural, =0 {Aucun signalement ouvert} one {# signalement ouvert} other {# signalements ouverts}}",
+    "removals": "{count, plural, =0 {Aucun deck retiré} one {# deck retiré} other {# decks retirés}}",
+    "inProgress": "Prendre en charge",
+    "keep": "Garder le deck",
+    "keepWarning": "Le signalement est traité et le deck reste au catalogue. La personne qui a signalé est prévenue.",
+    "reason": "Motif du retrait, envoyé au créateur",
+    "remove": "Retirer du catalogue",
+    "reasonWas": "Motif : {reason}",
+    "contestWas": "Contestation : {text}",
+    "allow": "Autoriser la republication",
+    "allowWarning": "Le créateur pourra republier ce deck.",
+    "allowed": "Republication autorisée."
   }
 }

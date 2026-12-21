@@ -22,6 +22,8 @@ class ProfileAnswer(BaseModel):
     first_name: str | None
     last_name: str | None
     unread_notifications: int
+    # Opens the moderation of the catalog: the API refuses anyone else (D-14).
+    admin: bool
 
 
 class GuestLimitsAnswer(BaseModel):

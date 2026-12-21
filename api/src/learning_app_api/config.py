@@ -33,6 +33,9 @@ class Settings(BaseSettings):
     cron_secret: SecretStr | None = None
     google_client_id: str | None = None
     google_client_secret: SecretStr | None = None
+    # Administrators of the instance, by Google id, separated by commas (D-14). The only role of
+    # the instance: it moderates the catalog and gives no right on private decks.
+    admin_google_ids: str = ""
 
     # Where the address of the visitor is, when a proxy stands in front of the API. Only name
     # a header that this proxy always writes itself: a visitor could send any other one.
@@ -70,6 +73,8 @@ class Settings(BaseSettings):
     invite_link_days: int = Field(default=14, ge=1)
     # Those who added a public deck made private "later" keep it so long (D-72).
     deck_private_grace_days: int = Field(default=30, ge=1)
+    # A report is erased so long after its decision (D-73).
+    report_days: int = Field(default=365, ge=1)
     invite_link_uses: int = Field(default=40, ge=1)
 
     deck_name_max_chars: int = Field(default=100, ge=1)
@@ -100,6 +105,10 @@ class Settings(BaseSettings):
     # Set at build time from git (D-122).
     app_version: str = "dev"
     app_commit: str | None = None
+
+    @property
+    def admins(self) -> frozenset[str]:
+        return frozenset(filter(None, (one.strip() for one in self.admin_google_ids.split(","))))
 
     @model_validator(mode="after")
     def refuse_unsafe_settings(self) -> Self:

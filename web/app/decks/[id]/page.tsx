@@ -17,9 +17,11 @@ import {
   getLabels,
   getMe,
   getPublication,
+  getRemoval,
   getReview,
 } from "../data";
 import { CancelDeletion } from "../cancel-deletion";
+import { ContestForm } from "@/components/reports/report-actions";
 import { CardList } from "./card-list";
 import { CopyDeck } from "./copy-deck";
 import { DeckActions } from "./deck-actions";
@@ -65,8 +67,13 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
     getTranslations("Trash"),
     getTranslations("Folders"),
   ]);
-  const publication = kind === "account" ? await getPublication(id) : null;
-  const publish = await getTranslations("Publish");
+  const manager = kind === "account" && MANAGERS.includes(deck.right);
+  const [publication, removal, publish, reports] = await Promise.all([
+    kind === "account" ? getPublication(id) : null,
+    manager ? getRemoval(id) : null,
+    getTranslations("Publish"),
+    getTranslations("Reports"),
+  ]);
 
   const mine = allLabels.map(({ name }) => name);
 
@@ -87,6 +94,18 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
         {deck.creator && <span>{t("by", { name: deck.creator })}</span>}
         {publication?.public && <Badge icon="catalog">{publish("public")}</Badge>}
       </div>
+      {removal && (
+        <Message kind="warning">
+          {[
+            reports("removed", { reason: removal.reason }),
+            removal.republish_allowed
+              ? reports("republishAllowed")
+              : reports("republishNeedsAdmin"),
+          ].join(" ")}
+        </Message>
+      )}
+      {removal && !deck.creator && !removal.contested_at && <ContestForm deckId={id} />}
+      {removal?.contested_at && <p>{reports("contested")}</p>}
       {publication && publication.public_tags.length > 0 && (
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-sm text-muted">{publish("publicTags")}</span>
@@ -178,6 +197,11 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
           />
         )}
         {kind === "account" && cards.length > 0 && <CopyDeck deckId={id} />}
+        {publication?.public && deck.creator && (
+          <ButtonLink href={`/decks/${id}/report`} variant="ghost">
+            {reports("report")}
+          </ButtonLink>
+        )}
         {deck.erased_in_days !== null && !deck.creator && !deck.kept && (
           <CancelDeletion deckId={id} />
         )}

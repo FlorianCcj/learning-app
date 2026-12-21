@@ -58,6 +58,8 @@ def make_settings(monkeypatch: pytest.MonkeyPatch) -> MakeSettings:
     def make(**changes: object) -> Settings:
         defaults = {
             "app_env": "development",
+            # `account(context, "admin")` in the services, `join("admin")` in the routes.
+            "admin_google_ids": "google-admin,mock:admin@example.com",
             "auth_mode": "mock",
             "public_url": "http://localhost:3000",
             "database_url": "sqlite:///unused.db",

@@ -13,14 +13,17 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** Ce qui me concerne : mon compte et les réglages pour l'instant (D-99). */
 export default async function MePage() {
-  const [nav, t, settings, profileTexts, groups, { profile }] = await Promise.all([
-    getTranslations("Nav"),
-    getTranslations("Account"),
-    getTranslations("Settings"),
-    getTranslations("Profile"),
-    getTranslations("Groups"),
-    getMe(),
-  ]);
+  const [nav, t, settings, profileTexts, groups, reports, moderation, { profile }] =
+    await Promise.all([
+      getTranslations("Nav"),
+      getTranslations("Account"),
+      getTranslations("Settings"),
+      getTranslations("Profile"),
+      getTranslations("Groups"),
+      getTranslations("Reports"),
+      getTranslations("Moderation"),
+      getMe(),
+    ]);
   return (
     <Screen title={nav("me")}>
       {profile ? (
@@ -44,6 +47,16 @@ export default async function MePage() {
         {profile && (
           <ButtonLink href="/me/groups" variant="secondary" icon="group">
             {groups("title")}
+          </ButtonLink>
+        )}
+        {profile && (
+          <ButtonLink href="/me/reports" variant="secondary">
+            {reports("title")}
+          </ButtonLink>
+        )}
+        {profile?.admin && (
+          <ButtonLink href="/moderation" variant="secondary">
+            {moderation("title")}
           </ButtonLink>
         )}
         <ButtonLink href="/me/settings" variant="secondary">

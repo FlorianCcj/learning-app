@@ -422,7 +422,7 @@ Parcours : je publie un deck avec des étiquettes publiques. Toute personne conn
 
 ## Lot 25 · Signaler et modérer un deck public
 
-- Statut : à faire
+- Statut : livré, en revue
 - Issue : aucune
 - Dépend de : lot 24
 - Exigences : CA-50, CA-51, CA-97, CA-98
@@ -430,12 +430,12 @@ Parcours : je publie un deck avec des étiquettes publiques. Toute personne conn
 
 Parcours : je signale un deck public et je suis ma demande. Un administrateur le retire du catalogue avec un motif, que le créateur peut contester une fois sans savoir qui a signalé.
 
-- [ ] Étant donné un deck que j'ai signalé, quand un administrateur le retire du catalogue, alors son créateur reçoit le motif et ne peut pas le republier sans l'accord d'un administrateur. (CA-50)
-- [ ] Étant donné mon signalement, quand le créateur du deck cherche qui l'a fait ou ce que j'ai écrit, alors il ne trouve rien, API comprise. (CA-50, CA-51)
-- [ ] Étant donné « Mes signalements », quand j'ouvre le mien, alors je vois mon texte, son état et la décision ; quand j'ajoute un commentaire, alors l'administrateur le voit. (CA-51)
-- [ ] Étant donné un deck retiré, quand je conteste, alors un message part ; une seconde contestation du même retrait est refusée, API comprise. (CA-97)
-- [ ] Étant donné un compte qui n'administre pas l'instance, quand il veut voir les signalements des autres ou retirer un deck, alors c'est refusé, API comprise. (CA-98)
-- [ ] Étant donné les réglages de notifications, quand je cherche le retrait du catalogue, alors il est activé, bloqué et expliqué. (CA-23)
+- [x] Étant donné un deck que j'ai signalé, quand un administrateur le retire du catalogue, alors son créateur reçoit le motif et ne peut pas le republier sans l'accord d'un administrateur. (CA-50)
+- [x] Étant donné mon signalement, quand le créateur du deck cherche qui l'a fait ou ce que j'ai écrit, alors il ne trouve rien, API comprise. (CA-50, CA-51)
+- [x] Étant donné « Mes signalements », quand j'ouvre le mien, alors je vois mon texte, son état et la décision ; quand j'ajoute un commentaire, alors l'administrateur le voit. (CA-51)
+- [x] Étant donné un deck retiré, quand je conteste, alors un message part ; une seconde contestation du même retrait est refusée, API comprise. (CA-97)
+- [x] Étant donné un compte qui n'administre pas l'instance, quand il veut voir les signalements des autres ou retirer un deck, alors c'est refusé, API comprise. (CA-98)
+- [x] Étant donné les réglages de notifications, quand je cherche le retrait du catalogue, alors il est activé, bloqué et expliqué. (CA-23)
 
 ## Lot 26 · Importer un deck Anki
 

@@ -12,6 +12,7 @@ from learning_app_api.services.imports import delete_old_drafts
 from learning_app_api.services.limits import forget_requests
 from learning_app_api.services.notifications import forget_old_notifications
 from learning_app_api.services.reading_links import delete_old_links
+from learning_app_api.services.reports import delete_old_reports
 from learning_app_api.services.review import forget_old_ratings
 from learning_app_api.services.selection import erase_deleted_cards
 from learning_app_api.services.sessions import delete_old_sessions
@@ -31,6 +32,7 @@ STEPS: dict[str, Callable[[Context, datetime], int]] = {
     "reading_links": delete_old_links,
     "group_links": delete_old_group_links,
     "private_graces": end_graces,
+    "reports": delete_old_reports,
     "notifications": forget_old_notifications,
     "request_counts": forget_requests,
 }

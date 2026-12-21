@@ -245,3 +245,31 @@ export async function getPublication(deck_id: string) {
   if (!data) throw new Error(`GET /api/decks/{deck_id}/publication: ${response.status}`);
   return data;
 }
+
+export async function getMyReports() {
+  const { data, response } = await (await personApi()).GET("/api/me/reports");
+  if (!data) throw new Error(`GET /api/me/reports: ${response.status}`);
+  return data;
+}
+
+export async function getRemoval(deck_id: string) {
+  const { data, response } = await (
+    await personApi()
+  ).GET("/api/decks/{deck_id}/removal", { params: { path: { deck_id } } });
+  if (NO_DECK.includes(response.status)) return null;
+  if (!data) throw new Error(`GET /api/decks/{deck_id}/removal: ${response.status}`);
+  return data.removal;
+}
+
+/** Administrateurs seulement : 403 pour les autres, qui voient une page introuvable. */
+export async function getModeration() {
+  const api = await personApi();
+  const [reports, removals] = await Promise.all([
+    api.GET("/api/moderation/reports", { params: { query: { open_only: true } } }),
+    api.GET("/api/moderation/removals"),
+  ]);
+  if (reports.response.status === 403 || reports.response.status === 401) notFound();
+  if (!reports.data || !removals.data)
+    throw new Error(`GET /api/moderation: ${reports.response.status}`);
+  return { reports: reports.data, removals: removals.data };
+}

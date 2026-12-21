@@ -53,7 +53,9 @@ export async function createCards(page: Page, name: string, cards: [string, stri
   for (const [index, [front, back]] of cards.entries()) {
     await fillCard(page, front, back);
     const last = index === cards.length - 1;
-    await page.getByRole("button", { name: last ? "Ajouter" : "Ajouter et continuer", exact: true }).click();
+    await page
+      .getByRole("button", { name: last ? "Ajouter" : "Ajouter et continuer", exact: true })
+      .click();
     if (!last) await expect(page.getByRole("textbox", { name: "Recto" })).toHaveValue("");
   }
   await expect(page.getByRole("heading", { name })).toBeVisible();
@@ -88,7 +90,17 @@ base.commit()
 export function daysPass(deckId: string, days: number) {
   execFileSync(
     "docker",
-    ["compose", "exec", "-T", "api", "python", "-c", SHIFT, deckId.replaceAll("-", ""), String(days)],
+    [
+      "compose",
+      "exec",
+      "-T",
+      "api",
+      "python",
+      "-c",
+      SHIFT,
+      deckId.replaceAll("-", ""),
+      String(days),
+    ],
     { cwd: "..", stdio: "pipe" },
   );
 }
@@ -98,7 +110,10 @@ export const deckIdOf = (page: Page) => /decks\/([0-9a-f-]{36})/.exec(page.url()
 /** Un compte neuf, par le faux Google. Rend son pseudonyme. */
 export async function signIn(
   page: Page,
-  { email = `${crypto.randomUUID()}@example.com`, pseudonym = `p.${crypto.randomUUID().slice(0, 12)}` } = {},
+  {
+    email = `${crypto.randomUUID()}@example.com`,
+    pseudonym = `p.${crypto.randomUUID().slice(0, 12)}`,
+  } = {},
 ) {
   await page.goto("/api/auth/start");
   await page.getByLabel("Adresse e-mail").fill(email);
@@ -128,3 +143,22 @@ export async function share(page: Page, to: string, right?: string) {
 
 export const access = (page: Page, name: string) =>
   page.getByRole("listitem").filter({ hasText: name });
+
+/** L'administrateur de l'instance de test : `ADMIN_GOOGLE_IDS` de docker-compose.yml. Les tests
+ * qui tournent en même temps se partagent ce compte : le premier le crée. */
+export async function signInAsAdmin(page: Page) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    await page.goto("/api/auth/start");
+    await page.getByLabel("Adresse e-mail").fill("admin@example.com");
+    await page.getByRole("button", { name: "Continuer" }).click();
+    const heading = page.getByRole("heading", { level: 1 });
+    await expect(heading).toHaveText(/Decks|Bienvenue/);
+    if ((await heading.textContent()) === "Decks") return;
+    await page.getByLabel("J'ai 15 ans ou plus").check();
+    await page.getByLabel("Pseudonyme").fill("moderation");
+    await page.getByRole("button", { name: "Créer mon compte" }).click();
+    await expect(heading).not.toHaveText("Bienvenue");
+    if ((await heading.textContent()) === "Decks") return;
+  }
+  throw new Error("admin sign-in failed");
+}

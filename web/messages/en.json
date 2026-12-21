@@ -285,6 +285,7 @@
     "access_not_found": "This access no longer exists.",
     "account_required": "You need an account to create a deck here.",
     "age_not_declared": "You must be {limit, number} or older to create an account. You can continue without one.",
+    "already_contested": "This removal was already contested.",
     "back_empty": "Write the back of the card.",
     "back_too_long": "The back is too long: {limit, number} characters at most.",
     "card_changed": "Someone changed this card in the meantime. Copy your text, then open the card again to see its new version.",
@@ -294,6 +295,7 @@
     "deck_being_deleted": "This deck is deleted: it no longer changes.",
     "deck_deleted": "This deck is in a trash.",
     "deck_not_found": "This deck is no longer available.",
+    "deck_not_public": "Only a public deck of someone else can be reported.",
     "email_not_verified": "Google has not verified this email address. Verify it, then try again.",
     "encoding_unknown": "This file is not readable text. Save it in UTF-8, then try again.",
     "exam_date_missing": "Give the date of the exam.",
@@ -351,6 +353,9 @@
     "reading_link_used_up": "This link was already opened by as many people as planned.",
     "reading_link_uses": "Between 1 and {limit} people.",
     "reading_links_disabled": "Reading links are turned off: use without an account is closed.",
+    "removal_not_found": "This deck was not taken out.",
+    "report_not_found": "This report does not exist.",
+    "republish_needs_admin": "This deck was taken out of the catalog: an administrator must agree before it is published again.",
     "right_too_low": "You are not allowed to do this here.",
     "separator_invalid": "This separator does not work: a single character, neither a letter nor a digit.",
     "share_with_creator": "This person created it: they already have every right.",
@@ -591,7 +596,10 @@
       "class_tracking_started": "{actor} teaches the group “{name}”: your progress on its decks is visible to them. You can stop sharing from the group's page.",
       "deck_published": "{actor} published your deck “{name}”: it is in the catalog.",
       "deck_private": "The public deck “{name}” is private again: you no longer have access. Your progress is kept.",
-      "deck_private_later": "The public deck “{name}” is becoming private: you keep it {days} days, time to copy it."
+      "deck_private_later": "The public deck “{name}” is becoming private: you keep it {days} days, time to copy it.",
+      "report_updated": "Your report on the deck “{name}” changed state.",
+      "report_answered": "An administrator answered your report on the deck “{name}”.",
+      "catalog_removed": "Your deck “{name}” was taken out of the catalog. Open it to read the reason."
     },
     "types": {
       "share": "Something shared with you",
@@ -858,5 +866,56 @@
     "privateLaterWarning": "Those who added it to their reviews keep it {days} days, time to copy it. They are told.",
     "privateNow": "At once",
     "privateNowWarning": "Those who added it to their reviews lose it at once. They are told."
+  },
+  "Reports": {
+    "title": "My reports",
+    "report": "Report",
+    "none": "You have reported nothing.",
+    "private": "The creator of the deck will never know it was you and will not read your text. An administrator of the instance handles it.",
+    "category": "Reason",
+    "categories": {
+      "illegal": "Illegal content",
+      "off_topic": "Off topic",
+      "copyright": "Copyright",
+      "other": "Other"
+    },
+    "text": "What is wrong",
+    "send": "Send the report",
+    "states": {
+      "sent": "Sent",
+      "in_progress": "In progress",
+      "done": "Handled"
+    },
+    "decisions": {
+      "removed": "Taken out of the catalog",
+      "kept": "Kept in the catalog"
+    },
+    "fromAdmin": "Administrator",
+    "fromReporter": "You",
+    "comment": "Add a comment",
+    "sendComment": "Send the comment",
+    "answer": "Answer",
+    "sendAnswer": "Send the answer",
+    "removed": "This deck was taken out of the catalog. Reason: {reason}.",
+    "republishNeedsAdmin": "It can be published again only with an administrator's consent.",
+    "republishAllowed": "An administrator allowed it to be published again.",
+    "contest": "Contest the removal (once only)",
+    "sendContest": "Send the contest",
+    "contested": "Your contest was sent."
+  },
+  "Moderation": {
+    "title": "Moderation",
+    "reports": "{count, plural, =0 {No open reports} one {# open report} other {# open reports}}",
+    "removals": "{count, plural, =0 {No decks taken out} one {# deck taken out} other {# decks taken out}}",
+    "inProgress": "Take it on",
+    "keep": "Keep the deck",
+    "keepWarning": "The report is handled and the deck stays in the catalog. Whoever reported it is told.",
+    "reason": "Reason for the removal, sent to the creator",
+    "remove": "Take out of the catalog",
+    "reasonWas": "Reason: {reason}",
+    "contestWas": "Contest: {text}",
+    "allow": "Allow publishing again",
+    "allowWarning": "The creator will be able to publish this deck again.",
+    "allowed": "Publishing again allowed."
   }
 }

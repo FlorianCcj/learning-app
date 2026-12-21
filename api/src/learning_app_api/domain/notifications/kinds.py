@@ -51,6 +51,11 @@ class NotificationKind(StrEnum):
     # A public deck I added is private again: at once, or in a few days (D-72).
     DECK_PRIVATE = "deck_private"
     DECK_PRIVATE_LATER = "deck_private_later"
+    # To whoever reported: the state changed, or an administrator answered (D-73).
+    REPORT_UPDATED = "report_updated"
+    REPORT_ANSWERED = "report_answered"
+    # To the creator of a deck taken out of the catalog, with the reason (D-73).
+    CATALOG_REMOVED = "catalog_removed"
 
 
 TYPES: dict[NotificationKind, NotificationType] = {
@@ -71,4 +76,7 @@ TYPES: dict[NotificationKind, NotificationType] = {
     NotificationKind.DECK_PUBLISHED: NotificationType.DECK_PUBLISHED,
     NotificationKind.DECK_PRIVATE: NotificationType.DECK_PRIVATE,
     NotificationKind.DECK_PRIVATE_LATER: NotificationType.DECK_PRIVATE,
+    NotificationKind.REPORT_UPDATED: NotificationType.REPORT,
+    NotificationKind.REPORT_ANSWERED: NotificationType.REPORT,
+    NotificationKind.CATALOG_REMOVED: NotificationType.CATALOG_REMOVAL,
 }

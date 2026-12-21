@@ -628,3 +628,58 @@ class DeckPrivateGrace(Table):
         ForeignKey("decks.id", ondelete="CASCADE"), primary_key=True
     )
     until: Mapped[datetime] = mapped_column(index=True)
+
+
+class Report(Table):
+    """A report on a public deck (D-73). Its creator never learns who sent it, nor reads it.
+    Kept REPORT_DAYS after the decision."""
+
+    __tablename__ = "reports"
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid7)
+    # None once the deck is gone: the report stays for whoever sent it.
+    deck_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("decks.id", ondelete="SET NULL"), index=True
+    )
+    deck_name: Mapped[str]
+    reporter_id: Mapped[UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    category: Mapped[str]
+    text: Mapped[str]
+    # sent, in_progress, done.
+    state: Mapped[str] = mapped_column(index=True)
+    # removed or kept, once done.
+    decision: Mapped[str | None]
+    created_at: Mapped[datetime]
+    decided_at: Mapped[datetime | None] = mapped_column(index=True)
+
+
+class ReportComment(Table):
+    """Written by whoever sent the report, or by an administrator."""
+
+    __tablename__ = "report_comments"
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid7)
+    report_id: Mapped[UUID] = mapped_column(
+        ForeignKey("reports.id", ondelete="CASCADE"), index=True
+    )
+    by_admin: Mapped[bool]
+    text: Mapped[str]
+    created_at: Mapped[datetime]
+
+
+class CatalogRemoval(Table):
+    """A deck taken out of the catalog: its creator contests once, and only an administrator lets
+    it be published again (D-73)."""
+
+    __tablename__ = "catalog_removals"
+
+    deck_id: Mapped[UUID] = mapped_column(
+        ForeignKey("decks.id", ondelete="CASCADE"), primary_key=True
+    )
+    reason: Mapped[str]
+    removed_at: Mapped[datetime]
+    contest: Mapped[str | None]
+    contested_at: Mapped[datetime | None]
+    republish_allowed: Mapped[bool] = mapped_column(default=False)

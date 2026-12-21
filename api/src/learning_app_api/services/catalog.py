@@ -16,6 +16,7 @@ from learning_app_api.services.labels import accepted_public_tags
 from learning_app_api.services.notifications import named, notify, opens
 from learning_app_api.store import catalog as store
 from learning_app_api.store import labels as label_store
+from learning_app_api.store import reports as reports_store
 
 # A language code, as the browser gives it: "fr", "en", "pt-BR".
 LANGUAGE = re.compile(r"^[a-z]{2,3}(-[A-Za-z]{2,4})?$")
@@ -69,6 +70,9 @@ def publish(
         if deck.erase_at is not None:
             raise Refused("deck_deleted")
         was_public = store.find_publication(session, deck.id) is not None
+        removal = reports_store.find_removal(session, deck.id)
+        if not was_public and removal is not None and not removal.republish_allowed:
+            raise Refused("republish_needs_admin")
         label_store.replace_public_tags(session, deck, tags)
         store.publish(session, deck.id, by=me.id, language=language, now=now)
         if not was_public and deck.creator_id != me.id:

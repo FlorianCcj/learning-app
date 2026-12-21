@@ -18,6 +18,7 @@ from learning_app_api.routes import (
     me,
     notifications,
     reading_links,
+    reports,
     review,
     selection,
     shared_cards,
@@ -28,6 +29,7 @@ from learning_app_api.routes import (
 router = APIRouter()
 router.include_router(cards.router)
 router.include_router(catalog.router)
+router.include_router(reports.router)
 router.include_router(decks.router)
 router.include_router(health.router)
 router.include_router(imports.router)
