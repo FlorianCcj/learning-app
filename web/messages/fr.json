@@ -930,5 +930,9 @@
     "allow": "Autoriser la republication",
     "allowWarning": "Le créateur pourra republier ce deck.",
     "allowed": "Republication autorisée."
+  },
+  "Export": {
+    "myData": "Télécharger mes données",
+    "anki": "Exporter pour Anki"
   }
 }

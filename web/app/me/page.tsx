@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { getMe } from "@/app/decks/data";
 import { SignInLink } from "@/components/account/sign-in-link";
 import { Screen } from "@/components/screen";
-import { ButtonLink } from "@/components/ui/button";
+import { ButtonDownload, ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { SignOut } from "./sign-out";
 
@@ -13,17 +13,27 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** Ce qui me concerne : mon compte et les réglages pour l'instant (D-99). */
 export default async function MePage() {
-  const [nav, t, settings, profileTexts, groups, reports, moderation, { profile }] =
-    await Promise.all([
-      getTranslations("Nav"),
-      getTranslations("Account"),
-      getTranslations("Settings"),
-      getTranslations("Profile"),
-      getTranslations("Groups"),
-      getTranslations("Reports"),
-      getTranslations("Moderation"),
-      getMe(),
-    ]);
+  const [
+    nav,
+    t,
+    settings,
+    profileTexts,
+    groups,
+    reports,
+    moderation,
+    exportTexts,
+    { profile },
+  ] = await Promise.all([
+    getTranslations("Nav"),
+    getTranslations("Account"),
+    getTranslations("Settings"),
+    getTranslations("Profile"),
+    getTranslations("Groups"),
+    getTranslations("Reports"),
+    getTranslations("Moderation"),
+    getTranslations("Export"),
+    getMe(),
+  ]);
   return (
     <Screen title={nav("me")}>
       {profile ? (
@@ -58,6 +68,9 @@ export default async function MePage() {
           <ButtonLink href="/moderation" variant="secondary">
             {moderation("title")}
           </ButtonLink>
+        )}
+        {profile && (
+          <ButtonDownload href="/api/me/export">{exportTexts("myData")}</ButtonDownload>
         )}
         <ButtonLink href="/me/settings" variant="secondary">
           {settings("title")}

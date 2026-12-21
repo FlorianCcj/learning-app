@@ -1,10 +1,17 @@
 import { connection } from "next/server";
 import { STYLES } from "@/app/appearance";
 import { Badge } from "@/components/ui/badge";
-import { Button, ButtonLink } from "@/components/ui/button";
+import { Button, ButtonDownload, ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ConfirmButton } from "@/components/ui/confirm";
-import { CheckboxField, ChoiceField, FileField, SelectField, TextAreaField, TextField } from "@/components/ui/field";
+import {
+  CheckboxField,
+  ChoiceField,
+  FileField,
+  SelectField,
+  TextAreaField,
+  TextField,
+} from "@/components/ui/field";
 import { Icon, ICON_NAMES } from "@/components/ui/icon";
 import { Markdown } from "@/components/ui/markdown";
 import { Menu } from "@/components/ui/menu";
@@ -30,6 +37,7 @@ function Components() {
         <ButtonLink href="/design" variant="secondary" icon="decks">
           Un lien
         </ButtonLink>
+        <ButtonDownload href="/exemple.csv">Télécharger</ButtonDownload>
       </div>
       <TextField label="Nom du deck" hint="Visible des personnes avec qui il est partagé." />
       <TextField

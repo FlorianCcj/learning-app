@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import type { RightName } from "@/components/access/types";
 import { Screen } from "@/components/screen";
 import { Badge } from "@/components/ui/badge";
-import { ButtonLink } from "@/components/ui/button";
+import { ButtonDownload, ButtonLink } from "@/components/ui/button";
 import { folderName } from "@/components/labels/folder-name";
 import { LabelEditor } from "@/components/labels/label-editor";
 import { PutInFolder } from "@/components/labels/put-in-folder";
@@ -74,6 +74,7 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
     getTranslations("Publish"),
     getTranslations("Reports"),
   ]);
+  const exportTexts = await getTranslations("Export");
 
   const mine = allLabels.map(({ name }) => name);
 
@@ -197,6 +198,9 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
           />
         )}
         {kind === "account" && cards.length > 0 && <CopyDeck deckId={id} />}
+        {cards.length > 0 && (
+          <ButtonDownload href={`/api/decks/${id}/anki`}>{exportTexts("anki")}</ButtonDownload>
+        )}
         {publication?.public && deck.creator && (
           <ButtonLink href={`/decks/${id}/report`} variant="ghost">
             {reports("report")}

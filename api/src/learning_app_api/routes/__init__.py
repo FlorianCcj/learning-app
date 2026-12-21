@@ -9,6 +9,7 @@ from learning_app_api.routes import (
     class_tracking,
     decks,
     exams,
+    exports,
     group_links,
     groups,
     health,
@@ -29,6 +30,7 @@ from learning_app_api.routes import (
 router = APIRouter()
 router.include_router(cards.router)
 router.include_router(catalog.router)
+router.include_router(exports.router)
 router.include_router(reports.router)
 router.include_router(decks.router)
 router.include_router(health.router)

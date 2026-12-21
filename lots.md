@@ -454,7 +454,7 @@ Parcours : je choisis un fichier `.apkg`, avec ou sans compte. Je retrouve mes c
 
 ## Lot 27 · Exporter ses données ou un deck
 
-- Statut : à faire
+- Statut : livré, en revue
 - Issue : aucune
 - Dépend de : lots 5, 6 et 26
 - Exigences : CA-02, CA-52, CA-53
@@ -462,10 +462,10 @@ Parcours : je choisis un fichier `.apkg`, avec ou sans compte. Je retrouve mes c
 
 Parcours : je télécharge toutes mes données dans un fichier, ou un seul deck au format d'Anki. Je peux donc partir avec mon travail.
 
-- [ ] Étant donné mon compte, quand j'exporte mes données, alors le fichier contient mes decks, mes cartes, mes étiquettes et ma progression. (CA-52)
-- [ ] Étant donné ce fichier, quand je le lis, alors je n'y trouve aucune donnée personnelle d'une autre personne. (CA-39, CA-52)
-- [ ] Étant donné un deck exporté en `.apkg`, quand je l'ouvre dans Anki, alors toutes ses cartes y sont. À essayer dans le vrai Anki. (CA-53)
-- [ ] Étant donné une carte à trous avec un complément, quand je l'exporte vers Anki, alors le complément est conservé. (CA-02)
+- [x] Étant donné mon compte, quand j'exporte mes données, alors le fichier contient mes decks, mes cartes, mes étiquettes et ma progression. (CA-52)
+- [x] Étant donné ce fichier, quand je le lis, alors je n'y trouve aucune donnée personnelle d'une autre personne. (CA-39, CA-52)
+- [x] Étant donné un deck exporté en `.apkg`, quand je l'ouvre dans Anki, alors toutes ses cartes y sont. À essayer dans le vrai Anki. (CA-53)
+- [x] Étant donné une carte à trous avec un complément, quand je l'exporte vers Anki, alors le complément est conservé. (CA-02)
 
 ## Lot 28 · Transmettre un deck
 

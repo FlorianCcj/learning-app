@@ -55,7 +55,8 @@ test("j'affiche un code en classe, les élèves entrent après validation, sur u
 
   await page.getByRole("button", { name: "Révoquer" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Révoquer" }).click();
-  await expect(page.getByText("aucune utilisation sur 30")).toHaveCount(0);
+  // Le lien a disparu : la révocation est enregistrée.
+  await expect(page.getByText("1 utilisation sur 30")).toHaveCount(0);
   await hugo.page.reload();
   await expect(hugo.page.getByText("Ce code n'est pas valable")).toBeVisible();
   await lea.leave();

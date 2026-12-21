@@ -930,5 +930,9 @@
     "allow": "Allow publishing again",
     "allowWarning": "The creator will be able to publish this deck again.",
     "allowed": "Publishing again allowed."
+  },
+  "Export": {
+    "myData": "Download my data",
+    "anki": "Export for Anki"
   }
 }
