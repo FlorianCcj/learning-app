@@ -517,6 +517,11 @@ Relevés par la revue ou le contrôle de sécurité. Un constat = une ligne.
 | 8 | 2026-12-21 | Sécurité PR 20 | Faible : `.gitignore` n'ignore ni `.vercel/`, ni `*secrets*.env`, ni `*.pwd`, ni les bases `*.sqlite*`, ni `.claude/settings.local.json`. | `.gitignore` | #28 | corrigé |
 | 9 | 2026-12-21 | Sécurité PR 20 | Faible : sur Vercel, `/api` va droit à l'API, qui n'envoie aucun en-tête de sécurité (CSP, `nosniff`) ; HSTS n'est défini nulle part. Comportement de Vercel non vérifié. | `vercel.json` (`docs/deploiement.md`), API | #29 | corrigé |
 | 10 | 2026-12-21 | Sécurité PR 20 | Faible : par défaut, `docker-compose.yml` lance le mock Google avec un administrateur et publie ses ports sur toutes les interfaces : une personne du même réseau peut s'y connecter en administrateur. | `docker-compose.yml` | #30 | corrigé |
+| 11 | 2026-12-21 | Sécurité avant production | Moyenne : l'import Anki n'est borné que pendant la lecture SQLite ; la suite (nombre de notes, contenu JSON de la collection) ne l'est pas, et une collection mal formée donne une erreur 500 sans code. | `store/anki_package.py`, `services/imports.py` | #31 | ouvert |
+| 12 | 2026-12-21 | Sécurité avant production | Moyenne : la limite de débit dépend de `CLIENT_IP_HEADER`, facultatif en production ; une requête sans cet en-tête n'est pas comptée. Comportement de Vercel non vérifié. | `config.py`, `auth/limits.py` | #32 | ouvert |
+| 13 | 2026-12-21 | Sécurité avant production | Faible : une fois un deck supprimé, ses signalements redeviennent visibles de l'administrateur qui l'avait créé (D-73, D-151). | `store/reports.py`, `services/reports.py` | #33 | ouvert |
+| 14 | 2026-12-21 | Sécurité avant production | Faible : rien n'empêche de lancer l'app en ligne avec `APP_ENV=development`, qui lève toutes les protections de production. | `config.py` | #34 | ouvert |
+| 15 | 2026-12-21 | Sécurité avant production | Faible : le guide de déploiement ne nomme pas `ADMIN_GOOGLE_IDS` : l'app irait en ligne sans personne pour traiter les signalements. | `docs/deploiement.md` | #35 | ouvert |
 
 ## Idées hors lot
 

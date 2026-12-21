@@ -49,7 +49,7 @@ Aucun jeton ne va dans le dépôt, dans une PR ou dans une conversation avec un 
 
 ## 1. Ajouter `vercel.json`
 
-À créer à la racine du dépôt, par une PR vers `dev`. Le fichier n'existe pas encore.
+À la racine du dépôt, ajouté le 2026-12-21. Son contenu :
 
 ```json
 {
