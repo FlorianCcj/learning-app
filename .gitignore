@@ -1,14 +1,21 @@
 .DS_Store
 
-# env files
+# env files and secrets (#28)
 .env
 .env.*
 !.env.example
+*secrets*.env
+*.pwd
+.vercel/
+.claude/settings.local.json
 
 # local database
 *.db
 *.db-shm
 *.db-wal
+*.sqlite
+*.sqlite3
+*.sqlite-*
 
 # python
 .venv/
