@@ -19,6 +19,7 @@ PRODUCTION = {
     "cron_secret": PRIVATE,
     "google_client_id": "id",
     "google_client_secret": "secret",
+    "client_ip_header": "x-vercel-forwarded-for",
 }
 
 
@@ -44,6 +45,7 @@ def test_is_in_production_with_google_unless_told_otherwise(make_settings) -> No
         ({"session_secret": "local-only-" + PRIVATE}, "SESSION_SECRET"),
         ({"cron_secret": None}, "CRON_SECRET"),
         ({"cron_secret": "local-only-" + PRIVATE}, "CRON_SECRET"),
+        ({"client_ip_header": None}, "CLIENT_IP_HEADER"),
     ],
 )
 def test_refuses_to_start_in_production(make_settings, change, named) -> None:

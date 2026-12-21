@@ -143,7 +143,7 @@ Variables de l'environnement **Production** :
 | `GOOGLE_CLIENT_SECRET` | Étape 3 | Secret |
 | `CLIENT_IP_HEADER` | `x-vercel-forwarded-for` | Config |
 
-`CLIENT_IP_HEADER` sert à limiter les requêtes par adresse. La documentation de Vercel ne garantit pas qu'un visiteur ne puisse pas écrire lui-même cet en-tête. À vérifier une fois en ligne : l'envoyer soi-même avec `curl`, 3 001 écritures avec des valeurs différentes doivent quand même être refusées.
+`CLIENT_IP_HEADER` sert à limiter les requêtes par adresse ; sans lui, l'app refuse de démarrer en production (#32), et une écriture qui arrive sans cet en-tête est comptée avec toutes celles qui n'en ont pas. La documentation de Vercel ne garantit pas qu'un visiteur ne puisse pas écrire lui-même cet en-tête. À vérifier une fois en ligne : l'envoyer soi-même avec `curl`, 3 001 écritures avec des valeurs différentes doivent quand même être refusées.
 
 En-têtes de sécurité (#29) : sur Vercel, `/api` va droit à l'API, qui envoie elle-même `Content-Security-Policy`, `X-Content-Type-Options`, `Referrer-Policy` et, en production, `Strict-Transport-Security`. Le site envoie aussi `Strict-Transport-Security`. À vérifier une fois en ligne : `curl -sI https://<adresse>/api/version` et `curl -sI https://<adresse>/` montrent ces en-têtes.
 

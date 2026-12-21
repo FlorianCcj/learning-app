@@ -144,6 +144,9 @@ class Settings(BaseSettings):
             problems.append("PUBLIC_URL must use https in production")
         if self.database_url.startswith("http://"):
             problems.append("DATABASE_URL must be encrypted in production")
+        if not self.client_ip_header:
+            # Behind a host, the address of the connection is the host's: one count for all (#32).
+            problems.append("CLIENT_IP_HEADER must name the header of the visitor's address")
         for name in ("session_secret", "cron_secret"):
             if _is_weak(getattr(self, name)):
                 problems.append(
