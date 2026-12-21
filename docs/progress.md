@@ -9,13 +9,19 @@ Statuts : `fait` · `partiel` · `à faire` · `sans objet`. Le tableau se met �
 | 3 | CDC / TAD / CDR | fait | 2026-12-20 | TAD 0.8 (`docs/specs/tad.md`). CDC et CDR sans objet (D-124) |
 | 4 | Architecture, design system, règles | fait | 2026-12-20 | Thèmes (D-48, `web/app/themes.css`) et storyboards. API et site : couches en place, un test par couche. Composants dans les six thèmes. Une règle par couche dans `.claude/rules/`, chacune avec ses vérifications essayées |
 | 5 | Découpage en lots | fait | 2026-12-20 | `lots.md` : 29 lots en 4 versions, chacun des 104 critères de la première version dans un lot et un seul. Issues GitHub pour la V1 (lots 1 à 10) |
-| 6 | Lots | partiel | 2026-12-20 | 25 lots sur 29 livrés, en revue (lots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25) |
+| 6 | Lots | partiel | 2026-12-20 | 26 lots sur 29 livrés, en revue (lots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26) |
 | 7 | Revue et sécurité | à faire | | Revue UX des storyboards faite (`docs/revues-ux/`) |
 | 8 | Production | à faire | | |
 
 ## Changelog
 
 Entrée la plus récente en premier. Une entrée passée ne se réécrit pas.
+
+### 2026-12-20 · Lot 26 · Importer un deck Anki
+
+- Importer un `.apkg` depuis le même écran que les autres fichiers, avec ou sans compte : un nouveau deck par sous-deck, cartes basiques, inversées et à trous avec leur complément ; le rapport liste les images et sons retirés, Image Occlusion et les types personnalisés.
+- Les trois versions du format donnent le même résultat ; un `.colpkg`, une version inconnue ou un fichier trop gros une fois décompressé sont refusés avec une explication.
+- Tests : `tests/domain/test_anki.py`, `tests/services/test_anki_import.py`, `tests/routes/test_imports.py`, `e2e/tests/anki.spec.ts` (paquet `e2e/fixtures/langues.apkg`).
 
 ### 2026-12-20 · Lot 25 · Signaler et modérer un deck public
 

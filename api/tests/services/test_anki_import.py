@@ -1,0 +1,60 @@
+"""CA-28 and CA-54, with the database."""
+
+from uuid import UUID
+
+import pytest
+from sqlalchemy import func, select
+from tests.anki_files import BASIC, CLOZE, Note, apkg
+from tests.services.conftest import NOW
+
+from learning_app_api.services.context import Context, Refused
+from learning_app_api.services.decks import list_cards, list_decks
+from learning_app_api.services.imports import import_anki
+from learning_app_api.services.labels import list_labels
+from learning_app_api.store.tables import ImportDraft
+
+PACKAGE = apkg(
+    [BASIC, CLOZE],
+    {1: "Default", 10: "Langues", 11: "Langues::Allemand"},
+    [
+        Note(BASIC.id, ["Hund", "chien"], 11, tags="animaux"),
+        Note(CLOZE.id, ["{{c1::Berlin}} est la capitale", "Depuis 1990"], 10),
+        Note(BASIC.id, ['Katze <img src="chat.jpg">', "chat"], 11),
+    ],
+)
+
+
+def test_without_an_account_the_decks_arrive_and_the_file_is_not_kept(context: Context) -> None:
+    """CA-54."""
+    report = import_anki(context, None, PACKAGE, file_name="langues.apkg", now=NOW)
+    assert report.new_session
+    assert [(deck.name, deck.created) for deck in report.decks] == [
+        ("Langues::Allemand", 2),
+        ("Langues", 1),
+    ]
+    assert [note.reason for note in report.notes] == ["media_left_out"]
+    with context.database.read() as session:
+        assert session.scalar(select(func.count()).select_from(ImportDraft)) == 0
+
+
+def test_into_new_decks_with_their_labels(context: Context, alice: UUID) -> None:
+    """CA-28."""
+    report = import_anki(context, alice, PACKAGE, file_name="langues.apkg", now=NOW)
+    decks = {deck.name: deck.id for deck in list_decks(context, alice)}
+    german = decks["Langues::Allemand"]
+    assert german == report.decks[0].id
+    assert [card.content.front for card in list_cards(context, alice, german)] == ["Hund", "Katze"]
+    (cloze,) = list_cards(context, alice, decks["Langues"])
+    assert (cloze.content.kind, cloze.content.back) == ("cloze", "Depuis 1990")
+    assert "animaux" in [label.name for label in list_labels(context, alice)]
+
+
+def test_refused_files(context: Context, alice: UUID) -> None:
+    for content, name, code in (
+        (PACKAGE, "sauvegarde.colpkg", "anki_collection_package"),
+        (b"zip?", "x.apkg", "anki_unreadable"),
+        (apkg([BASIC], {1: "Default"}, []), "vide.apkg", "import_empty"),
+    ):
+        with pytest.raises(Refused) as refused:
+            import_anki(context, alice, content, file_name=name, now=NOW)
+        assert refused.value.code == code

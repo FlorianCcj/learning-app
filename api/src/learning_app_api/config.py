@@ -96,6 +96,8 @@ class Settings(BaseSettings):
     # The site's proxy cuts what it forwards at 10 MB, and Vercel at 4.5 MB (D-142).
     import_max_mb: int = Field(default=4, ge=1, le=10)
     import_max_cards: int = Field(default=10_000, ge=1)
+    # An Anki collection once unpacked: a bigger one is refused (D-91).
+    import_max_unpacked_mb: int = Field(default=200, ge=1)
     import_draft_hours: int = Field(default=24, ge=1)
     account_deletion_days: int = Field(default=30, ge=0)
     backup_days: int = Field(default=1, ge=0)

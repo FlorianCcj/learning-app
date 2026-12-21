@@ -2270,6 +2270,77 @@
         }
       }
     },
+    "/api/imports/anki": {
+      "post": {
+        "summary": "Import Anki",
+        "description": "Created at once, without a preview: there is no destination to choose.",
+        "operationId": "import_anki_api_imports_anki_post",
+        "parameters": [
+          {
+            "name": "x-file-name",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "X-File-Name"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnkiReportAnswer"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/imports/{import_id}": {
       "get": {
         "summary": "Preview Import",
@@ -7606,6 +7677,55 @@
         ],
         "title": "AccessesAnswer"
       },
+      "AnkiDeckAnswer": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "created": {
+            "type": "integer",
+            "title": "Created"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "created"
+        ],
+        "title": "AnkiDeckAnswer"
+      },
+      "AnkiReportAnswer": {
+        "properties": {
+          "decks": {
+            "items": {
+              "$ref": "#/components/schemas/AnkiDeckAnswer"
+            },
+            "type": "array",
+            "title": "Decks"
+          },
+          "notes": {
+            "items": {
+              "$ref": "#/components/schemas/NoteAnswer"
+            },
+            "type": "array",
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "decks",
+          "notes"
+        ],
+        "title": "AnkiReportAnswer",
+        "description": "One new deck per deck of the package that has cards (D-10)."
+      },
       "Answer": {
         "properties": {
           "accept": {
@@ -10771,7 +10891,11 @@
           "label_too_long",
           "label_is_folder",
           "public_tag_limit",
-          "text_outside_cards"
+          "text_outside_cards",
+          "image_occlusion",
+          "no_hole",
+          "media_left_out",
+          "custom_note_type"
         ],
         "title": "Reason"
       },

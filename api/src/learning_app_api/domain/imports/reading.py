@@ -29,6 +29,12 @@ class Reason(StrEnum):
     LABEL_IS_FOLDER = "label_is_folder"
     PUBLIC_TAG_LIMIT = "public_tag_limit"
     TEXT_OUTSIDE_CARDS = "text_outside_cards"
+    # Anki: not imported (D-91).
+    IMAGE_OCCLUSION = "image_occlusion"
+    NO_HOLE = "no_hole"
+    # Anki: imported, and pointed out (D-10, D-49).
+    MEDIA_LEFT_OUT = "media_left_out"
+    CUSTOM_NOTE_TYPE = "custom_note_type"
 
 
 # These lines did not become a card.
@@ -41,6 +47,8 @@ REFUSALS = frozenset(
         Reason.LINE_UNREADABLE,
         Reason.COMMENT_LINE,
         Reason.DUPLICATE,
+        Reason.IMAGE_OCCLUSION,
+        Reason.NO_HOLE,
     }
 )
 

@@ -58,3 +58,17 @@ def test_another_site_cannot_send_a_file(client: TestClient) -> None:
         headers={"x-file-name": "a.csv", "origin": "https://evil.example"},
     )
     assert answer.status_code == 403
+
+
+def test_an_anki_package_without_an_account(client) -> None:
+    """CA-54: the browser gets a session, the decks arrive, the file is gone."""
+    from tests.anki_files import BASIC, Note, apkg
+
+    package = apkg([BASIC], {1: "Default", 5: "Anki::Mots"}, [Note(BASIC.id, ["a", "b"], 5)])
+    answer = client.post("/api/imports/anki", content=package, headers={"x-file-name": "mots.apkg"})
+    assert answer.status_code == 201
+    (deck,) = answer.json()["decks"]
+    assert (deck["name"], deck["created"]) == ("Anki::Mots", 1)
+    assert client.get(f"/api/decks/{deck['id']}").status_code == 200
+    refused = client.post("/api/imports/anki", content=b"x", headers={"x-file-name": "x.apkg"})
+    assert (refused.status_code, refused.json()["detail"]) == (422, "anki_unreadable")

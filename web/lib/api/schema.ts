@@ -470,6 +470,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/imports/anki": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Import Anki
+         * @description Created at once, without a preview: there is no destination to choose.
+         */
+        post: operations["import_anki_api_imports_anki_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/imports/{import_id}": {
         parameters: {
             query?: never;
@@ -1953,6 +1973,28 @@ export interface components {
             /** Giveable */
             giveable: components["schemas"]["RightName"][];
         };
+        /** AnkiDeckAnswer */
+        AnkiDeckAnswer: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Created */
+            created: number;
+        };
+        /**
+         * AnkiReportAnswer
+         * @description One new deck per deck of the package that has cards (D-10).
+         */
+        AnkiReportAnswer: {
+            /** Decks */
+            decks: components["schemas"]["AnkiDeckAnswer"][];
+            /** Notes */
+            notes: components["schemas"]["NoteAnswer"][];
+        };
         /**
          * Answer
          * @description `show_name`: needed to accept; nothing is chosen in advance (D-96). `share_progress`:
@@ -3260,7 +3302,7 @@ export interface components {
          * Reason
          * @enum {string}
          */
-        Reason: "front_empty" | "front_too_long" | "back_empty" | "back_too_long" | "line_unreadable" | "comment_line" | "duplicate" | "same_front" | "header_unknown" | "header_invalid" | "header_not_applied" | "column_not_imported" | "label_too_long" | "label_is_folder" | "public_tag_limit" | "text_outside_cards";
+        Reason: "front_empty" | "front_too_long" | "back_empty" | "back_too_long" | "line_unreadable" | "comment_line" | "duplicate" | "same_front" | "header_unknown" | "header_invalid" | "header_not_applied" | "column_not_imported" | "label_too_long" | "label_is_folder" | "public_tag_limit" | "text_outside_cards" | "image_occlusion" | "no_hole" | "media_left_out" | "custom_note_type";
         /** ReceivedInvitationAnswer */
         ReceivedInvitationAnswer: {
             /**
@@ -5451,6 +5493,59 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PreviewAnswer"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    import_anki_api_imports_anki_post: {
+        parameters: {
+            query?: never;
+            header: {
+                "x-file-name": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/octet-stream": string;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnkiReportAnswer"];
                 };
             };
             /** @description Unauthorized */

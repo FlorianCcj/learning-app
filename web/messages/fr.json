@@ -224,7 +224,7 @@
   "Import": {
     "title": "Importer des cartes",
     "file": "Fichier",
-    "formats": "CSV, TSV ou Markdown, {limit, number} Mo au plus. Le fichier n'est pas conservé.",
+    "formats": "CSV, TSV, Markdown ou deck Anki, {limit, number} Mo au plus. Le fichier n'est pas conservé.",
     "howTable": "CSV ou TSV : une carte par ligne, le recto puis le verso.",
     "howMarkdown": "Markdown : # donne le nom du deck, chaque ## un recto, et le texte qui suit le verso.",
     "example": "Télécharger {name}",
@@ -257,7 +257,11 @@
       "text_outside_cards": "{count, plural, one {# ligne ignorée : elle n'appartient à aucune carte} other {# lignes ignorées : elles n'appartiennent à aucune carte}}",
       "label_too_long": "{count, plural, one {# étiquette trop longue, non reprise} other {# étiquettes trop longues, non reprises}}",
       "public_tag_limit": "{count, plural, one {# étiquette publique trop longue ou en trop} other {# étiquettes publiques trop longues ou en trop}}",
-      "label_is_folder": "{count, plural, one {# étiquette porte le nom d'un de vos dossiers partagés} other {# étiquettes portent le nom d'un de vos dossiers partagés}} : rien n'y est rangé"
+      "label_is_folder": "{count, plural, one {# étiquette porte le nom d'un de vos dossiers partagés} other {# étiquettes portent le nom d'un de vos dossiers partagés}} : rien n'y est rangé",
+      "image_occlusion": "{count, plural, one {# note refusée : Image Occlusion n'est pas repris} other {# notes refusées : Image Occlusion n'est pas repris}}",
+      "no_hole": "{count, plural, one {# note refusée : carte à trous sans trou} other {# notes refusées : cartes à trous sans trou}}",
+      "media_left_out": "{count, plural, one {# note sans ses images ni ses sons} other {# notes sans leurs images ni leurs sons}}",
+      "custom_note_type": "{count, plural, one {# type de note personnalisé, repris en recto et verso par ses deux premiers champs} other {# types de note personnalisés, repris en recto et verso par leurs deux premiers champs}}"
     },
     "keepDuplicates": "{count, plural, one {Importer aussi # doublon} other {Importer aussi les # doublons}}",
     "where": "Où importer",
@@ -279,13 +283,22 @@
     "commas": "Facultatif. Séparées par des virgules, vues de vous seulement.",
     "publicTags": "Étiquettes publiques",
     "aboutPublicTags": "Proposées si vous publiez un jour ce deck. D'ici là, personne ne les voit.",
-    "eachCard": "Reprendre aussi les étiquettes de chaque carte : {names}"
+    "eachCard": "Reprendre aussi les étiquettes de chaque carte : {names}",
+    "howAnki": "Un deck Anki (.apkg) arrive tout de suite : un deck par sous-deck, avec ses cartes basiques, inversées et à trous. Les images, les sons et la progression ne sont pas repris.",
+    "ankiCreated": "{count, plural, =0 {Aucune carte créée} one {# carte créée} other {# cartes créées}}, dans {decks, plural, one {# nouveau deck} other {# nouveaux decks}}.",
+    "ankiDeckCards": "{count, plural, =0 {aucune carte} one {# carte} other {# cartes}}",
+    "ankiAgain": "Importer un autre fichier"
   },
   "Errors": {
     "access_not_found": "Cet accès n'existe plus.",
     "account_required": "Il faut un compte pour créer un deck ici.",
     "age_not_declared": "Il faut avoir {limit, number} ans ou plus pour créer un compte. Vous pouvez continuer sans compte.",
     "already_contested": "Ce retrait a déjà été contesté.",
+    "anki_collection_package": "C'est une sauvegarde complète d'Anki (.colpkg). Exportez plutôt un deck, au format .apkg.",
+    "anki_file_too_big": "Ce deck Anki est trop gros : {limit, number} Mo au plus. Dans Anki, exportez-le de nouveau sans cocher « Inclure les médias » : l'app ne garde ni les images ni les sons.",
+    "anki_too_big": "Ce deck Anki est trop gros une fois décompressé : {limit, number} Mo au plus.",
+    "anki_unreadable": "Ce fichier n'est pas un deck Anki lisible.",
+    "anki_version_unknown": "Cette version du format d'Anki n'est pas reconnue. Exportez le deck en cochant « Assurer la compatibilité avec les anciennes versions ».",
     "back_empty": "Écrivez le verso de la carte.",
     "back_too_long": "Le verso est trop long : {limit, number} caractères au plus.",
     "card_changed": "Quelqu'un a modifié cette carte entre-temps. Copiez votre texte, puis rouvrez la carte pour voir sa nouvelle version.",

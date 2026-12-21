@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 from learning_app_api.domain.access.right import Right
 from learning_app_api.domain.cards.content import Content, Kind
 from learning_app_api.domain.cards.text import clean_line
+from learning_app_api.domain.imports.anki import AnkiRefused, read_anki
 from learning_app_api.domain.imports.encoding import UnknownEncoding, decode
 from learning_app_api.domain.imports.markdown import read_markdown
 from learning_app_api.domain.imports.reading import (
@@ -47,6 +48,7 @@ MARKDOWN = {"md", "markdown"}
 FIRST_CARDS = 5
 # Already cut to the limit when the file was read.
 MANY = 1_000_000
+BYTES_PER_MB = 1_000_000
 
 
 @dataclass(frozen=True)
@@ -176,6 +178,69 @@ def confirm_import(
         return report
 
 
+@dataclass(frozen=True)
+class AnkiDeck:
+    id: UUID
+    name: str
+    created: int
+
+
+@dataclass(frozen=True)
+class AnkiReport:
+    decks: list[AnkiDeck]
+    notes: list[Note]
+    new_session: str | None = None
+
+
+def import_anki(
+    context: Context, person: UUID | None, content: bytes, *, file_name: str, now: datetime
+) -> AnkiReport:
+    """One new deck per deck of the package that has cards (D-10), created at once: the
+    destination is not a choice. With or without an account; the file is never kept (D-125)."""
+    if file_name.lower().endswith(".colpkg"):
+        raise Refused("anki_collection_package")
+    settings = context.settings
+    try:
+        reading = read_anki(
+            content,
+            limits=_limits(context),
+            unpacked_max=settings.import_max_unpacked_mb * BYTES_PER_MB,
+        )
+    except AnkiRefused as refused:
+        raise Refused(refused.code, limit=settings.import_max_unpacked_mb) from None
+    total = sum(len(cards) for cards in reading.decks.values())
+    if total == 0:
+        raise Refused("import_empty")
+    if total > settings.import_max_cards:
+        raise Refused("too_many_cards", limit=settings.import_max_cards)
+    token = None
+    with context.database.write() as session:
+        if person is None:
+            person, token = open_guest_session(context, session, now=now)
+        check_room(context, session, person, total)
+        names, _ = clean_names(
+            (name for cards in reading.decks.values() for card in cards for name in card.labels),
+            max_chars=MANY,
+        )
+        taken = {key_of(name) for name in folder_names(session, person, names)}
+        notes = list(reading.notes) + [
+            Note(Reason.LABEL_IS_FOLDER, 1, name) for name in names if key_of(name) in taken
+        ]
+        decks = []
+        for name, cards in reading.decks.items():
+            deck = deck_store.add_deck(session, person, name, now=now)
+            added = deck_store.add_cards(
+                session, deck, person, [card.content for card in cards], now=now
+            )
+            by_card = [
+                (found, tuple(n for n in card.labels if key_of(n) not in taken))
+                for found, card in zip(added, cards, strict=True)
+            ]
+            label_cards(context, session, person, by_card, [], now=now)
+            decks.append(AnkiDeck(deck.id, deck.name, len(cards)))
+        return AnkiReport(decks, notes, token)
+
+
 def delete_old_drafts(context: Context, now: datetime) -> int:
     with context.database.write() as session:
         return store.delete_drafts_before(session, _oldest(context, now))
@@ -198,13 +263,7 @@ def _read(
     context: Context, content: bytes, file_name: str, separator: str | None
 ) -> dict[str, Any]:
     settings = context.settings
-    limits = Limits(
-        name_chars=settings.deck_name_max_chars,
-        card_chars=settings.card_field_max_chars,
-        label_chars=settings.label_name_max_chars,
-        public_tags=settings.public_tags_max,
-        public_tag_chars=settings.public_tag_max_chars,
-    )
+    limits = _limits(context)
     kind = file_name.rpartition(".")[2].lower()
     if kind not in TABLES | MARKDOWN:
         raise Refused("format_not_supported")
@@ -223,6 +282,17 @@ def _read(
         "converted": converted,
         "proposed_name": reading.deck_name or deck_name_from(file_name, limits) or "",
     }
+
+
+def _limits(context: Context) -> Limits:
+    settings = context.settings
+    return Limits(
+        name_chars=settings.deck_name_max_chars,
+        card_chars=settings.card_field_max_chars,
+        label_chars=settings.label_name_max_chars,
+        public_tags=settings.public_tags_max,
+        public_tag_chars=settings.public_tag_max_chars,
+    )
 
 
 def _as_json(reading: Reading) -> dict[str, Any]:

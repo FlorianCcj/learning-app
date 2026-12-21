@@ -17,3 +17,4 @@ export const firstLines = (notes: readonly Note[], most = 10) =>
     .slice(0, most)
     .map(({ line }) => line)
     .join(", ") + (notes.length > most ? "…" : "");
+export type AnkiReport = components["schemas"]["AnkiReportAnswer"];

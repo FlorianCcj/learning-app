@@ -439,7 +439,7 @@ Parcours : je signale un deck public et je suis ma demande. Un administrateur le
 
 ## Lot 26 · Importer un deck Anki
 
-- Statut : à faire
+- Statut : livré, en revue
 - Issue : aucune
 - Dépend de : lots 3, 5 et 10
 - Exigences : CA-28, CA-54
@@ -447,10 +447,10 @@ Parcours : je signale un deck public et je suis ma demande. Un administrateur le
 
 Parcours : je choisis un fichier `.apkg`, avec ou sans compte. Je retrouve mes cartes dans des decks, et un rapport dit ce qui n'a pas été repris, comme les images et les sons.
 
-- [ ] Étant donné un fichier `.apkg` avec des sous-decks, quand je l'importe, alors ses cartes arrivent dans de nouveaux decks, un par sous-deck, et le rapport liste ce qui n'est pas repris, images et sons compris. (CA-28)
-- [ ] Étant donné le même deck exporté dans le format actuel d'Anki et dans l'ancien, quand j'importe les deux, alors le résultat est le même. (CA-28)
-- [ ] Étant donné une carte à trous d'Anki avec un complément, quand je l'importe, alors le complément est conservé. (CA-02)
-- [ ] Étant donné une session sans compte, quand j'importe un deck Anki, alors ses cartes arrivent sans images ni sons et le fichier n'est pas gardé ; ajouter une image à une carte est refusé. (CA-54)
+- [x] Étant donné un fichier `.apkg` avec des sous-decks, quand je l'importe, alors ses cartes arrivent dans de nouveaux decks, un par sous-deck, et le rapport liste ce qui n'est pas repris, images et sons compris. (CA-28)
+- [x] Étant donné le même deck exporté dans le format actuel d'Anki et dans l'ancien, quand j'importe les deux, alors le résultat est le même. (CA-28)
+- [x] Étant donné une carte à trous d'Anki avec un complément, quand je l'importe, alors le complément est conservé. (CA-02)
+- [x] Étant donné une session sans compte, quand j'importe un deck Anki, alors ses cartes arrivent sans images ni sons et le fichier n'est pas gardé ; ajouter une image à une carte est refusé. (CA-54)
 
 ## Lot 27 · Exporter ses données ou un deck
 

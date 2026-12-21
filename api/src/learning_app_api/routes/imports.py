@@ -119,6 +119,53 @@ async def start_import(
     return PreviewAnswer.model_validate(started.preview)
 
 
+class AnkiDeckAnswer(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
+    name: str
+    created: int
+
+
+class AnkiReportAnswer(BaseModel):
+    """One new deck per deck of the package that has cards (D-10)."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    decks: list[AnkiDeckAnswer]
+    notes: list[NoteAnswer]
+
+
+@router.post(
+    "/anki",
+    status_code=status.HTTP_201_CREATED,
+    responses=errors(AccountRequired, NotFound),
+    openapi_extra={
+        "requestBody": {"required": True, "content": {"application/octet-stream": FILE}}
+    },
+)
+async def import_anki(
+    context: CurrentContext,
+    person: Visitor,
+    request: Request,
+    response: Response,
+    x_file_name: Annotated[str, Header()],
+) -> AnkiReportAnswer:
+    """Created at once, without a preview: there is no destination to choose."""
+    content = await _receive(request, context.settings.import_max_mb)
+    report = await run_in_threadpool(
+        imports.import_anki,
+        context,
+        person,
+        content,
+        file_name=unquote(x_file_name),
+        now=now(),
+    )
+    if report.new_session:
+        set_cookie(response, report.new_session, context.settings)
+    return AnkiReportAnswer.model_validate(report)
+
+
 @router.get("/{import_id}", responses=errors(NotFound))
 def preview_import(
     context: CurrentContext, person: Visitor, import_id: UUID, deck_id: UUID | None = None
