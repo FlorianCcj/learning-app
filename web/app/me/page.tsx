@@ -22,6 +22,7 @@ export default async function MePage() {
     reports,
     moderation,
     exportTexts,
+    transfer,
     { profile },
   ] = await Promise.all([
     getTranslations("Nav"),
@@ -32,6 +33,7 @@ export default async function MePage() {
     getTranslations("Reports"),
     getTranslations("Moderation"),
     getTranslations("Export"),
+    getTranslations("Transfer"),
     getMe(),
   ]);
   return (
@@ -57,6 +59,11 @@ export default async function MePage() {
         {profile && (
           <ButtonLink href="/me/groups" variant="secondary" icon="group">
             {groups("title")}
+          </ButtonLink>
+        )}
+        {profile && (
+          <ButtonLink href="/me/transfers" variant="secondary">
+            {transfer("offers")}
           </ButtonLink>
         )}
         {profile && (

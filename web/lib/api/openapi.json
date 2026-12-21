@@ -1533,6 +1533,367 @@
         }
       }
     },
+    "/api/transfers/{kind}/{target_id}": {
+      "put": {
+        "summary": "Offer",
+        "operationId": "offer_api_transfers__kind___target_id__put",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TargetKind"
+            }
+          },
+          {
+            "name": "target_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Target Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewTransfer"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      },
+      "get": {
+        "summary": "Read Transfer",
+        "operationId": "read_transfer_api_transfers__kind___target_id__get",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TargetKind"
+            }
+          },
+          {
+            "name": "target_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Target Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransferRead"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Cancel",
+        "operationId": "cancel_api_transfers__kind___target_id__delete",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TargetKind"
+            }
+          },
+          {
+            "name": "target_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Target Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/me/transfers": {
+      "get": {
+        "summary": "My Offers",
+        "operationId": "my_offers_api_me_transfers_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/OfferAnswer"
+                  },
+                  "type": "array",
+                  "title": "Response My Offers Api Me Transfers Get"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/transfers/{transfer_id}/answer": {
+      "post": {
+        "summary": "Answer",
+        "operationId": "answer_api_transfers__transfer_id__answer_post",
+        "parameters": [
+          {
+            "name": "transfer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Transfer Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/learning_app_api__routes__transfers__Answer"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
     "/api/decks": {
       "get": {
         "summary": "List Decks",
@@ -3047,7 +3408,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Answer"
+                "$ref": "#/components/schemas/learning_app_api__routes__groups__Answer"
               }
             }
           }
@@ -7819,36 +8180,6 @@
         "title": "AnkiReportAnswer",
         "description": "One new deck per deck of the package that has cards (D-10)."
       },
-      "Answer": {
-        "properties": {
-          "accept": {
-            "type": "boolean",
-            "title": "Accept"
-          },
-          "show_name": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Show Name"
-          },
-          "share_progress": {
-            "type": "boolean",
-            "title": "Share Progress",
-            "default": true
-          }
-        },
-        "type": "object",
-        "required": [
-          "accept"
-        ],
-        "title": "Answer",
-        "description": "`show_name`: needed to accept; nothing is chosen in advance (D-96). `share_progress`:\nshared by default where someone teaches the group, stopped at will (D-115)."
-      },
       "Approval": {
         "properties": {
           "needs_approval": {
@@ -10465,6 +10796,21 @@
         ],
         "title": "NewState"
       },
+      "NewTransfer": {
+        "properties": {
+          "to": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "To"
+          }
+        },
+        "type": "object",
+        "required": [
+          "to"
+        ],
+        "title": "NewTransfer",
+        "description": "`to`: the exact pseudonym of an account."
+      },
       "NextReturn": {
         "properties": {
           "days": {
@@ -10600,7 +10946,13 @@
           "deck_private_later",
           "report_updated",
           "report_answered",
-          "catalog_removed"
+          "catalog_removed",
+          "transfer_offered",
+          "transfer_accepted",
+          "transfer_declined",
+          "transfer_expired",
+          "transfer_cancelled",
+          "transfer_ended"
         ],
         "title": "NotificationKind",
         "description": "One sentence each, written by the site in the language of the person (D-86)."
@@ -10623,6 +10975,53 @@
         ],
         "title": "NotificationType",
         "description": "What a person chooses to see or not."
+      },
+      "OfferAnswer": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/TargetKind"
+          },
+          "target_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Target Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "creator": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Creator"
+          },
+          "answer_by": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Answer By"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "target_id",
+          "name",
+          "creator",
+          "answer_by"
+        ],
+        "title": "OfferAnswer"
       },
       "OpenLink": {
         "properties": {
@@ -10664,7 +11063,8 @@
           "label",
           "card_error",
           "shared_cards",
-          "group"
+          "group",
+          "transfer"
         ],
         "title": "Opens",
         "description": "Where a notification leads."
@@ -11938,6 +12338,84 @@
         "title": "TrackingAnswer",
         "description": "The totals are on the students shown who share (CA-78)."
       },
+      "TransferAnswer": {
+        "properties": {
+          "candidate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Candidate"
+          },
+          "answer_by": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answer By"
+          },
+          "suggested": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suggested"
+          },
+          "offered_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Offered At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "candidate",
+          "answer_by",
+          "suggested",
+          "offered_at"
+        ],
+        "title": "TransferAnswer",
+        "description": "`offered_at`: when the role goes on its own to the person suggested."
+      },
+      "TransferRead": {
+        "properties": {
+          "transfer": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TransferAnswer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "transfer"
+        ],
+        "title": "TransferRead"
+      },
       "ValidationError": {
         "properties": {
           "loc": {
@@ -12043,6 +12521,49 @@
           "progress"
         ],
         "title": "WeekAnswer"
+      },
+      "learning_app_api__routes__groups__Answer": {
+        "properties": {
+          "accept": {
+            "type": "boolean",
+            "title": "Accept"
+          },
+          "show_name": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Show Name"
+          },
+          "share_progress": {
+            "type": "boolean",
+            "title": "Share Progress",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "accept"
+        ],
+        "title": "Answer",
+        "description": "`show_name`: needed to accept; nothing is chosen in advance (D-96). `share_progress`:\nshared by default where someone teaches the group, stopped at will (D-115)."
+      },
+      "learning_app_api__routes__transfers__Answer": {
+        "properties": {
+          "accept": {
+            "type": "boolean",
+            "title": "Accept"
+          }
+        },
+        "type": "object",
+        "required": [
+          "accept"
+        ],
+        "title": "Answer"
       }
     }
   }

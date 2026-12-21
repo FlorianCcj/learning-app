@@ -5,6 +5,7 @@ import {
   getInstance,
   getKnownPersons,
   getReadingLinks,
+  getTransfer,
 } from "@/app/decks/data";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -12,6 +13,7 @@ import { GroupShareForm } from "./group-share-form";
 import { ReadingLinks } from "./reading-links";
 import { RemoveAccess } from "./remove-access";
 import { ShareForm } from "./share-form";
+import { TransferPanel } from "./transfer-panel";
 import type { Access, Target } from "./types";
 
 /** Partager un objet, et voir qui y a accès et par quel chemin (D-53). */
@@ -26,6 +28,9 @@ export async function AccessPanel({ target, confirm }: Props) {
     getInstance(),
     getGroups(),
   ]);
+  // Le rôle de créateur ne se retire pas : seul le créateur le transmet (D-21).
+  const creator = entries.some(({ is_me, origin }) => is_me && origin === "creator");
+  const transfer = creator ? await getTransfer(target.kind, target.id) : null;
   const mine = groups.filter(({ role }) => role === "owner" || role === "moderator");
   const { reading_link_days: days, reading_link_uses: uses } = instance;
   // Un lien ouvre un deck ou un dossier, jamais une carte seule (D-97).
@@ -84,6 +89,7 @@ export async function AccessPanel({ target, confirm }: Props) {
           proposed={{ days, uses }}
         />
       )}
+      {creator && <TransferPanel target={target} state={transfer} />}
     </>
   );
 }

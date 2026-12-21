@@ -335,6 +335,59 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/transfers/{kind}/{target_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Transfer */
+        get: operations["read_transfer_api_transfers__kind___target_id__get"];
+        /** Offer */
+        put: operations["offer_api_transfers__kind___target_id__put"];
+        post?: never;
+        /** Cancel */
+        delete: operations["cancel_api_transfers__kind___target_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/me/transfers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My Offers */
+        get: operations["my_offers_api_me_transfers_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/transfers/{transfer_id}/answer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Answer */
+        post: operations["answer_api_transfers__transfer_id__answer_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/decks": {
         parameters: {
             query?: never;
@@ -2035,22 +2088,6 @@ export interface components {
             /** Notes */
             notes: components["schemas"]["NoteAnswer"][];
         };
-        /**
-         * Answer
-         * @description `show_name`: needed to accept; nothing is chosen in advance (D-96). `share_progress`:
-         *     shared by default where someone teaches the group, stopped at will (D-115).
-         */
-        Answer: {
-            /** Accept */
-            accept: boolean;
-            /** Show Name */
-            show_name?: boolean | null;
-            /**
-             * Share Progress
-             * @default true
-             */
-            share_progress: boolean;
-        };
         /** Approval */
         Approval: {
             /** Needs Approval */
@@ -3150,6 +3187,14 @@ export interface components {
         NewState: {
             state: components["schemas"]["State"];
         };
+        /**
+         * NewTransfer
+         * @description `to`: the exact pseudonym of an account.
+         */
+        NewTransfer: {
+            /** To */
+            to: string;
+        };
         /** NextReturn */
         NextReturn: {
             /** Days */
@@ -3200,13 +3245,36 @@ export interface components {
          * @description One sentence each, written by the site in the language of the person (D-86).
          * @enum {string}
          */
-        NotificationKind: "share_received" | "access_lost" | "deck_deleted_later" | "deck_deleted" | "deck_deleted_cards_kept" | "deck_kept" | "cards_reset" | "card_suspended" | "card_error" | "card_error_fixed" | "card_error_closed" | "folder_deck_added" | "group_invited" | "class_tracking_started" | "deck_published" | "deck_private" | "deck_private_later" | "report_updated" | "report_answered" | "catalog_removed";
+        NotificationKind: "share_received" | "access_lost" | "deck_deleted_later" | "deck_deleted" | "deck_deleted_cards_kept" | "deck_kept" | "cards_reset" | "card_suspended" | "card_error" | "card_error_fixed" | "card_error_closed" | "folder_deck_added" | "group_invited" | "class_tracking_started" | "deck_published" | "deck_private" | "deck_private_later" | "report_updated" | "report_answered" | "catalog_removed" | "transfer_offered" | "transfer_accepted" | "transfer_declined" | "transfer_expired" | "transfer_cancelled" | "transfer_ended";
         /**
          * NotificationType
          * @description What a person chooses to see or not.
          * @enum {string}
          */
         NotificationType: "share" | "access_lost" | "deck_deleted" | "deck_private" | "group_invitation" | "card_for_all" | "deck_published" | "report" | "card_error" | "transfer" | "catalog_removal" | "class_tracking";
+        /** OfferAnswer */
+        OfferAnswer: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            kind: components["schemas"]["TargetKind"];
+            /**
+             * Target Id
+             * Format: uuid
+             */
+            target_id: string;
+            /** Name */
+            name: string;
+            /** Creator */
+            creator: string | null;
+            /**
+             * Answer By
+             * Format: date-time
+             */
+            answer_by: string;
+        };
         /** OpenLink */
         OpenLink: {
             /** Token */
@@ -3226,7 +3294,7 @@ export interface components {
          * @description Where a notification leads.
          * @enum {string}
          */
-        Opens: "deck" | "card" | "label" | "card_error" | "shared_cards" | "group";
+        Opens: "deck" | "card" | "label" | "card_error" | "shared_cards" | "group" | "transfer";
         /** OpensAnswer */
         OpensAnswer: {
             kind: components["schemas"]["Opens"];
@@ -3697,6 +3765,24 @@ export interface components {
             not_sharing: number;
             progress: components["schemas"]["ProgressAnswer"];
         };
+        /**
+         * TransferAnswer
+         * @description `offered_at`: when the role goes on its own to the person suggested.
+         */
+        TransferAnswer: {
+            /** Candidate */
+            candidate: string | null;
+            /** Answer By */
+            answer_by: string | null;
+            /** Suggested */
+            suggested: string | null;
+            /** Offered At */
+            offered_at: string | null;
+        };
+        /** TransferRead */
+        TransferRead: {
+            transfer: components["schemas"]["TransferAnswer"] | null;
+        };
         /** ValidationError */
         ValidationError: {
             /** Location */
@@ -3738,6 +3824,27 @@ export interface components {
              */
             at: string;
             progress: components["schemas"]["ProgressAnswer"];
+        };
+        /**
+         * Answer
+         * @description `show_name`: needed to accept; nothing is chosen in advance (D-96). `share_progress`:
+         *     shared by default where someone teaches the group, stopped at will (D-115).
+         */
+        learning_app_api__routes__groups__Answer: {
+            /** Accept */
+            accept: boolean;
+            /** Show Name */
+            show_name?: boolean | null;
+            /**
+             * Share Progress
+             * @default true
+             */
+            share_progress: boolean;
+        };
+        /** Answer */
+        learning_app_api__routes__transfers__Answer: {
+            /** Accept */
+            accept: boolean;
         };
     };
     responses: never;
@@ -4985,6 +5092,299 @@ export interface operations {
             };
         };
     };
+    read_transfer_api_transfers__kind___target_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                kind: components["schemas"]["TargetKind"];
+                target_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferRead"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    offer_api_transfers__kind___target_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                kind: components["schemas"]["TargetKind"];
+                target_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewTransfer"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    cancel_api_transfers__kind___target_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                kind: components["schemas"]["TargetKind"];
+                target_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    my_offers_api_me_transfers_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OfferAnswer"][];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    answer_api_transfers__transfer_id__answer_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                transfer_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["learning_app_api__routes__transfers__Answer"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
     list_decks_api_decks_get: {
         parameters: {
             query?: never;
@@ -6188,7 +6588,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Answer"];
+                "application/json": components["schemas"]["learning_app_api__routes__groups__Answer"];
             };
         };
         responses: {

@@ -273,3 +273,17 @@ export async function getModeration() {
     throw new Error(`GET /api/moderation: ${reports.response.status}`);
   return { reports: reports.data, removals: removals.data };
 }
+
+export async function getTransfer(kind: "deck" | "card" | "label", target_id: string) {
+  const { data, response } = await (
+    await personApi()
+  ).GET("/api/transfers/{kind}/{target_id}", { params: { path: { kind, target_id } } });
+  if (!data) throw new Error(`GET /api/transfers: ${response.status}`);
+  return data.transfer;
+}
+
+export async function getMyTransfers() {
+  const { data, response } = await (await personApi()).GET("/api/me/transfers");
+  if (!data) throw new Error(`GET /api/me/transfers: ${response.status}`);
+  return data;
+}

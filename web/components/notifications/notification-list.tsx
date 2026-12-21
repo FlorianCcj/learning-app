@@ -23,6 +23,8 @@ const PAGES: Record<components["schemas"]["Opens"], (id: string) => string> = {
   label: (id) => `/labels/${id}`,
   card_error: (id) => `/card-errors/${id}`,
   group: (id) => `/groups/${id}`,
+  // Je n'ai peut-être pas encore accès à l'objet : la liste de ce qu'on me propose (D-67).
+  transfer: () => "/me/transfers",
 };
 
 const never = () => () => {};

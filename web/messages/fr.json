@@ -379,6 +379,8 @@
     "too_many_cards": "Ce fichier a trop de cartes : {limit, number} au plus. Découpez-le et importez-le en plusieurs fois.",
     "too_many_public_tags": "Trop d'étiquettes publiques : {limit, number} au plus.",
     "too_many_requests": "Trop de demandes en peu de temps. Réessayez dans une minute.",
+    "transfer_not_found": "Cette proposition n'existe plus.",
+    "transfer_to_self": "Vous avez déjà ce rôle.",
     "unexpected": "Rien n'est enregistré : un problème est survenu. Réessayez."
   },
   "Failure": {
@@ -612,7 +614,13 @@
       "deck_private_later": "Le deck public « {name} » redevient privé : vous le gardez {days} jours, le temps de le copier.",
       "report_updated": "Votre signalement du deck « {name} » a changé d'état.",
       "report_answered": "Un administrateur a répondu à votre signalement du deck « {name} ».",
-      "catalog_removed": "Votre deck « {name} » a été retiré du catalogue. Ouvrez-le pour lire le motif."
+      "catalog_removed": "Votre deck « {name} » a été retiré du catalogue. Ouvrez-le pour lire le motif.",
+      "transfer_offered": "{actor} vous propose le rôle de créateur de « {name} », pour {days, plural, one {# jour} other {# jours}}.",
+      "transfer_accepted": "{actor} a accepté le rôle de créateur de « {name} ». Vous en restez propriétaire.",
+      "transfer_declined": "{actor} a refusé le rôle de créateur de « {name} ». Ouvrez le partage pour voir la personne préconisée.",
+      "transfer_expired": "{actor} n'a pas répondu à temps pour « {name} ». Ouvrez le partage pour voir la personne préconisée.",
+      "transfer_cancelled": "La proposition du rôle de créateur de « {name} » a été annulée.",
+      "transfer_ended": "Personne d'autre ne peut recevoir le rôle de créateur de « {name} » : vous le gardez."
     },
     "types": {
       "share": "Partage reçu",
@@ -934,5 +942,30 @@
   "Export": {
     "myData": "Télécharger mes données",
     "anki": "Exporter pour Anki"
+  },
+  "Transfer": {
+    "title": "Transmettre le rôle de créateur",
+    "about": "Vous gardez le rôle tant que personne n'a accepté, et vous pouvez annuler jusque-là. Ensuite, vous restez propriétaire.",
+    "to": "Pseudonyme de la personne",
+    "someoneElse": "Ou proposer à quelqu'un d'autre",
+    "offer": "Proposer le rôle",
+    "waiting": "Proposé à {name}, qui peut accepter jusqu'au {date}.",
+    "suggested": "La personne n'a pas accepté. Personne préconisée : {name}. Sans réponse de votre part, le rôle lui sera proposé le {date}.",
+    "offerTo": "Proposer à {name}",
+    "cancel": "Annuler la transmission",
+    "cancelWarning": "Vous gardez le rôle de créateur. La personne sollicitée est prévenue.",
+    "offers": "Rôles de créateur proposés",
+    "commitment": "Le créateur est la seule personne à pouvoir supprimer l'objet, et ne quitte ce rôle qu'en le transmettant.",
+    "none": "Aucun rôle ne vous est proposé.",
+    "kinds": {
+      "deck": "Deck « {name} »",
+      "card": "Carte « {name} »",
+      "label": "« {name} »"
+    },
+    "from": "proposé par {name}",
+    "until": "jusqu'au {date}",
+    "accept": "Accepter le rôle",
+    "acceptWarning": "Vous devenez le créateur : seule personne à pouvoir le supprimer, rôle que vous ne quitterez qu'en le transmettant.",
+    "decline": "Refuser"
   }
 }

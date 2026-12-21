@@ -9,13 +9,20 @@ Statuts : `fait` · `partiel` · `à faire` · `sans objet`. Le tableau se met �
 | 3 | CDC / TAD / CDR | fait | 2026-12-20 | TAD 0.8 (`docs/specs/tad.md`). CDC et CDR sans objet (D-124) |
 | 4 | Architecture, design system, règles | fait | 2026-12-20 | Thèmes (D-48, `web/app/themes.css`) et storyboards. API et site : couches en place, un test par couche. Composants dans les six thèmes. Une règle par couche dans `.claude/rules/`, chacune avec ses vérifications essayées |
 | 5 | Découpage en lots | fait | 2026-12-20 | `lots.md` : 29 lots en 4 versions, chacun des 104 critères de la première version dans un lot et un seul. Issues GitHub pour la V1 (lots 1 à 10) |
-| 6 | Lots | partiel | 2026-12-20 | 27 lots sur 29 livrés, en revue (lots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27) |
+| 6 | Lots | partiel | 2026-12-20 | 28 lots sur 29 livrés, en revue (lots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28) |
 | 7 | Revue et sécurité | à faire | | Revue UX des storyboards faite (`docs/revues-ux/`) |
 | 8 | Production | à faire | | |
 
 ## Changelog
 
 Entrée la plus récente en premier. Une entrée passée ne se réécrit pas.
+
+### 2026-12-20 · Lot 28 · Transmettre un deck
+
+- Dans le partage d'un deck, d'une carte ou d'une étiquette, le créateur seul voit « Transmettre le rôle de créateur » : proposer, suivre l'échéance, voir la personne préconisée, annuler.
+- « Rôles de créateur proposés » sur « Moi », ouvert aussi par la notification, même sans accès à l'objet : ce que le rôle engage, la date limite, accepter ou refuser.
+- Le rôle de créateur n'est pas un accès : il n'a pas d'identifiant à retirer, et un propriétaire ne peut ni le transmettre ni le prendre.
+- Tests : `tests/domain/test_succession.py`, `tests/services/test_transfers.py`, `tests/routes/test_transfers.py`, `e2e/tests/transfer.spec.ts`.
 
 ### 2026-12-20 · Lot 27 · Exporter ses données ou un deck
 

@@ -17,6 +17,7 @@ from learning_app_api.services.review import forget_old_ratings
 from learning_app_api.services.selection import erase_deleted_cards
 from learning_app_api.services.sessions import delete_old_sessions
 from learning_app_api.services.sharing import delete_old_invitations
+from learning_app_api.services.transfers import advance_transfers
 from learning_app_api.services.trash import erase_deleted_decks
 
 # Name of the step -> what it does, and how many items it handled. Running twice is harmless.
@@ -33,6 +34,7 @@ STEPS: dict[str, Callable[[Context, datetime], int]] = {
     "group_links": delete_old_group_links,
     "private_graces": end_graces,
     "reports": delete_old_reports,
+    "transfers": advance_transfers,
     "notifications": forget_old_notifications,
     "request_counts": forget_requests,
 }

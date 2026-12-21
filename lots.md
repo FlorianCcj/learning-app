@@ -469,7 +469,7 @@ Parcours : je télécharge toutes mes données dans un fichier, ou un seul deck 
 
 ## Lot 28 · Transmettre un deck
 
-- Statut : à faire
+- Statut : livré, en revue
 - Issue : aucune
 - Dépend de : lots 12, 15 et 17
 - Exigences : CA-38
@@ -477,10 +477,10 @@ Parcours : je télécharge toutes mes données dans un fichier, ou un seul deck 
 
 Parcours : je veux confier pour de bon un deck, une carte ou un dossier à quelqu'un. Je lui propose le rôle de créateur, et je le garde tant que personne n'a accepté.
 
-- [ ] Étant donné un deck, une carte ou un label dont je suis le créateur, quand quelqu'un veut me retirer ce rôle, alors c'est refusé, API comprise. (CA-38)
-- [ ] Étant donné une proposition de transmission, quand la personne accepte, alors elle devient créateur ; tant que personne n'a accepté, je garde le rôle et je peux annuler. (CA-38)
-- [ ] Étant donné un refus, ou un délai dépassé, quand l'app m'indique la personne préconisée et que je ne réponds pas à temps, alors le rôle lui est proposé automatiquement. (CA-38)
-- [ ] Étant donné les réglages de notifications, quand je cherche la transmission du rôle de créateur, alors elle est activée, bloquée et expliquée. (CA-23)
+- [x] Étant donné un deck, une carte ou un label dont je suis le créateur, quand quelqu'un veut me retirer ce rôle, alors c'est refusé, API comprise. (CA-38)
+- [x] Étant donné une proposition de transmission, quand la personne accepte, alors elle devient créateur ; tant que personne n'a accepté, je garde le rôle et je peux annuler. (CA-38)
+- [x] Étant donné un refus, ou un délai dépassé, quand l'app m'indique la personne préconisée et que je ne réponds pas à temps, alors le rôle lui est proposé automatiquement. (CA-38)
+- [x] Étant donné les réglages de notifications, quand je cherche la transmission du rôle de créateur, alors elle est activée, bloquée et expliquée. (CA-23)
 
 ## Lot 29 · Supprimer son compte
 

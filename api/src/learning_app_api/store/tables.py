@@ -683,3 +683,28 @@ class CatalogRemoval(Table):
     contest: Mapped[str | None]
     contested_at: Mapped[datetime | None]
     republish_allowed: Mapped[bool] = mapped_column(default=False)
+
+
+class Transfer(Table):
+    """The role of creator offered to someone, who must accept (D-67). One at a time per object.
+    The creator keeps the role until someone accepts. After a refusal or a missed deadline, the
+    app suggests the next person in the order of succession (D-38); without an answer from the
+    creator, the role is offered to them."""
+
+    __tablename__ = "transfers"
+    __table_args__ = (UniqueConstraint("target_kind", "target_id"),)
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid7)
+    # deck, card or label: no foreign key, as for notifications.
+    target_kind: Mapped[str]
+    target_id: Mapped[UUID]
+    # Asked now; None while the creator is to answer about `suggested_id`.
+    candidate_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), index=True
+    )
+    answer_by: Mapped[datetime | None] = mapped_column(index=True)
+    suggested_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    suggested_at: Mapped[datetime | None] = mapped_column(index=True)
+    # Those who declined or did not answer: never asked again in this transfer.
+    tried: Mapped[list[str]] = mapped_column(JSON, default=list)
+    started_at: Mapped[datetime]

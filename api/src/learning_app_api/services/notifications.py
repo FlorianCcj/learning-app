@@ -30,6 +30,7 @@ from learning_app_api.store import accounts as account_store
 from learning_app_api.store import decks as deck_store
 from learning_app_api.store import groups as group_store
 from learning_app_api.store import notifications as store
+from learning_app_api.store import transfers as transfer_store
 from learning_app_api.store.access import Target
 from learning_app_api.store.tables import Card, Deck, Notification
 
@@ -47,6 +48,8 @@ class Opens(StrEnum):
     SHARED_CARDS = "shared_cards"
     # A group, or the invitation to it.
     GROUP = "group"
+    # The role of creator offered to me, while I can still answer (D-67).
+    TRANSFER = "transfer"
 
 
 @dataclass(frozen=True)
@@ -239,6 +242,11 @@ def _reachable(
         (Opens.GROUP, group): (Opens.GROUP, group)
         for group in ids.get(Opens.GROUP, ())
         if _in_or_invited(session, person, group)
+    }
+    found |= {
+        (Opens.TRANSFER, transfer.id): (Opens.TRANSFER, transfer.id)
+        for transfer in transfer_store.offered_to(session, person, clock.now())
+        if transfer.id in ids.get(Opens.TRANSFER, ())
     }
     errors = store.find_errors(session, ids.get(Opens.CARD_ERROR, ()))
     cards = readable_cards_among(session, person, {error.card_id for error in errors.values()})

@@ -91,6 +91,8 @@ export const ERROR_CODES = [
   "too_many_cards",
   "too_many_public_tags",
   "too_many_requests",
+  "transfer_not_found",
+  "transfer_to_self",
   "unexpected",
 ] as const;
 export type ErrorCode = (typeof ERROR_CODES)[number];

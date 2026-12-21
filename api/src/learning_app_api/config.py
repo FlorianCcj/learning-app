@@ -75,6 +75,9 @@ class Settings(BaseSettings):
     deck_private_grace_days: int = Field(default=30, ge=1)
     # A report is erased so long after its decision (D-73).
     report_days: int = Field(default=365, ge=1)
+    # To accept the role of creator; then for the creator to answer about the next person (D-67).
+    transfer_accept_days: int = Field(default=30, ge=1)
+    transfer_creator_reply_days: int = Field(default=7, ge=1)
     invite_link_uses: int = Field(default=40, ge=1)
 
     deck_name_max_chars: int = Field(default=100, ge=1)

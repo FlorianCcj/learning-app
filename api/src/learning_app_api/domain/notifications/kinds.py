@@ -56,6 +56,14 @@ class NotificationKind(StrEnum):
     REPORT_ANSWERED = "report_answered"
     # To the creator of a deck taken out of the catalog, with the reason (D-73).
     CATALOG_REMOVED = "catalog_removed"
+    # The role of creator (D-67): offered to me, then what became of my offer.
+    TRANSFER_OFFERED = "transfer_offered"
+    TRANSFER_ACCEPTED = "transfer_accepted"
+    TRANSFER_DECLINED = "transfer_declined"
+    TRANSFER_EXPIRED = "transfer_expired"
+    TRANSFER_CANCELLED = "transfer_cancelled"
+    # Nobody left to ask: the creator keeps the role.
+    TRANSFER_ENDED = "transfer_ended"
 
 
 TYPES: dict[NotificationKind, NotificationType] = {
@@ -79,4 +87,10 @@ TYPES: dict[NotificationKind, NotificationType] = {
     NotificationKind.REPORT_UPDATED: NotificationType.REPORT,
     NotificationKind.REPORT_ANSWERED: NotificationType.REPORT,
     NotificationKind.CATALOG_REMOVED: NotificationType.CATALOG_REMOVAL,
+    NotificationKind.TRANSFER_OFFERED: NotificationType.TRANSFER,
+    NotificationKind.TRANSFER_ACCEPTED: NotificationType.TRANSFER,
+    NotificationKind.TRANSFER_DECLINED: NotificationType.TRANSFER,
+    NotificationKind.TRANSFER_EXPIRED: NotificationType.TRANSFER,
+    NotificationKind.TRANSFER_CANCELLED: NotificationType.TRANSFER,
+    NotificationKind.TRANSFER_ENDED: NotificationType.TRANSFER,
 }
