@@ -7,6 +7,10 @@ const securityHeaders = [
   // Un lien de lecture ou d'invitation est un secret : son URL ne part pas vers un autre site.
   { key: "Referrer-Policy", value: "same-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+  // Le navigateur ne revient plus en http (#29) ; il l'ignore sur une page servie en http.
+  ...(process.env.NODE_ENV === "production"
+    ? [{ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" }]
+    : []),
 ];
 
 const nextConfig: NextConfig = {
