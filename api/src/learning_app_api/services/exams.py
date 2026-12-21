@@ -11,9 +11,15 @@ from learning_app_api.domain.cards.text import clean_line
 from learning_app_api.domain.review.day import review_day
 from learning_app_api.domain.review.exam import Plan, days_left, last_round_starts, plan_exam
 from learning_app_api.domain.review.session import Counts
-from learning_app_api.services.access import CardAlone, readable_deck, readable_decks_among
+from learning_app_api.services.access import (
+    CardAlone,
+    reached_label,
+    readable_deck,
+    readable_decks_among,
+    readable_labels_among,
+)
 from learning_app_api.services.context import AccountRequired, Context, NotFound, Refused
-from learning_app_api.services.labels import own_label, readable_items
+from learning_app_api.services.labels import readable_items
 from learning_app_api.services.review import (
     PersonCards,
     Review,
@@ -24,7 +30,6 @@ from learning_app_api.services.review import (
 )
 from learning_app_api.services.text import accepted
 from learning_app_api.store import exams as store
-from learning_app_api.store import labels as label_store
 from learning_app_api.store import review as review_store
 from learning_app_api.store.tables import Deck, Exam
 
@@ -126,11 +131,11 @@ def read_exam(
         exam, person = _own_exam(session, person, exam_id)
         deck_ids, label_ids = store.targets_of(session, exam)
         scope = _scope(session, person, deck_ids, label_ids)
-        labels = {label.id: label.name for label in label_store.labels_of(session, person)}
+        labels = readable_labels_among(session, person, label_ids)
         return ExamContent(
             _summary(context, session, person, exam, scope, now=now),
             [deck.name for deck in scope.decks if deck.id in deck_ids],
-            [labels[key] for key in label_ids if key in labels],
+            [labels[key].name for key in label_ids if key in labels],
         )
 
 
@@ -188,7 +193,7 @@ def _accepted_targets(
     for deck in deck_ids:
         readable_deck(session, person, deck)
     for label in label_ids:
-        own_label(session, person, label)
+        reached_label(session, person, label)
     if not deck_ids and not label_ids:
         raise Refused("exam_without_target")
     return person, list(dict.fromkeys(deck_ids)), list(dict.fromkeys(label_ids))
@@ -213,12 +218,10 @@ def _scope(
     """Without what the person can no longer read."""
     decks = readable_decks_among(session, person, deck_ids)
     alone: list[CardAlone] = []
-    for label_id in label_ids:
-        label = label_store.find_label(session, label_id)
-        if label:
-            carried, cards = readable_items(session, person, label)
-            decks |= {deck.id: deck for deck in carried}
-            alone += cards
+    for label in readable_labels_among(session, person, label_ids).values():
+        carried, cards = readable_items(session, person, label)
+        decks |= {deck.id: deck for deck in carried}
+        alone += cards
     return _Scope(list(decks.values()), alone)
 
 

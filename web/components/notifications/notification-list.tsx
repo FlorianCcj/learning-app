@@ -85,6 +85,7 @@ function Row({ notification, time }: { notification: Notification; time: string 
         {t(`kinds.${sentence}`, {
           actor: notification.actor ? `@${notification.actor}` : t("someone"),
           name: params.name ?? "",
+          folder: params.folder ?? "",
           right: String(params.right ?? ""),
           count: Number(params.count ?? 0),
           days: Number(params.days ?? 0),

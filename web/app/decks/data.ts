@@ -79,6 +79,12 @@ export async function getLabels() {
   return data;
 }
 
+export async function getFolders() {
+  const { data, response } = await (await personApi()).GET("/api/folders");
+  if (!data) throw new Error(`GET /api/folders: ${response.status}`);
+  return data;
+}
+
 export const getLabel = cache(async (label_id: string) => {
   const { data, response } = await (
     await personApi()

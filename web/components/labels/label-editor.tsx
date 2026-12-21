@@ -69,6 +69,7 @@ function LabelDialog({ target, current, mine, onClose }: Props & { onClose: () =
     <Dialog title={t("title")} onClose={onClose}>
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
         <p>{t("mineOnly")}</p>
+        <p className="text-sm text-muted">{t("folderHint")}</p>
         {refusal && (
           <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
         )}

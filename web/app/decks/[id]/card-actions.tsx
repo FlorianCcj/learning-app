@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
+import { PutInFolder } from "@/components/labels/put-in-folder";
 import { LabelEditor } from "@/components/labels/label-editor";
 import { CopyCard } from "@/components/cards/copy-card";
 import { ReportError } from "@/components/cards/report-error";
@@ -79,6 +80,7 @@ export function CardActions({
           {t("share")}
         </ButtonLink>
       )}
+      {canShare && canCopy && <PutInFolder target={{ cardId }} already={[]} />}
       {canCopy && <CopyCard cardId={cardId} started={started} />}
       {/* Qui peut modifier la carte la corrige. */}
       {canReport && !canEdit && <ReportError cardId={cardId} />}

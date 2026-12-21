@@ -25,6 +25,8 @@ class Reason(StrEnum):
     HEADER_NOT_APPLIED = "header_not_applied"
     COLUMN_NOT_IMPORTED = "column_not_imported"
     LABEL_TOO_LONG = "label_too_long"
+    # A name that the person already gave to a folder: putting cards there would share them.
+    LABEL_IS_FOLDER = "label_is_folder"
     PUBLIC_TAG_LIMIT = "public_tag_limit"
     TEXT_OUTSIDE_CARDS = "text_outside_cards"
 

@@ -7,7 +7,9 @@ import { ShareForm } from "./share-form";
 import type { Access, Target } from "./types";
 
 /** Partager un objet, et voir qui y a accès et par quel chemin (D-53). */
-export async function AccessPanel({ target }: { target: Target }) {
+type Props = { target: Target; confirm?: { items: number } };
+
+export async function AccessPanel({ target, confirm }: Props) {
   const [t, locale, { entries, giveable }, known] = await Promise.all([
     getTranslations("Access"),
     getLocale(),
@@ -24,7 +26,7 @@ export async function AccessPanel({ target }: { target: Target }) {
   return (
     <>
       <p>{t("original")}</p>
-      <ShareForm target={target} giveable={giveable} known={known} />
+      <ShareForm target={target} giveable={giveable} known={known} confirm={confirm} />
       <section className="flex flex-col gap-3">
         <h2 className="text-xl">{t("who")}</h2>
         <ul className="flex flex-col gap-3">

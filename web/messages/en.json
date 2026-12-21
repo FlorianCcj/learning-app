@@ -135,7 +135,8 @@
     "name": "Name",
     "rename": "Rename",
     "delete": "Delete the tag",
-    "deleteWarning": "The tag disappears. The decks and the cards stay."
+    "deleteWarning": "The tag disappears. The decks and the cards stay.",
+    "folderHint": "To use a shared folder, choose “Put in a folder”."
   },
   "NewCard": {
     "title": "New card",
@@ -254,7 +255,8 @@
       "column_not_imported": "{count, plural, one {# column left out} other {# columns left out}}",
       "text_outside_cards": "{count, plural, one {# line ignored: it belongs to no card} other {# lines ignored: they belong to no card}}",
       "label_too_long": "{count, plural, one {# tag too long, left out} other {# tags too long, left out}}",
-      "public_tag_limit": "{count, plural, one {# public tag too long or too many} other {# public tags too long or too many}}"
+      "public_tag_limit": "{count, plural, one {# public tag too long or too many} other {# public tags too long or too many}}",
+      "label_is_folder": "{count, plural, one {# tag has the name of one of your shared folders} other {# tags have the name of one of your shared folders}}: nothing was put there"
     },
     "keepDuplicates": "{count, plural, one {Import # duplicate too} other {Import the # duplicates too}}",
     "where": "Import into",
@@ -308,6 +310,8 @@
     "import_not_found": "This import has expired. Choose the file again.",
     "label_empty": "Give this tag a name.",
     "label_exists": "You already have a tag with this name.",
+    "label_holds_others": "The tag holds a deck or a card that you do not manage.",
+    "label_is_folder": "This is the name of one of your shared folders. Use “Put in a folder” instead.",
     "label_not_found": "This tag does not exist any more.",
     "label_too_long": "A tag is too long: {limit, number} characters at most.",
     "last_name_too_long": "{limit, number} characters at most.",
@@ -316,6 +320,7 @@
     "name_empty": "Give this deck a name.",
     "name_too_long": "This name is too long: {limit, number} characters at most.",
     "network": "Nothing was saved: the connection failed. Try again.",
+    "not_a_folder": "This is no longer a shared folder.",
     "notification_imposed": "These notifications stay on.",
     "person_unknown": "Nobody has this username. Check it, or enter a full email address.",
     "pseudonym_invalid": "From 3 to {limit, number} letters, digits, dots, hyphens or underscores.",
@@ -551,7 +556,8 @@
       "deck_deleted_later": "{actor} deleted the deck “{name}”. It will be erased {days, plural, one {# day} other {# days}} later: to keep it, copy it.",
       "deck_deleted": "{actor} deleted the deck “{name}”.",
       "deck_deleted_cards_kept": "{actor} deleted the deck “{name}”. {count, plural, one {Your card is} other {Your # cards are}} in your trash for {days, plural, one {# day} other {# days}}.",
-      "deck_kept": "{actor} cancelled the deletion of the deck “{name}”."
+      "deck_kept": "{actor} cancelled the deletion of the deck “{name}”.",
+      "folder_deck_added": "{actor} put “{name}” in the folder “{folder}”: it is now in your reviews."
     },
     "types": {
       "share": "Something shared with you",
@@ -601,5 +607,37 @@
     "aboutKept": "The cards you had added or edited in a deleted deck.",
     "cancel": "Cancel the deletion",
     "aboutCancel": "Cancelling gives the deck back to everyone, with each person's rights and progress."
+  },
+  "Folders": {
+    "title": "Folders",
+    "about": "A folder is shared: it gives access to what it holds.",
+    "of": "{creator} · {name}",
+    "items": "{count, plural, =0 {No items} one {# item} other {# items}}",
+    "persons": "{count, plural, =0 {Nobody else has access to it yet.} one {# other person has access to it.} other {# other people have access to it.}}",
+    "empty": "This folder is empty.",
+    "review": "Review the folder",
+    "manage": "Manage the folder",
+    "share": "Share the folder",
+    "shareTag": "Share the tag",
+    "becomes": "Once shared, the tag becomes a folder: it gives access to what it holds, and to what you put there later.",
+    "unmanaged": "It cannot be shared: you do not manage everything that has this tag.",
+    "takeOffFirst": "Take them off first. This only changes your sorting.",
+    "takeOff": "Take the tag off",
+    "takeOut": "Take out of the folder",
+    "takeOutNamed": "Take out of the folder: {name}",
+    "takeOffNamed": "Take the tag off: {name}",
+    "addedBy": "added by {name}",
+    "stop": "Stop sharing",
+    "stopWarning": "{count, plural, =0 {Nobody else has access to it any more.} one {# person loses access to what it holds.} other {# people lose access to what it holds.}} What others put there is taken out. The folder becomes your tag again.",
+    "delete": "Delete the folder",
+    "deleteWarning": "The folder disappears, and the others lose the access it gave. Decks and cards stay.",
+    "confirmShare": "Access to {items, plural, one {# item} other {# items}}, and to what is put there later: {right}.",
+    "putIn": "Put in a folder",
+    "which": "Folder",
+    "noFolder": "No folder to put it in. To create one, share one of your tags.",
+    "putInWarning": "Putting it there shares it: {count, plural, one {# other person} other {# other people}} will have access to it.",
+    "put": "Put it there",
+    "notFollowed": "This folder is not in your reviews.",
+    "followed": "The decks in this folder, and those put there later, are in your reviews."
   }
 }

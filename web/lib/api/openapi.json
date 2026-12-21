@@ -1743,6 +1743,7 @@
     "/api/labels/{label_id}": {
       "get": {
         "summary": "Read Label",
+        "description": "A tag of mine, or a folder.",
         "operationId": "read_label_api_labels__label_id__get",
         "parameters": [
           {
@@ -1818,6 +1819,16 @@
           "204": {
             "description": "Successful Response"
           },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
           "404": {
             "content": {
               "application/json": {
@@ -1859,6 +1870,523 @@
           "204": {
             "description": "Successful Response"
           },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/folders": {
+      "get": {
+        "summary": "List Folders",
+        "description": "Those I share and those shared with me.",
+        "operationId": "list_folders_api_folders_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/FolderAnswer"
+                  },
+                  "type": "array",
+                  "title": "Response List Folders Api Folders Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/labels/{label_id}/sharing": {
+      "delete": {
+        "summary": "Stop Sharing",
+        "description": "The folder becomes a tag again.",
+        "operationId": "stop_sharing_api_labels__label_id__sharing_delete",
+        "parameters": [
+          {
+            "name": "label_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Label Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/labels/{label_id}/review": {
+      "put": {
+        "summary": "Follow",
+        "description": "What it holds enters my reviews, now and later.",
+        "operationId": "follow_api_labels__label_id__review_put",
+        "parameters": [
+          {
+            "name": "label_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Label Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Stop Following",
+        "operationId": "stop_following_api_labels__label_id__review_delete",
+        "parameters": [
+          {
+            "name": "label_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Label Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      },
+      "get": {
+        "summary": "Open Label Review",
+        "description": "The cards that carry the label, or whose deck carries it.",
+        "operationId": "open_label_review_api_labels__label_id__review_get",
+        "parameters": [
+          {
+            "name": "label_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Label Id"
+            }
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/Mode",
+              "default": "due"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 1000,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewAnswer"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/labels/{label_id}/decks/{deck_id}": {
+      "put": {
+        "summary": "Put Deck In",
+        "description": "Shares the deck with everyone who reaches the folder.",
+        "operationId": "put_deck_in_api_labels__label_id__decks__deck_id__put",
+        "parameters": [
+          {
+            "name": "label_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Label Id"
+            }
+          },
+          {
+            "name": "deck_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Deck Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Take Deck Out",
+        "operationId": "take_deck_out_api_labels__label_id__decks__deck_id__delete",
+        "parameters": [
+          {
+            "name": "label_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Label Id"
+            }
+          },
+          {
+            "name": "deck_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Deck Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/labels/{label_id}/cards/{card_id}": {
+      "put": {
+        "summary": "Put Card In",
+        "operationId": "put_card_in_api_labels__label_id__cards__card_id__put",
+        "parameters": [
+          {
+            "name": "label_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Label Id"
+            }
+          },
+          {
+            "name": "card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Card Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Take Card Out",
+        "operationId": "take_card_out_api_labels__label_id__cards__card_id__delete",
+        "parameters": [
+          {
+            "name": "label_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Label Id"
+            }
+          },
+          {
+            "name": "card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Card Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
           "404": {
             "content": {
               "application/json": {
@@ -1885,7 +2413,7 @@
     "/api/decks/{deck_id}/labels": {
       "get": {
         "summary": "Deck Labels",
-        "description": "Mine only: nobody sees the labels of others.",
+        "description": "Mine only: nobody sees the tags of others. And the folders I reach that hold this deck.",
         "operationId": "deck_labels_api_decks__deck_id__labels_get",
         "parameters": [
           {
@@ -2140,84 +2668,6 @@
                 }
               }
             }
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorAnswer"
-                }
-              }
-            },
-            "description": "Unprocessable Content"
-          }
-        }
-      }
-    },
-    "/api/labels/{label_id}/review": {
-      "get": {
-        "summary": "Open Label Review",
-        "description": "The cards that carry the label, or whose deck carries it.",
-        "operationId": "open_label_review_api_labels__label_id__review_get",
-        "parameters": [
-          {
-            "name": "label_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Label Id"
-            }
-          },
-          {
-            "name": "mode",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "$ref": "#/components/schemas/Mode",
-              "default": "due"
-            }
-          },
-          {
-            "name": "size",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "integer",
-                  "maximum": 1000,
-                  "minimum": 1
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Size"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ReviewAnswer"
-                }
-              }
-            }
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorAnswer"
-                }
-              }
-            },
-            "description": "Not Found"
           },
           "422": {
             "content": {
@@ -4565,12 +5015,20 @@
             },
             "type": "object",
             "title": "Cards"
+          },
+          "folders": {
+            "items": {
+              "$ref": "#/components/schemas/FolderNameAnswer"
+            },
+            "type": "array",
+            "title": "Folders"
           }
         },
         "type": "object",
         "required": [
           "deck",
-          "cards"
+          "cards",
+          "folders"
         ],
         "title": "DeckLabelsAnswer"
       },
@@ -4897,6 +5355,83 @@
         ],
         "title": "FacesAnswer"
       },
+      "FolderAnswer": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "creator": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Creator"
+          },
+          "right": {
+            "$ref": "#/components/schemas/RightName"
+          },
+          "item_count": {
+            "type": "integer",
+            "title": "Item Count"
+          },
+          "persons": {
+            "type": "integer",
+            "title": "Persons"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "creator",
+          "right",
+          "item_count",
+          "persons"
+        ],
+        "title": "FolderAnswer"
+      },
+      "FolderNameAnswer": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "creator": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Creator"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "creator"
+        ],
+        "title": "FolderNameAnswer",
+        "description": "`creator`: a pseudonym; null for one of mine."
+      },
       "GradeName": {
         "type": "string",
         "enum": [
@@ -5092,6 +5627,32 @@
             "type": "string",
             "title": "Name"
           },
+          "creator": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Creator"
+          },
+          "right": {
+            "$ref": "#/components/schemas/RightName"
+          },
+          "shared": {
+            "type": "boolean",
+            "title": "Shared"
+          },
+          "persons": {
+            "type": "integer",
+            "title": "Persons"
+          },
+          "in_review": {
+            "type": "boolean",
+            "title": "In Review"
+          },
           "decks": {
             "items": {
               "$ref": "#/components/schemas/DeckAnswer"
@@ -5105,14 +5666,30 @@
             },
             "type": "array",
             "title": "Cards"
+          },
+          "added_by": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "format": "uuid"
+            },
+            "type": "object",
+            "title": "Added By"
           }
         },
         "type": "object",
         "required": [
           "id",
           "name",
+          "creator",
+          "right",
+          "shared",
+          "persons",
+          "in_review",
           "decks",
-          "cards"
+          "cards",
+          "added_by"
         ],
         "title": "LabelContentAnswer"
       },
@@ -5177,6 +5754,10 @@
             "format": "uuid",
             "title": "Id"
           },
+          "can_manage": {
+            "type": "boolean",
+            "title": "Can Manage"
+          },
           "deck_name": {
             "anyOf": [
               {
@@ -5196,6 +5777,7 @@
         "type": "object",
         "required": [
           "id",
+          "can_manage",
           "deck_name",
           "front"
         ],
@@ -5617,7 +6199,8 @@
           "card_suspended",
           "card_error",
           "card_error_fixed",
-          "card_error_closed"
+          "card_error_closed",
+          "folder_deck_added"
         ],
         "title": "NotificationKind",
         "description": "One sentence each, written by the site in the language of the person (D-86)."
@@ -5895,6 +6478,7 @@
           "header_not_applied",
           "column_not_imported",
           "label_too_long",
+          "label_is_folder",
           "public_tag_limit",
           "text_outside_cards"
         ],
@@ -6346,7 +6930,8 @@
         "type": "string",
         "enum": [
           "deck",
-          "card"
+          "card",
+          "label"
         ],
         "title": "TargetKind"
       },

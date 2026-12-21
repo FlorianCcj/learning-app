@@ -13,10 +13,21 @@ type Props = {
   back: { href: string; label: string };
   /** Ce que l'on partage, quand le titre ne suffit pas. */
   children?: ReactNode;
+  /** Faux : ce qui empêche de partager est dit dans `children`. */
+  canShare?: boolean;
+  /** Un dossier : combien d'éléments s'ouvrent, à confirmer avant de partager (D-68). */
+  confirm?: { items: number };
 };
 
 /** Partager demande un compte : sans lui, l'app propose de se connecter. */
-export async function AccessScreen({ target, page, back, children }: Props) {
+export async function AccessScreen({
+  target,
+  page,
+  back,
+  children,
+  canShare = true,
+  confirm,
+}: Props) {
   const [t, errors, { kind }] = await Promise.all([
     getTranslations("Access"),
     getTranslations("Errors"),
@@ -25,15 +36,15 @@ export async function AccessScreen({ target, page, back, children }: Props) {
   return (
     <Screen title={t("title")} back={back}>
       {children}
-      {kind === "account" ? (
-        <AccessPanel target={target} />
-      ) : (
+      {kind !== "account" ? (
         <>
           <p>{errors("account_required", { limit: 0 })}</p>
           <div>
             <SignInLink destination={page} />
           </div>
         </>
+      ) : (
+        canShare && <AccessPanel target={target} confirm={confirm} />
       )}
     </Screen>
   );

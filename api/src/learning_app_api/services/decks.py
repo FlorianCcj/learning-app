@@ -32,6 +32,7 @@ from learning_app_api.services.access import (
     readable_card,
     readable_deck,
     readable_decks_among,
+    readable_labels_among,
 )
 from learning_app_api.services.accounts import check_room
 from learning_app_api.services.context import Conflict, Context, Forbidden, Refused
@@ -168,8 +169,14 @@ def _days_left(deck: Deck) -> int | None:
 
 
 def among_reviewed(session: Session, person: UUID, decks: Iterable[Deck]) -> list[Deck]:
-    """Those that the person reviews: their own, and the ones they added (D-50)."""
+    """Those that the person reviews: their own, the ones they added, and those in a folder they
+    follow and still reach (D-50, D-94)."""
     added, excluded = review_store.chosen_decks(session, person)
+    in_folders = review_store.decks_in_followed_folders(session, person)
+    folders = readable_labels_among(
+        session, person, {label for labels in in_folders.values() for label in labels}
+    )
+    added |= {deck for deck, labels in in_folders.items() if labels & folders.keys()}
     return [
         deck
         for deck in decks

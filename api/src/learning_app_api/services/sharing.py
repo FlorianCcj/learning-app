@@ -22,9 +22,12 @@ from learning_app_api.services import clock
 from learning_app_api.services.access import (
     card_path,
     deck_path,
+    label_path,
+    persons_on,
     reach_of,
     reached_card,
     reached_deck,
+    reached_label,
     readable_decks_among,
     require_account,
 )
@@ -33,13 +36,15 @@ from learning_app_api.services.notifications import named, notify, tell_share
 from learning_app_api.store import access as store
 from learning_app_api.store import accounts as account_store
 from learning_app_api.store import decks as deck_store
+from learning_app_api.store import labels as label_store
 from learning_app_api.store.access import Target
-from learning_app_api.store.tables import Card, Deck, Grant, Invitation
+from learning_app_api.store.tables import Card, Deck, Grant, Invitation, Label
 
 
 class TargetKind(StrEnum):
     DECK = "deck"
     CARD = "card"
+    LABEL = "label"
 
 
 @dataclass(frozen=True)
@@ -104,6 +109,8 @@ def share(
         target, mine = _reached(session, person, kind, target_id, Right.MANAGE)
         if not can_give(mine.right, right):
             raise Forbidden
+        if isinstance(target, Label) and not store.is_shared(session, target, now):
+            _check_content(session, person, target)
         if looks_like_email(to):
             email = clean_email(to)
             if email == me.email:
@@ -136,6 +143,8 @@ def revoke(context: Context, person: UUID | None, access_id: UUID, *, now: datet
         given = _removable(session, person, access_id)
         target = store.target_of(session, given)
         store.delete_row(session, given)
+        if isinstance(target, Label) and not store.is_shared(session, target, now):
+            take_out_others(session, target)
         if isinstance(given, Grant) and not _path_to(session, given.user_id, target):
             name = named(target)
             notify(
@@ -188,7 +197,48 @@ def accept_invitation(session: Session, person: UUID, target: Target, *, now: da
 
 def delete_old_invitations(context: Context, now: datetime) -> int:
     with context.database.write() as session:
-        return store.delete_invitations(session, now)
+        labels = store.labels_with_old_invitations(session, now)
+        deleted = store.delete_invitations(session, now)
+        for label in labels:
+            if not store.is_shared(session, label, now):
+                take_out_others(session, label)
+        return deleted
+
+
+def tell_lost(session: Session, label: Label, actor: UUID, *, now: datetime) -> None:
+    notify(
+        session,
+        persons_on(session, label).keys(),
+        NotificationKind.ACCESS_LOST,
+        actor=actor,
+        now=now,
+        name=label.name,
+    )
+
+
+def take_out_others(session: Session, label: Label) -> None:
+    """Nobody else has a right on it any more: a tag only holds what its creator put there."""
+    label_store.remove_items_of_others(session, label)
+
+
+def _check_content(session: Session, person: UUID, label: Label) -> None:
+    """A tag can be on decks of others. Sharing it must not give access to those (D-39)."""
+    deck_ids, card_ids = label_store.items_of(session, label.id)
+    reach = reach_of(session, person)
+    decks = {deck.id: deck for deck in deck_store.find_decks(session, deck_ids)}
+    cards = deck_store.find_cards(session, card_ids)
+    of_cards = deck_store.find_decks(session, list({card.deck_id for card in cards.values()}))
+    by_id = {deck.id: deck for deck in of_cards}
+    paths = {
+        **{deck: deck_path(person, deck, reach) for deck in decks.values()},
+        **{card: card_path(person, card, by_id[card.deck_id], reach) for card in cards.values()},
+    }
+    for found, path in paths.items():
+        if path is None:
+            # Out of reach, so not even shown: it leaves the tag rather than being shared.
+            label_store.remove_items(session, [label.id], found)
+        elif path.right < Right.MANAGE:
+            raise Refused("label_holds_others")
 
 
 def _reached(
@@ -196,6 +246,8 @@ def _reached(
 ) -> tuple[Target, Path]:
     if kind is TargetKind.DECK:
         return reached_deck(session, person, target_id, at_least)
+    if kind is TargetKind.LABEL:
+        return reached_label(session, person, target_id, at_least)
     card, _, path = reached_card(session, person, target_id, at_least)
     return card, path
 
@@ -206,6 +258,8 @@ def _path_to(
     reach = reach_of(session, person, without=without)
     if isinstance(target, Deck):
         return deck_path(person, target, reach)
+    if isinstance(target, Label):
+        return label_path(person, target, reach)
     return card_path(person, target, deck_store.find_deck(session, target.deck_id), reach)
 
 
@@ -221,13 +275,11 @@ def _removable(session: Session, person: UUID | None, access_id: UUID) -> Grant 
     return given
 
 
-def _entries(
-    session: Session, person: UUID | None, target: Deck | Card, mine: Right
-) -> list[Access]:
+def _entries(session: Session, person: UUID | None, target: Target, mine: Right) -> list[Access]:
     """The creator first, then the rights given on the object, then through folders."""
     now = clock.now()
     grants = store.grants_on(session, target)
-    folders = store.folders_of(session, target, now)
+    folders = [] if isinstance(target, Label) else store.folders_of(session, target, now)
     by_folder = {folder: store.grants_on(session, folder) for folder in folders}
     names = store.pseudonyms(
         session,

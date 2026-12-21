@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { GuestNotices } from "@/components/account/guest-notices";
+import { folderName } from "@/components/labels/folder-name";
+import { Icon } from "@/components/ui/icon";
 import { Screen } from "@/components/screen";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
@@ -9,7 +11,7 @@ import { Card } from "@/components/ui/card";
 import { Message } from "@/components/ui/message";
 import { Tags } from "@/components/ui/tags";
 import type { components } from "@/lib/api/schema";
-import { getDecks, getLabels, getMe, getSharedCards } from "./data";
+import { getDecks, getFolders, getLabels, getMe, getSharedCards } from "./data";
 
 type Deck = components["schemas"]["DeckAnswer"];
 const FILTERS = ["all", "mine", "shared"] as const;
@@ -28,7 +30,18 @@ export default async function DecksPage({ searchParams }: PageProps<"/decks">) {
   const added = Number(addedText);
   const shown = FILTERS.find((filter) => filter === show) ?? "all";
   const t = await getTranslations("Decks");
-  const [decks, labels, { guest }, account, access, alone, sharedCards, trash] = await Promise.all([
+  const [
+    decks,
+    labels,
+    { guest },
+    account,
+    access,
+    alone,
+    sharedCards,
+    trash,
+    folders,
+    folderTexts,
+  ] = await Promise.all([
     getDecks(),
     getLabels(),
     getMe(),
@@ -37,6 +50,8 @@ export default async function DecksPage({ searchParams }: PageProps<"/decks">) {
     getSharedCards(),
     getTranslations("SharedCards"),
     getTranslations("Trash"),
+    getFolders(),
+    getTranslations("Folders"),
   ]);
   const mine = LISTED.mine(decks);
 
@@ -63,7 +78,9 @@ export default async function DecksPage({ searchParams }: PageProps<"/decks">) {
           <Link href="/shared-cards" className="font-semibold underline">
             {sharedCards("title")}
           </Link>
-          <span className="text-sm text-muted">{t("count", { count: alone.cards.length })}</span>
+          <span className="text-sm text-muted">
+            {t("count", { count: alone.cards.length })}
+          </span>
         </Card>
       )}
       {decks.length === 0 ? (
@@ -73,13 +90,17 @@ export default async function DecksPage({ searchParams }: PageProps<"/decks">) {
           {LISTED[shown](decks).map((deck) => (
             <li key={deck.id}>
               <Card className="flex flex-col items-start gap-1">
-                <Link href={`/decks/${deck.id}`} className="font-semibold underline wrap-anywhere">
+                <Link
+                  href={`/decks/${deck.id}`}
+                  className="font-semibold underline wrap-anywhere"
+                >
                   {deck.name}
                 </Link>
                 {deck.erased_in_days !== null && <Badge>{trash("deleted")}</Badge>}
                 <span className="text-sm text-muted">
                   {[
-                    deck.erased_in_days !== null && trash("left", { days: deck.erased_in_days }),
+                    deck.erased_in_days !== null &&
+                      trash("left", { days: deck.erased_in_days }),
                     t("count", { count: deck.card_count }),
                     deck.creator && t("by", { name: deck.creator }),
                     deck.creator && access(`rights.${deck.right}`),
@@ -101,6 +122,32 @@ export default async function DecksPage({ searchParams }: PageProps<"/decks">) {
           {trash("title")}
         </ButtonLink>
       </div>
+      {folders.length > 0 && (
+        <section className="flex flex-col gap-3">
+          <h2 className="text-xl">{folderTexts("title")}</h2>
+          <ul className="flex flex-col gap-3">
+            {folders.map((folder) => (
+              <li key={folder.id}>
+                <Card className="flex flex-col gap-1">
+                  <Link
+                    href={`/labels/${folder.id}`}
+                    className="inline-flex items-center gap-2 font-semibold underline wrap-anywhere"
+                  >
+                    <Icon name="folder" />
+                    {folderName(folderTexts, folder)}
+                  </Link>
+                  <span className="text-sm text-muted">
+                    {[
+                      folderTexts("items", { count: folder.item_count }),
+                      access(`rights.${folder.right}`),
+                    ].join(" · ")}
+                  </span>
+                </Card>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {labels.length > 0 && (
         <section className="flex flex-col gap-3">
           <h2 className="text-xl">{t("labels")}</h2>

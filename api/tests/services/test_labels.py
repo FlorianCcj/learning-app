@@ -50,7 +50,7 @@ def test_i_review_one_theme(context: Context, lea: UUID) -> None:
     assert names(context, lea) == [("Partiel", 2)]
     label = list_labels(context, lea)[0].id
     assert asked(context, lea, label) == ["ADN", "cell"]
-    content = read_label(context, lea, label)
+    content = read_label(context, lea, label, now=NOW)
     assert [deck.name for deck in content.decks] == ["Bio"]
     assert [(found.front, found.deck_name) for found in content.cards] == [("cell", "Anglais")]
 
@@ -71,7 +71,7 @@ def test_the_names_given_replace_the_others(context: Context, lea: UUID) -> None
     label_deck(context, lea, deck, ["B", "c", "c"], now=NOW)
     label_card(context, lea, adn, ["a"], now=NOW)
 
-    on_deck, on_cards = deck_labels(context, lea, deck)
+    on_deck, on_cards, _ = deck_labels(context, lea, deck)
     assert sorted(label.name for label in on_deck) == ["b", "c"]
     assert on_cards == {adn: ["a"]}
     delete_card(context, lea, adn, now=NOW)
@@ -87,7 +87,7 @@ def test_renaming_and_deleting_leaves_decks_alone(context: Context, lea: UUID) -
     rename_label(context, lea, first, "A")
     assert names(context, lea) == [("A", 1), ("b", 1)]
 
-    delete_label(context, lea, first)
+    delete_label(context, lea, first, now=NOW)
     assert names(context, lea) == [("b", 1)]
     assert list_cards(context, lea, deck) == []
 
@@ -101,9 +101,9 @@ def test_tags_are_mine_only(context: Context, lea: UUID, hugo: UUID) -> None:
     assert list_labels(context, hugo) == list_labels(context, None) == []
     for who in (hugo, None):
         for action, code in (
-            (lambda who: read_label(context, who, label), "label_not_found"),
+            (lambda who: read_label(context, who, label, now=NOW), "label_not_found"),
             (lambda who: rename_label(context, who, label, "x"), "label_not_found"),
-            (lambda who: delete_label(context, who, label), "label_not_found"),
+            (lambda who: delete_label(context, who, label, now=NOW), "label_not_found"),
             (
                 lambda who: open_review(context, who, None, label_id=label, now=NOW),
                 "label_not_found",
@@ -149,7 +149,7 @@ def test_the_labels_of_a_file_are_proposed_then_set(context: Context, lea: UUID)
         now=NOW,
     )
 
-    on_deck, on_cards = deck_labels(context, lea, report.deck_id)
+    on_deck, on_cards, _ = deck_labels(context, lea, report.deck_id)
     assert [label.name for label in on_deck] == ["à revoir"]
     assert sorted(map(len, on_cards.values())) == [2, 3]
     assert names(context, lea) == [("à revoir", 1), ("Europe", 2), ("sud", 1), ("voyage", 2)]

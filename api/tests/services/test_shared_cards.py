@@ -80,7 +80,7 @@ def test_the_rest_of_its_deck_stays_out_of_reach(
     assert read_card(context, sam, card).deck_name is None
     label_card(context, sam, card, ["x"], now=NOW)
     assert list_shared_cards(context, sam, now=NOW).labels == {card: ["x"]}
-    (carried,) = read_label(context, sam, my_labels(context, sam)[0].id).cards
+    (carried,) = read_label(context, sam, my_labels(context, sam)[0].id, now=NOW).cards
     assert (carried.front, carried.deck_name) == ("ADN", None)
 
 
@@ -127,7 +127,7 @@ def test_a_copy_is_mine_and_independent(context: Context, alice: UUID, sam: UUID
     assert (mine.right, mine.creator, mine.card_count) == (Right.CREATE, None, 2)
     assert (mine.copied_from, mine.in_review, mine.shared) == ("Biologie", True, False)
     assert not any(shown.started for shown in list_cards(context, sam, copy))
-    assert deck_labels(context, sam, copy) == ([], {})
+    assert deck_labels(context, sam, copy) == ([], {}, [])
     with pytest.raises(NotFound):
         read_deck(context, alice, copy, now=NOW)
 

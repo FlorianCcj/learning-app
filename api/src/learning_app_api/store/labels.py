@@ -23,10 +23,10 @@ def labels_of(session: Session, person: UUID) -> list[Label]:
 
 
 def labels_named(
-    session: Session, person: UUID, names: Iterable[str], *, now: datetime
+    session: Session, person: UUID, mine: Iterable[Label], names: Iterable[str], *, now: datetime
 ) -> dict[str, Label]:
-    """My labels with these names, by key. Creates the ones I do not have yet."""
-    mine = {key_of(label.name): label for label in labels_of(session, person)}
+    """Among `mine`, those with these names, by key. Creates the ones that are missing."""
+    mine = {key_of(label.name): label for label in mine}
     found = {}
     for name in names:
         key = key_of(name)
@@ -64,15 +64,34 @@ def labels_on(session: Session, found: Deck | Card) -> set[UUID]:
 
 def labels_by_card(
     session: Session, person: UUID, deck_ids: list[UUID], card_ids: list[UUID]
-) -> list[tuple[UUID, str]]:
-    """(card, name) for each label of this person on these cards."""
+) -> list[tuple[UUID, UUID, str]]:
+    """(card, label, name) for each label of this person on these cards."""
     rows = session.execute(
-        select(LabelItem.card_id, Label.name)
+        select(LabelItem.card_id, Label.id, Label.name)
         .join(Card, Card.id == LabelItem.card_id)
         .join(Label, Label.id == LabelItem.label_id)
         .where(Label.creator_id == person, Label.kind == OBJECTS, among(deck_ids, card_ids))
     )
-    return [(card, name) for card, name in rows]
+    return [(card, label, name) for card, label, name in rows]
+
+
+def remove_items_of_others(session: Session, label: Label) -> None:
+    """What someone else than its creator put in."""
+    session.execute(
+        delete(LabelItem).where(
+            LabelItem.label_id == label.id, LabelItem.added_by.is_distinct_from(label.creator_id)
+        )
+    )
+
+
+def added_by(session: Session, label_id: UUID) -> dict[UUID, UUID | None]:
+    """Who put each deck and each card there."""
+    rows = session.execute(
+        select(LabelItem.deck_id, LabelItem.card_id, LabelItem.added_by).where(
+            LabelItem.label_id == label_id
+        )
+    )
+    return {deck or card: person for deck, card, person in rows}
 
 
 def items_of(session: Session, label_id: UUID) -> tuple[list[UUID], list[UUID]]:

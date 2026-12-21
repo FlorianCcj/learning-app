@@ -4,10 +4,20 @@ import type { RightName } from "@/components/access/types";
 import { Screen } from "@/components/screen";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
+import { folderName } from "@/components/labels/folder-name";
 import { LabelEditor } from "@/components/labels/label-editor";
+import { PutInFolder } from "@/components/labels/put-in-folder";
 import { Message } from "@/components/ui/message";
 import { Tags } from "@/components/ui/tags";
-import { getCards, getDeck, getDeckLabels, getDecks, getLabels, getMe, getReview } from "../data";
+import {
+  getCards,
+  getDeck,
+  getDeckLabels,
+  getDecks,
+  getLabels,
+  getMe,
+  getReview,
+} from "../data";
 import { CancelDeletion } from "../cancel-deletion";
 import { CardList } from "./card-list";
 import { CopyDeck } from "./copy-deck";
@@ -17,13 +27,29 @@ import { ReviewChoice } from "./review-choice";
 /** Les droits qui permettent de partager (D-39). L'API refuse les autres. */
 const MANAGERS: RightName[] = ["manage", "own", "create"];
 
-export async function generateMetadata({ params }: PageProps<"/decks/[id]">): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps<"/decks/[id]">): Promise<Metadata> {
   return { title: (await getDeck((await params).id)).name };
 }
 
 export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
   const { id } = await params;
-  const [t, access, decks, allDecks, deck, cards, allLabels, labels, { counts }, { kind }, copy, trash] = await Promise.all([
+  const [
+    t,
+    access,
+    decks,
+    allDecks,
+    deck,
+    cards,
+    allLabels,
+    labels,
+    { counts },
+    { kind },
+    copy,
+    trash,
+    folderTexts,
+  ] = await Promise.all([
     getTranslations("Deck"),
     getTranslations("Access"),
     getTranslations("Decks"),
@@ -36,6 +62,7 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
     getMe(),
     getTranslations("Copy"),
     getTranslations("Trash"),
+    getTranslations("Folders"),
   ]);
 
   const mine = allLabels.map(({ name }) => name);
@@ -47,7 +74,13 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
     >
       <div className="flex flex-wrap items-center gap-3">
         <span>{decks("count", { count: cards.length })}</span>
-        <Badge>{deck.creator ? access(`rights.${deck.right}`) : deck.shared ? t("shared") : t("private")}</Badge>
+        <Badge>
+          {deck.creator
+            ? access(`rights.${deck.right}`)
+            : deck.shared
+              ? t("shared")
+              : t("private")}
+        </Badge>
         {deck.creator && <span>{t("by", { name: deck.creator })}</span>}
       </div>
       {deck.erased_in_days !== null && (
@@ -75,7 +108,16 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
           {counts.suspended > 0 && `, ${t("suspendedCount", { count: counts.suspended })}`}
         </p>
       )}
-      <Tags tags={labels.deck.map(({ id, name }) => ({ name, href: `/labels/${id}` }))} />
+      <Tags
+        tags={[
+          ...labels.folders.map((folder) => ({
+            name: folderName(folderTexts, folder),
+            href: `/labels/${folder.id}`,
+            icon: "folder" as const,
+          })),
+          ...labels.deck.map(({ id, name }) => ({ name, href: `/labels/${id}` })),
+        ]}
+      />
       <div className="flex flex-wrap gap-3">
         {cards.length > 0 && (
           <>
@@ -110,6 +152,12 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
           current={labels.deck.map(({ name }) => name)}
           mine={mine}
         />
+        {kind === "account" && MANAGERS.includes(deck.right) && (
+          <PutInFolder
+            target={{ deckId: id }}
+            already={labels.folders.map((folder) => folder.id)}
+          />
+        )}
         {kind === "account" && cards.length > 0 && <CopyDeck deckId={id} />}
         {deck.erased_in_days !== null && !deck.creator && !deck.kept && (
           <CancelDeletion deckId={id} />

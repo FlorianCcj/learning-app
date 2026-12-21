@@ -2,7 +2,7 @@
 what was read waits as a draft until the person confirms."""
 
 from collections.abc import Iterable
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from datetime import datetime, timedelta
 from typing import Any
 from uuid import UUID
@@ -25,11 +25,16 @@ from learning_app_api.domain.imports.reading import (
     without_duplicates,
 )
 from learning_app_api.domain.imports.table import is_separator, read_table
-from learning_app_api.domain.labels.names import clean_names
+from learning_app_api.domain.labels.names import clean_names, key_of
 from learning_app_api.services.access import readable_deck
 from learning_app_api.services.accounts import check_room
 from learning_app_api.services.context import Context, NotFound, Refused
-from learning_app_api.services.labels import accepted_public_tags, label_cards, set_labels
+from learning_app_api.services.labels import (
+    accepted_public_tags,
+    folder_names,
+    label_cards,
+    set_labels,
+)
 from learning_app_api.services.sessions import open_guest_session
 from learning_app_api.services.text import accepted
 from learning_app_api.store import decks as deck_store
@@ -146,12 +151,13 @@ def confirm_import(
         if not cards:
             raise Refused("import_empty")
         check_room(context, session, person, len(cards))
+        if not labels.each_card:
+            cards = [replace(card, labels=()) for card in cards]
+        cards, labels, more = _without_folders(session, person, cards, labels)
+        notes += more
         contents = [Content(Kind.ONE_WAY, card.front, card.back) for card in cards]
         added = deck_store.add_cards(session, deck, person, contents, now=now)
-        by_card = [
-            (found, card.labels if labels.each_card else ())
-            for found, card in zip(added, cards, strict=True)
-        ]
+        by_card = [(found, card.labels) for found, card in zip(added, cards, strict=True)]
         label_cards(context, session, person, by_card, labels.all_cards, now=now)
         if not deck_id:
             set_labels(context, session, person, deck, labels.deck, now)
@@ -242,6 +248,8 @@ def _preview(
         _faces(session, readable_deck(session, person, deck_id, Right.EDIT)) if deck_id else []
     )
     cards, notes = _sorted_out(draft, existing, into_existing=bool(deck_id))
+    labels = ImportedLabels(**draft.content["labels"])
+    cards, labels, more = _without_folders(session, person, cards, labels)
     return Preview(
         id=draft.id,
         deck_name=draft.content["proposed_name"],
@@ -250,11 +258,34 @@ def _preview(
         to_create=len(cards),
         duplicates=sum(note.reason is Reason.DUPLICATE for note in notes),
         first_cards=cards[:FIRST_CARDS],
-        labels=ImportedLabels(**draft.content["labels"]),
+        labels=labels,
         card_labels=clean_names((label for card in cards for label in card.labels), max_chars=MANY)[
             0
         ],
-        notes=notes,
+        notes=notes + more,
+    )
+
+
+def _without_folders(
+    session: Session, person: UUID | None, cards: list[ImportedCard], labels: ImportedLabels
+) -> tuple[list[ImportedCard], ImportedLabels, list[Note]]:
+    """A file sorts, it never shares (CA-106): the names of my folders are left out."""
+    names, _ = clean_names(
+        [*labels.deck, *labels.all_cards, *(name for card in cards for name in card.labels)],
+        max_chars=MANY,
+    )
+    folders = folder_names(session, person, names)
+    if not folders:
+        return cards, labels, []
+    taken = {key_of(name) for name in folders}
+
+    def kept(names: Iterable[str]) -> list[str]:
+        return [name for name in names if key_of(name) not in taken]
+
+    return (
+        [replace(card, labels=tuple(kept(card.labels))) for card in cards],
+        replace(labels, deck=kept(labels.deck), all_cards=kept(labels.all_cards)),
+        [Note(Reason.LABEL_IS_FOLDER, 1, name) for name in folders],
     )
 
 

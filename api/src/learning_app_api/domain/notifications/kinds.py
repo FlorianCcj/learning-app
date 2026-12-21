@@ -41,6 +41,8 @@ class NotificationKind(StrEnum):
     CARD_ERROR = "card_error"
     CARD_ERROR_FIXED = "card_error_fixed"
     CARD_ERROR_CLOSED = "card_error_closed"
+    # A deck was put in a folder that the person follows: it is in their reviews.
+    FOLDER_DECK_ADDED = "folder_deck_added"
 
 
 TYPES: dict[NotificationKind, NotificationType] = {
@@ -55,4 +57,5 @@ TYPES: dict[NotificationKind, NotificationType] = {
     NotificationKind.CARD_ERROR: NotificationType.CARD_ERROR,
     NotificationKind.CARD_ERROR_FIXED: NotificationType.CARD_ERROR,
     NotificationKind.CARD_ERROR_CLOSED: NotificationType.CARD_ERROR,
+    NotificationKind.FOLDER_DECK_ADDED: NotificationType.SHARE,
 }

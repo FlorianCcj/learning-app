@@ -286,7 +286,7 @@ Parcours : je supprime un deck partagé, tout de suite ou à une date annoncée.
 
 ## Lot 17 · Partager un dossier
 
-- Statut : à faire
+- Statut : livré, en revue
 - Issue : aucune
 - Dépend de : lots 6 et 12
 - Exigences : CA-31, CA-32, CA-33, CA-35, CA-36
@@ -294,15 +294,15 @@ Parcours : je supprime un deck partagé, tout de suite ou à une date annoncée.
 
 Parcours : je partage une étiquette, elle devient un dossier : ceux à qui je la donne ont accès à ce qu'elle contient. J'arrête le partage quand je veux.
 
-- [ ] Étant donné mon étiquette personnelle « à revoir » sur un deck partagé avec moi, quand son créateur ou un autre lecteur regarde ce deck, alors il ne la voit pas, API comprise. (CA-31)
-- [ ] Étant donné une étiquette qui contient un deck que je ne gère pas, quand je veux la partager, alors l'app refuse et me liste ce deck. (CA-32)
-- [ ] Étant donné un dossier partagé, quand je veux y ranger un deck que je ne gère pas, ou un deck quelconque sans le droit d'édition sur le dossier, alors c'est refusé, API comprise. (CA-33)
-- [ ] Étant donné un dossier partagé, quand je cesse de le partager, alors ceux qui y avaient accès le perdent et les decks qu'ils y avaient rangés en sortent. (CA-35)
-- [ ] Étant donné mon étiquette « Maths », quand @alice_d me partage la sienne, alors je vois « Maths » et « @alice_d · Maths ». (CA-36)
+- [x] Étant donné mon étiquette personnelle « à revoir » sur un deck partagé avec moi, quand son créateur ou un autre lecteur regarde ce deck, alors il ne la voit pas, API comprise. (CA-31)
+- [x] Étant donné une étiquette qui contient un deck que je ne gère pas, quand je veux la partager, alors l'app refuse et me liste ce deck. (CA-32)
+- [x] Étant donné un dossier partagé, quand je veux y ranger un deck que je ne gère pas, ou un deck quelconque sans le droit d'édition sur le dossier, alors c'est refusé, API comprise. (CA-33)
+- [x] Étant donné un dossier partagé, quand je cesse de le partager, alors ceux qui y avaient accès le perdent et les decks qu'ils y avaient rangés en sortent. (CA-35)
+- [x] Étant donné mon étiquette « Maths », quand @alice_d me partage la sienne, alors je vois « Maths » et « @alice_d · Maths ». (CA-36)
 
 ## Lot 18 · Gérer et suivre un dossier
 
-- Statut : à faire
+- Statut : livré, en revue
 - Issue : aucune
 - Dépend de : lots 3, 14, 15 et 17
 - Exigences : CA-20, CA-34, CA-65, CA-106
@@ -310,11 +310,11 @@ Parcours : je partage une étiquette, elle devient un dossier : ceux à qui je l
 
 Parcours : je confie la gestion de mon dossier sans donner celle de mes decks. Quand je suis un dossier, les nouveaux decks qu'on y range entrent dans mes révisions. Pour chaque carte, je vois qui y a accès et par quel chemin.
 
-- [ ] Étant donné Hugo, à qui je donne la gestion du dossier « Maths », quand il l'utilise, alors il le partage et modifie les cartes des decks rangés dedans ; publier ces decks, les partager seuls ou suspendre leurs cartes pour tous lui est refusé. (CA-34)
-- [ ] Étant donné un dossier ajouté à mes révisions, quand on y range un nouveau deck, alors il entre dans mes révisions, j'en suis prévenu et je peux l'en retirer. (CA-65)
-- [ ] Étant donné un dossier ajouté à mes révisions, quand j'ouvre ma révision, alors les decks qu'il contient y sont. (CA-13)
-- [ ] Étant donné une carte, quand j'ouvre ses accès, alors je vois qui y a accès directement, par son deck ou par un dossier. (CA-20)
-- [ ] Étant donné un fichier dont une étiquette a le nom d'un de mes dossiers partagés, quand je l'importe, alors rien n'est rangé dans le dossier, personne n'obtient d'accès, et le rapport le signale. (CA-106)
+- [x] Étant donné Hugo, à qui je donne la gestion du dossier « Maths », quand il l'utilise, alors il le partage et modifie les cartes des decks rangés dedans ; publier ces decks, les partager seuls ou suspendre leurs cartes pour tous lui est refusé. (CA-34)
+- [x] Étant donné un dossier ajouté à mes révisions, quand on y range un nouveau deck, alors il entre dans mes révisions, j'en suis prévenu et je peux l'en retirer. (CA-65)
+- [x] Étant donné un dossier ajouté à mes révisions, quand j'ouvre ma révision, alors les decks qu'il contient y sont. (CA-13)
+- [x] Étant donné une carte, quand j'ouvre ses accès, alors je vois qui y a accès directement, par son deck ou par un dossier. (CA-20)
+- [x] Étant donné un fichier dont une étiquette a le nom d'un de mes dossiers partagés, quand je l'importe, alors rien n'est rangé dans le dossier, personne n'obtient d'accès, et le rapport le signale. (CA-106)
 
 ## Lot 19 · Donner un lien de lecture
 

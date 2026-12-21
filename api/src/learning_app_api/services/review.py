@@ -16,13 +16,14 @@ from learning_app_api.services.access import (
     cards_alone,
     persons_on,
     reachable_decks,
+    reached_label,
     readable_card,
     readable_deck,
     readable_decks_among,
 )
 from learning_app_api.services.context import AccountRequired, Context, NotFound, Refused
 from learning_app_api.services.decks import among_reviewed
-from learning_app_api.services.labels import own_label, readable_items
+from learning_app_api.services.labels import readable_items
 from learning_app_api.services.notifications import named, notify, opens
 from learning_app_api.store import decks as deck_store
 from learning_app_api.store import review as store
@@ -101,7 +102,9 @@ def open_review(
         if deck_id:
             decks = [readable_deck(session, person, deck_id)]
         elif label_id:
-            decks, alone = readable_items(session, person, own_label(session, person, label_id))
+            decks, alone = readable_items(
+                session, person, reached_label(session, person, label_id)[0]
+            )
         elif shared:
             alone = [(card, None) for card in cards_alone(session, person)]
         else:

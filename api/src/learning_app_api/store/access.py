@@ -152,6 +152,22 @@ def find_labels(session: Session, label_ids: list[UUID]) -> list[Label]:
     return list(session.scalars(select(Label).where(Label.id.in_(label_ids))))
 
 
+def is_shared(session: Session, label: Label, now: datetime) -> bool:
+    return bool(grants_on(session, label) or invitations_on(session, label, now))
+
+
+def remove_all_rights(session: Session, target: Target) -> None:
+    for table in (Grant, Invitation):
+        session.execute(delete(table).where(column(table, target) == target.id))
+
+
+def labels_with_old_invitations(session: Session, before: datetime) -> list[Label]:
+    old = select(Invitation.label_id).where(
+        Invitation.label_id.is_not(None), Invitation.expires_at <= before
+    )
+    return list(session.scalars(select(Label).where(Label.id.in_(old))))
+
+
 def folders_of(session: Session, target: Deck | Card, now: datetime) -> list[Label]:
     """The shared labels that this object carries."""
     carried = LabelItem.deck_id if isinstance(target, Deck) else LabelItem.card_id

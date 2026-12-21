@@ -9,13 +9,27 @@ Statuts : `fait` · `partiel` · `à faire` · `sans objet`. Le tableau se met �
 | 3 | CDC / TAD / CDR | fait | 2026-12-20 | TAD 0.8 (`docs/specs/tad.md`). CDC et CDR sans objet (D-124) |
 | 4 | Architecture, design system, règles | fait | 2026-12-20 | Thèmes (D-48, `web/app/themes.css`) et storyboards. API et site : couches en place, un test par couche. Composants dans les six thèmes. Une règle par couche dans `.claude/rules/`, chacune avec ses vérifications essayées |
 | 5 | Découpage en lots | fait | 2026-12-20 | `lots.md` : 29 lots en 4 versions, chacun des 104 critères de la première version dans un lot et un seul. Issues GitHub pour la V1 (lots 1 à 10) |
-| 6 | Lots | partiel | 2026-12-20 | 16 lots sur 29 livrés, en revue (lots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16) |
+| 6 | Lots | partiel | 2026-12-20 | 18 lots sur 29 livrés, en revue (lots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18) |
 | 7 | Revue et sécurité | à faire | | Revue UX des storyboards faite (`docs/revues-ux/`) |
 | 8 | Production | à faire | | |
 
 ## Changelog
 
 Entrée la plus récente en premier. Une entrée passée ne se réécrit pas.
+
+### 2026-12-20 · Lot 18 · Gérer et suivre un dossier
+
+- Suivre un dossier : ses decks, et ceux qu'on y range ensuite, entrent dans mes révisions ; je suis prévenu et peux retirer un deck.
+- Gérer un dossier ne donne au plus que l'édition de son contenu (CA-34) ; accès d'une carte par chemin : direct, deck, dossier (CA-20).
+- Tests : `tests/services/test_folders.py` et `e2e/tests/folders.spec.ts`, avec le lot 17.
+
+### 2026-12-20 · Lot 17 · Partager un dossier
+
+- Partager une étiquette en fait un dossier : refus si elle porte un objet que l'on ne gère pas, confirmation avec le nombre d'éléments ouverts.
+- « Ranger dans un dossier » : seulement les dossiers où l'on a l'édition, avec le nombre de personnes qui auront accès ; « rangé par @x ».
+- Cesser de partager ou supprimer le dossier : les autres perdent l'accès et sont prévenus ; ce que d'autres y avaient rangé en sort.
+- Un nom d'étiquette égal à celui d'un dossier est refusé ; à l'import, il est ignoré et le rapport le dit (CA-106).
+- Tests : `tests/services/test_folders.py`, `tests/routes/test_folders.py`, `e2e/tests/folders.spec.ts`. Lots 17 et 18 écrits ensemble : un seul commit.
 
 ### 2026-12-20 · Lot 16 · Supprimer un deck et le récupérer
 

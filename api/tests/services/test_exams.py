@@ -113,7 +113,7 @@ def test_decks_and_labels_together_count_each_card_once(context: Context, lea: U
     assert len(open_exam(context, lea, partiel, now=NOW).review.cards) == 3
     suspend_card(context, lea, cell, now=NOW)
     assert read_exam(context, lea, partiel, now=NOW).summary.load.card_count == 2
-    delete_label(context, lea, label.id)
+    delete_label(context, lea, label.id, now=NOW)
     delete_now(context, lea, bio, now=NOW)
     assert read_exam(context, lea, partiel, now=NOW).summary.load.card_count == 0
 

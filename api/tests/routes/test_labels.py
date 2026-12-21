@@ -12,6 +12,7 @@ def test_labels_on_the_network(client: TestClient, make_client) -> None:
     assert client.get(f"/api/decks/{deck}/labels").json() == {
         "deck": [{"id": label["id"], "name": "Partiel"}],
         "cards": {card: ["Partiel"]},
+        "folders": [],
     }
     url = f"/api/labels/{label['id']}"
     assert client.get(f"{url}/review?mode=learn").json()["cards"][0]["front"] == "Q"

@@ -11,6 +11,7 @@ from learning_app_api.store.tables import (
     CardProgress,
     CardSuspension,
     Deck,
+    LabelItem,
     Rating,
     ReviewExclusion,
     ReviewSource,
@@ -199,6 +200,51 @@ def chosen_decks(session: Session, person: UUID) -> tuple[set[UUID], set[UUID]]:
     )
     excluded = select(ReviewExclusion.deck_id).where(ReviewExclusion.user_id == person)
     return set(session.scalars(added)), set(session.scalars(excluded))
+
+
+def decks_in_followed_folders(session: Session, person: UUID) -> dict[UUID, set[UUID]]:
+    """The decks in the folders that a person follows, with those folders."""
+    followed = select(ReviewSource.label_id).where(
+        ReviewSource.user_id == person, ReviewSource.label_id.is_not(None)
+    )
+    rows = session.execute(
+        select(LabelItem.deck_id, LabelItem.label_id).where(
+            LabelItem.label_id.in_(followed), LabelItem.deck_id.is_not(None)
+        )
+    )
+    found: dict[UUID, set[UUID]] = {}
+    for deck, label in rows:
+        found.setdefault(deck, set()).add(label)
+    return found
+
+
+def follows(session: Session, person: UUID, label_id: UUID) -> bool:
+    return (
+        session.scalar(
+            select(ReviewSource.id).where(
+                ReviewSource.user_id == person, ReviewSource.label_id == label_id
+            )
+        )
+        is not None
+    )
+
+
+def followers_of(session: Session, label_id: UUID) -> set[UUID]:
+    return set(
+        session.scalars(select(ReviewSource.user_id).where(ReviewSource.label_id == label_id))
+    )
+
+
+def choose_folder(
+    session: Session, person: UUID, label_id: UUID, *, wanted: bool, now: datetime
+) -> None:
+    session.execute(
+        delete(ReviewSource).where(
+            ReviewSource.user_id == person, ReviewSource.label_id == label_id
+        )
+    )
+    if wanted:
+        session.add(ReviewSource(user_id=person, label_id=label_id, created_at=now))
 
 
 def choose_deck(

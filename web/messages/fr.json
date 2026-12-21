@@ -135,7 +135,8 @@
     "name": "Nom",
     "rename": "Renommer",
     "delete": "Supprimer l'étiquette",
-    "deleteWarning": "L'étiquette disparaît. Les decks et les cartes restent."
+    "deleteWarning": "L'étiquette disparaît. Les decks et les cartes restent.",
+    "folderHint": "Pour ranger dans un dossier partagé, utilisez « Ranger dans un dossier »."
   },
   "NewCard": {
     "title": "Nouvelle carte",
@@ -254,7 +255,8 @@
       "column_not_imported": "{count, plural, one {# colonne non reprise} other {# colonnes non reprises}}",
       "text_outside_cards": "{count, plural, one {# ligne ignorée : elle n'appartient à aucune carte} other {# lignes ignorées : elles n'appartiennent à aucune carte}}",
       "label_too_long": "{count, plural, one {# étiquette trop longue, non reprise} other {# étiquettes trop longues, non reprises}}",
-      "public_tag_limit": "{count, plural, one {# étiquette publique trop longue ou en trop} other {# étiquettes publiques trop longues ou en trop}}"
+      "public_tag_limit": "{count, plural, one {# étiquette publique trop longue ou en trop} other {# étiquettes publiques trop longues ou en trop}}",
+      "label_is_folder": "{count, plural, one {# étiquette porte le nom d'un de vos dossiers partagés} other {# étiquettes portent le nom d'un de vos dossiers partagés}} : rien n'y est rangé"
     },
     "keepDuplicates": "{count, plural, one {Importer aussi # doublon} other {Importer aussi les # doublons}}",
     "where": "Où importer",
@@ -308,6 +310,8 @@
     "import_not_found": "Cet import a expiré. Choisissez de nouveau le fichier.",
     "label_empty": "Donnez un nom à cette étiquette.",
     "label_exists": "Vous avez déjà une étiquette de ce nom.",
+    "label_holds_others": "L'étiquette contient un deck ou une carte que vous ne gérez pas.",
+    "label_is_folder": "Ce nom est celui d'un de vos dossiers partagés. Rangez-y avec « Ranger dans un dossier ».",
     "label_not_found": "Cette étiquette n'existe plus.",
     "label_too_long": "Une étiquette est trop longue : {limit, number} caractères au plus.",
     "last_name_too_long": "{limit, number} caractères au plus.",
@@ -316,6 +320,7 @@
     "name_empty": "Donnez un nom à ce deck.",
     "name_too_long": "Ce nom est trop long : {limit, number} caractères au plus.",
     "network": "Rien n'est enregistré : la connexion a échoué. Réessayez.",
+    "not_a_folder": "Ce n'est plus un dossier partagé.",
     "notification_imposed": "Ces notifications restent activées.",
     "person_unknown": "Aucune personne n'a ce pseudonyme. Vérifiez-le, ou donnez une adresse e-mail complète.",
     "pseudonym_invalid": "De 3 à {limit, number} lettres, chiffres, points, tirets ou traits de soulignement.",
@@ -551,7 +556,8 @@
       "deck_deleted_later": "{actor} a supprimé le deck « {name} ». Il sera effacé {days, plural, one {# jour} other {# jours}} plus tard : pour le garder, copiez-le.",
       "deck_deleted": "{actor} a supprimé le deck « {name} ».",
       "deck_deleted_cards_kept": "{actor} a supprimé le deck « {name} ». {count, plural, one {Votre carte est} other {Vos # cartes sont}} dans votre corbeille pendant {days, plural, one {# jour} other {# jours}}.",
-      "deck_kept": "{actor} a annulé la suppression du deck « {name} »."
+      "deck_kept": "{actor} a annulé la suppression du deck « {name} ».",
+      "folder_deck_added": "{actor} a rangé « {name} » dans le dossier « {folder} » : il entre dans vos révisions."
     },
     "types": {
       "share": "Partage reçu",
@@ -601,5 +607,37 @@
     "aboutKept": "Les cartes que vous aviez ajoutées ou modifiées dans un deck supprimé.",
     "cancel": "Annuler la suppression",
     "aboutCancel": "Annuler rend le deck à tout le monde, avec les droits et la progression de chacun."
+  },
+  "Folders": {
+    "title": "Dossiers",
+    "about": "Un dossier est partagé : il donne accès à ce qu'il contient.",
+    "of": "{creator} · {name}",
+    "items": "{count, plural, =0 {Aucun élément} one {# élément} other {# éléments}}",
+    "persons": "{count, plural, =0 {Personne d'autre n'y a accès pour l'instant.} one {# autre personne y a accès.} other {# autres personnes y ont accès.}}",
+    "empty": "Ce dossier est vide.",
+    "review": "Réviser le dossier",
+    "manage": "Gérer le dossier",
+    "share": "Partager le dossier",
+    "shareTag": "Partager l'étiquette",
+    "becomes": "En la partageant, l'étiquette devient un dossier : elle donne accès à ce qu'elle contient, et à ce que vous y rangerez plus tard.",
+    "unmanaged": "Partage impossible : vous ne gérez pas tout ce que porte cette étiquette.",
+    "takeOffFirst": "Retirez-les d'abord. Cela ne change que votre tri.",
+    "takeOff": "Retirer de l'étiquette",
+    "takeOut": "Retirer du dossier",
+    "takeOutNamed": "Retirer du dossier : {name}",
+    "takeOffNamed": "Retirer de l'étiquette : {name}",
+    "addedBy": "rangé par {name}",
+    "stop": "Cesser de partager",
+    "stopWarning": "{count, plural, =0 {Personne d'autre n'y a plus accès.} one {# personne perd l'accès à ce qu'il contient.} other {# personnes perdent l'accès à ce qu'il contient.}} Ce que d'autres y ont rangé en sort. Le dossier redevient votre étiquette.",
+    "delete": "Supprimer le dossier",
+    "deleteWarning": "Le dossier disparaît, et les autres perdent l'accès qu'il donnait. Les decks et les cartes restent.",
+    "confirmShare": "Accès à {items, plural, one {# élément} other {# éléments}}, et à ce qui y sera rangé plus tard : {right}.",
+    "putIn": "Ranger dans un dossier",
+    "which": "Dossier",
+    "noFolder": "Aucun dossier où ranger. Pour en créer un, partagez une de vos étiquettes.",
+    "putInWarning": "Le ranger, c'est le partager : {count, plural, one {# autre personne y aura} other {# autres personnes y auront}} accès.",
+    "put": "Ranger",
+    "notFollowed": "Ce dossier n'est pas dans vos révisions.",
+    "followed": "Les decks de ce dossier, et ceux qu'on y rangera, sont dans vos révisions."
   }
 }

@@ -20,6 +20,8 @@ from learning_app_api.services.context import AccountRequired, Forbidden, NotFou
 from learning_app_api.store import access as store
 from learning_app_api.store import accounts as account_store
 from learning_app_api.store import decks as deck_store
+from learning_app_api.store.access import Target
+from learning_app_api.store.labels import OBJECTS
 from learning_app_api.store.tables import Card, Deck, Grant, Invitation, Label, User
 
 # A card, and its deck when the person can read it. Otherwise not even its name is shown.
@@ -89,6 +91,11 @@ def _until_erased(path: Path | None, deck: Deck) -> Path | None:
     return replace(path, right=Right.READ) if clock.now() < deck.erase_at else None
 
 
+def label_path(person: UUID | None, label: Label, reach: Reach) -> Path | None:
+    created = person is not None and label.creator_id == person
+    return Path(Right.CREATE, Origin.CREATOR) if created else reach.labels.get(label.id)
+
+
 def reachable_decks(session: Session, person: UUID | None) -> dict[Deck, Path]:
     """The newest first. Without what is only in their trash."""
     if person is None:
@@ -131,21 +138,20 @@ def readable_labels_among(
     return {
         label.id: label
         for label in store.find_labels(session, list(label_ids))
-        if label.creator_id == person or label.id in reach.labels
+        if label.kind == OBJECTS and label_path(person, label, reach)
     }
 
 
-def persons_on(session: Session, target: Deck | Card, deck: Deck | None = None) -> dict[UUID, Path]:
+def persons_on(session: Session, target: Target, deck: Deck | None = None) -> dict[UUID, Path]:
     """Everyone who reaches an object, with their highest right. `deck`: the one of a card.
     An invitation that was not opened does not count."""
     found: dict[UUID, Path] = {target.creator_id: Path(Right.CREATE, Origin.CREATOR)}
     for grant in store.grants_on(session, target):
         _add(found, grant.user_id, Path(Right(grant.right), Origin.DIRECT))
+    if isinstance(target, Label):
+        return found
     for folder in store.folders_of(session, target, clock.now()):
-        held = {folder.creator_id: Path(Right.CREATE, Origin.CREATOR)}
-        for grant in store.grants_on(session, folder):
-            _add(held, grant.user_id, Path(Right(grant.right), Origin.DIRECT))
-        for person, path in held.items():
+        for person, path in persons_on(session, folder).items():
             _add(found, person, through_folder(path, folder.id))
     if deck:
         for person, path in persons_on(session, deck).items():
@@ -197,6 +203,18 @@ def reached_card(
     if not path:
         raise NotFound("card_not_found")
     return card, deck, _enough(path, at_least)
+
+
+def reached_label(
+    session: Session, person: UUID | None, label_id: UUID, at_least: Right = Right.READ
+) -> tuple[Label, Path]:
+    """A tag of one's own, or a folder."""
+    found = store.find_labels(session, [label_id])
+    label = found[0] if found and found[0].kind == OBJECTS else None
+    path = label and label_path(person, label, reach_of(session, person))
+    if not path:
+        raise NotFound("label_not_found")
+    return label, _enough(path, at_least)
 
 
 def _enough(path: Path, at_least: Right) -> Path:

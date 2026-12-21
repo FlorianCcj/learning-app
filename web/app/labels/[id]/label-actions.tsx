@@ -11,8 +11,19 @@ import { browserApi } from "@/lib/api/browser";
 import { refused } from "@/lib/api/refusal";
 import { useSend } from "@/lib/use-send";
 
-export function LabelActions({ labelId, name }: { labelId: string; name: string }) {
+type Props = {
+  labelId: string;
+  name: string;
+  /** Un dossier : les autres sont concernés. */
+  shared: boolean;
+  persons: number;
+  canRename: boolean;
+  isCreator: boolean;
+};
+
+export function LabelActions({ labelId, name, shared, persons, canRename, isCreator }: Props) {
   const t = useTranslations("Labels");
+  const folders = useTranslations("Folders");
   const errors = useTranslations("Errors");
   const router = useRouter();
   const newName = useRef<HTMLInputElement>(null);
@@ -23,32 +34,53 @@ export function LabelActions({ labelId, name }: { labelId: string; name: string 
     if (!refusal) router.refresh();
     return refusal;
   });
+  if (!canRename && !isCreator) return null;
 
   return (
-    <Menu title={t("manage")}>
-      <form onSubmit={onSubmit} noValidate className="flex flex-col items-start gap-3">
-        <TextField
-          ref={newName}
-          label={t("name")}
-          defaultValue={name}
-          error={refusal && errors(refusal.code, { limit: refusal.limit })}
-          autoComplete="off"
-        />
-        <Button type="submit" variant="secondary">
-          {t("rename")}
-        </Button>
-      </form>
-      <ConfirmButton
-        label={t("delete")}
-        onConfirm={async () => {
-          const refusal = await refused(browserApi.DELETE("/api/labels/{label_id}", { params }));
-          if (refusal) return refusal;
-          router.replace("/decks");
-          router.refresh();
-        }}
-      >
-        {t("deleteWarning")}
-      </ConfirmButton>
+    <Menu title={shared ? folders("manage") : t("manage")}>
+      {canRename && (
+        <form onSubmit={onSubmit} noValidate className="flex flex-col items-start gap-3">
+          <TextField
+            ref={newName}
+            label={t("name")}
+            defaultValue={name}
+            error={refusal && errors(refusal.code, { limit: refusal.limit })}
+            autoComplete="off"
+          />
+          <Button type="submit" variant="secondary">
+            {t("rename")}
+          </Button>
+        </form>
+      )}
+      {isCreator && shared && (
+        <ConfirmButton
+          label={folders("stop")}
+          onConfirm={async () => {
+            const refusal = await refused(
+              browserApi.DELETE("/api/labels/{label_id}/sharing", { params }),
+            );
+            if (!refusal) router.refresh();
+            return refusal;
+          }}
+        >
+          {folders("stopWarning", { count: persons })}
+        </ConfirmButton>
+      )}
+      {isCreator && (
+        <ConfirmButton
+          label={shared ? folders("delete") : t("delete")}
+          onConfirm={async () => {
+            const refusal = await refused(
+              browserApi.DELETE("/api/labels/{label_id}", { params }),
+            );
+            if (refusal) return refusal;
+            router.replace("/decks");
+            router.refresh();
+          }}
+        >
+          {shared ? folders("deleteWarning") : t("deleteWarning")}
+        </ConfirmButton>
+      )}
     </Menu>
   );
 }
