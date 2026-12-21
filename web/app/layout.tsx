@@ -1,3 +1,5 @@
+import { getMe } from "@/app/decks/data";
+import { LeavingScreen } from "@/components/account/leaving-screen";
 import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -61,7 +63,12 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const [t, settings] = await Promise.all([getTranslations("App"), getTranslations("Settings")]);
+  const [t, settings, me] = await Promise.all([
+    getTranslations("App"),
+    getTranslations("Settings"),
+    getMe().catch(() => undefined),
+  ]);
+  const eraseAt = me?.profile?.erase_at;
   // Posé par proxy.ts. Lire les en-têtes garantit aussi une page calculée à chaque visite.
   const nonce = (await headers()).get("x-nonce") ?? undefined;
 
@@ -96,7 +103,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             </div>
           </header>
           <RatingsStatus />
-          {children}
+          {eraseAt ? <LeavingScreen eraseAt={eraseAt} /> : children}
         </NextIntlClientProvider>
       </body>
     </html>

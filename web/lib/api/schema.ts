@@ -388,6 +388,31 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/me/deletion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Preview
+         * @description What will be handed over, to whom, and what will be erased.
+         */
+        get: operations["preview_api_me_deletion_get"];
+        /**
+         * Delete Account
+         * @description Signs out everywhere at once; signing in again before `erase_at` lets one cancel.
+         */
+        put: operations["delete_account_api_me_deletion_put"];
+        post?: never;
+        /** Cancel */
+        delete: operations["cancel_api_me_deletion_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/decks": {
         parameters: {
             query?: never;
@@ -2460,6 +2485,23 @@ export interface components {
             /** Undo Seconds */
             undo_seconds: number;
         };
+        /** DeletionAnswer */
+        DeletionAnswer: {
+            /**
+             * Erase At
+             * Format: date-time
+             */
+            erase_at: string;
+        };
+        /** DeletionPreviewAnswer */
+        DeletionPreviewAnswer: {
+            /** Erase At */
+            erase_at: string | null;
+            /** Days */
+            days: number;
+            /** Objects */
+            objects: components["schemas"]["HeirsAnswer"][];
+        };
         /**
          * Entry
          * @enum {string}
@@ -2707,6 +2749,22 @@ export interface components {
         /** HealthAnswer */
         HealthAnswer: {
             status: components["schemas"]["Health"];
+        };
+        /**
+         * HeirsAnswer
+         * @description `heirs`: in the order of succession; empty, the object will be erased.
+         */
+        HeirsAnswer: {
+            kind: components["schemas"]["TargetKind"];
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Heirs */
+            heirs: string[];
         };
         /** ImportedCardAnswer */
         ImportedCardAnswer: {
@@ -3057,6 +3115,16 @@ export interface components {
             /** Name */
             name: string;
         };
+        /**
+         * NewDeletion
+         * @description `designated`: "deck:<id>" or "label:<id>" -> the pseudonym chosen among the heirs.
+         */
+        NewDeletion: {
+            /** Designated */
+            designated?: {
+                [key: string]: string;
+            };
+        };
         /** NewExam */
         NewExam: {
             /**
@@ -3245,7 +3313,7 @@ export interface components {
          * @description One sentence each, written by the site in the language of the person (D-86).
          * @enum {string}
          */
-        NotificationKind: "share_received" | "access_lost" | "deck_deleted_later" | "deck_deleted" | "deck_deleted_cards_kept" | "deck_kept" | "cards_reset" | "card_suspended" | "card_error" | "card_error_fixed" | "card_error_closed" | "folder_deck_added" | "group_invited" | "class_tracking_started" | "deck_published" | "deck_private" | "deck_private_later" | "report_updated" | "report_answered" | "catalog_removed" | "transfer_offered" | "transfer_accepted" | "transfer_declined" | "transfer_expired" | "transfer_cancelled" | "transfer_ended";
+        NotificationKind: "share_received" | "access_lost" | "deck_deleted_later" | "deck_deleted" | "deck_deleted_cards_kept" | "deck_kept" | "cards_reset" | "card_suspended" | "card_error" | "card_error_fixed" | "card_error_closed" | "folder_deck_added" | "group_invited" | "class_tracking_started" | "deck_published" | "deck_private" | "deck_private_later" | "report_updated" | "report_answered" | "catalog_removed" | "transfer_offered" | "transfer_accepted" | "transfer_declined" | "transfer_expired" | "transfer_cancelled" | "transfer_ended" | "succession_offered";
         /**
          * NotificationType
          * @description What a person chooses to see or not.
@@ -3379,6 +3447,8 @@ export interface components {
             unread_notifications: number;
             /** Admin */
             admin: boolean;
+            /** Erase At */
+            erase_at: string | null;
         };
         /**
          * ProgressAnswer
@@ -5358,6 +5428,149 @@ export interface operations {
             };
             /** @description Forbidden */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    preview_api_me_deletion_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeletionPreviewAnswer"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    delete_account_api_me_deletion_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewDeletion"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeletionAnswer"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    cancel_api_me_deletion_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
                 headers: {
                     [name: string]: unknown;
                 };

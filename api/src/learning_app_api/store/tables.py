@@ -13,6 +13,7 @@ from sqlalchemy import (
     MetaData,
     TypeDecorator,
     UniqueConstraint,
+    false,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
@@ -708,3 +709,19 @@ class Transfer(Table):
     # Those who declined or did not answer: never asked again in this transfer.
     tried: Mapped[list[str]] = mapped_column(JSON, default=list)
     started_at: Mapped[datetime]
+    # After an account deletion: nobody is left to answer, the next person is asked at once.
+    succession: Mapped[bool] = mapped_column(default=False, server_default=false())
+
+
+class AccountDeletion(Table):
+    """An account that its owner deleted: signed out everywhere, and only able to cancel until
+    `erase_at` (D-80). `designated`: "deck:<id>" or "label:<id>" -> the heir they chose."""
+
+    __tablename__ = "account_deletions"
+
+    user_id: Mapped[UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    asked_at: Mapped[datetime]
+    erase_at: Mapped[datetime] = mapped_column(index=True)
+    designated: Mapped[dict[str, str]] = mapped_column(JSON, default=dict)

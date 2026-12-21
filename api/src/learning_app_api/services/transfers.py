@@ -156,15 +156,21 @@ def answer(
             raise NotFound("transfer_not_found")
         before = target.creator_id
         if not accept:
-            _tell(session, [before], NotificationKind.TRANSFER_DECLINED, target, me.id, now)
+            if not transfer.succession:
+                _tell(session, [before], NotificationKind.TRANSFER_DECLINED, target, me.id, now)
             _next(context, session, transfer, target, now)
             return
         target.creator_id = me.id
-        access_store.grant(session, target, before, Right.OWN, by=me.id, now=now)
         mine = access_store.find_grant_of(session, target, me.id)
         if mine is not None:
             access_store.delete_row(session, mine)
         session.delete(transfer)
+        if transfer.succession:
+            # The cards the one who left wrote in it follow the deck (D-38).
+            if isinstance(target, Deck):
+                store.hand_cards(session, target.id, before, me.id)
+            return
+        access_store.grant(session, target, before, Right.OWN, by=me.id, now=now)
         _tell(session, [before], NotificationKind.TRANSFER_ACCEPTED, target, me.id, now)
 
 
@@ -180,7 +186,9 @@ def advance_transfers(context: Context, now: datetime) -> int:
                 session.delete(transfer)
                 continue
             moved += 1
-            if transfer.candidate_id:
+            if transfer.candidate_id and transfer.succession:
+                _next(context, session, transfer, target, now)
+            elif transfer.candidate_id:
                 _tell(
                     session,
                     [target.creator_id],
@@ -246,6 +254,9 @@ def _next(
     transfer ends and the creator keeps the role."""
     if transfer.candidate_id:
         transfer.tried = [*transfer.tried, str(transfer.candidate_id)]
+    if transfer.succession:
+        offer_in_succession(context, session, transfer, target, now)
+        return
     tried = {UUID(id_) for id_ in transfer.tried}
     transfer.candidate_id = transfer.answer_by = None
     heirs = heirs_of(session, target, exclude=tried | {target.creator_id})
@@ -254,6 +265,42 @@ def _next(
         session.delete(transfer)
         return
     transfer.suggested_id, transfer.suggested_at = heirs[0], now
+
+
+def offer_in_succession(
+    context: Context,
+    session: Session,
+    transfer: Transfer,
+    target: Target,
+    now: datetime,
+    *,
+    first: UUID | None = None,
+) -> None:
+    """The one who left cannot answer: the next person is asked at once. When the list runs
+    out, the object is erased like one that nobody else reaches (D-67, CA-86)."""
+    tried = {UUID(id_) for id_ in transfer.tried}
+    heirs = heirs_of(session, target, exclude=tried | {target.creator_id})
+    if first in heirs:
+        heirs.remove(first)
+        heirs.insert(0, first)
+    if not heirs:
+        session.delete(transfer)
+        store.erase_object(session, target)
+        return
+    days = context.settings.transfer_accept_days
+    transfer.candidate_id, transfer.answer_by = heirs[0], now + timedelta(days=days)
+    transfer.suggested_id = transfer.suggested_at = None
+    session.flush()
+    notify(
+        session,
+        [heirs[0]],
+        NotificationKind.SUCCESSION_OFFERED,
+        actor=None,
+        target=(Opens.TRANSFER, transfer.id),
+        now=now,
+        name=named(target),
+        days=days,
+    )
 
 
 def _mine(session: Session, me: User, kind: TargetKind, target_id: UUID) -> Target:

@@ -287,3 +287,9 @@ export async function getMyTransfers() {
   if (!data) throw new Error(`GET /api/me/transfers: ${response.status}`);
   return data;
 }
+
+export async function getDeletionPreview() {
+  const { data, response } = await (await personApi()).GET("/api/me/deletion");
+  if (!data) throw new Error(`GET /api/me/deletion: ${response.status}`);
+  return data;
+}

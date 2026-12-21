@@ -484,7 +484,7 @@ Parcours : je veux confier pour de bon un deck, une carte ou un dossier à quelq
 
 ## Lot 29 · Supprimer son compte
 
-- Statut : à faire
+- Statut : livré, en revue
 - Issue : aucune
 - Dépend de : lots 20 et 28
 - Exigences : CA-55, CA-56, CA-85, CA-86, CA-87, CA-88
@@ -492,12 +492,12 @@ Parcours : je veux confier pour de bon un deck, une carte ou un dossier à quelq
 
 Parcours : je supprime mon compte, avec un délai pour changer d'avis. Ensuite mes données sont effacées, et ce que d'autres utilisent est proposé à une personne après l'autre.
 
-- [ ] Étant donné un compte supprimé, quand je me reconnecte avant la fin du délai et que j'annule, alors mes decks, mes droits et ma progression sont intacts. (CA-55)
-- [ ] Étant donné un compte supprimé, quand le délai passe, alors ma progression et mes données personnelles sont effacées, et les copies de mes decks faites par d'autres restent. (CA-56)
-- [ ] Étant donné un deck dont j'étais le créateur, quand mon compte est effacé, alors le rôle est proposé au propriétaire que j'ai désigné, sinon au plus ancien propriétaire, sinon à l'utilisateur qui y a accès depuis le plus longtemps, hors lecture publique. (CA-85)
-- [ ] Étant donné un label dont j'étais le créateur, quand mon compte est effacé, alors il est proposé au propriétaire que j'ai désigné, sinon au plus ancien propriétaire, puis modérateur, gestionnaire, éditeur, lecteur. (CA-87)
-- [ ] Étant donné une succession en cours, quand la personne refuse ou ne répond pas à temps, alors le rôle est proposé à la suivante ; en attendant, l'objet garde ses propriétaires et ses droits, et personne ne peut le supprimer. (CA-86)
-- [ ] Étant donné un deck ou un label auquel personne d'autre n'a accès, quand mon compte est effacé, alors il est effacé ; les cartes que j'ai créées dans un deck passent au créateur de ce deck, ou sont effacées avec lui. (CA-88)
+- [x] Étant donné un compte supprimé, quand je me reconnecte avant la fin du délai et que j'annule, alors mes decks, mes droits et ma progression sont intacts. (CA-55)
+- [x] Étant donné un compte supprimé, quand le délai passe, alors ma progression et mes données personnelles sont effacées, et les copies de mes decks faites par d'autres restent. (CA-56)
+- [x] Étant donné un deck dont j'étais le créateur, quand mon compte est effacé, alors le rôle est proposé au propriétaire que j'ai désigné, sinon au plus ancien propriétaire, sinon à l'utilisateur qui y a accès depuis le plus longtemps, hors lecture publique. (CA-85)
+- [x] Étant donné un label dont j'étais le créateur, quand mon compte est effacé, alors il est proposé au propriétaire que j'ai désigné, sinon au plus ancien propriétaire, puis modérateur, gestionnaire, éditeur, lecteur. (CA-87)
+- [x] Étant donné une succession en cours, quand la personne refuse ou ne répond pas à temps, alors le rôle est proposé à la suivante ; en attendant, l'objet garde ses propriétaires et ses droits, et personne ne peut le supprimer. (CA-86)
+- [x] Étant donné un deck ou un label auquel personne d'autre n'a accès, quand mon compte est effacé, alors il est effacé ; les cartes que j'ai créées dans un deck passent au créateur de ce deck, ou sont effacées avec lui. (CA-88)
 
 # Suivi
 
@@ -516,3 +516,13 @@ Signalées pendant le travail, jamais codées sans décision.
 - Effacement des notes de plus de 365 jours (D-138) : aucun lot ne le prévoit. À ranger avec l'effacement des sessions inactives, au lot 10. (lot 2)
 - Choisir quels decks entrent dans « Tout réviser » (maquette « Choisir ce que je révise ») : aucun critère de la V1 ne le demande. Tous mes decks y entrent ; le choix devient utile avec les decks partagés, au lot 11 (CA-13). (lot 4)
 - Suspendre une carte pendant la session, sans passer par la page du deck. (lot 4)
+- Pendant la révision, signaler « Carte modifiée par @x » et ouvrir un menu Actions sur la carte.
+- Corbeille : montrer qui a supprimé chaque objet.
+- Liste des accès : écrire « @x · dossier » quand l'accès vient d'un dossier.
+- Dossier suivi : y faire entrer aussi les cartes seules qu'il contient.
+- Prévenir les responsables d'un groupe d'une demande d'entrée.
+- Suivi de classe : filtrer par date de dernière révision.
+- Codes de groupe : une limite d'essais à eux, en plus de la limite générale des requêtes. (lot 22)
+- Import Anki : un aperçu avant de créer, comme pour CSV et Markdown ; reprendre `<mark>` en `==`. (lot 26)
+- Transmission : délai d'acceptation réglable par deck ou par label (D-67) ; seule la valeur de l'instance s'applique. (lot 28)
+- Pendant le délai de suppression d'un compte puis la succession, montrer aux autres le pseudonyme barré avec « suppression en cours », puis « compte supprimé » et « succession en cours » sur l'objet (D-80) : non fait, les écrans ne montrent pas encore cet état. (lot 29)

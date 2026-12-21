@@ -1,9 +1,10 @@
+from datetime import datetime
 from typing import Literal
 
 from fastapi import APIRouter, status
 from pydantic import BaseModel, ConfigDict
 
-from learning_app_api.auth.access import CurrentContext, Visitor
+from learning_app_api.auth.access import CurrentContext, LeavingVisitor, Visitor
 from learning_app_api.auth.session import now
 from learning_app_api.routes.errors import errors
 from learning_app_api.services import accounts
@@ -24,6 +25,8 @@ class ProfileAnswer(BaseModel):
     unread_notifications: int
     # Opens the moderation of the catalog: the API refuses anyone else (D-14).
     admin: bool
+    # Being deleted: everything else is refused until it is cancelled (D-80).
+    erase_at: datetime | None
 
 
 class GuestLimitsAnswer(BaseModel):
@@ -46,7 +49,7 @@ class MeAnswer(BaseModel):
 
 
 @router.get("")
-def read_me(context: CurrentContext, person: Visitor) -> MeAnswer:
+def read_me(context: CurrentContext, person: LeavingVisitor) -> MeAnswer:
     found = accounts.read_profile(context, person, now=now())
     if isinstance(found, accounts.Profile):
         return MeAnswer(kind="account", profile=ProfileAnswer.model_validate(found))

@@ -23,6 +23,7 @@ export default async function MePage() {
     moderation,
     exportTexts,
     transfer,
+    deletion,
     { profile },
   ] = await Promise.all([
     getTranslations("Nav"),
@@ -34,6 +35,7 @@ export default async function MePage() {
     getTranslations("Moderation"),
     getTranslations("Export"),
     getTranslations("Transfer"),
+    getTranslations("Deletion"),
     getMe(),
   ]);
   return (
@@ -84,6 +86,13 @@ export default async function MePage() {
         </ButtonLink>
       </div>
       {profile && <SignOut />}
+      {profile && (
+        <div>
+          <ButtonLink href="/me/delete" variant="ghost">
+            {deletion("title")}
+          </ButtonLink>
+        </div>
+      )}
     </Screen>
   );
 }

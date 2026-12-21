@@ -291,6 +291,7 @@
   },
   "Errors": {
     "access_not_found": "This access no longer exists.",
+    "account_being_deleted": "This account is being deleted.",
     "account_required": "You need an account to create a deck here.",
     "age_not_declared": "You must be {limit, number} or older to create an account. You can continue without one.",
     "already_contested": "This removal was already contested.",
@@ -309,6 +310,7 @@
     "deck_deleted": "This deck is in a trash.",
     "deck_not_found": "This deck is no longer available.",
     "deck_not_public": "Only a public deck of someone else can be reported.",
+    "deletion_not_found": "No deletion in progress.",
     "email_not_verified": "Google has not verified this email address. Verify it, then try again.",
     "encoding_unknown": "This file is not readable text. Save it in UTF-8, then try again.",
     "exam_date_missing": "Give the date of the exam.",
@@ -331,6 +333,7 @@
     "group_name_taken": "You already have a group with this name.",
     "group_not_found": "This group does not exist, or you are not in it.",
     "guest_cards_limit": "Without an account, you can have {limit, number} cards at most. Sign in to create more.",
+    "heir_not_possible": "This person cannot receive this role.",
     "import_empty": "There is no card to import.",
     "import_not_found": "This import has expired. Choose the file again.",
     "invitation_not_found": "This invitation no longer exists.",
@@ -620,7 +623,8 @@
       "transfer_declined": "{actor} declined the role of creator of “{name}”. Open the sharing to see the suggested person.",
       "transfer_expired": "{actor} did not answer in time for “{name}”. Open the sharing to see the suggested person.",
       "transfer_cancelled": "The offer of the role of creator of “{name}” was cancelled.",
-      "transfer_ended": "Nobody else can receive the role of creator of “{name}”: you keep it."
+      "transfer_ended": "Nobody else can receive the role of creator of “{name}”: you keep it.",
+      "succession_offered": "The account that created “{name}” was deleted. The role of creator is offered to you, for {days, plural, one {# day} other {# days}}."
     },
     "types": {
       "share": "Something shared with you",
@@ -967,5 +971,22 @@
     "accept": "Accept the role",
     "acceptWarning": "You become the creator: the only person who can delete it, a role you will leave only by handing it over.",
     "decline": "Decline"
+  },
+  "Deletion": {
+    "title": "Delete my account",
+    "about": "You are signed out everywhere at once. For {days, plural, one {# day} other {# days}}, nothing is erased or handed over: sign in again to cancel. Afterwards, your progress and personal details are erased. Copies of your decks made by others stay.",
+    "handed": "Offered to one person after another",
+    "firstHeir": "Offered first to",
+    "erased": "Erased: nobody else has access",
+    "kinds": {
+      "deck": "Deck “{name}”",
+      "card": "Card “{name}”",
+      "label": "“{name}”"
+    },
+    "confirm": "Delete my account",
+    "warning": "Your account is turned off now. You can cancel by signing in again during the delay.",
+    "pending": "Deletion in progress",
+    "pendingAbout": "Your account will be erased on {date}. Until then, nothing is erased or handed over.",
+    "cancel": "Cancel the deletion"
   }
 }

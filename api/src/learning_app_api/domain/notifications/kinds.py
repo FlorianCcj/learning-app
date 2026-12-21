@@ -64,6 +64,8 @@ class NotificationKind(StrEnum):
     TRANSFER_CANCELLED = "transfer_cancelled"
     # Nobody left to ask: the creator keeps the role.
     TRANSFER_ENDED = "transfer_ended"
+    # The account that created it was deleted: the role is offered in turn (D-38).
+    SUCCESSION_OFFERED = "succession_offered"
 
 
 TYPES: dict[NotificationKind, NotificationType] = {
@@ -93,4 +95,5 @@ TYPES: dict[NotificationKind, NotificationType] = {
     NotificationKind.TRANSFER_EXPIRED: NotificationType.TRANSFER,
     NotificationKind.TRANSFER_CANCELLED: NotificationType.TRANSFER,
     NotificationKind.TRANSFER_ENDED: NotificationType.TRANSFER,
+    NotificationKind.SUCCESSION_OFFERED: NotificationType.TRANSFER,
 }

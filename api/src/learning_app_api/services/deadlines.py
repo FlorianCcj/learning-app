@@ -3,6 +3,7 @@
 from collections.abc import Callable
 from datetime import datetime
 
+from learning_app_api.services.account_deletion import erase_accounts
 from learning_app_api.services.accounts import delete_inactive_guests
 from learning_app_api.services.catalog import end_graces
 from learning_app_api.services.context import Context
@@ -35,6 +36,7 @@ STEPS: dict[str, Callable[[Context, datetime], int]] = {
     "private_graces": end_graces,
     "reports": delete_old_reports,
     "transfers": advance_transfers,
+    "accounts": erase_accounts,
     "notifications": forget_old_notifications,
     "request_counts": forget_requests,
 }

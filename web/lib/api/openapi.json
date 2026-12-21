@@ -1894,6 +1894,151 @@
         }
       }
     },
+    "/api/me/deletion": {
+      "get": {
+        "summary": "Preview",
+        "description": "What will be handed over, to whom, and what will be erased.",
+        "operationId": "preview_api_me_deletion_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletionPreviewAnswer"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Delete Account",
+        "description": "Signs out everywhere at once; signing in again before `erase_at` lets one cancel.",
+        "operationId": "delete_account_api_me_deletion_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewDeletion"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletionAnswer"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Cancel",
+        "operationId": "cancel_api_me_deletion_delete",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/decks": {
       "get": {
         "summary": "List Decks",
@@ -9126,6 +9271,54 @@
         ],
         "title": "Deleted"
       },
+      "DeletionAnswer": {
+        "properties": {
+          "erase_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Erase At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "erase_at"
+        ],
+        "title": "DeletionAnswer"
+      },
+      "DeletionPreviewAnswer": {
+        "properties": {
+          "erase_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Erase At"
+          },
+          "days": {
+            "type": "integer",
+            "title": "Days"
+          },
+          "objects": {
+            "items": {
+              "$ref": "#/components/schemas/HeirsAnswer"
+            },
+            "type": "array",
+            "title": "Objects"
+          }
+        },
+        "type": "object",
+        "required": [
+          "erase_at",
+          "days",
+          "objects"
+        ],
+        "title": "DeletionPreviewAnswer"
+      },
       "Entry": {
         "type": "string",
         "enum": [
@@ -9752,6 +9945,38 @@
           "status"
         ],
         "title": "HealthAnswer"
+      },
+      "HeirsAnswer": {
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/TargetKind"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "heirs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Heirs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "id",
+          "name",
+          "heirs"
+        ],
+        "title": "HeirsAnswer",
+        "description": "`heirs`: in the order of succession; empty, the object will be erased."
       },
       "ImportedCardAnswer": {
         "properties": {
@@ -10544,6 +10769,21 @@
         ],
         "title": "NewDeck"
       },
+      "NewDeletion": {
+        "properties": {
+          "designated": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "maxProperties": 10000,
+            "title": "Designated"
+          }
+        },
+        "type": "object",
+        "title": "NewDeletion",
+        "description": "`designated`: \"deck:<id>\" or \"label:<id>\" -> the pseudonym chosen among the heirs."
+      },
       "NewExam": {
         "properties": {
           "exam_on": {
@@ -10952,7 +11192,8 @@
           "transfer_declined",
           "transfer_expired",
           "transfer_cancelled",
-          "transfer_ended"
+          "transfer_ended",
+          "succession_offered"
         ],
         "title": "NotificationKind",
         "description": "One sentence each, written by the site in the language of the person (D-86)."
@@ -11289,6 +11530,18 @@
           "admin": {
             "type": "boolean",
             "title": "Admin"
+          },
+          "erase_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Erase At"
           }
         },
         "type": "object",
@@ -11298,7 +11551,8 @@
           "first_name",
           "last_name",
           "unread_notifications",
-          "admin"
+          "admin",
+          "erase_at"
         ],
         "title": "ProfileAnswer",
         "description": "Of the person who asks, and of nobody else."

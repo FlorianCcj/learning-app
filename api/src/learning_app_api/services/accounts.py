@@ -13,6 +13,7 @@ from learning_app_api.services.context import Context, Refused
 from learning_app_api.services.notifications import count_unread, tell_waiting_shares
 from learning_app_api.services.sessions import open_session
 from learning_app_api.services.text import accepted
+from learning_app_api.store import account_deletions as deletion_store
 from learning_app_api.store import accounts as store
 from learning_app_api.store.accounts import ACCOUNT, GUEST
 from learning_app_api.store.tables import User
@@ -50,6 +51,8 @@ class Profile:
     last_name: str | None
     unread_notifications: int
     admin: bool = False
+    # The account is being deleted: this is the day it will be erased (D-80).
+    erase_at: datetime | None = None
 
 
 def sign_in(
@@ -125,6 +128,7 @@ def read_profile(
                 found.last_name,
                 count_unread(session, person),
                 found.google_id in settings.admins if found.google_id else False,
+                deletion.erase_at if (deletion := deletion_store.find(session, person)) else None,
             )
         warned = found.nearly_deleted_at
         return GuestLimits(

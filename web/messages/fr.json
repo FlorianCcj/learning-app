@@ -291,6 +291,7 @@
   },
   "Errors": {
     "access_not_found": "Cet accès n'existe plus.",
+    "account_being_deleted": "Ce compte est en cours de suppression.",
     "account_required": "Il faut un compte pour créer un deck ici.",
     "age_not_declared": "Il faut avoir {limit, number} ans ou plus pour créer un compte. Vous pouvez continuer sans compte.",
     "already_contested": "Ce retrait a déjà été contesté.",
@@ -309,6 +310,7 @@
     "deck_deleted": "Ce deck est dans une corbeille.",
     "deck_not_found": "Ce deck n'est plus accessible.",
     "deck_not_public": "Seul un deck public d'un autre se signale.",
+    "deletion_not_found": "Aucune suppression en cours.",
     "email_not_verified": "Google n'a pas vérifié cette adresse e-mail. Vérifiez-la, puis réessayez.",
     "encoding_unknown": "Ce fichier n'est pas un texte lisible. Enregistrez-le en UTF-8, puis réessayez.",
     "exam_date_missing": "Donnez la date de l'examen.",
@@ -331,6 +333,7 @@
     "group_name_taken": "Vous avez déjà un groupe de ce nom.",
     "group_not_found": "Ce groupe n'existe pas, ou vous n'y êtes pas.",
     "guest_cards_limit": "Sans compte, vous pouvez avoir {limit, number} cartes au plus. Connectez-vous pour en créer d'autres.",
+    "heir_not_possible": "Cette personne ne peut pas recevoir ce rôle.",
     "import_empty": "Il n'y a aucune carte à importer.",
     "import_not_found": "Cet import a expiré. Choisissez de nouveau le fichier.",
     "invitation_not_found": "Cette invitation n'existe plus.",
@@ -620,7 +623,8 @@
       "transfer_declined": "{actor} a refusé le rôle de créateur de « {name} ». Ouvrez le partage pour voir la personne préconisée.",
       "transfer_expired": "{actor} n'a pas répondu à temps pour « {name} ». Ouvrez le partage pour voir la personne préconisée.",
       "transfer_cancelled": "La proposition du rôle de créateur de « {name} » a été annulée.",
-      "transfer_ended": "Personne d'autre ne peut recevoir le rôle de créateur de « {name} » : vous le gardez."
+      "transfer_ended": "Personne d'autre ne peut recevoir le rôle de créateur de « {name} » : vous le gardez.",
+      "succession_offered": "Le compte qui a créé « {name} » a été supprimé. Le rôle de créateur vous est proposé, pour {days, plural, one {# jour} other {# jours}}."
     },
     "types": {
       "share": "Partage reçu",
@@ -967,5 +971,22 @@
     "accept": "Accepter le rôle",
     "acceptWarning": "Vous devenez le créateur : seule personne à pouvoir le supprimer, rôle que vous ne quitterez qu'en le transmettant.",
     "decline": "Refuser"
+  },
+  "Deletion": {
+    "title": "Supprimer mon compte",
+    "about": "Vous êtes déconnecté partout tout de suite. Pendant {days, plural, one {# jour} other {# jours}}, rien n'est effacé ni transmis : il suffit de vous reconnecter pour annuler. Ensuite, votre progression et vos données personnelles sont effacées. Les copies de vos decks faites par d'autres restent.",
+    "handed": "Proposé à une personne après l'autre",
+    "firstHeir": "Proposé d'abord à",
+    "erased": "Effacé : personne d'autre n'y a accès",
+    "kinds": {
+      "deck": "Deck « {name} »",
+      "card": "Carte « {name} »",
+      "label": "« {name} »"
+    },
+    "confirm": "Supprimer mon compte",
+    "warning": "Votre compte est désactivé dès maintenant. Vous pourrez annuler en vous reconnectant pendant le délai.",
+    "pending": "Suppression en cours",
+    "pendingAbout": "Votre compte sera effacé le {date}. D'ici là, rien n'est effacé ni transmis.",
+    "cancel": "Annuler la suppression"
   }
 }

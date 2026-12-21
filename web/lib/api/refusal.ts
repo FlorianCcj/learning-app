@@ -3,6 +3,7 @@
 /** Un texte par code dans messages/, sous « Errors ». Un code inconnu devient `unexpected`. */
 export const ERROR_CODES = [
   "access_not_found",
+  "account_being_deleted",
   "account_required",
   "age_not_declared",
   "already_contested",
@@ -21,6 +22,7 @@ export const ERROR_CODES = [
   "deck_deleted",
   "deck_not_found",
   "deck_not_public",
+  "deletion_not_found",
   "email_not_verified",
   "encoding_unknown",
   "exam_date_missing",
@@ -43,6 +45,7 @@ export const ERROR_CODES = [
   "group_name_taken",
   "group_not_found",
   "guest_cards_limit",
+  "heir_not_possible",
   "import_empty",
   "import_not_found",
   "invitation_not_found",
