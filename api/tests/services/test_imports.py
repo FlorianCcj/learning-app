@@ -8,11 +8,12 @@ from tests.services.conftest import person as new_person
 from tests.services.test_decks import NOW, new_deck, rows
 
 from learning_app_api.domain.review.schedule import Grade
-from learning_app_api.services.context import Context, NotFound, Refused
+from learning_app_api.services.context import AccountRequired, Context, NotFound, Refused
 from learning_app_api.services.decks import add_card, list_cards, list_decks
 from learning_app_api.services.imports import (
     confirm_import,
     delete_old_drafts,
+    import_anki,
     preview_import,
     start_import,
 )
@@ -178,3 +179,14 @@ def test_a_big_import_is_quick(make_settings, database_url: str) -> None:
 
     counts = {deck.id: deck.counts.new for deck in overview(context, lea, now=NOW).decks}
     assert counts[deck] == 10_000
+
+
+def test_without_anonymous_use_the_file_is_not_read(make_settings, database_url: str) -> None:
+    """#26: the person is checked before the file."""
+    closed = Context.open(make_settings(database_url=database_url, anonymous_enabled=False))
+    with pytest.raises(AccountRequired):
+        start_import(
+            closed, None, b"%PDF", file_name="a.pdf", separator=None, deck_id=None, now=NOW
+        )
+    with pytest.raises(AccountRequired):
+        import_anki(closed, None, b"not a package", file_name="a.apkg", now=NOW)

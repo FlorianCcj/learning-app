@@ -13,38 +13,43 @@ class _ToMarkdown(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.parts: list[str] = []
+        # Where the parts that are not blank are: `_close` finds the last one at once, whatever
+        # the number of blank parts after it (#26).
+        self.filled: list[int] = []
         self.hidden = 0
+
+    def _add(self, part: str) -> None:
+        if part.strip():
+            self.filled.append(len(self.parts))
+        self.parts.append(part)
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag in HIDDEN:
             self.hidden += 1
         elif tag == "br" or tag in BLOCKS:
-            self.parts.append("\n")
+            self._add("\n")
         elif tag == "li":
-            self.parts.append("\n- ")
+            self._add("\n- ")
         elif tag in MARKS:
-            self.parts.append(MARKS[tag])
+            self._add(MARKS[tag])
 
     def handle_endtag(self, tag: str) -> None:
         if tag in HIDDEN:
             self.hidden = max(0, self.hidden - 1)
         elif tag in BLOCKS:
-            self.parts.append("\n")
+            self._add("\n")
         elif tag in MARKS:
             self._close(MARKS[tag])
 
     def _close(self, mark: str) -> None:
-        last = len(self.parts) - 1
-        while last >= 0 and not self.parts[last].strip():
-            last -= 1
-        if last >= 0 and self.parts[last] == mark:
-            del self.parts[last]  # nothing was marked
+        if self.filled and self.parts[self.filled[-1]] == mark:
+            self.parts[self.filled.pop()] = ""  # nothing was marked
         else:
-            self.parts.append(mark)
+            self._add(mark)
 
     def handle_data(self, data: str) -> None:
         if not self.hidden:
-            self.parts.append(data.replace("\xa0", " "))
+            self._add(data.replace("\xa0", " "))
 
 
 def to_markdown(html: str) -> str:

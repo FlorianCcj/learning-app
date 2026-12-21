@@ -1,5 +1,7 @@
 """CA-28 and CA-02: what an Anki package gives, whatever its version."""
 
+import time
+
 from tests.anki_files import BASIC, CLOZE, CUSTOM, OCCLUSION, REVERSED, Note, collection
 
 from learning_app_api.domain.cards.content import Content, Kind
@@ -56,3 +58,11 @@ def test_a_cloze_card_keeps_its_extra() -> None:
     """CA-02."""
     (cloze,) = [c for c in read().decks["Langues"] if c.content.kind is Kind.CLOZE]
     assert cloze.content.back == "Depuis 1990"
+
+
+def test_a_field_full_of_unclosed_tags_takes_little_time() -> None:
+    """#26: the time grows with the length, not with its square."""
+    notes = [Note(BASIC.id, ["<img" * 100_000 + "[sound:" * 100_000, "b"], 10)]
+    start = time.perf_counter()
+    read_anki(collection(TYPES, DECKS, notes), limits=LIMITS)
+    assert time.perf_counter() - start < 1.0

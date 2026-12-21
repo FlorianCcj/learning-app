@@ -16,7 +16,8 @@ from learning_app_api.domain.labels.names import clean_names
 FIELD_SEPARATOR = "\x1f"
 # In the latest version, the levels of a deck name are kept apart by this character.
 LEVEL_SEPARATOR = "\x1f"
-MEDIA = re.compile(r"<img\b[^>]*>|\[sound:[^\]]*\]", re.IGNORECASE)
+# A tag stops at the next one: the time grows with the length of the field, not its square (#26).
+MEDIA = re.compile(r"<img\b[^<>]*>|\[sound:[^\[\]]*\]", re.IGNORECASE)
 
 
 class AnkiRefused(ValueError):

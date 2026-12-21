@@ -2,8 +2,11 @@
 
 import secrets
 import sqlite3
+import tempfile
+import time
 import zipfile
 from io import BytesIO
+from pathlib import Path
 
 import pytest
 from tests.anki_files import BASIC, CLOZE, CUSTOM, OCCLUSION, REVERSED, Note, apkg, collection
@@ -38,14 +41,14 @@ CARDS = [
 def test_every_version_gives_what_the_package_holds(version: str) -> None:
     """CA-28: the same reading as the content put in, whatever the format."""
     package = apkg(TYPES, DECKS, NOTES, version=version)
-    read = read_anki(open_collection(package, unpacked_max=MB), limits=LIMITS)
+    read = read_anki(open_collection(package, unpacked_max=MB, max_seconds=10), limits=LIMITS)
     assert read == read_anki(collection(TYPES, DECKS, NOTES), limits=LIMITS)
 
 
 def test_hostile_or_unknown_packages_are_refused() -> None:
     def refused(content: bytes, most: int = MB) -> str:
         with pytest.raises(AnkiRefused) as refusal:
-            open_collection(content, unpacked_max=most)
+            open_collection(content, unpacked_max=most, max_seconds=10)
         return refusal.value.code
 
     assert refused(b"not a zip") == "anki_unreadable"
@@ -72,7 +75,9 @@ def written() -> bytes:
 
 def test_read_back_the_same_cards() -> None:
     """CA-53, CA-02: what we write, our own reader reads back. The real Anki is checked by hand."""
-    reading = read_anki(open_collection(written(), unpacked_max=10_000_000), limits=LIMITS)
+    reading = read_anki(
+        open_collection(written(), unpacked_max=10_000_000, max_seconds=10), limits=LIMITS
+    )
     assert list(reading.decks) == ["Allemand"]
     assert [card.content for card in reading.decks["Allemand"]] == [c.content for c in CARDS]
     assert reading.decks["Allemand"][0].labels == ("animaux", "mot_allemand")
@@ -88,3 +93,46 @@ def test_one_anki_card_per_part_in_the_old_format() -> None:
     ordinals = connection.execute("SELECT nid, ord FROM cards ORDER BY nid, ord").fetchall()
     assert [ordinal for _, ordinal in ordinals] == [0, 0, 1, 0, 1, 0]
     assert connection.execute("SELECT ver FROM col").fetchone() == (11,)
+
+
+def _changed(package: bytes, sql: str) -> bytes:
+    """The same package, its collection changed by `sql`."""
+    with zipfile.ZipFile(BytesIO(package)) as source:
+        data = source.read("collection.anki21")
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "collection"
+        path.write_bytes(data)
+        connection = sqlite3.connect(path)
+        connection.executescript(sql)
+        connection.close()
+        data = path.read_bytes()
+    out = BytesIO()
+    with zipfile.ZipFile(out, "w") as changed:
+        changed.writestr("collection.anki21", data)
+        changed.writestr("media", b"{}")
+    return out.getvalue()
+
+
+SLOW_VIEW = """
+DROP TABLE cards;
+CREATE VIEW cards AS
+WITH RECURSIVE r(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM r WHERE n < 300000000)
+SELECT n AS nid, 1 AS did, 0 AS ord, n AS id FROM r WHERE n = 300000000;
+"""
+
+
+def test_only_real_tables_are_read() -> None:
+    """#26: a view in place of a table could run for as long as it likes."""
+    package = _changed(apkg(TYPES, DECKS, NOTES, version="legacy_2"), SLOW_VIEW)
+    start = time.perf_counter()
+    with pytest.raises(AnkiRefused, match="anki_unreadable"):
+        open_collection(package, unpacked_max=MB, max_seconds=10)
+    assert time.perf_counter() - start < 1.0
+
+
+def test_reading_a_collection_has_a_time_limit() -> None:
+    """#26: past the time given, the reading stops."""
+    many = [Note(BASIC.id, [f"recto {n}", "verso"], 10) for n in range(2_000)]
+    package = apkg(TYPES, DECKS, many, version="legacy_2")
+    with pytest.raises(AnkiRefused, match="anki_too_slow"):
+        open_collection(package, unpacked_max=MB, max_seconds=0)

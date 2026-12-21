@@ -8,6 +8,7 @@ card becomes, is decided in `domain`."""
 import json
 import sqlite3
 import tempfile
+import time
 import zipfile
 from collections import defaultdict
 from compression import zstd
@@ -22,6 +23,8 @@ from learning_app_api.domain.imports.anki import (
     varint_field,
 )
 
+# How often, in SQLite steps, the reading checks that it still has time (#26).
+PROGRESS_STEPS = 1_000
 LATEST = "collection.anki21b"
 LEGACY_2 = "collection.anki21"
 LEGACY_1 = "collection.anki2"
@@ -64,16 +67,27 @@ CREATE INDEX ix_notes_csum ON notes (csum);
 """
 
 
-def open_collection(content: bytes, *, unpacked_max: int) -> AnkiCollection:
+def open_collection(content: bytes, *, unpacked_max: int, max_seconds: float) -> AnkiCollection:
+    """The collection comes from the person who imports it: only its tables are read, its
+    schema runs no function that is not harmless, and the reading stops after `max_seconds`
+    (#26)."""
     with tempfile.TemporaryDirectory() as folder:
         database = Path(folder) / "collection"
         database.write_bytes(_collection(content, unpacked_max))
         connection = sqlite3.connect(f"file:{database}?mode=ro", uri=True)
+        deadline = time.monotonic() + max_seconds
+
+        def out_of_time() -> bool:
+            return time.monotonic() > deadline
+
+        connection.set_progress_handler(out_of_time, PROGRESS_STEPS)
         try:
+            connection.execute("PRAGMA trusted_schema = OFF")
             connection.create_collation("unicase", _unicase)
             return _read(connection)
         except sqlite3.DatabaseError:
-            raise AnkiRefused("anki_unreadable") from None
+            # Its own code, so that the person and whoever looks at the logs know why.
+            raise AnkiRefused("anki_too_slow" if out_of_time() else "anki_unreadable") from None
         finally:
             connection.close()
 
@@ -168,7 +182,13 @@ def _read(connection: sqlite3.Connection) -> AnkiCollection:
         name
         for (name,) in connection.execute("SELECT name FROM sqlite_master WHERE type = 'table'")
     }
-    if "notetypes" in tables:
+    latest = "notetypes" in tables
+    read = {"cards", "notes"} | (
+        {"notetypes", "fields", "templates", "decks"} if latest else {"col"}
+    )
+    if not read <= tables:  # a view could run for as long as it likes
+        raise AnkiRefused("anki_unreadable")
+    if latest:
         types, decks = _latest_types(connection), _latest_decks(connection)
     else:
         types, decks = _legacy_types_and_decks(connection)

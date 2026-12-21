@@ -7,6 +7,7 @@ from sqlalchemy import func, select
 from tests.anki_files import BASIC, CLOZE, Note, apkg
 from tests.services.conftest import NOW
 
+from learning_app_api.domain.imports.anki import AnkiRefused
 from learning_app_api.services.context import Context, Refused
 from learning_app_api.services.decks import list_cards, list_decks
 from learning_app_api.services.imports import import_anki
@@ -58,3 +59,19 @@ def test_refused_files(context: Context, alice: UUID) -> None:
         with pytest.raises(Refused) as refused:
             import_anki(context, alice, content, file_name=name, now=NOW)
         assert refused.value.code == code
+
+
+def test_a_package_too_slow_to_read_says_so_with_the_time_given(
+    make_settings, database_url: str, alice: UUID, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """#26: the person learns why, and how many seconds the reading had."""
+    context = Context.open(make_settings(database_url=database_url, import_max_seconds=7))
+
+    def too_slow(content: bytes, *, unpacked_max: int, max_seconds: float) -> None:
+        assert max_seconds == 7
+        raise AnkiRefused("anki_too_slow")
+
+    monkeypatch.setattr("learning_app_api.services.imports.open_collection", too_slow)
+    with pytest.raises(Refused) as refused:
+        import_anki(context, alice, PACKAGE, file_name="lent.apkg", now=NOW)
+    assert (refused.value.code, refused.value.limit) == ("anki_too_slow", 7)

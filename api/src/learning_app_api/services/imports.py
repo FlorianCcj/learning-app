@@ -29,7 +29,7 @@ from learning_app_api.domain.imports.table import is_separator, read_table
 from learning_app_api.domain.labels.names import clean_names, key_of
 from learning_app_api.services.access import readable_deck
 from learning_app_api.services.accounts import check_room
-from learning_app_api.services.context import Context, NotFound, Refused
+from learning_app_api.services.context import AccountRequired, Context, NotFound, Refused
 from learning_app_api.services.labels import (
     accepted_public_tags,
     folder_names,
@@ -108,6 +108,7 @@ def start_import(
     deck_id: UUID | None,
     now: datetime,
 ) -> StartedImport:
+    _may_import(context, person)
     if separator is not None and not is_separator(separator):
         raise Refused("separator_invalid")
     draft = _read(context, content, file_name, separator)
@@ -198,16 +199,24 @@ def import_anki(
 ) -> AnkiReport:
     """One new deck per deck of the package that has cards (D-10), created at once: the
     destination is not a choice. With or without an account; the file is never kept (D-125)."""
+    _may_import(context, person)
     if file_name.lower().endswith(".colpkg"):
         raise Refused("anki_collection_package")
     settings = context.settings
     try:
         package = open_collection(
-            content, unpacked_max=settings.import_max_unpacked_mb * BYTES_PER_MB
+            content,
+            unpacked_max=settings.import_max_unpacked_mb * BYTES_PER_MB,
+            max_seconds=settings.import_max_seconds,
         )
         reading = read_anki(package, limits=_limits(context))
     except AnkiRefused as refused:
-        raise Refused(refused.code, limit=settings.import_max_unpacked_mb) from None
+        limit = (
+            settings.import_max_seconds
+            if refused.code == "anki_too_slow"
+            else settings.import_max_unpacked_mb
+        )
+        raise Refused(refused.code, limit=limit) from None
     total = sum(len(cards) for cards in reading.decks.values())
     if total == 0:
         raise Refused("import_empty")
@@ -239,6 +248,12 @@ def import_anki(
             label_cards(context, session, person, by_card, [], now=now)
             decks.append(AnkiDeck(deck.id, deck.name, len(cards)))
         return AnkiReport(decks, notes, token)
+
+
+def _may_import(context: Context, person: UUID | None) -> None:
+    """Before the file is read: reading it costs time (#26)."""
+    if person is None and not context.settings.anonymous_enabled:
+        raise AccountRequired
 
 
 def delete_old_drafts(context: Context, now: datetime) -> int:

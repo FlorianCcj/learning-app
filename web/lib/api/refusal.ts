@@ -10,6 +10,7 @@ export const ERROR_CODES = [
   "anki_collection_package",
   "anki_file_too_big",
   "anki_too_big",
+  "anki_too_slow",
   "anki_unreadable",
   "anki_version_unknown",
   "back_empty",

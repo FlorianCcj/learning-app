@@ -298,6 +298,7 @@
     "anki_collection_package": "This is a full Anki backup (.colpkg). Export a deck instead, as .apkg.",
     "anki_file_too_big": "This Anki deck is too big: {limit, number} MB at most. In Anki, export it again without ticking “Include media”: the app keeps neither images nor sounds.",
     "anki_too_big": "This Anki deck is too big once unpacked: {limit, number} MB at most.",
+    "anki_too_slow": "Reading this Anki deck took more than {limit, number} seconds, the app's limit. Export it again from Anki, or split it into several decks. (code: anki_too_slow)",
     "anki_unreadable": "This file is not a readable Anki deck.",
     "anki_version_unknown": "This version of the Anki format is not recognised. Export the deck with “Support older Anki versions” ticked.",
     "back_empty": "Write the back of the card.",

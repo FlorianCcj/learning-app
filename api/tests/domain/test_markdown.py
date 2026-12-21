@@ -1,3 +1,5 @@
+import time
+
 from learning_app_api.domain.imports.markdown import read_markdown
 from learning_app_api.domain.imports.reading import Limits, Reason
 
@@ -66,3 +68,18 @@ def test_windows_lines_and_no_title() -> None:
         None,
         [("a", "b")],
     )
+
+
+def test_a_long_title_line_takes_little_time() -> None:
+    """#26: the time grows with the length, not with its square."""
+    start = time.perf_counter()
+    read("# a" + " " * 40_000 + "b\n")
+    assert time.perf_counter() - start < 1.0
+
+
+def test_closing_hashes_leave_the_title() -> None:
+    assert [c.front for c in read("## Où ? ##\nx\n## #\ny\n## a#\nz\n").cards] == [
+        "Où ?",
+        "#",
+        "a#",
+    ]

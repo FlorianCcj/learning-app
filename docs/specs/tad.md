@@ -4,6 +4,7 @@ Comment l'app est construite. Ce qu'elle doit faire est dans [INTENT.md](../INTE
 
 | Version | Date | Changement |
 |---------|------|------------|
+| 0.38 | 2026-12-21 | Contrôle de sécurité, #26 : l'analyse d'un fichier importé croît avec sa longueur, jamais avec son carré ; une collection Anki n'est lue que dans ses tables, sans fonction de schéma non sûre, et dans un temps limité (`IMPORT_MAX_SECONDS`, code `anki_too_slow` au-delà) ; sans usage anonyme, la personne est contrôlée avant la lecture du fichier. |
 | 0.37 | 2026-12-21 | Revue de la PR 20 : une étiquette qu'un lien de lecture montre compte comme un dossier partagé (#21) ; retour en arrière des migrations 0013 et 0016 qui efface aussi ce qui dépend des lignes effacées (`store/cascade.py`, #22) ; exporter demande un compte (D-148, #23) ; le paquet Anki (zip, zstd, base SQLite) passe dans `store/anki_package.py`, `domain` ne garde que ce qui devient une carte, et les codes de groupe reçoivent leur hasard (#25). |
 | 0.36 | 2026-12-20 | Lot 29 : suppression de compte en deux temps (`account_deletions`, `services/account_deletion.py`) : compte déconnecté partout et désactivé (`visitor` refuse `account_being_deleted`, seul `leaving_visitor` lit le profil et annule) ; à la fin du délai `ACCOUNT_DELETION_DAYS`, étape quotidienne `accounts` : lignes personnelles effacées d'après les clés étrangères, compte gardé comme pierre tombale sans donnée personnelle, succession proposée tout de suite à la personne suivante (`transfers.succession`), objet effacé si personne ne reste ; affichage « barré, suppression en cours » et « succession en cours » (D-80) non fait |
 | 0.35 | 2026-12-20 | Lot 28 : transmission du rôle de créateur (`transfers`, `services/transfers.py`, ordre de succession en code pur `domain/access/succession.py`) : le destinataire accepte, le créateur garde le rôle et peut annuler jusque-là, puis reste propriétaire ; après un refus ou un délai dépassé, la personne préconisée est indiquée puis sollicitée d'office ; réglages `TRANSFER_ACCEPT_DAYS` et `TRANSFER_CREATOR_REPLY_DAYS` ; délai par deck ou par label (D-67) non fait, la valeur de l'instance s'applique |
@@ -435,6 +436,7 @@ Chacune est une variable d'environnement, documentée dans `.env.example` (D-134
 | `GUEST_MAX_CARDS` | 500 | Cartes sans compte, alerte à 90 % (D-77) |
 | `IMPORT_MAX_MB` | 4 | Taille d'un fichier ; pas plus sur Vercel (D-142) |
 | `IMPORT_MAX_UNPACKED_MB` | 200 | Collection Anki décompressée (D-91) |
+| `IMPORT_MAX_SECONDS` | 10 | Lecture d'une collection Anki : au-delà, elle est refusée (#26) |
 | `IMPORT_MAX_CARDS` | 10000 | Cartes par import |
 | `IMPORT_DRAFT_HOURS` | 24 | Brouillon d'import |
 | `NOTIFICATION_DAYS` | 180 | Historique des notifications (D-118) |

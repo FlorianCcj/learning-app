@@ -1,3 +1,5 @@
+import time
+
 import pytest
 
 from learning_app_api.domain.imports.rich_text import to_markdown
@@ -19,3 +21,11 @@ from learning_app_api.domain.imports.rich_text import to_markdown
 )
 def test_only_known_markup_goes_through(html, markdown) -> None:
     assert to_markdown(html) == markdown
+
+
+def test_many_empty_lines_then_many_closed_marks_take_little_time() -> None:
+    """#26: the time grows with the length, not with its square."""
+    html = "<br>" * 20_000 + "</b>" * 20_000
+    start = time.perf_counter()
+    to_markdown(html)
+    assert time.perf_counter() - start < 1.0
