@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
+import { LabelEditor } from "@/components/labels/label-editor";
 import { Button } from "@/components/ui/button";
 import { ConfirmButton } from "@/components/ui/confirm";
 import { Menu } from "@/components/ui/menu";
@@ -11,9 +12,16 @@ import { refused } from "@/lib/api/refusal";
 import { useAction } from "@/lib/use-send";
 import { EditCard } from "./edit-card";
 
-type Props = { cardId: string; suspended: boolean; started: boolean };
+type Props = {
+  cardId: string;
+  suspended: boolean;
+  started: boolean;
+  /** Mes étiquettes sur cette carte, puis toutes les miennes. */
+  labels: string[];
+  mine: string[];
+};
 
-export function CardActions({ cardId, suspended, started }: Props) {
+export function CardActions({ cardId, suspended, started, labels, mine }: Props) {
   const t = useTranslations("CardActions");
   const errors = useTranslations("Errors");
   const router = useRouter();
@@ -39,6 +47,7 @@ export function CardActions({ cardId, suspended, started }: Props) {
         <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
       )}
       <EditCard cardId={cardId} />
+      <LabelEditor target={{ cardId }} current={labels} mine={mine} />
       {/* Suspendre et remettre à zéro ne valent que pour soi (D-50). */}
       <Button variant="secondary" onClick={() => run(suspended ? "resume" : "suspend")}>
         {suspended ? t("resume") : t("suspend")}

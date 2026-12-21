@@ -23,14 +23,14 @@ def test_the_progress_of_others_on_the_same_card_is_not_mine(database: Database)
             review.add_rating(session, person, uuid7(), key=key, grade=grade, after=after, now=NOW)
         review.suspend(session, hugo, card.id, now=NOW)
 
-        assert review.progress_in(session, lea, [deck.id]) == ({key: hers}, set())
-        assert review.progress_in(session, hugo, [deck.id]) == (
+        assert review.progress_in(session, lea, [deck.id], []) == ({key: hers}, set())
+        assert review.progress_in(session, hugo, [deck.id], []) == (
             {key: his},
             {key},
         )
-        assert review.suspended_in(session, lea, [deck.id]) == set()
+        assert review.suspended_in(session, lea, [deck.id], []) == set()
 
         review.resume(session, lea, card.id)
         review.delete_progress(session, lea, card.id)
-        assert review.suspended_in(session, hugo, [deck.id]) == {card.id}
-        assert review.progress_in(session, hugo, [deck.id])[0] == {key: his}
+        assert review.suspended_in(session, hugo, [deck.id], []) == {card.id}
+        assert review.progress_in(session, hugo, [deck.id], [])[0] == {key: his}

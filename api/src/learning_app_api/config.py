@@ -39,6 +39,10 @@ class Settings(BaseSettings):
     deck_name_max_chars: int = Field(default=100, ge=1)
     card_field_max_chars: int = Field(default=10_000, ge=1)
 
+    label_name_max_chars: int = Field(default=50, ge=1)
+    public_tags_max: int = Field(default=5, ge=0)
+    public_tag_max_chars: int = Field(default=30, ge=1)
+
     day_start_hour_utc: int = Field(default=2, ge=0, le=23)
     again_minutes: int = Field(default=10, ge=1, lt=24 * 60)
     # The bounds advised by FSRS: beyond, cards come back every day or almost never.

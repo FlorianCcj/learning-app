@@ -4,8 +4,10 @@ import { Screen } from "@/components/screen";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { LabelEditor } from "@/components/labels/label-editor";
 import { Markdown } from "@/components/ui/markdown";
-import { getCards, getDeck, getReview } from "../data";
+import { Tags } from "@/components/ui/tags";
+import { getCards, getDeck, getDeckLabels, getLabels, getReview } from "../data";
 import { CardActions } from "./card-actions";
 import { DeckActions } from "./deck-actions";
 
@@ -15,14 +17,18 @@ export async function generateMetadata({ params }: PageProps<"/decks/[id]">): Pr
 
 export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
   const { id } = await params;
-  const [t, decks, editor, deck, cards, { counts }] = await Promise.all([
+  const [t, decks, editor, deck, cards, allLabels, labels, { counts }] = await Promise.all([
     getTranslations("Deck"),
     getTranslations("Decks"),
     getTranslations("CardEditor"),
     getDeck(id),
     getCards(id),
-    getReview(id, { mode: "due", size: 1 }),
+    getLabels(),
+    getDeckLabels(id),
+    getReview({ deckId: id }, { mode: "due", size: 1 }),
   ]);
+
+  const mine = allLabels.map(({ name }) => name);
 
   return (
     <Screen title={deck.name} back={{ href: "/decks", label: decks("title") }}>
@@ -36,6 +42,7 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
           {counts.suspended > 0 && `, ${t("suspendedCount", { count: counts.suspended })}`}
         </p>
       )}
+      <Tags tags={labels.deck.map(({ id, name }) => ({ name, href: `/labels/${id}` }))} />
       <div className="flex flex-wrap gap-3">
         {cards.length > 0 && (
           <>
@@ -56,6 +63,11 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
         <ButtonLink href={`/import?deck=${id}`} variant="secondary">
           {t("importCards")}
         </ButtonLink>
+        <LabelEditor
+          target={{ deckId: id }}
+          current={labels.deck.map(({ name }) => name)}
+          mine={mine}
+        />
       </div>
       <ul className="flex flex-col gap-3 wrap-anywhere">
         {cards.map((card) => (
@@ -75,7 +87,14 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
                 <Markdown>{card.front}</Markdown>
               </div>
               {card.back && <Markdown>{card.back}</Markdown>}
-              <CardActions cardId={card.id} suspended={card.suspended} started={card.started} />
+              <Tags tags={(labels.cards[card.id] ?? []).map((name) => ({ name }))} />
+              <CardActions
+                cardId={card.id}
+                suspended={card.suspended}
+                started={card.started}
+                labels={labels.cards[card.id] ?? []}
+                mine={mine}
+              />
             </Card>
           </li>
         ))}

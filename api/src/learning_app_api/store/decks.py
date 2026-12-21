@@ -2,7 +2,7 @@ from datetime import datetime
 from itertools import batched
 from uuid import UUID
 
-from sqlalchemy import case, func, select
+from sqlalchemy import ColumnElement, case, func, select
 from sqlalchemy.orm import Session
 
 from learning_app_api.domain.cards.content import Content, Kind, parts_of
@@ -23,6 +23,14 @@ def add_deck(session: Session, creator_id: UUID, name: str, *, now: datetime) ->
 
 def find_deck(session: Session, deck_id: UUID) -> Deck | None:
     return session.get(Deck, deck_id)
+
+
+def find_decks(session: Session, deck_ids: list[UUID]) -> list[Deck]:
+    return [
+        deck
+        for some in batched(deck_ids, IDS_PER_QUERY, strict=False)
+        for deck in session.scalars(select(Deck).where(Deck.id.in_(some)))
+    ]
 
 
 def decks_within_reach(session: Session, person: UUID) -> list[Deck]:
@@ -51,8 +59,11 @@ def add_card(
 
 def add_cards(
     session: Session, deck: Deck, creator_id: UUID, contents: list[Content], *, now: datetime
-) -> None:
-    session.add_all(_new_card(deck, creator_id, content, now) for content in contents)
+) -> list[Card]:
+    cards = [_new_card(deck, creator_id, content, now) for content in contents]
+    session.add_all(cards)
+    session.flush()
+    return cards
 
 
 def _new_card(deck: Deck, creator_id: UUID, content: Content, now: datetime) -> Card:
@@ -75,16 +86,24 @@ def contents_of(session: Session, deck: Deck) -> list[Content]:
     return [Content(Kind(kind), front, back) for kind, front, back in rows]
 
 
-def outlines(session: Session, deck_ids: list[UUID]) -> list[tuple[UUID, UUID, list[str]]]:
-    """Each card, its deck and what it asks, in the order in which the cards were created.
-    The text is only read for the kind whose parts depend on it."""
+def outlines(
+    session: Session, deck_ids: list[UUID], card_ids: list[UUID]
+) -> list[tuple[UUID, UUID, list[str]]]:
+    """The cards of these decks and these cards, each one once, in order of creation: the card,
+    its deck and what it asks. Only the kind whose parts depend on the text needs it."""
     text = case((Card.kind == Kind.CLOZE, Card.front))
     rows = session.execute(
         select(Card.id, Card.deck_id, Card.kind, text)
-        .where(Card.deck_id.in_(deck_ids))
+        .where(among(deck_ids, card_ids))
         .order_by(Card.id)
     )
     return [(card, deck, parts_of(Kind(kind), front)) for card, deck, kind, front in rows]
+
+
+def among(deck_ids: list[UUID], card_ids: list[UUID]) -> ColumnElement[bool]:
+    """The cards of these decks, and these cards."""
+    in_decks = Card.deck_id.in_(deck_ids)
+    return in_decks | Card.id.in_(card_ids) if card_ids else in_decks
 
 
 def delete(session: Session, found: Deck | Card) -> None:

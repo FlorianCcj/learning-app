@@ -37,7 +37,10 @@ def test_the_example_of_the_specification() -> None:
         ("Cite 2 villes de Suisse.", "Berne\nGenève"),
     ]
     assert [card.line for card in reading.cards] == [7, 8]
-    assert notes(reading) == [(Reason.LABELS_NOT_IMPORTED, 1)]
+    assert notes(reading) == []
+    assert reading.public_tags == ["Géographie", "2nde"]
+    assert reading.deck_labels == ["à compléter"]
+    assert [card.labels for card in reading.cards] == [("europe", "sud"), ("europe",)]
 
 
 @pytest.mark.parametrize("separator", [";", ",", "\t"])
@@ -116,9 +119,9 @@ def test_columns_that_are_not_faces_are_put_aside() -> None:
     reading = read("#guid column:1\n#tags column:2\nid;bio;recto;verso;reste\n")
 
     assert faces(reading) == [("recto", "verso")]
+    assert reading.cards[0].labels == ("bio",)
     assert notes(reading) == [
         (Reason.COLUMN_NOT_IMPORTED, 1),
-        (Reason.LABELS_NOT_IMPORTED, 1),
         (Reason.COLUMN_NOT_IMPORTED, 3),
     ]
 
@@ -148,3 +151,20 @@ def test_hostile_files_take_a_reasonable_time() -> None:
     read('"a\n' * 100_000)
     read('""";\n' * 100_000)
     read("a" * 1_000_000)
+
+
+def test_labels_that_cannot_be_used_are_reported() -> None:
+    long = "x" * 51
+    reading = read(
+        f"#tags:bio Bio {long}\n#public tags:a,b,c,d,e,f,{long}\n#tags column:3\na;b;{long} ok\n"
+    )
+
+    assert reading.labels == ["bio"]
+    assert reading.public_tags == ["a", "b", "c", "d", "e"]
+    assert reading.cards[0].labels == ("ok",)
+    assert notes(reading) == [
+        (Reason.LABEL_TOO_LONG, 1),
+        (Reason.PUBLIC_TAG_LIMIT, 2),
+        (Reason.PUBLIC_TAG_LIMIT, 2),
+        (Reason.LABEL_TOO_LONG, 4),
+    ]

@@ -6,22 +6,22 @@ import { Button, ButtonLink } from "@/components/ui/button";
 import { Message } from "@/components/ui/message";
 import { browserApi } from "@/lib/api/browser";
 import { attempt } from "@/lib/api/refusal";
-import { openReview } from "@/lib/review/open";
+import { openReview, sourcePage } from "@/lib/review/open";
 import { newRatingId, nextCard, withCard, withoutCard } from "@/lib/review/queue";
-import { GRADES, SIZES, type Grade, type Mode, type Review } from "@/lib/review/types";
+import { GRADES, SIZES, type Grade, type Mode, type Review, type Source } from "@/lib/review/types";
 import { useAction } from "@/lib/use-send";
 import { Ended } from "./ended";
 import { GradesExplained } from "./grades-explained";
 import { ReviewCard } from "./review-card";
 
 type Props = {
-  deckId: string | null;
+  source: Source;
   review: Review;
   mode: Mode;
   onBegin: (mode: Mode, size?: number) => Promise<void>;
 };
 
-export function ReviewSession({ deckId, review, mode, onBegin }: Props) {
+export function ReviewSession({ source, review, mode, onBegin }: Props) {
   const t = useTranslations("Review");
   const errors = useTranslations("Errors");
   const total = review.cards.length;
@@ -70,7 +70,7 @@ export function ReviewSession({ deckId, review, mode, onBegin }: Props) {
     const comesBack = data.again_at || (mode === "cram" && action === "hard");
     const rest = comesBack ? withCard(queue, data) : withoutCard(queue, data);
     if (rest.length === 0) {
-      const { data } = await openReview(deckId, { mode: "due", size: SIZES[0] });
+      const { data } = await openReview(source, { mode: "due", size: SIZES[0] });
       if (data) setAfter(data);
     }
     setRatings([...ratings, id]);
@@ -106,7 +106,7 @@ export function ReviewSession({ deckId, review, mode, onBegin }: Props) {
         <ReviewCard
           key={turn}
           card={current}
-          showDeck={deckId === null}
+          showDeck={!source.deckId}
           position={t("position", { position: total - queue.length + 1, total })}
           answerShown={answerShown}
           onShowAnswer={() => setAnswerShown(true)}
@@ -120,8 +120,8 @@ export function ReviewSession({ deckId, review, mode, onBegin }: Props) {
       )}
       <div className="flex flex-wrap gap-3">
         {!current && (
-          <ButtonLink href={deckId ? `/decks/${deckId}` : "/review"} variant="secondary">
-            {deckId ? t("backToDeck") : t("finish")}
+          <ButtonLink href={sourcePage(source)} variant="secondary">
+            {source.deckId ? t("backToDeck") : t("finish")}
           </ButtonLink>
         )}
         {total > 0 && (

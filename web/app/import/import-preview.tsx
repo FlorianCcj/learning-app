@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { CheckboxField, SelectField, TextField } from "@/components/ui/field";
@@ -10,6 +10,7 @@ import { browserApi } from "@/lib/api/browser";
 import { attempt, fieldOf } from "@/lib/api/refusal";
 import type { components } from "@/lib/api/schema";
 import type { Preview, Report } from "@/lib/imports/notes";
+import { splitNames } from "@/lib/names";
 import { useSend } from "@/lib/use-send";
 import { Notes } from "./notes";
 
@@ -23,6 +24,9 @@ type Props = {
   onCancel: () => void;
   onReport: (report: Report) => void;
 };
+
+const firstNames = (names: string[], most = 10) =>
+  names.slice(0, most).join(", ") + (names.length > most ? "…" : "");
 
 const SEPARATORS = { ";": "semicolon", ",": "comma", "\t": "tab" } as const;
 
@@ -41,6 +45,12 @@ export function ImportPreview({
   const title = useRef<HTMLHeadingElement>(null);
   const name = useRef<HTMLInputElement>(null);
   const [duplicates, setDuplicates] = useState(false);
+  const [eachCard, setEachCard] = useState(true);
+  const allCards = useRef<HTMLInputElement>(null);
+  const deckLabels = useRef<HTMLInputElement>(null);
+  const publicTags = useRef<HTMLInputElement>(null);
+  const names = (input: RefObject<HTMLInputElement | null>) =>
+    splitNames(input.current?.value ?? "");
   useEffect(() => title.current?.focus(), []);
 
   const { onSubmit, refusal } = useSend(async () => {
@@ -51,6 +61,12 @@ export function ImportPreview({
           deck_id: destination,
           deck_name: name.current?.value,
           keep_duplicates: duplicates,
+          labels: {
+            all_cards: names(allCards),
+            each_card: eachCard,
+            deck: names(deckLabels),
+            public_tags: names(publicTags),
+          },
         },
       }),
     );
@@ -126,12 +142,44 @@ export function ImportPreview({
         ))}
       </SelectField>
       {!destination && (
-        <TextField
-          ref={name}
-          label={t("name")}
-          defaultValue={preview.deck_name}
-          error={field && error}
-          autoComplete="off"
+        <>
+          <TextField
+            ref={name}
+            label={t("name")}
+            defaultValue={preview.deck_name}
+            error={field && error}
+            autoComplete="off"
+          />
+          <TextField
+            ref={deckLabels}
+            label={t("deckLabels")}
+            hint={t("commas")}
+            defaultValue={preview.labels.deck.join(", ")}
+            autoComplete="off"
+          />
+          {preview.labels.public_tags.length > 0 && (
+            <TextField
+              ref={publicTags}
+              label={t("publicTags")}
+              hint={t("aboutPublicTags")}
+              defaultValue={preview.labels.public_tags.join(", ")}
+              autoComplete="off"
+            />
+          )}
+        </>
+      )}
+      <TextField
+        ref={allCards}
+        label={t("cardLabels")}
+        hint={t("commas")}
+        defaultValue={preview.labels.all_cards.join(", ")}
+        autoComplete="off"
+      />
+      {preview.card_labels.length > 0 && (
+        <CheckboxField
+          label={t("eachCard", { names: firstNames(preview.card_labels) })}
+          checked={eachCard}
+          onChange={({ target }) => setEachCard(target.checked)}
         />
       )}
       <div className="flex flex-wrap gap-3">

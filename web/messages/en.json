@@ -19,7 +19,8 @@
     "none": "No deck yet.",
     "count": "{count, plural, =0 {No card} one {# card} other {# cards}}",
     "new": "New deck",
-    "import": "Import a file"
+    "import": "Import a file",
+    "labels": "Tags"
   },
   "NewDeck": {
     "title": "New deck",
@@ -87,6 +88,23 @@
   },
   "Confirm": {
     "cancel": "Cancel"
+  },
+  "Labels": {
+    "title": "Tags",
+    "edit": "Tags",
+    "mineOnly": "Your tags sort your decks and cards. Only you can see them.",
+    "new": "New tags",
+    "commas": "Separated by commas.",
+    "save": "Save",
+    "cancel": "Cancel",
+    "empty": "No deck and no card has this tag.",
+    "review": "Review this tag",
+    "cards": "Single cards",
+    "manage": "Manage the tag",
+    "name": "Name",
+    "rename": "Rename",
+    "delete": "Delete the tag",
+    "deleteWarning": "The tag disappears. The decks and the cards stay."
   },
   "NewCard": {
     "title": "New card",
@@ -172,10 +190,11 @@
       "same_front": "{count, plural, one {# card imported, but its front already exists} other {# cards imported, but their front already exists}}",
       "header_unknown": "{count, plural, one {# unknown header, ignored} other {# unknown headers, ignored}}",
       "header_invalid": "{count, plural, one {# unusable header, ignored} other {# unusable headers, ignored}}",
-      "header_not_applied": "The deck keeps its name: the one in the file is not used",
+      "header_not_applied": "The name and deck tags of the file are not used: this deck keeps its own",
       "column_not_imported": "{count, plural, one {# column left out} other {# columns left out}}",
-      "labels_not_imported": "The tags of the file are not imported yet",
-      "text_outside_cards": "{count, plural, one {# line ignored: it belongs to no card} other {# lines ignored: they belong to no card}}"
+      "text_outside_cards": "{count, plural, one {# line ignored: it belongs to no card} other {# lines ignored: they belong to no card}}",
+      "label_too_long": "{count, plural, one {# tag too long, left out} other {# tags too long, left out}}",
+      "public_tag_limit": "{count, plural, one {# public tag too long or too many} other {# public tags too long or too many}}"
     },
     "keepDuplicates": "{count, plural, one {Import # duplicate too} other {Import the # duplicates too}}",
     "where": "Import into",
@@ -191,7 +210,13 @@
     "openDeck": "Open the deck",
     "again": "Import another file here",
     "download": "Download the list",
-    "reportFile": "import-report.txt"
+    "reportFile": "import-report.txt",
+    "deckLabels": "Tags of the deck",
+    "cardLabels": "Tags of every card",
+    "commas": "Optional. Separated by commas, seen by you only.",
+    "publicTags": "Public tags",
+    "aboutPublicTags": "Suggested if you publish this deck one day. Until then, nobody sees them.",
+    "eachCard": "Also keep the tags of each card: {names}"
   },
   "Errors": {
     "account_required": "You need an account to create a deck here.",
@@ -207,14 +232,20 @@
     "front_without_hole": "Hide at least one word: select it, then “Make a hole”.",
     "import_empty": "There is no card to import.",
     "import_not_found": "This import has expired. Choose the file again.",
+    "label_empty": "Give this tag a name.",
+    "label_exists": "You already have a tag with this name.",
+    "label_not_found": "This tag does not exist any more.",
+    "label_too_long": "A tag is too long: {limit, number} characters at most.",
     "name_empty": "Give this deck a name.",
     "name_too_long": "This name is too long: {limit, number} characters at most.",
     "network": "Nothing was saved: the connection failed. Try again.",
+    "public_tag_too_long": "A public tag is too long: {limit, number} characters at most.",
     "rating_not_found": "This rating no longer exists.",
     "rating_not_last": "This card was rated again: only its last rating can be undone.",
     "right_too_low": "You are not allowed to do this here.",
     "separator_invalid": "This separator does not work: a single character, neither a letter nor a digit.",
     "too_many_cards": "This file has too many cards: {limit, number} at most. Split it and import it in several parts.",
+    "too_many_public_tags": "Too many public tags: {limit, number} at most.",
     "unexpected": "Nothing was saved: something went wrong. Try again."
   },
   "Failure": {

@@ -1,4 +1,4 @@
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, replace
 from datetime import datetime, timedelta
@@ -11,6 +11,7 @@ from learning_app_api.domain.review.schedule import Grade, Progress, Rules, rate
 from learning_app_api.domain.review.session import Counts, Mode, count, next_return, select
 from learning_app_api.services.context import AccountRequired, Context, NotFound, Refused
 from learning_app_api.services.decks import readable_card, readable_deck, readable_decks
+from learning_app_api.services.labels import own_label, readable_items
 from learning_app_api.store import decks as deck_store
 from learning_app_api.store import review as store
 from learning_app_api.store.tables import Card, Deck
@@ -69,23 +70,27 @@ def open_review(
     person: UUID | None,
     deck_id: UUID | None,
     *,
+    label_id: UUID | None = None,
     mode: Mode = Mode.DUE,
     size: int | None = None,
     now: datetime,
 ) -> Review:
-    """The cards of one deck, or of all my decks."""
+    """The cards of one deck, of one label, or of all my decks."""
     rules = _rules(context)
     with context.database.read() as session:
+        alone: list[tuple[Card, Deck]] = []
         if deck_id:
             decks = [readable_deck(session, person, deck_id)]
+        elif label_id:
+            decks, alone = readable_items(session, person, own_label(session, person, label_id))
         else:
             decks = readable_decks(session, person) if person else []
         if person is None:
             return Review([], None, True, Counts(), context.settings.new_cards_per_session)
-        cards = _cards_in(session, person, decks)
+        cards = _cards_in(session, person, decks, [card.id for card, _ in alone])
         offered = select(cards.progress, mode, failed=cards.failed, size=size, now=now, rules=rules)
         contents = deck_store.find_cards(session, list({card for card, _ in offered}))
-        names = {deck.id: deck.name for deck in decks}
+        names = {deck.id: deck.name for deck in [*decks, *(deck for _, deck in alone)]}
         shown = [
             _shown(contents[card], part, names[deck], cards.progress[card, part], now, rules)
             for card, part in offered
@@ -209,11 +214,15 @@ def _new_cards(context: Context, session: Session, person: UUID) -> int:
     return chosen or context.settings.new_cards_per_session
 
 
-def _cards_in(session: Session, person: UUID, decks: list[Deck]) -> _Cards:
+def _cards_in(
+    session: Session, person: UUID, decks: list[Deck], card_ids: Iterable[UUID] = ()
+) -> _Cards:
+    """A card reached both through its deck and by itself counts once (CA-95)."""
+    card_ids = list(card_ids)
     deck_ids = [deck.id for deck in decks]
-    cards = deck_store.outlines(session, deck_ids)
-    progress, failed = store.progress_in(session, person, deck_ids)
-    suspended = store.suspended_in(session, person, deck_ids)
+    cards = deck_store.outlines(session, deck_ids, card_ids)
+    progress, failed = store.progress_in(session, person, deck_ids, card_ids)
+    suspended = store.suspended_in(session, person, deck_ids, card_ids)
     return _Cards(
         {card: deck for card, deck, _ in cards},
         {

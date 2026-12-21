@@ -113,7 +113,7 @@ Parcours : en créant une carte, je choisis son type : recto/verso, dans les deu
 
 ## Lot 6 · Trier et réviser par étiquette
 
-- Statut : à faire
+- Statut : livré, en revue
 - Issue : [#14](https://github.com/FlorianCcj/learning-app/issues/14)
 - Dépend de : lots 3 et 4
 - Exigences : CA-49, CA-95, CA-104
@@ -121,10 +121,10 @@ Parcours : en créant une carte, je choisis son type : recto/verso, dans les deu
 
 Parcours : je pose des étiquettes personnelles sur mes decks et mes cartes, ou je les reprends du fichier importé. Je révise ensuite un seul thème.
 
-- [ ] Étant donné une étiquette posée sur un deck et sur la carte d'un autre deck, quand je révise cette étiquette, alors seules les cartes qui la portent, ou dont le deck la porte, me sont proposées. (CA-49)
-- [ ] Étant donné une carte présente par son deck et par une étiquette, quand je lance la session, alors elle n'y est comptée et proposée qu'une fois. (CA-95)
-- [ ] Étant donné un fichier CSV qui porte des étiquettes, quand je l'importe, alors l'aperçu me les propose, je peux les changer, et elles sont posées sur le deck et les cartes. (CA-104)
-- [ ] Étant donné un fichier sans en-tête, ou avec une clé inconnue, quand je l'importe, alors l'import réussit et la clé inconnue est signalée dans le rapport. (CA-104)
+- [x] Étant donné une étiquette posée sur un deck et sur la carte d'un autre deck, quand je révise cette étiquette, alors seules les cartes qui la portent, ou dont le deck la porte, me sont proposées. (CA-49)
+- [x] Étant donné une carte présente par son deck et par une étiquette, quand je lance la session, alors elle n'y est comptée et proposée qu'une fois. (CA-95)
+- [x] Étant donné un fichier CSV qui porte des étiquettes, quand je l'importe, alors l'aperçu me les propose, je peux les changer, et elles sont posées sur le deck et les cartes. (CA-104)
+- [x] Étant donné un fichier sans en-tête, ou avec une clé inconnue, quand je l'importe, alors l'import réussit et la clé inconnue est signalée dans le rapport. (CA-104)
 
 ## Lot 7 · Préparer un examen
 

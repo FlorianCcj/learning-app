@@ -6,20 +6,19 @@ import { Button } from "@/components/ui/button";
 import { Message } from "@/components/ui/message";
 import { useAction } from "@/lib/use-send";
 import { openReview } from "@/lib/review/open";
-import { SIZES, type Mode, type Review } from "@/lib/review/types";
+import { SIZES, type Mode, type Review, type Source } from "@/lib/review/types";
 import { LearnForm } from "./learn-form";
 import { ReviewSession } from "./review-session";
 
 type Props = {
-  /** Aucun : tous mes decks. */
-  deckId: string | null;
+  source: Source;
   /** Ce que la page a chargé : la session elle-même, ou de quoi choisir. */
   review: Review;
   mode: Mode;
 };
 
 /** Enchaîne : choisir sa session, la faire, en choisir une autre. */
-export function ReviewFlow({ deckId, review, mode }: Props) {
+export function ReviewFlow({ source, review, mode }: Props) {
   const t = useTranslations("Review");
   const errors = useTranslations("Errors");
   const [current, setCurrent] = useState({
@@ -31,7 +30,7 @@ export function ReviewFlow({ deckId, review, mode }: Props) {
   });
 
   const { run: begin, refusal } = useAction(async (mode: Mode, size?: number) => {
-    const { data, refusal } = await openReview(deckId, { mode, size });
+    const { data, refusal } = await openReview(source, { mode, size });
     if (refusal) return refusal;
     setCurrent(({ key }) => ({ key: key + 1, review: data, mode, chosen: true }));
   });
@@ -45,7 +44,7 @@ export function ReviewFlow({ deckId, review, mode }: Props) {
       {current.chosen ? (
         <ReviewSession
           key={current.key}
-          deckId={deckId}
+          source={source}
           review={current.review}
           mode={current.mode}
           onBegin={begin}

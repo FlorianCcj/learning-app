@@ -19,7 +19,8 @@
     "none": "Aucun deck pour l'instant.",
     "count": "{count, plural, =0 {Aucune carte} one {# carte} other {# cartes}}",
     "new": "Nouveau deck",
-    "import": "Importer un fichier"
+    "import": "Importer un fichier",
+    "labels": "Étiquettes"
   },
   "NewDeck": {
     "title": "Nouveau deck",
@@ -87,6 +88,23 @@
   },
   "Confirm": {
     "cancel": "Annuler"
+  },
+  "Labels": {
+    "title": "Étiquettes",
+    "edit": "Étiquettes",
+    "mineOnly": "Vos étiquettes trient vos decks et vos cartes. Vous seul pouvez les voir.",
+    "new": "Nouvelles étiquettes",
+    "commas": "Séparées par des virgules.",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "empty": "Aucun deck ni aucune carte ne porte cette étiquette.",
+    "review": "Réviser l'étiquette",
+    "cards": "Cartes seules",
+    "manage": "Gérer l'étiquette",
+    "name": "Nom",
+    "rename": "Renommer",
+    "delete": "Supprimer l'étiquette",
+    "deleteWarning": "L'étiquette disparaît. Les decks et les cartes restent."
   },
   "NewCard": {
     "title": "Nouvelle carte",
@@ -172,10 +190,11 @@
       "same_front": "{count, plural, one {# carte importée, mais son recto existe déjà} other {# cartes importées, mais leur recto existe déjà}}",
       "header_unknown": "{count, plural, one {# en-tête inconnu, ignoré} other {# en-têtes inconnus, ignorés}}",
       "header_invalid": "{count, plural, one {# en-tête inutilisable, ignoré} other {# en-têtes inutilisables, ignorés}}",
-      "header_not_applied": "Le deck garde son nom : celui du fichier n'est pas repris",
+      "header_not_applied": "Le nom et les étiquettes de deck du fichier ne sont pas repris : ce deck garde les siens",
       "column_not_imported": "{count, plural, one {# colonne non reprise} other {# colonnes non reprises}}",
-      "labels_not_imported": "Les étiquettes du fichier ne sont pas encore reprises",
-      "text_outside_cards": "{count, plural, one {# ligne ignorée : elle n'appartient à aucune carte} other {# lignes ignorées : elles n'appartiennent à aucune carte}}"
+      "text_outside_cards": "{count, plural, one {# ligne ignorée : elle n'appartient à aucune carte} other {# lignes ignorées : elles n'appartiennent à aucune carte}}",
+      "label_too_long": "{count, plural, one {# étiquette trop longue, non reprise} other {# étiquettes trop longues, non reprises}}",
+      "public_tag_limit": "{count, plural, one {# étiquette publique trop longue ou en trop} other {# étiquettes publiques trop longues ou en trop}}"
     },
     "keepDuplicates": "{count, plural, one {Importer aussi # doublon} other {Importer aussi les # doublons}}",
     "where": "Où importer",
@@ -191,7 +210,13 @@
     "openDeck": "Ouvrir le deck",
     "again": "Importer un autre fichier ici",
     "download": "Télécharger la liste",
-    "reportFile": "rapport-import.txt"
+    "reportFile": "rapport-import.txt",
+    "deckLabels": "Étiquettes du deck",
+    "cardLabels": "Étiquettes de toutes les cartes",
+    "commas": "Facultatif. Séparées par des virgules, vues de vous seulement.",
+    "publicTags": "Étiquettes publiques",
+    "aboutPublicTags": "Proposées si vous publiez un jour ce deck. D'ici là, personne ne les voit.",
+    "eachCard": "Reprendre aussi les étiquettes de chaque carte : {names}"
   },
   "Errors": {
     "account_required": "Il faut un compte pour créer un deck ici.",
@@ -207,14 +232,20 @@
     "front_without_hole": "Cachez au moins un mot : sélectionnez-le, puis « Créer un trou ».",
     "import_empty": "Il n'y a aucune carte à importer.",
     "import_not_found": "Cet import a expiré. Choisissez de nouveau le fichier.",
+    "label_empty": "Donnez un nom à cette étiquette.",
+    "label_exists": "Vous avez déjà une étiquette de ce nom.",
+    "label_not_found": "Cette étiquette n'existe plus.",
+    "label_too_long": "Une étiquette est trop longue : {limit, number} caractères au plus.",
     "name_empty": "Donnez un nom à ce deck.",
     "name_too_long": "Ce nom est trop long : {limit, number} caractères au plus.",
     "network": "Rien n'est enregistré : la connexion a échoué. Réessayez.",
+    "public_tag_too_long": "Une étiquette publique est trop longue : {limit, number} caractères au plus.",
     "rating_not_found": "Cette note n'existe plus.",
     "rating_not_last": "Cette carte a été notée de nouveau : seule sa dernière note s'annule.",
     "right_too_low": "Vous n'avez pas le droit de faire cela ici.",
     "separator_invalid": "Ce séparateur ne convient pas : un seul caractère, ni lettre ni chiffre.",
     "too_many_cards": "Ce fichier a trop de cartes : {limit, number} au plus. Découpez-le et importez-le en plusieurs fois.",
+    "too_many_public_tags": "Trop d'étiquettes publiques : {limit, number} au plus.",
     "unexpected": "Rien n'est enregistré : un problème est survenu. Réessayez."
   },
   "Failure": {

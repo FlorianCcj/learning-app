@@ -2,12 +2,13 @@
 
 import csv
 from collections import Counter
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 
 from learning_app_api.domain.cards.text import TextRefused, clean_line
 from learning_app_api.domain.imports.reading import Limits, Reading, Reason
 from learning_app_api.domain.imports.rich_text import to_markdown
+from learning_app_api.domain.labels.names import clean_names, split_names
 
 NAMED_SEPARATORS = {"comma": ",", "semicolon": ";", "tab": "\t"}
 # In order of preference when several fit: a comma is often part of a sentence.
@@ -47,14 +48,15 @@ def read_table(text: str, *, limits: Limits, separator: str | None = None) -> Re
     ]
     if any(len(cells) > unused[0] and cells[unused[0]].strip() for _, cells in rows):
         reading.note(Reason.COLUMN_NOT_IMPORTED, start + 1, str(unused[0] + 1))
-    if any(header.key in LABELS for header in headers.values()) or any(
-        _cell(cells, labels).strip() for _, cells in rows
-    ):
-        reading.note(Reason.LABELS_NOT_IMPORTED, 1)
+    _labels(headers, limits, reading)
 
     convert = to_markdown if html else str
     for line, cells in rows:
-        reading.add(line, convert(_cell(cells, front)), convert(_cell(cells, back)), limits)
+        own, too_long = clean_names(_cell(cells, labels).split(), max_chars=limits.label_chars)
+        for name in too_long:
+            reading.note(Reason.LABEL_TOO_LONG, line, name)
+        faces = convert(_cell(cells, front)), convert(_cell(cells, back))
+        reading.add(line, *faces, limits, tuple(own))
     reading.notes.sort(key=lambda note: note.line)
     return reading
 
@@ -153,6 +155,31 @@ def _deck_name(headers: dict[str, Header], limits: Limits, reading: Reading) -> 
             reading.deck_name = clean_line(header.value, max_chars=limits.name_chars)
         except TextRefused:
             reading.note(Reason.HEADER_INVALID, header.line, f"deck:{header.value}")
+
+
+def _labels(headers: dict[str, Header], limits: Limits, reading: Reading) -> None:
+    """`tags` are separated by spaces, as in Anki; the two others by commas."""
+    reading.labels = _names(headers.get("tags"), str.split, limits, reading)
+    reading.deck_labels = _names(headers.get("deck labels"), split_names, limits, reading)
+    if header := headers.get("public tags"):
+        names, too_long = clean_names(split_names(header.value), max_chars=limits.public_tag_chars)
+        reading.public_tags = names[: limits.public_tags]
+        for name in [*too_long, *names[limits.public_tags :]]:
+            reading.note(Reason.PUBLIC_TAG_LIMIT, header.line, name)
+
+
+def _names(
+    header: Header | None,
+    split: Callable[[str], list[str]],
+    limits: Limits,
+    reading: Reading,
+) -> list[str]:
+    if header is None:
+        return []
+    names, too_long = clean_names(split(header.value), max_chars=limits.label_chars)
+    for name in too_long:
+        reading.note(Reason.LABEL_TOO_LONG, header.line, name)
+    return names
 
 
 def _aside(headers: dict[str, Header], width: int, reading: Reading) -> set[int]:

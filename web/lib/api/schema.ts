@@ -182,6 +182,80 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/labels": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Labels */
+        get: operations["list_labels_api_labels_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/labels/{label_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Label */
+        get: operations["read_label_api_labels__label_id__get"];
+        /** Rename Label */
+        put: operations["rename_label_api_labels__label_id__put"];
+        post?: never;
+        /** Delete Label */
+        delete: operations["delete_label_api_labels__label_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/decks/{deck_id}/labels": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Deck Labels
+         * @description Mine only: nobody sees the labels of others.
+         */
+        get: operations["deck_labels_api_decks__deck_id__labels_get"];
+        /** Label Deck */
+        put: operations["label_deck_api_decks__deck_id__labels_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cards/{card_id}/labels": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Label Card */
+        put: operations["label_card_api_cards__card_id__labels_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/review": {
         parameters: {
             query?: never;
@@ -211,6 +285,26 @@ export interface paths {
         };
         /** Open Deck Review */
         get: operations["open_deck_review_api_decks__deck_id__review_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/labels/{label_id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Open Label Review
+         * @description The cards that carry the label, or whose deck carries it.
+         */
+        get: operations["open_label_review_api_labels__label_id__review_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -418,6 +512,15 @@ export interface components {
              * @default false
              */
             keep_duplicates: boolean;
+            /**
+             * @default {
+             *       "deck": [],
+             *       "public_tags": [],
+             *       "all_cards": [],
+             *       "each_card": true
+             *     }
+             */
+            labels: components["schemas"]["ImportedLabelsModel"];
         };
         /** CountsAnswer */
         CountsAnswer: {
@@ -443,6 +546,15 @@ export interface components {
             name: string;
             /** Card Count */
             card_count: number;
+        };
+        /** DeckLabelsAnswer */
+        DeckLabelsAnswer: {
+            /** Deck */
+            deck: components["schemas"]["LabelAnswer"][];
+            /** Cards */
+            cards: {
+                [key: string]: string[];
+            };
         };
         /** DeckProgressAnswer */
         DeckProgressAnswer: {
@@ -497,6 +609,32 @@ export interface components {
             back: string;
         };
         /**
+         * ImportedLabelsModel
+         * @description For the deck, for when it is published, and for its cards.
+         */
+        ImportedLabelsModel: {
+            /**
+             * Deck
+             * @default []
+             */
+            deck: string[];
+            /**
+             * Public Tags
+             * @default []
+             */
+            public_tags: string[];
+            /**
+             * All Cards
+             * @default []
+             */
+            all_cards: string[];
+            /**
+             * Each Card
+             * @default true
+             */
+            each_card: boolean;
+        };
+        /**
          * Instance
          * @description The settings of this instance that the site has to show. Nothing private.
          */
@@ -509,6 +647,67 @@ export interface components {
          * @enum {string}
          */
         Kind: "one_way" | "both_ways" | "cloze";
+        /** LabelAnswer */
+        LabelAnswer: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+        };
+        /** LabelContentAnswer */
+        LabelContentAnswer: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Decks */
+            decks: components["schemas"]["DeckAnswer"][];
+            /** Cards */
+            cards: components["schemas"]["LabelledCardAnswer"][];
+        };
+        /** LabelName */
+        LabelName: {
+            /** Name */
+            name: string;
+        };
+        /**
+         * LabelNames
+         * @description These names and no others. The ones that do not exist yet are created.
+         */
+        LabelNames: {
+            /** Names */
+            names: string[];
+        };
+        /** LabelSummaryAnswer */
+        LabelSummaryAnswer: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Item Count */
+            item_count: number;
+        };
+        /** LabelledCardAnswer */
+        LabelledCardAnswer: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Deck Name */
+            deck_name: string;
+            /** Front */
+            front: string;
+        };
         /**
          * Mode
          * @description Three of the four modes of D-58. Exams come with their own feature.
@@ -592,6 +791,9 @@ export interface components {
             duplicates: number;
             /** First Cards */
             first_cards: components["schemas"]["ImportedCardAnswer"][];
+            labels: components["schemas"]["ImportedLabelsModel"];
+            /** Card Labels */
+            card_labels: string[];
             /** Notes */
             notes: components["schemas"]["NoteAnswer"][];
         };
@@ -599,7 +801,7 @@ export interface components {
          * Reason
          * @enum {string}
          */
-        Reason: "front_empty" | "front_too_long" | "back_empty" | "back_too_long" | "line_unreadable" | "comment_line" | "duplicate" | "same_front" | "header_unknown" | "header_invalid" | "header_not_applied" | "column_not_imported" | "labels_not_imported" | "text_outside_cards";
+        Reason: "front_empty" | "front_too_long" | "back_empty" | "back_too_long" | "line_unreadable" | "comment_line" | "duplicate" | "same_front" | "header_unknown" | "header_invalid" | "header_not_applied" | "column_not_imported" | "label_too_long" | "public_tag_limit" | "text_outside_cards";
         /** ReportAnswer */
         ReportAnswer: {
             /**
@@ -1278,6 +1480,270 @@ export interface operations {
             };
         };
     };
+    list_labels_api_labels_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabelSummaryAnswer"][];
+                };
+            };
+        };
+    };
+    read_label_api_labels__label_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                label_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LabelContentAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    rename_label_api_labels__label_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                label_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LabelName"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    delete_label_api_labels__label_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                label_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    deck_labels_api_decks__deck_id__labels_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                deck_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeckLabelsAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    label_deck_api_decks__deck_id__labels_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                deck_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LabelNames"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    label_card_api_cards__card_id__labels_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                card_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LabelNames"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
     open_review_api_review_get: {
         parameters: {
             query?: {
@@ -1319,6 +1785,49 @@ export interface operations {
             header?: never;
             path: {
                 deck_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    open_label_review_api_labels__label_id__review_get: {
+        parameters: {
+            query?: {
+                mode?: components["schemas"]["Mode"];
+                size?: number | null;
+            };
+            header?: never;
+            path: {
+                label_id: string;
             };
             cookie?: never;
         };

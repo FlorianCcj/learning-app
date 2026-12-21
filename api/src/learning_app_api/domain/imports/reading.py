@@ -24,7 +24,8 @@ class Reason(StrEnum):
     HEADER_INVALID = "header_invalid"
     HEADER_NOT_APPLIED = "header_not_applied"
     COLUMN_NOT_IMPORTED = "column_not_imported"
-    LABELS_NOT_IMPORTED = "labels_not_imported"
+    LABEL_TOO_LONG = "label_too_long"
+    PUBLIC_TAG_LIMIT = "public_tag_limit"
     TEXT_OUTSIDE_CARDS = "text_outside_cards"
 
 
@@ -54,25 +55,35 @@ class ImportedCard:
     line: int
     front: str
     back: str
+    labels: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
 class Limits:
     name_chars: int
     card_chars: int
+    label_chars: int = 50
+    public_tags: int = 5
+    public_tag_chars: int = 30
 
 
 @dataclass
 class Reading:
     deck_name: str | None = None
     separator: str | None = None
+    # On the deck, on all its cards, and ready for when it is published.
+    deck_labels: list[str] = field(default_factory=list)
+    labels: list[str] = field(default_factory=list)
+    public_tags: list[str] = field(default_factory=list)
     cards: list[ImportedCard] = field(default_factory=list)
     notes: list[Note] = field(default_factory=list)
 
     def note(self, reason: Reason, line: int, text: str = "") -> None:
         self.notes.append(Note(reason, line, " ".join(text.split())[:QUOTE_MAX_CHARS]))
 
-    def add(self, line: int, front: str, back: str, limits: Limits) -> None:
+    def add(
+        self, line: int, front: str, back: str, limits: Limits, labels: tuple[str, ...] = ()
+    ) -> None:
         """Same rules as a card typed on screen."""
         faces = {}
         for name, text in (("front", front), ("back", back)):
@@ -81,7 +92,7 @@ class Reading:
             except TextRefused as refused:
                 self.note(Reason(f"{name}_{refused.problem}"), line, front or back)
                 return
-        self.cards.append(ImportedCard(line, **faces))
+        self.cards.append(ImportedCard(line, **faces, labels=labels))
 
 
 def deck_name_from(file_name: str, limits: Limits) -> str | None:

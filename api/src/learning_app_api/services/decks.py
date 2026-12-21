@@ -1,4 +1,4 @@
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from datetime import datetime
 from functools import partial
@@ -87,9 +87,9 @@ def read_deck(context: Context, person: UUID | None, deck_id: UUID) -> DeckSumma
 def list_cards(context: Context, person: UUID | None, deck_id: UUID) -> list[CardContent]:
     with context.database.read() as session:
         deck = readable_deck(session, person, deck_id)
-        progress, _ = review_store.progress_in(session, person, [deck.id])
+        progress, _ = review_store.progress_in(session, person, [deck.id], [])
         started = {card_id for card_id, _ in progress}
-        suspended = review_store.suspended_in(session, person, [deck.id])
+        suspended = review_store.suspended_in(session, person, [deck.id], [])
         return [
             CardContent(card.id, store.content_of(card), card.id in suspended, card.id in started)
             for card in store.cards_of(session, deck)
@@ -168,6 +168,13 @@ def delete_deck(context: Context, person: UUID | None, deck_id: UUID) -> None:
 
 def readable_decks(session: Session, person: UUID) -> list[Deck]:
     return [deck for deck in store.decks_within_reach(session, person) if _right(person, deck)]
+
+
+def readable_decks_among(
+    session: Session, person: UUID | None, deck_ids: Iterable[UUID]
+) -> dict[UUID, Deck]:
+    decks = store.find_decks(session, list(deck_ids))
+    return {deck.id: deck for deck in decks if _right(person, deck)}
 
 
 def readable_deck(session: Session, person: UUID | None, deck_id: UUID) -> Deck:

@@ -17,12 +17,12 @@ export default async function DeckReviewPage({
   const [t, deck, review] = await Promise.all([
     getTranslations("Review"),
     getDeck(id),
-    getReview(id, query),
+    getReview({ deckId: id }, query),
   ]);
 
   return (
     <Screen title={t("title")} back={{ href: `/decks/${id}`, label: deck.name }}>
-      <ReviewFlow key={mode} deckId={id} review={review} mode={mode} />
+      <ReviewFlow key={mode} source={{ deckId: id }} review={review} mode={mode} />
     </Screen>
   );
 }

@@ -4,7 +4,16 @@ from datetime import UTC, date, datetime
 from typing import Any
 from uuid import UUID, uuid7
 
-from sqlalchemy import JSON, DateTime, Dialect, ForeignKey, MetaData, TypeDecorator
+from sqlalchemy import (
+    JSON,
+    CheckConstraint,
+    DateTime,
+    Dialect,
+    ForeignKey,
+    MetaData,
+    TypeDecorator,
+    UniqueConstraint,
+)
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -151,3 +160,51 @@ class ImportDraft(Table):
     content: Mapped[dict[str, Any]] = mapped_column(JSON)
     # Set once imported. The cards then leave `content`.
     report: Mapped[dict[str, Any] | None] = mapped_column(JSON(none_as_null=True))
+
+
+class Label(Table):
+    """Set on decks and cards (`objects`) or on persons (`people`), never both (D-69). On
+    screen: a tag while it is private, a folder once shared, a group for people."""
+
+    __tablename__ = "labels"
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid7)
+    kind: Mapped[str]
+    creator_id: Mapped[UUID] = mapped_column(ForeignKey("users.id"), index=True)
+    name: Mapped[str]
+    created_at: Mapped[datetime]
+
+
+class LabelItem(Table):
+    """A deck or a card that carries a label."""
+
+    __tablename__ = "label_items"
+    __table_args__ = (
+        UniqueConstraint("label_id", "deck_id"),
+        UniqueConstraint("label_id", "card_id"),
+        CheckConstraint("(deck_id IS NULL) <> (card_id IS NULL)", name="one_object"),
+    )
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid7)
+    label_id: Mapped[UUID] = mapped_column(ForeignKey("labels.id", ondelete="CASCADE"))
+    deck_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("decks.id", ondelete="CASCADE"), index=True
+    )
+    card_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("cards.id", ondelete="CASCADE"), index=True
+    )
+    added_by: Mapped[UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    created_at: Mapped[datetime]
+
+
+class PublicTag(Table):
+    """Seen by everyone once the deck is public. Until then, only prepared. Gives no right."""
+
+    __tablename__ = "public_tags"
+
+    deck_id: Mapped[UUID] = mapped_column(
+        ForeignKey("decks.id", ondelete="CASCADE"), primary_key=True
+    )
+    # The name without capitals nor accents: the same tag is found whatever the spelling.
+    key: Mapped[str] = mapped_column(primary_key=True, index=True)
+    name: Mapped[str]

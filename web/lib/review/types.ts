@@ -12,3 +12,8 @@ export const GRADES = ["again", "hard", "good", "easy"] as const satisfies reado
 export const SIZES = [20, 50] as const;
 /** Le plus que l'API accepte en une fois. */
 export const MAX_SIZE = 1000;
+
+export type Choice = { mode: Mode; size?: number };
+
+/** Ce que l'on révise : un deck, une étiquette, ou tous mes decks. */
+export type Source = { deckId?: string; labelId?: string };

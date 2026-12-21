@@ -2,7 +2,7 @@
 what was read waits as a draft until the person confirms."""
 
 from collections.abc import Iterable
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from datetime import datetime, timedelta
 from typing import Any
 from uuid import UUID
@@ -24,16 +24,32 @@ from learning_app_api.domain.imports.reading import (
     without_duplicates,
 )
 from learning_app_api.domain.imports.table import is_separator, read_table
+from learning_app_api.domain.labels.names import clean_names
 from learning_app_api.services.context import Context, NotFound, Refused
 from learning_app_api.services.decks import accepted, readable_deck
+from learning_app_api.services.labels import accepted_public_tags, label_cards, set_labels
 from learning_app_api.services.sessions import open_guest_session
 from learning_app_api.store import decks as deck_store
 from learning_app_api.store import imports as store
+from learning_app_api.store import labels as label_store
 from learning_app_api.store.tables import Deck, ImportDraft
 
 TABLES = {"csv", "tsv", "txt"}  # Anki exports its text files as .txt
 MARKDOWN = {"md", "markdown"}
 FIRST_CARDS = 5
+# Already cut to the limit when the file was read.
+MANY = 1_000_000
+
+
+@dataclass(frozen=True)
+class ImportedLabels:
+    """What the person chose, starting from what the file says."""
+
+    # Only for a new deck: an existing one keeps its own.
+    deck: list[str] = field(default_factory=list)
+    public_tags: list[str] = field(default_factory=list)
+    all_cards: list[str] = field(default_factory=list)
+    each_card: bool = True
 
 
 @dataclass(frozen=True)
@@ -46,7 +62,13 @@ class Preview:
     to_create: int
     duplicates: int
     first_cards: list[ImportedCard]
+    labels: ImportedLabels
+    # The labels that cards carry one by one.
+    card_labels: list[str]
     notes: list[Note]
+
+
+NO_LABELS = ImportedLabels()
 
 
 @dataclass(frozen=True)
@@ -102,6 +124,7 @@ def confirm_import(
     deck_id: UUID | None,
     deck_name: str | None,
     keep_duplicates: bool,
+    labels: ImportedLabels = NO_LABELS,
     now: datetime,
 ) -> Report:
     """Into a deck that exists, or into a new one. Confirming twice imports once."""
@@ -119,13 +142,18 @@ def confirm_import(
         cards, notes = _sorted_out(draft, existing, keep_duplicates, into_existing=bool(deck_id))
         if not cards:
             raise Refused("import_empty")
-        deck_store.add_cards(
-            session,
-            deck,
-            person,
-            [Content(Kind.ONE_WAY, card.front, card.back) for card in cards],
-            now=now,
-        )
+        contents = [Content(Kind.ONE_WAY, card.front, card.back) for card in cards]
+        added = deck_store.add_cards(session, deck, person, contents, now=now)
+        by_card = [
+            (found, card.labels if labels.each_card else ())
+            for found, card in zip(added, cards, strict=True)
+        ]
+        label_cards(context, session, person, by_card, labels.all_cards, now=now)
+        if not deck_id:
+            set_labels(context, session, person, deck, labels.deck, now)
+            label_store.replace_public_tags(
+                session, deck, accepted_public_tags(context, labels.public_tags)
+            )
         report = Report(
             deck.id,
             deck.name,
@@ -160,7 +188,13 @@ def _read(
     context: Context, content: bytes, file_name: str, separator: str | None
 ) -> dict[str, Any]:
     settings = context.settings
-    limits = Limits(settings.deck_name_max_chars, settings.card_field_max_chars)
+    limits = Limits(
+        name_chars=settings.deck_name_max_chars,
+        card_chars=settings.card_field_max_chars,
+        label_chars=settings.label_name_max_chars,
+        public_tags=settings.public_tags_max,
+        public_tag_chars=settings.public_tag_max_chars,
+    )
     kind = file_name.rpartition(".")[2].lower()
     if kind not in TABLES | MARKDOWN:
         raise Refused("format_not_supported")
@@ -185,7 +219,12 @@ def _as_json(reading: Reading) -> dict[str, Any]:
     return {
         "separator": reading.separator,
         "deck_name": reading.deck_name,
-        "cards": [[card.line, card.front, card.back] for card in reading.cards],
+        "cards": [[card.line, card.front, card.back, card.labels] for card in reading.cards],
+        "labels": {
+            "deck": reading.deck_labels,
+            "public_tags": reading.public_tags,
+            "all_cards": reading.labels,
+        },
         "notes": [asdict(note) for note in reading.notes],
     }
 
@@ -205,6 +244,10 @@ def _preview(
         to_create=len(cards),
         duplicates=sum(note.reason is Reason.DUPLICATE for note in notes),
         first_cards=cards[:FIRST_CARDS],
+        labels=ImportedLabels(**draft.content["labels"]),
+        card_labels=clean_names((label for card in cards for label in card.labels), max_chars=MANY)[
+            0
+        ],
         notes=notes,
     )
 
@@ -217,10 +260,14 @@ def _sorted_out(
     into_existing: bool,
 ) -> tuple[list[ImportedCard], list[Note]]:
     content = draft.content
-    cards = [ImportedCard(*card) for card in content["cards"]]
+    cards = [
+        ImportedCard(line, front, back, tuple(labels))
+        for line, front, back, labels in content["cards"]
+    ]
     notes = _notes(content["notes"])
-    if into_existing and content["deck_name"]:
-        notes.append(Note(Reason.HEADER_NOT_APPLIED, 1, content["deck_name"]))
+    of_deck = [content["deck_name"], *content["labels"]["deck"], *content["labels"]["public_tags"]]
+    if into_existing and any(of_deck):
+        notes.append(Note(Reason.HEADER_NOT_APPLIED, 1, ", ".join(filter(None, of_deck))))
     if not keep_duplicates:
         cards, more = without_duplicates(cards, existing)
         notes += more

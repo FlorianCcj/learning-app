@@ -757,6 +757,325 @@
         }
       }
     },
+    "/api/labels": {
+      "get": {
+        "summary": "List Labels",
+        "operationId": "list_labels_api_labels_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/LabelSummaryAnswer"
+                  },
+                  "type": "array",
+                  "title": "Response List Labels Api Labels Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/labels/{label_id}": {
+      "get": {
+        "summary": "Read Label",
+        "operationId": "read_label_api_labels__label_id__get",
+        "parameters": [
+          {
+            "name": "label_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Label Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabelContentAnswer"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      },
+      "put": {
+        "summary": "Rename Label",
+        "operationId": "rename_label_api_labels__label_id__put",
+        "parameters": [
+          {
+            "name": "label_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Label Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LabelName"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete Label",
+        "operationId": "delete_label_api_labels__label_id__delete",
+        "parameters": [
+          {
+            "name": "label_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Label Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/decks/{deck_id}/labels": {
+      "get": {
+        "summary": "Deck Labels",
+        "description": "Mine only: nobody sees the labels of others.",
+        "operationId": "deck_labels_api_decks__deck_id__labels_get",
+        "parameters": [
+          {
+            "name": "deck_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Deck Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeckLabelsAnswer"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      },
+      "put": {
+        "summary": "Label Deck",
+        "operationId": "label_deck_api_decks__deck_id__labels_put",
+        "parameters": [
+          {
+            "name": "deck_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Deck Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LabelNames"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/cards/{card_id}/labels": {
+      "put": {
+        "summary": "Label Card",
+        "operationId": "label_card_api_cards__card_id__labels_put",
+        "parameters": [
+          {
+            "name": "card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Card Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LabelNames"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
     "/api/review": {
       "get": {
         "summary": "Open Review",
@@ -828,6 +1147,84 @@
               "type": "string",
               "format": "uuid",
               "title": "Deck Id"
+            }
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/Mode",
+              "default": "due"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 1000,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewAnswer"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/labels/{label_id}/review": {
+      "get": {
+        "summary": "Open Label Review",
+        "description": "The cards that carry the label, or whose deck carries it.",
+        "operationId": "open_label_review_api_labels__label_id__review_get",
+        "parameters": [
+          {
+            "name": "label_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Label Id"
             }
           },
           {
@@ -1353,6 +1750,15 @@
             "type": "boolean",
             "title": "Keep Duplicates",
             "default": false
+          },
+          "labels": {
+            "$ref": "#/components/schemas/ImportedLabelsModel",
+            "default": {
+              "deck": [],
+              "public_tags": [],
+              "all_cards": [],
+              "each_card": true
+            }
           }
         },
         "type": "object",
@@ -1415,6 +1821,36 @@
           "card_count"
         ],
         "title": "DeckAnswer"
+      },
+      "DeckLabelsAnswer": {
+        "properties": {
+          "deck": {
+            "items": {
+              "$ref": "#/components/schemas/LabelAnswer"
+            },
+            "type": "array",
+            "title": "Deck"
+          },
+          "cards": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "propertyNames": {
+              "format": "uuid"
+            },
+            "type": "object",
+            "title": "Cards"
+          }
+        },
+        "type": "object",
+        "required": [
+          "deck",
+          "cards"
+        ],
+        "title": "DeckLabelsAnswer"
       },
       "DeckProgressAnswer": {
         "properties": {
@@ -1545,6 +1981,42 @@
         ],
         "title": "ImportedCardAnswer"
       },
+      "ImportedLabelsModel": {
+        "properties": {
+          "deck": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Deck",
+            "default": []
+          },
+          "public_tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Public Tags",
+            "default": []
+          },
+          "all_cards": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "All Cards",
+            "default": []
+          },
+          "each_card": {
+            "type": "boolean",
+            "title": "Each Card",
+            "default": true
+          }
+        },
+        "type": "object",
+        "title": "ImportedLabelsModel",
+        "description": "For the deck, for when it is published, and for its cards."
+      },
       "Instance": {
         "properties": {
           "import_max_mb": {
@@ -1567,6 +2039,138 @@
           "cloze"
         ],
         "title": "Kind"
+      },
+      "LabelAnswer": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "LabelAnswer"
+      },
+      "LabelContentAnswer": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "decks": {
+            "items": {
+              "$ref": "#/components/schemas/DeckAnswer"
+            },
+            "type": "array",
+            "title": "Decks"
+          },
+          "cards": {
+            "items": {
+              "$ref": "#/components/schemas/LabelledCardAnswer"
+            },
+            "type": "array",
+            "title": "Cards"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "decks",
+          "cards"
+        ],
+        "title": "LabelContentAnswer"
+      },
+      "LabelName": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "LabelName"
+      },
+      "LabelNames": {
+        "properties": {
+          "names": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Names"
+          }
+        },
+        "type": "object",
+        "required": [
+          "names"
+        ],
+        "title": "LabelNames",
+        "description": "These names and no others. The ones that do not exist yet are created."
+      },
+      "LabelSummaryAnswer": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "item_count": {
+            "type": "integer",
+            "title": "Item Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "item_count"
+        ],
+        "title": "LabelSummaryAnswer"
+      },
+      "LabelledCardAnswer": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "deck_name": {
+            "type": "string",
+            "title": "Deck Name"
+          },
+          "front": {
+            "type": "string",
+            "title": "Front"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "deck_name",
+          "front"
+        ],
+        "title": "LabelledCardAnswer"
       },
       "Mode": {
         "type": "string",
@@ -1745,6 +2349,16 @@
             "type": "array",
             "title": "First Cards"
           },
+          "labels": {
+            "$ref": "#/components/schemas/ImportedLabelsModel"
+          },
+          "card_labels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Card Labels"
+          },
           "notes": {
             "items": {
               "$ref": "#/components/schemas/NoteAnswer"
@@ -1762,6 +2376,8 @@
           "to_create",
           "duplicates",
           "first_cards",
+          "labels",
+          "card_labels",
           "notes"
         ],
         "title": "PreviewAnswer"
@@ -1781,7 +2397,8 @@
           "header_invalid",
           "header_not_applied",
           "column_not_imported",
-          "labels_not_imported",
+          "label_too_long",
+          "public_tag_limit",
           "text_outside_cards"
         ],
         "title": "Reason"

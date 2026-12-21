@@ -36,6 +36,18 @@ class ImportedCardAnswer(BaseModel):
     back: str
 
 
+class ImportedLabelsModel(BaseModel):
+    """For the deck, for when it is published, and for its cards."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    deck: list[str] = []
+    public_tags: list[str] = []
+    all_cards: list[str] = []
+    # Also the labels that each card carries in the file.
+    each_card: bool = True
+
+
 class PreviewAnswer(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -46,6 +58,8 @@ class PreviewAnswer(BaseModel):
     to_create: int
     duplicates: int
     first_cards: list[ImportedCardAnswer]
+    labels: ImportedLabelsModel
+    card_labels: list[str]
     notes: list[NoteAnswer]
 
 
@@ -55,6 +69,7 @@ class Confirmation(BaseModel):
     deck_id: UUID | None = None
     deck_name: str | None = None
     keep_duplicates: bool = False
+    labels: ImportedLabelsModel = ImportedLabelsModel()
 
 
 class ReportAnswer(BaseModel):
@@ -116,7 +131,16 @@ def preview_import(
 def confirm_import(
     context: CurrentContext, person: Visitor, import_id: UUID, choice: Confirmation
 ) -> ReportAnswer:
-    report = imports.confirm_import(context, person, import_id, **choice.model_dump(), now=now())
+    report = imports.confirm_import(
+        context,
+        person,
+        import_id,
+        deck_id=choice.deck_id,
+        deck_name=choice.deck_name,
+        keep_duplicates=choice.keep_duplicates,
+        labels=imports.ImportedLabels(**choice.labels.model_dump()),
+        now=now(),
+    )
     return ReportAnswer.model_validate(report)
 
 

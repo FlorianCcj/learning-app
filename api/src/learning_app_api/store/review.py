@@ -5,6 +5,7 @@ from sqlalchemy import delete, distinct, func, select
 from sqlalchemy.orm import Session
 
 from learning_app_api.domain.review.schedule import Grade, Progress
+from learning_app_api.store.decks import among
 from learning_app_api.store.tables import Card, CardProgress, CardSuspension, Rating, User
 
 # What a person reviews: a card, and the part of it that is asked (D-147).
@@ -12,7 +13,7 @@ type Key = tuple[UUID, str]
 
 
 def progress_in(
-    session: Session, person: UUID, deck_ids: list[UUID]
+    session: Session, person: UUID, deck_ids: list[UUID], card_ids: list[UUID]
 ) -> tuple[dict[Key, Progress], set[Key]]:
     """The progress on each thing that was reviewed, and those whose last grade was "again".
     A grade too old to be kept (D-138) is not there any more: by then the card is fragile anyway,
@@ -24,7 +25,7 @@ def progress_in(
             Rating,
             (Rating.user_id == CardProgress.user_id) & (Rating.id == CardProgress.rating_id),
         )
-        .where(CardProgress.user_id == person, Card.deck_id.in_(deck_ids))
+        .where(CardProgress.user_id == person, among(deck_ids, card_ids))
     ).all()
     return (
         {(row.card_id, row.part): _progress(row) for row, _ in rows},
@@ -108,12 +109,14 @@ def count_reviewers(session: Session, card_id: UUID) -> int:
     )
 
 
-def suspended_in(session: Session, person: UUID, deck_ids: list[UUID]) -> set[UUID]:
+def suspended_in(
+    session: Session, person: UUID, deck_ids: list[UUID], card_ids: list[UUID]
+) -> set[UUID]:
     return set(
         session.scalars(
             select(CardSuspension.card_id)
             .join(Card, Card.id == CardSuspension.card_id)
-            .where(CardSuspension.user_id == person, Card.deck_id.in_(deck_ids))
+            .where(CardSuspension.user_id == person, among(deck_ids, card_ids))
         )
     )
 

@@ -4,7 +4,8 @@ import { getTranslations } from "next-intl/server";
 import { Screen } from "@/components/screen";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { getDecks } from "./data";
+import { Tags } from "@/components/ui/tags";
+import { getDecks, getLabels } from "./data";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTranslations("Decks"))("title") };
@@ -12,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function DecksPage() {
   const t = await getTranslations("Decks");
-  const decks = await getDecks();
+  const [decks, labels] = await Promise.all([getDecks(), getLabels()]);
 
   return (
     <Screen title={t("title")}>
@@ -38,6 +39,12 @@ export default async function DecksPage() {
           {t("import")}
         </ButtonLink>
       </div>
+      {labels.length > 0 && (
+        <section className="flex flex-col gap-3">
+          <h2 className="text-xl">{t("labels")}</h2>
+          <Tags tags={labels.map(({ id, name }) => ({ name, href: `/labels/${id}` }))} />
+        </section>
+      )}
     </Screen>
   );
 }

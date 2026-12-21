@@ -14,12 +14,12 @@ export default async function ReviewPage({ searchParams }: PageProps<"/review/se
   const [t, nav, review] = await Promise.all([
     getTranslations("Review"),
     getTranslations("Nav"),
-    getReview(null, query),
+    getReview({}, query),
   ]);
 
   return (
     <Screen title={t("title")} back={{ href: "/review", label: nav("review") }}>
-      <ReviewFlow key={mode} deckId={null} review={review} mode={mode} />
+      <ReviewFlow key={mode} source={{}} review={review} mode={mode} />
     </Screen>
   );
 }

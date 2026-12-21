@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { personApi } from "@/lib/api/person";
-import { SIZES, type Mode } from "@/lib/review/types";
+import { SIZES, type Choice, type Mode, type Source } from "@/lib/review/types";
 
 /** Réponses où il n'y a pas de deck à montrer : il n'existe pas, il est à quelqu'un d'autre, ou
  * l'adresse n'en désigne aucun. L'API ne dit pas lequel, la page non plus. */
@@ -32,16 +32,45 @@ export async function getCards(deck_id: string) {
   return data;
 }
 
-type Choice = { mode: Mode; size?: number };
-
-/** Les cartes d'un deck, ou de tous mes decks, et où j'en suis. */
-export async function getReview(deck_id: string | null, query: Choice) {
+/** Les cartes d'une source, et où j'en suis. */
+export async function getReview({ deckId, labelId }: Source, query: Choice) {
   const api = await personApi();
-  const { data, response } = deck_id
-    ? await api.GET("/api/decks/{deck_id}/review", { params: { path: { deck_id }, query } })
-    : await api.GET("/api/review", { params: { query } });
+  const { data, response } = deckId
+    ? await api.GET("/api/decks/{deck_id}/review", {
+        params: { path: { deck_id: deckId }, query },
+      })
+    : labelId
+      ? await api.GET("/api/labels/{label_id}/review", {
+          params: { path: { label_id: labelId }, query },
+        })
+      : await api.GET("/api/review", { params: { query } });
   if (NO_DECK.includes(response.status)) notFound();
   if (!data) throw new Error(`GET review: ${response.status}`);
+  return data;
+}
+
+export async function getLabels() {
+  const { data, response } = await (await personApi()).GET("/api/labels");
+  if (!data) throw new Error(`GET /api/labels: ${response.status}`);
+  return data;
+}
+
+export const getLabel = cache(async (label_id: string) => {
+  const { data, response } = await (
+    await personApi()
+  ).GET("/api/labels/{label_id}", { params: { path: { label_id } } });
+  if (NO_DECK.includes(response.status)) notFound();
+  if (!data) throw new Error(`GET /api/labels/{label_id}: ${response.status}`);
+  return data;
+});
+
+/** Mes étiquettes sur un deck et sur ses cartes. */
+export async function getDeckLabels(deck_id: string) {
+  const { data, response } = await (
+    await personApi()
+  ).GET("/api/decks/{deck_id}/labels", { params: { path: { deck_id } } });
+  if (NO_DECK.includes(response.status)) notFound();
+  if (!data) throw new Error(`GET /api/decks/{deck_id}/labels: ${response.status}`);
   return data;
 }
 

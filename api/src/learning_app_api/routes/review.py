@@ -160,6 +160,22 @@ def open_deck_review(
     )
 
 
+@router.get("/labels/{label_id}/review", responses=errors(NotFound))
+def open_label_review(
+    context: CurrentContext,
+    person: Visitor,
+    label_id: UUID,
+    mode: Mode = Mode.DUE,
+    size: Size = None,
+) -> ReviewAnswer:
+    """The cards that carry the label, or whose deck carries it."""
+    return ReviewAnswer.of(
+        review.open_review(
+            context, person, None, label_id=label_id, mode=mode, size=size, now=now()
+        )
+    )
+
+
 @router.get("/review/decks")
 def overview(context: CurrentContext, person: Visitor) -> OverviewAnswer:
     """Where I am in each deck."""

@@ -4,6 +4,7 @@ Comment l'app est construite. Ce qu'elle doit faire est dans [INTENT.md](../INTE
 
 | Version | Date | Changement |
 |---------|------|------------|
+| 0.14 | 2026-12-20 | Lot 6 : étiquettes personnelles (`labels`, `label_items`), étiquettes publiques préparées (`public_tags`), source de révision « étiquette » |
 | 0.13 | 2026-12-20 | Lot 5 : types de cartes (colonne `kind`), parties déduites du texte ; pour une carte à trous, le verso porte le complément ; `react-markdown` et `remark-breaks` affichent les cartes |
 | 0.12 | 2026-12-20 | Lot 3 : import CSV, TSV et Markdown ; table `import_drafts` ; `IMPORT_MAX_MB` de 1 à 10, car le relais du site coupe à 10 Mo ; le HTML d'un fichier est converti par la bibliothèque standard, qui n'en garde que le texte et quelques marques |
 | 0.11 | 2026-12-20 | Lot 4 : révision du jour, apprendre, bachoter ; cartes suspendues ; nombre de cartes nouvelles gardé sur la personne. Une session compte 1 000 cartes au plus quand on en choisit la taille. |
@@ -77,7 +78,7 @@ api/
 
 | Partie | Peut importer | N'importe jamais |
 |--------|---------------|------------------|
-| `domain` | rien d'autre que Python, `fsrs`, `markdown-it-py`, `nh3` | FastAPI, SQLAlchemy, `services`, `store`, `routes` |
+| `domain` | rien d'autre que Python, `fsrs`, `charset-normalizer` | FastAPI, SQLAlchemy, `services`, `store`, `routes` |
 | `store` | `domain`, `config` | `services`, `routes` |
 | `services` | `domain`, `store`, `config` | `routes`, FastAPI |
 | `auth` | `services`, `domain` | `store` directement, `routes` |
@@ -225,7 +226,7 @@ sequenceDiagram
 Le fichier n'est donc jamais conservé, avec ou sans compte. Le site vérifie sa taille avant l'envoi, pour donner la limite réelle. Un deck Anki dépasse souvent 4 Mo à cause de ses images et de ses sons, que l'app ignore : le message propose de le réexporter sans « Inclure les médias ».
 
 Un fichier est hostile par principe :
-- Anki : seule la base de la collection est extraite, dans un fichier temporaire, avec une taille décompressée limitée, puis ouverte en lecture seule. Son HTML est nettoyé (`nh3`), puis converti en Markdown.
+- Anki : seule la base de la collection est extraite, dans un fichier temporaire, avec une taille décompressée limitée, puis ouverte en lecture seule. Son HTML est converti en Markdown par la bibliothèque standard : seules quelques marques passent, le reste disparaît.
 - Texte : UTF-8, sinon encodage reconnu par `charset-normalizer`, sinon refus.
 
 L'export `.apkg` s'écrit avec la bibliothèque standard, dans l'ancien format (D-91). À vérifier en réimportant le fichier dans Anki.
