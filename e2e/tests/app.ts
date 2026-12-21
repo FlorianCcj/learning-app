@@ -43,3 +43,15 @@ export async function expectReadable(page: Page) {
   );
   expect(overflow).toBe(0);
 }
+
+/** Crée un deck et ses cartes, « recto → verso », puis s'arrête sur la page du deck. */
+export async function createCards(page: Page, name: string, cards: [string, string][]) {
+  await createDeck(page, name);
+  for (const [index, [front, back]] of cards.entries()) {
+    await fillCard(page, front, back);
+    const last = index === cards.length - 1;
+    await page.getByRole("button", { name: last ? "Ajouter" : "Ajouter et continuer", exact: true }).click();
+    if (!last) await expect(page.getByLabel("Recto")).toHaveValue("");
+  }
+  await expect(page.getByRole("heading", { name })).toBeVisible();
+}

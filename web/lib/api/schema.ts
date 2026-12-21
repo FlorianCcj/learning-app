@@ -74,6 +74,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/decks/{deck_id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Open Review */
+        get: operations["open_review_api_decks__deck_id__review_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/ratings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Rate Card */
+        post: operations["rate_card_api_ratings_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/ratings/{rating_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Undo Rating */
+        delete: operations["undo_rating_api_ratings__rating_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/version": {
         parameters: {
             query?: never;
@@ -127,6 +178,11 @@ export interface components {
             limit?: number | null;
         };
         /**
+         * GradeName
+         * @enum {string}
+         */
+        GradeName: "again" | "hard" | "good" | "easy";
+        /**
          * Health
          * @enum {string}
          */
@@ -147,6 +203,57 @@ export interface components {
             /** Name */
             name: string;
         };
+        /** NewRating */
+        NewRating: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Card Id
+             * Format: uuid
+             */
+            card_id: string;
+            grade: components["schemas"]["GradeName"];
+        };
+        /** NextReturn */
+        NextReturn: {
+            /** Days */
+            days: number;
+            /** Count */
+            count: number;
+        };
+        /** Returns */
+        Returns: {
+            again: components["schemas"]["Wait"];
+            hard: components["schemas"]["Wait"];
+            good: components["schemas"]["Wait"];
+            easy: components["schemas"]["Wait"];
+        };
+        /** ReviewAnswer */
+        ReviewAnswer: {
+            /** Cards */
+            cards: components["schemas"]["ReviewCardAnswer"][];
+            next_return: components["schemas"]["NextReturn"] | null;
+            /** First Time */
+            first_time: boolean;
+        };
+        /** ReviewCardAnswer */
+        ReviewCardAnswer: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Front */
+            front: string;
+            /** Back */
+            back: string;
+            returns: components["schemas"]["Returns"];
+            /** Again At */
+            again_at: string | null;
+        };
         /**
          * Version
          * @description What is running. Set at build time from git (D-122); public, like the repository.
@@ -156,6 +263,16 @@ export interface components {
             version: string;
             /** Commit */
             commit: string | null;
+        };
+        /** Wait */
+        Wait: {
+            /**
+             * Unit
+             * @enum {string}
+             */
+            unit: "minute" | "day";
+            /** Count */
+            count: number;
         };
     };
     responses: never;
@@ -377,6 +494,128 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HealthAnswer"];
+                };
+            };
+        };
+    };
+    open_review_api_decks__deck_id__review_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                deck_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    rate_card_api_ratings_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewRating"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewCardAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    undo_rating_api_ratings__rating_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                rating_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewCardAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
                 };
             };
         };

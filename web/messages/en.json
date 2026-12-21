@@ -24,7 +24,8 @@
   },
   "Deck": {
     "private": "Private",
-    "addCards": "Add cards"
+    "addCards": "Add cards",
+    "review": "Review"
   },
   "NewCard": {
     "title": "New card",
@@ -34,16 +35,50 @@
     "add": "Add",
     "added": "Card added. In this deck: {total}."
   },
+  "Review": {
+    "title": "Review",
+    "howItWorks": "Read the question, think of the answer, then say whether you knew it. The card will come back at the right time.",
+    "understood": "Got it",
+    "position": "{position} of {total}",
+    "showAnswer": "Show the answer",
+    "yourGrade": "Your rating",
+    "grades": {
+      "again": "Again",
+      "hard": "Hard",
+      "good": "Good",
+      "easy": "Easy"
+    },
+    "meanings": {
+      "again": "I did not know",
+      "hard": "I hesitated",
+      "good": "I knew",
+      "easy": "obvious"
+    },
+    "in": {
+      "minute": "{count, plural, one {# minute} other {# minutes}}",
+      "day": "{count, plural, one {# day} other {# days}}"
+    },
+    "undo": "Undo the last rating",
+    "ended": "Session finished",
+    "nothing": "Nothing to review for now",
+    "reviewed": "{count, plural, one {# card reviewed} other {# cards reviewed}}",
+    "nextTomorrow": "Next cards: {count, plural, one {# card} other {# cards}} tomorrow.",
+    "nextInDays": "Next cards: {count, plural, one {# card} other {# cards}} in {days, number} days.",
+    "backToDeck": "Back to the deck"
+  },
   "Errors": {
     "account_required": "You need an account to create a deck here.",
     "back_empty": "Write the back of the card.",
     "back_too_long": "The back is too long: {limit, number} characters at most.",
+    "card_not_found": "This card is no longer available.",
     "deck_not_found": "This deck is no longer available.",
     "front_empty": "Write the front of the card.",
     "front_too_long": "The front is too long: {limit, number} characters at most.",
     "name_empty": "Give this deck a name.",
     "name_too_long": "This name is too long: {limit, number} characters at most.",
     "network": "Nothing was saved: the connection failed. Try again.",
+    "rating_not_found": "This rating no longer exists.",
+    "rating_not_last": "This card was rated again: only its last rating can be undone.",
     "unexpected": "Nothing was saved: something went wrong. Try again."
   },
   "Failure": {

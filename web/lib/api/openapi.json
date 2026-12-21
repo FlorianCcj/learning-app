@@ -263,6 +263,154 @@
         }
       }
     },
+    "/api/decks/{deck_id}/review": {
+      "get": {
+        "summary": "Open Review",
+        "operationId": "open_review_api_decks__deck_id__review_get",
+        "parameters": [
+          {
+            "name": "deck_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Deck Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewAnswer"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/ratings": {
+      "post": {
+        "summary": "Rate Card",
+        "operationId": "rate_card_api_ratings_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewRating"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewCardAnswer"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ratings/{rating_id}": {
+      "delete": {
+        "summary": "Undo Rating",
+        "operationId": "undo_rating_api_ratings__rating_id__delete",
+        "parameters": [
+          {
+            "name": "rating_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Rating Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewCardAnswer"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
     "/api/version": {
       "get": {
         "summary": "Get Version",
@@ -356,6 +504,16 @@
         ],
         "title": "ErrorAnswer"
       },
+      "GradeName": {
+        "type": "string",
+        "enum": [
+          "again",
+          "hard",
+          "good",
+          "easy"
+        ],
+        "title": "GradeName"
+      },
       "Health": {
         "type": "string",
         "enum": [
@@ -408,6 +566,145 @@
         ],
         "title": "NewDeck"
       },
+      "NewRating": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "card_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Card Id"
+          },
+          "grade": {
+            "$ref": "#/components/schemas/GradeName"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "card_id",
+          "grade"
+        ],
+        "title": "NewRating"
+      },
+      "NextReturn": {
+        "properties": {
+          "days": {
+            "type": "integer",
+            "title": "Days"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "days",
+          "count"
+        ],
+        "title": "NextReturn"
+      },
+      "Returns": {
+        "properties": {
+          "again": {
+            "$ref": "#/components/schemas/Wait"
+          },
+          "hard": {
+            "$ref": "#/components/schemas/Wait"
+          },
+          "good": {
+            "$ref": "#/components/schemas/Wait"
+          },
+          "easy": {
+            "$ref": "#/components/schemas/Wait"
+          }
+        },
+        "type": "object",
+        "required": [
+          "again",
+          "hard",
+          "good",
+          "easy"
+        ],
+        "title": "Returns"
+      },
+      "ReviewAnswer": {
+        "properties": {
+          "cards": {
+            "items": {
+              "$ref": "#/components/schemas/ReviewCardAnswer"
+            },
+            "type": "array",
+            "title": "Cards"
+          },
+          "next_return": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NextReturn"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "first_time": {
+            "type": "boolean",
+            "title": "First Time"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cards",
+          "next_return",
+          "first_time"
+        ],
+        "title": "ReviewAnswer"
+      },
+      "ReviewCardAnswer": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "front": {
+            "type": "string",
+            "title": "Front"
+          },
+          "back": {
+            "type": "string",
+            "title": "Back"
+          },
+          "returns": {
+            "$ref": "#/components/schemas/Returns"
+          },
+          "again_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Again At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "front",
+          "back",
+          "returns",
+          "again_at"
+        ],
+        "title": "ReviewCardAnswer"
+      },
       "Version": {
         "properties": {
           "version": {
@@ -433,6 +730,28 @@
         ],
         "title": "Version",
         "description": "What is running. Set at build time from git (D-122); public, like the repository."
+      },
+      "Wait": {
+        "properties": {
+          "unit": {
+            "type": "string",
+            "enum": [
+              "minute",
+              "day"
+            ],
+            "title": "Unit"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "unit",
+          "count"
+        ],
+        "title": "Wait"
       }
     }
   }

@@ -30,3 +30,12 @@ export async function getCards(deck_id: string) {
   if (!data) throw new Error(`GET /api/decks/{deck_id}/cards: ${response.status}`);
   return data;
 }
+
+export async function getReview(deck_id: string) {
+  const { data, response } = await (
+    await personApi()
+  ).GET("/api/decks/{deck_id}/review", { params: { path: { deck_id } } });
+  if (NO_DECK.includes(response.status)) notFound();
+  if (!data) throw new Error(`GET /api/decks/{deck_id}/review: ${response.status}`);
+  return data;
+}

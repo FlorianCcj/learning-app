@@ -4,6 +4,7 @@ Comment l'app est construite. Ce qu'elle doit faire est dans [INTENT.md](../INTE
 
 | Version | Date | Changement |
 |---------|------|------------|
+| 0.10 | 2026-12-20 | Lot 2 : planification des cartes, notes et annulation. Plus de table `review_items` (D-147) ; l'identifiant d'une note est unique par personne. |
 | 0.9 | 2026-12-20 | Lot 1 : premières tables, session sans compte, contrôle de l'origine d'une écriture, tests dans un navigateur (`make test-e2e`). `DECK_NAME_MAX_CHARS` ajouté. |
 | 0.8 | 2026-12-20 | Lignes d'en-tête des fichiers CSV (D-146), voir [format-import.md](format-import.md). |
 | 0.7 | 2026-12-20 | Retour en arrière d'une migration (D-145). Règles par couche dans `.claude/rules/`. |
@@ -123,7 +124,7 @@ Tout cela tient dans `store/engine.py`. La CI lance les tests de l'API deux fois
 | Domaine | Tables | À retenir |
 |---------|--------|-----------|
 | Personnes | `users`, `sessions` | Une session sans compte est une ligne `users` de type `guest`, sans profil. Elle crée et révise avec le même code qu'un compte |
-| Contenu | `decks`, `cards`, `card_editors`, `review_items` | `creator_id` sur chaque objet, toujours rempli. Une carte donne une ou plusieurs `review_items` (recto, verso, un par trou) : c'est elles qu'on révise |
+| Contenu | `decks`, `cards`, `card_editors` | `creator_id` sur chaque objet, toujours rempli. Une carte donne une ou plusieurs cartes à réviser (recto, verso, une par trou), désignées par la carte et sa partie (D-147) |
 | Révision | `progress`, `review_log`, `card_suspensions`, `review_sources`, `review_exclusions`, `exams`, `exam_targets` | `progress` a une ligne par personne et par carte à réviser. Pas de ligne : carte nouvelle. Remettre à zéro : supprimer la ligne |
 | Droits | `grants` | Un sujet (personne ou groupe), un droit, un objet (deck, carte ou label), qui l'a donné et quand |
 | Labels | `labels`, `label_items`, `memberships`, `moderators`, `class_tracking` | `labels.kind` vaut `objects` ou `people`, et ne change jamais. Un label d'objets est un dossier dès qu'un droit est donné dessus ; ce n'est pas stocké, donc jamais faux |
@@ -177,7 +178,7 @@ Règles d'application :
 | Notion | Règle |
 |--------|-------|
 | Jour | Le même pour tous : il commence à 2 h UTC (défaut, D-136), soit 3 h en France l'hiver et 4 h l'été. L'app n'a pas à connaître le fuseau de la personne |
-| Intervalle global | FSRS, en jours entiers. N'avance qu'à la première note du jour d'une carte nouvelle ou à échéance (D-58) |
+| Intervalle global | FSRS, en jours entiers, comptés de journée en journée et non par blocs de 24 heures. Après l'arrondi, « bien » et « facile » dépassent toujours d'au moins un jour l'intervalle précédent, et « difficile », « bien », « facile » tombent des jours différents (CA-05). N'avance qu'à la première note du jour d'une carte nouvelle ou à échéance (D-58) |
 | Intervalle quotidien | « À revoir » : 10 minutes (défaut). Les autres notes : terminé pour aujourd'hui. S'il ne reste que ces cartes, elles reviennent sans attendre |
 | Fragile | Dernière note « à revoir », ou probabilité de s'en souvenir sous 70 % (défaut). Exemple : une carte notée « bien » une seule fois devient fragile après 22 jours sans révision |
 | Ordre du jour | De la plus faible probabilité de s'en souvenir à la plus forte (D-93) |
@@ -205,7 +206,7 @@ sequenceDiagram
   A-->>N: reçue, déjà reçue, ou refusée avec un code
 ```
 
-- L'identifiant est la clé de `review_log` : une note renvoyée ne compte qu'une fois.
+- L'identifiant, avec la personne, est la clé de `review_log` : une note renvoyée ne compte qu'une fois, et personne n'apprend quels identifiants les autres ont utilisés.
 - L'API refait le calcul avec l'heure de la note, bornée entre l'ouverture de la session et maintenant.
 - Note écartée, et la personne en est informée : accès perdu entre-temps, carte changée de sens depuis, ou note trop ancienne (défaut : 30 jours).
 - « Annuler la dernière note » rétablit l'état d'avant, gardé dans `review_log`.

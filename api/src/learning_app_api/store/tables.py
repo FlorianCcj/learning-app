@@ -1,9 +1,9 @@
 """Every table. Each one arrives with the feature that needs it (TAD, section 3)."""
 
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from uuid import UUID, uuid7
 
-from sqlalchemy import DateTime, Dialect, ForeignKey, MetaData, TypeDecorator
+from sqlalchemy import JSON, DateTime, Dialect, ForeignKey, MetaData, TypeDecorator
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -78,3 +78,44 @@ class Card(Table):
     front: Mapped[str]
     back: Mapped[str]
     created_at: Mapped[datetime]
+
+
+class CardProgress(Table):
+    """Where a person is with a card to review. No row: the card is new."""
+
+    __tablename__ = "progress"
+
+    user_id: Mapped[UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    card_id: Mapped[UUID] = mapped_column(
+        ForeignKey("cards.id", ondelete="CASCADE"), primary_key=True, index=True
+    )
+    # A card can give several things to review (D-147).
+    part: Mapped[str] = mapped_column(primary_key=True)
+    stability: Mapped[float]
+    difficulty: Mapped[float]
+    reviewed_on: Mapped[date]
+    due_on: Mapped[date]
+    again_at: Mapped[datetime | None]
+    # The rating that led here: the only one that can be undone.
+    rating_id: Mapped[UUID]
+
+
+class Rating(Table):
+    """The history of ratings, kept REVIEW_LOG_DAYS (D-138)."""
+
+    __tablename__ = "review_log"
+
+    user_id: Mapped[UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    # Chosen by the browser, so that a rating sent twice counts once (D-101). Unique per
+    # person: nobody learns which identifiers others have used.
+    id: Mapped[UUID] = mapped_column(primary_key=True)
+    card_id: Mapped[UUID] = mapped_column(ForeignKey("cards.id", ondelete="CASCADE"), index=True)
+    part: Mapped[str]
+    grade: Mapped[int]
+    rated_at: Mapped[datetime]
+    # The progress to go back to when the rating is undone. None: the card was new.
+    before: Mapped[dict[str, str | float | None] | None] = mapped_column(JSON(none_as_null=True))

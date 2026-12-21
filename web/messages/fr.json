@@ -24,7 +24,8 @@
   },
   "Deck": {
     "private": "Privé",
-    "addCards": "Ajouter des cartes"
+    "addCards": "Ajouter des cartes",
+    "review": "Réviser"
   },
   "NewCard": {
     "title": "Nouvelle carte",
@@ -34,16 +35,50 @@
     "add": "Ajouter",
     "added": "Carte ajoutée. Dans ce deck : {total}."
   },
+  "Review": {
+    "title": "Révision",
+    "howItWorks": "Lisez la question, cherchez la réponse, puis dites si vous la saviez. La carte reviendra au bon moment.",
+    "understood": "Compris",
+    "position": "{position} sur {total}",
+    "showAnswer": "Voir la réponse",
+    "yourGrade": "Votre note",
+    "grades": {
+      "again": "À revoir",
+      "hard": "Difficile",
+      "good": "Bien",
+      "easy": "Facile"
+    },
+    "meanings": {
+      "again": "je ne savais pas",
+      "hard": "j'ai hésité",
+      "good": "je savais",
+      "easy": "évident"
+    },
+    "in": {
+      "minute": "{count, plural, one {# minute} other {# minutes}}",
+      "day": "{count, plural, one {# jour} other {# jours}}"
+    },
+    "undo": "Annuler la dernière note",
+    "ended": "Session terminée",
+    "nothing": "Rien à réviser pour l'instant",
+    "reviewed": "{count, plural, one {# carte révisée} other {# cartes révisées}}",
+    "nextTomorrow": "Prochaines cartes : {count, plural, one {# carte} other {# cartes}} demain.",
+    "nextInDays": "Prochaines cartes : {count, plural, one {# carte} other {# cartes}} dans {days, number} jours.",
+    "backToDeck": "Revenir au deck"
+  },
   "Errors": {
     "account_required": "Il faut un compte pour créer un deck ici.",
     "back_empty": "Écrivez le verso de la carte.",
     "back_too_long": "Le verso est trop long : {limit, number} caractères au plus.",
+    "card_not_found": "Cette carte n'est plus accessible.",
     "deck_not_found": "Ce deck n'est plus accessible.",
     "front_empty": "Écrivez le recto de la carte.",
     "front_too_long": "Le recto est trop long : {limit, number} caractères au plus.",
     "name_empty": "Donnez un nom à ce deck.",
     "name_too_long": "Ce nom est trop long : {limit, number} caractères au plus.",
     "network": "Rien n'est enregistré : la connexion a échoué. Réessayez.",
+    "rating_not_found": "Cette note n'existe plus.",
+    "rating_not_last": "Cette carte a été notée de nouveau : seule sa dernière note s'annule.",
     "unexpected": "Rien n'est enregistré : un problème est survenu. Réessayez."
   },
   "Failure": {

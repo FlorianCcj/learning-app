@@ -40,6 +40,9 @@ class Settings(BaseSettings):
     card_field_max_chars: int = Field(default=10_000, ge=1)
 
     day_start_hour_utc: int = Field(default=2, ge=0, le=23)
+    again_minutes: int = Field(default=10, ge=1, lt=24 * 60)
+    # The bounds advised by FSRS: beyond, cards come back every day or almost never.
+    fsrs_retention: float = Field(default=0.9, ge=0.7, le=0.97)
     account_deletion_days: int = Field(default=30, ge=0)
     backup_days: int = Field(default=1, ge=0)
     review_log_days: int = Field(default=365, ge=1)

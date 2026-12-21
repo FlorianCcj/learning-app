@@ -43,7 +43,7 @@ Parcours : sans compte, j'ouvre l'app, je crée un deck et j'y ajoute des cartes
 
 ## Lot 2 · Réviser ses cartes
 
-- Statut : à faire
+- Statut : livré, en revue
 - Issue : [#10](https://github.com/FlorianCcj/learning-app/issues/10)
 - Dépend de : lot 1
 - Exigences : CA-04, CA-05, CA-08, CA-58, CA-101
@@ -51,12 +51,12 @@ Parcours : sans compte, j'ouvre l'app, je crée un deck et j'y ajoute des cartes
 
 Parcours : je lance la révision d'un deck. Je vois le recto, je demande le verso, je note la carte, et l'app décide quand elle revient. Je peux annuler ma dernière note et tout faire au clavier.
 
-- [ ] Étant donné une carte à réviser, quand je la vois, alors seul le recto est affiché ; quand je demande la réponse, alors le verso et les quatre notes (à revoir, difficile, bien, facile) apparaissent. (CA-04)
-- [ ] Étant donné des cartes dans le même état, quand je donne à chacune une note différente, alors elles reviennent dans l'ordre à revoir, difficile, bien, facile ; « bien » et « facile » donnent un intervalle plus long que le précédent. (CA-05)
-- [ ] Étant donné une carte que je viens de noter, quand j'annule ma dernière note, alors la carte me revient avec ses intervalles d'avant. (CA-08)
-- [ ] Étant donné une session, quand je n'utilise que le clavier, alors je la termine ; un lecteur d'écran annonce la réponse quand je la demande. (CA-58)
-- [ ] Étant donné une carte notée à 1 h 59 UTC puis à 2 h 01 UTC, quand l'app compte mes journées, alors la première note est pour la veille et la seconde pour la nouvelle journée. (CA-101)
-- [ ] Étant donné une progression, quand l'app redémarre, alors elle est intacte. (CA-29)
+- [x] Étant donné une carte à réviser, quand je la vois, alors seul le recto est affiché ; quand je demande la réponse, alors le verso et les quatre notes (à revoir, difficile, bien, facile) apparaissent. (CA-04)
+- [x] Étant donné des cartes dans le même état, quand je donne à chacune une note différente, alors elles reviennent dans l'ordre à revoir, difficile, bien, facile ; « bien » et « facile » donnent un intervalle plus long que le précédent. (CA-05)
+- [x] Étant donné une carte que je viens de noter, quand j'annule ma dernière note, alors la carte me revient avec ses intervalles d'avant. (CA-08)
+- [x] Étant donné une session, quand je n'utilise que le clavier, alors je la termine ; un lecteur d'écran annonce la réponse quand je la demande. (CA-58)
+- [x] Étant donné une carte notée à 1 h 59 UTC puis à 2 h 01 UTC, quand l'app compte mes journées, alors la première note est pour la veille et la seconde pour la nouvelle journée. (CA-101)
+- [x] Étant donné une progression, quand l'app redémarre, alors elle est intacte. (CA-29)
 
 ## Lot 3 · Importer un fichier CSV ou Markdown
 
@@ -511,3 +511,6 @@ Relevés par la revue ou le contrôle de sécurité. Un constat = une ligne.
 ## Idées hors lot
 
 Signalées pendant le travail, jamais codées sans décision.
+
+- Horloge de test de l'API, refusée en production : elle permettrait de prouver dans le navigateur les critères qui dépendent du temps (CA-101, puis examens, délais et péremptions). D'ici là, ils sont prouvés par les tests de l'API. (lot 2)
+- Effacement des notes de plus de 365 jours (D-138) : aucun lot ne le prévoit. À ranger avec l'effacement des sessions inactives, au lot 10. (lot 2)

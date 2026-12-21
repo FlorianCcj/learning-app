@@ -5,12 +5,15 @@ export const ERROR_CODES = [
   "account_required",
   "back_empty",
   "back_too_long",
+  "card_not_found",
   "deck_not_found",
   "front_empty",
   "front_too_long",
   "name_empty",
   "name_too_long",
   "network",
+  "rating_not_found",
+  "rating_not_last",
   "unexpected",
 ] as const;
 export type ErrorCode = (typeof ERROR_CODES)[number];

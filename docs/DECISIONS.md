@@ -55,6 +55,7 @@ Décisions produit et techniques. Une décision ne s'efface pas : elle est rempl
 | 1.46    | 2026-12-20 | D-144 ajoutée et validée (connexion à Turso). |
 | 1.47    | 2026-12-20 | D-145 ajoutée et validée (retour en arrière d'une migration). |
 | 1.48    | 2026-12-20 | D-146 ajoutée (lignes d'en-tête dans un fichier CSV). P-6 noté. |
+| 1.49    | 2026-12-20 | D-147 ajoutée (une carte à réviser n'a pas sa propre table). |
 
 ## Décisions
 
@@ -206,6 +207,7 @@ Décisions produit et techniques. Une décision ne s'efface pas : elle est rempl
 | D-144 | Connexion à Turso (précise D-141) : notre code relie directement SQLAlchemy au pilote officiel de Turso (`libsql`), sans le connecteur `sqlalchemy-libsql`, abandonné et non installable avec Python 3.14. Cela tient dans `store/engine.py`. Essayé le 2026-12-20 sur le serveur de Turso, avec deux pièges trouvés et couverts par un test : une migration pouvait effacer les lignes liées à une table modifiée ; deux écritures simultanées dans le même processus se bloquaient 5 secondes, puis échouaient. | Validée |
 | D-145 | Retour en arrière (précise le TAD, section 8). Une migration passe en entier ou ne laisse rien. Elle reste compatible avec la version de l'app juste avant : remettre cette version suffit, la base reste telle quelle et rien n'est perdu. Défaire une migration déjà en service efface ce qui a été saisi depuis dans ce qu'elle a ajouté : c'est une commande (`make rollback`), lancée par une personne, jamais automatique. Remettre seul la version précédente quand la nouvelle ne répond pas : à étudier en phase 8, avec Vercel. | Validée |
 | D-146 | Lignes d'en-tête dans un fichier CSV ou TSV (modifie D-47, complète D-74 et D-111) : un fichier peut commencer par des lignes `#clé:valeur`, au format d'Anki, qui décrivent tout le deck. Reprises d'Anki : séparateur, HTML, nom du deck, labels de toutes les cartes, colonne des labels. Ajoutées, et ignorées par Anki : `public tags` (étiquettes publiques) et `deck labels` (étiquettes personnelles du deck), séparées par des virgules. Elles sont facultatives : un fichier sans en-tête marche comme avant. Ce que la personne choisit à l'écran l'emporte sur le fichier. Un en-tête ne donne aucun droit : il ne publie pas, ne partage pas, et ne range jamais un deck dans un dossier partagé ; les étiquettes publiques sont préparées, puis proposées à la publication. Écartés : un format à nous (illisible par Anki et par un tableur) et le JSON (difficile à écrire à la main). Détail : `docs/specs/format-import.md`. | Proposée |
+| D-147 | Carte à réviser (précise le TAD, section 3) : elle est désignée par la carte et sa partie (`front` pour un recto/verso ; le verso ou le numéro du trou plus tard), sans table à part. Les parties se déduisent du type et du texte de la carte : rien à tenir à jour quand elle change, et une version précédente de l'app ne peut pas laisser une carte sans partie. | Proposée |
 
 ## Points ouverts
 

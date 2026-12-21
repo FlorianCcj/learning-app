@@ -44,5 +44,9 @@ def add_card(
     return card
 
 
+def find_card(session: Session, card_id: UUID) -> Card | None:
+    return session.get(Card, card_id)
+
+
 def cards_of(session: Session, deck: Deck) -> list[Card]:
     return list(session.scalars(select(Card).where(Card.deck_id == deck.id).order_by(Card.id)))

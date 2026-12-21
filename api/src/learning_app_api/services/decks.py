@@ -55,7 +55,7 @@ def list_decks(context: Context, person: UUID | None) -> list[DeckSummary]:
 
 def read_deck(context: Context, person: UUID | None, deck_id: UUID) -> DeckSummary:
     with context.database.read() as session:
-        deck = _readable(session, person, deck_id)
+        deck = readable_deck(session, person, deck_id)
         count = store.count_cards(session, [deck.id]).get(deck.id, 0)
         return DeckSummary(deck.id, deck.name, count)
 
@@ -63,7 +63,8 @@ def read_deck(context: Context, person: UUID | None, deck_id: UUID) -> DeckSumma
 def list_cards(context: Context, person: UUID | None, deck_id: UUID) -> list[CardContent]:
     with context.database.read() as session:
         return [
-            _content(card) for card in store.cards_of(session, _readable(session, person, deck_id))
+            _content(card)
+            for card in store.cards_of(session, readable_deck(session, person, deck_id))
         ]
 
 
@@ -72,23 +73,23 @@ def add_card(
 ) -> CardContent:
     limit = context.settings.card_field_max_chars
     with context.database.write() as session:
-        deck = _readable(session, person, deck_id)
+        deck = readable_deck(session, person, deck_id)
         front = _accepted(clean_text, "front", front, limit)
         back = _accepted(clean_text, "back", back, limit)
         return _content(store.add_card(session, deck, person, front=front, back=back, now=now))
 
 
-def _right(person: UUID | None, deck: Deck) -> Right | None:
-    return effective_right(person, creator_id=deck.creator_id)
-
-
-def _readable(session: Session, person: UUID | None, deck_id: UUID) -> Deck:
+def readable_deck(session: Session, person: UUID | None, deck_id: UUID) -> Deck:
     """Same refusal for a deck that does not exist and for one that is not theirs, so that
     nobody learns which identifiers are in use."""
     deck = store.find_deck(session, deck_id)
     if deck is None or _right(person, deck) is None:
         raise NotFound("deck_not_found")
     return deck
+
+
+def _right(person: UUID | None, deck: Deck) -> Right | None:
+    return effective_right(person, creator_id=deck.creator_id)
 
 
 def _accepted(clean, field: str, text: str, limit: int) -> str:

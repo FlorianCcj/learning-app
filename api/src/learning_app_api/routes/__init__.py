@@ -2,9 +2,10 @@
 
 from fastapi import APIRouter
 
-from learning_app_api.routes import decks, health, version
+from learning_app_api.routes import decks, health, review, version
 
 router = APIRouter()
 router.include_router(decks.router)
 router.include_router(health.router)
+router.include_router(review.router)
 router.include_router(version.router)

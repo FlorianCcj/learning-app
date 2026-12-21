@@ -2,7 +2,7 @@
 
 App de flash cards : des decks de cartes, une révision par répétition espacée, et le partage avec des personnes ou des groupes. Sans IA.
 
-Pour l'instant, on crée des decks et leurs cartes, sans compte. La suite est dans [lots.md](lots.md).
+Pour l'instant, on crée des decks et leurs cartes, sans compte, et on les révise. La suite est dans [lots.md](lots.md).
 
 ## Lancer l'app
 

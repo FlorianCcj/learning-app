@@ -21,8 +21,18 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
         <span>{decks("count", { count: cards.length })}</span>
         <Badge>{t("private")}</Badge>
       </div>
-      <div>
-        <ButtonLink href={`/decks/${id}/cards/new`}>{t("addCards")}</ButtonLink>
+      <div className="flex flex-wrap gap-3">
+        {cards.length > 0 && (
+          <ButtonLink href={`/decks/${id}/review`} icon="review">
+            {t("review")}
+          </ButtonLink>
+        )}
+        <ButtonLink
+          href={`/decks/${id}/cards/new`}
+          variant={cards.length > 0 ? "secondary" : "primary"}
+        >
+          {t("addCards")}
+        </ButtonLink>
       </div>
       {/* Le texte s'affiche tel qu'il est écrit ; sa mise en forme arrive avec l'éditeur (lot 5). */}
       <ul className="flex flex-col gap-3 whitespace-pre-wrap wrap-anywhere">
