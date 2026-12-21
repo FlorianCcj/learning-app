@@ -220,12 +220,16 @@ def _read(connection: sqlite3.Connection, max_cards: int | None) -> AnkiCollecti
 
 def _cards(connection: sqlite3.Connection) -> list[tuple[int, int, int]]:
     """One line per note, two when it has a back card: all that `domain` uses. The deck is that
-    of its first card (SQLite takes `did` from the row that gives `min(id)`). At most one line
-    per note, so bounded by the notes counted before (#31)."""
+    of its first card, numbered within the note by a window: an aggregate would not say which
+    card it comes from (#39). At most two lines per note, so bounded by the notes counted
+    before (#31)."""
     cards = []
-    for note, deck, _, back in connection.execute(
-        "SELECT nid, did, min(id), max(ord = 1) FROM cards"
-        " WHERE nid IN (SELECT id FROM notes) GROUP BY nid ORDER BY min(id)"
+    for note, deck, back in connection.execute(
+        "SELECT nid, did, back FROM ("
+        " SELECT nid, did, id, row_number() OVER (PARTITION BY nid ORDER BY id) AS rank,"
+        " max(ord = 1) OVER (PARTITION BY nid) AS back"
+        " FROM cards WHERE nid IN (SELECT id FROM notes)"
+        ") WHERE rank = 1 ORDER BY id"
     ):
         cards += [(note, deck, 0), (note, deck, 1)] if back else [(note, deck, 0)]
     return cards
