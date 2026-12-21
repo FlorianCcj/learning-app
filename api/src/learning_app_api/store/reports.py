@@ -3,7 +3,7 @@
 from datetime import datetime
 from uuid import UUID
 
-from sqlalchemy import delete, or_, select
+from sqlalchemy import delete, or_, select, update
 from sqlalchemy.orm import Session
 
 from learning_app_api.store.tables import CatalogRemoval, Deck, Report, ReportComment, User
@@ -106,3 +106,8 @@ def delete_decided_before(session: Session, before: datetime) -> int:
     return session.execute(
         delete(Report).where(Report.decided_at.is_not(None), Report.decided_at < before)
     ).rowcount
+
+
+def follow_creator(session: Session, deck_id: UUID, creator: UUID) -> None:
+    """The reports on a deck follow its role of creator: hidden from whoever holds it (#37)."""
+    session.execute(update(Report).where(Report.deck_id == deck_id).values(deck_creator_id=creator))
