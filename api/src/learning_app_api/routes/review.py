@@ -13,7 +13,7 @@ from learning_app_api.domain.review.schedule import Grade
 from learning_app_api.domain.review.session import Mode
 from learning_app_api.routes.errors import errors
 from learning_app_api.services import review
-from learning_app_api.services.context import AccountRequired, NotFound
+from learning_app_api.services.context import AccountRequired, Forbidden, NotFound
 
 router = APIRouter()
 
@@ -213,6 +213,24 @@ def suspend_card(context: CurrentContext, person: Visitor, card_id: UUID) -> Non
 )
 def resume_card(context: CurrentContext, person: Visitor, card_id: UUID) -> None:
     review.resume_card(context, person, card_id)
+
+
+@router.put(
+    "/cards/{card_id}/suspension-for-all",
+    status_code=status.HTTP_204_NO_CONTENT,
+    responses=errors(Forbidden, NotFound),
+)
+def suspend_for_all(context: CurrentContext, person: Visitor, card_id: UUID) -> None:
+    review.suspend_for_all(context, person, card_id, now=now())
+
+
+@router.delete(
+    "/cards/{card_id}/suspension-for-all",
+    status_code=status.HTTP_204_NO_CONTENT,
+    responses=errors(Forbidden, NotFound),
+)
+def resume_for_all(context: CurrentContext, person: Visitor, card_id: UUID) -> None:
+    review.resume_for_all(context, person, card_id)
 
 
 @router.delete(

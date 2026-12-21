@@ -29,6 +29,7 @@ class DeckAnswer(BaseModel):
     # The pseudonym of who created it. Null: me.
     creator: str | None
     in_review: bool
+    shared: bool
 
     @classmethod
     def of(cls, deck: decks.DeckSummary) -> Self:
@@ -50,16 +51,14 @@ class CardAnswer(BaseModel):
     can_delete: bool
     suspended: bool
     started: bool
+    can_manage: bool
+    suspended_for_all: bool
+    suspended_by: str | None
 
     @classmethod
     def of(cls, card: decks.CardContent) -> Self:
         return cls(
-            id=card.id,
-            **asdict(card.content),
-            can_edit=card.can_edit,
-            can_delete=card.can_delete,
-            suspended=card.suspended,
-            started=card.started,
+            **asdict(card.content), **{k: v for k, v in vars(card).items() if k != "content"}
         )
 
 

@@ -21,7 +21,7 @@ def test_i_create_a_deck_and_a_card_without_an_account(client: TestClient) -> No
     card = client.post(f"/api/decks/{deck}/cards", json=CARD)
 
     assert card.status_code == 201
-    mine = {"right": "create", "creator": None, "in_review": True}
+    mine = {"right": "create", "creator": None, "in_review": True, "shared": False}
     assert client.get("/api/decks").json() == [
         {"id": deck, "name": "Biologie", "card_count": 1} | mine
     ]

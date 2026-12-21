@@ -11,6 +11,9 @@ import { refused } from "@/lib/api/refusal";
 import { useSend } from "@/lib/use-send";
 import type { RightName, Target } from "./types";
 
+/** Au-dessus du mien, un droit se voit sans pouvoir se choisir (D-62). */
+const RIGHTS: RightName[] = ["read", "edit", "manage", "own"];
+
 type Props = {
   target: Target;
   giveable: RightName[];
@@ -66,9 +69,11 @@ export function ShareForm({ target, giveable, known }: Props) {
         value={right}
         onChange={({ target }) => setRight(target.value as RightName)}
       >
-        {giveable.map((name) => (
-          <option key={name} value={name}>
-            {t(`rights.${name}`)}
+        {RIGHTS.map((name) => (
+          <option key={name} value={name} disabled={!giveable.includes(name)}>
+            {giveable.includes(name)
+              ? t(`rights.${name}`)
+              : t("tooHigh", { right: t(`rights.${name}`) })}
           </option>
         ))}
       </SelectField>

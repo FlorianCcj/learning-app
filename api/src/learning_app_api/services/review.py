@@ -6,6 +6,7 @@ from uuid import UUID
 
 from sqlalchemy.orm import Session
 
+from learning_app_api.domain.access.right import Right
 from learning_app_api.domain.cards.content import FRONT, Faces, Kind, faces_of, parts_of
 from learning_app_api.domain.review.schedule import Grade, Progress, Rules, rate, returns
 from learning_app_api.domain.review.session import Counts, Mode, count, next_return, select
@@ -212,6 +213,19 @@ def resume_card(context: Context, person: UUID | None, card_id: UUID) -> None:
         store.resume(session, me, card_id)
 
 
+def suspend_for_all(context: Context, person: UUID | None, card_id: UUID, *, now: datetime) -> None:
+    """Nobody is offered the card any more. Everyone keeps their progress (D-59)."""
+    with context.database.write() as session:
+        readable_card(session, person, card_id, Right.MANAGE)
+        store.suspend_for_all(session, person, card_id, now=now)
+
+
+def resume_for_all(context: Context, person: UUID | None, card_id: UUID) -> None:
+    with context.database.write() as session:
+        readable_card(session, person, card_id, Right.MANAGE)
+        store.resume_for_all(session, card_id)
+
+
 def reset_card(context: Context, person: UUID | None, card_id: UUID) -> None:
     """The card is new again, for oneself only."""
     with _own_view(context, person, card_id) as (session, me):
@@ -305,7 +319,10 @@ def person_cards(
     deck_ids, card_ids = [deck.id for deck in decks], list({card.id for card, _ in alone})
     cards = deck_store.outlines(session, deck_ids, card_ids)
     progress, failed = store.progress_in(session, person, deck_ids, card_ids)
-    suspended = store.suspended_in(session, person, deck_ids, card_ids)
+    suspended = {
+        *store.suspended_in(session, person, deck_ids, card_ids),
+        *store.suspended_for_all(session, deck_ids, card_ids),
+    }
     return PersonCards(
         {deck.id: deck.name for deck in [*decks, *(deck for _, deck in alone)]},
         {card: deck for card, deck, _ in cards},

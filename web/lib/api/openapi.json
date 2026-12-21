@@ -2027,6 +2027,110 @@
         }
       }
     },
+    "/api/cards/{card_id}/suspension-for-all": {
+      "put": {
+        "summary": "Suspend For All",
+        "operationId": "suspend_for_all_api_cards__card_id__suspension_for_all_put",
+        "parameters": [
+          {
+            "name": "card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Card Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Resume For All",
+        "operationId": "resume_for_all_api_cards__card_id__suspension_for_all_delete",
+        "parameters": [
+          {
+            "name": "card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Card Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
     "/api/cards/{card_id}/progress": {
       "delete": {
         "summary": "Reset Card",
@@ -2612,6 +2716,25 @@
           "started": {
             "type": "boolean",
             "title": "Started"
+          },
+          "can_manage": {
+            "type": "boolean",
+            "title": "Can Manage"
+          },
+          "suspended_for_all": {
+            "type": "boolean",
+            "title": "Suspended For All"
+          },
+          "suspended_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suspended By"
           }
         },
         "type": "object",
@@ -2623,7 +2746,10 @@
           "can_edit",
           "can_delete",
           "suspended",
-          "started"
+          "started",
+          "can_manage",
+          "suspended_for_all",
+          "suspended_by"
         ],
         "title": "CardAnswer"
       },
@@ -2838,6 +2964,10 @@
           "in_review": {
             "type": "boolean",
             "title": "In Review"
+          },
+          "shared": {
+            "type": "boolean",
+            "title": "Shared"
           }
         },
         "type": "object",
@@ -2847,7 +2977,8 @@
           "card_count",
           "right",
           "creator",
-          "in_review"
+          "in_review",
+          "shared"
         ],
         "title": "DeckAnswer"
       },

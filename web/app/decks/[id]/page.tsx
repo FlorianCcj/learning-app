@@ -40,7 +40,7 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
     <Screen title={deck.name} back={{ href: "/decks", label: decks("title") }}>
       <div className="flex flex-wrap items-center gap-3">
         <span>{decks("count", { count: cards.length })}</span>
-        <Badge>{deck.creator ? access(`rights.${deck.right}`) : t("private")}</Badge>
+        <Badge>{deck.creator ? access(`rights.${deck.right}`) : deck.shared ? t("shared") : t("private")}</Badge>
         {deck.creator && <span>{t("by", { name: deck.creator })}</span>}
       </div>
       {deck.creator && <ReviewChoice deckId={id} inReview={deck.in_review} />}
@@ -95,6 +95,15 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
                   <Badge>{t("suspended")}</Badge>
                 </div>
               )}
+              {card.suspended_for_all && (
+                <div>
+                  <Badge>
+                    {card.suspended_by
+                      ? t("suspendedForAllBy", { name: card.suspended_by })
+                      : t("suspendedForAll")}
+                  </Badge>
+                </div>
+              )}
               {card.kind !== "one_way" && (
                 <div>
                   <Badge>{editor(`kinds.${card.kind}`)}</Badge>
@@ -113,6 +122,11 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
                 mine={mine}
                 canEdit={card.can_edit}
                 canDelete={card.can_delete}
+                forAll={
+                  card.can_manage && (deck.shared || card.suspended_for_all)
+                    ? { suspended: card.suspended_for_all }
+                    : undefined
+                }
               />
             </Card>
           </li>

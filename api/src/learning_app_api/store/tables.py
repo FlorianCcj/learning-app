@@ -166,6 +166,18 @@ class CardSuspension(Table):
     created_at: Mapped[datetime]
 
 
+class SharedSuspension(Table):
+    """A card set aside for everyone, by someone who manages it (D-59)."""
+
+    __tablename__ = "shared_suspensions"
+
+    card_id: Mapped[UUID] = mapped_column(
+        ForeignKey("cards.id", ondelete="CASCADE"), primary_key=True
+    )
+    suspended_by: Mapped[UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    created_at: Mapped[datetime]
+
+
 class ImportDraft(Table):
     """A file once read, waiting for its owner to confirm. The file itself is never kept."""
 

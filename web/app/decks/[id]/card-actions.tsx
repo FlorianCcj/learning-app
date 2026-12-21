@@ -22,6 +22,8 @@ type Props = {
   /** Un confort : le refus vient de l'API. */
   canEdit: boolean;
   canDelete: boolean;
+  /** Absent sans le droit de gestion, ou si personne d'autre n'a accès au deck (D-59). */
+  forAll?: { suspended: boolean };
 };
 
 export function CardActions({
@@ -32,6 +34,7 @@ export function CardActions({
   mine,
   canEdit,
   canDelete,
+  forAll,
 }: Props) {
   const t = useTranslations("CardActions");
   const errors = useTranslations("Errors");
@@ -40,6 +43,8 @@ export function CardActions({
   const ACTIONS = {
     suspend: () => browserApi.PUT("/api/cards/{card_id}/suspension", { params }),
     resume: () => browserApi.DELETE("/api/cards/{card_id}/suspension", { params }),
+    suspendForAll: () => browserApi.PUT("/api/cards/{card_id}/suspension-for-all", { params }),
+    resumeForAll: () => browserApi.DELETE("/api/cards/{card_id}/suspension-for-all", { params }),
     reset: () => browserApi.DELETE("/api/cards/{card_id}/progress", { params }),
     delete: () => browserApi.DELETE("/api/cards/{card_id}", { params }),
   };
@@ -53,7 +58,7 @@ export function CardActions({
 
   return (
     // Un changement d'état referme le menu.
-    <Menu key={`${suspended}-${started}`} title={t("title")}>
+    <Menu key={`${suspended}-${started}-${forAll?.suspended}`} title={t("title")}>
       {refusal && (
         <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
       )}
@@ -63,6 +68,20 @@ export function CardActions({
       <Button variant="secondary" onClick={() => run(suspended ? "resume" : "suspend")}>
         {suspended ? t("resume") : t("suspend")}
       </Button>
+      {forAll?.suspended && (
+        <Button variant="secondary" onClick={() => run("resumeForAll")}>
+          {t("resumeForAll")}
+        </Button>
+      )}
+      {forAll && !forAll.suspended && (
+        <ConfirmButton
+          variant="secondary"
+          label={t("suspendForAll")}
+          onConfirm={() => change("suspendForAll")}
+        >
+          {t("suspendForAllWarning")}
+        </ConfirmButton>
+      )}
       {started && (
         <ConfirmButton variant="secondary" label={t("reset")} onConfirm={() => change("reset")}>
           {t("resetWarning")}

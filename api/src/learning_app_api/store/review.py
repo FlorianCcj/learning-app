@@ -14,6 +14,7 @@ from learning_app_api.store.tables import (
     Rating,
     ReviewExclusion,
     ReviewSource,
+    SharedSuspension,
     User,
 )
 
@@ -146,6 +147,27 @@ def suspended_in(
             .where(CardSuspension.user_id == person, among(deck_ids, card_ids))
         )
     )
+
+
+def suspended_for_all(
+    session: Session, deck_ids: list[UUID], card_ids: list[UUID]
+) -> dict[UUID, UUID | None]:
+    """Each card set aside for everyone, and by whom."""
+    rows = session.execute(
+        select(SharedSuspension.card_id, SharedSuspension.suspended_by)
+        .join(Card, Card.id == SharedSuspension.card_id)
+        .where(among(deck_ids, card_ids))
+    )
+    return {card: by for card, by in rows}
+
+
+def suspend_for_all(session: Session, person: UUID, card_id: UUID, *, now: datetime) -> None:
+    if session.get(SharedSuspension, card_id) is None:
+        session.add(SharedSuspension(card_id=card_id, suspended_by=person, created_at=now))
+
+
+def resume_for_all(session: Session, card_id: UUID) -> None:
+    session.execute(delete(SharedSuspension).where(SharedSuspension.card_id == card_id))
 
 
 def suspend(session: Session, person: UUID, card_id: UUID, *, now: datetime) -> None:

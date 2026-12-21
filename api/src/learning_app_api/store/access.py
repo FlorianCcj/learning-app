@@ -171,6 +171,22 @@ def folders_of(session: Session, target: Deck | Card, now: datetime) -> list[Lab
     )
 
 
+def shared_among(session: Session, deck_ids: list[UUID], now: datetime) -> set[UUID]:
+    """The decks on which someone has a right, or will have one, directly or by a folder."""
+    valid = Invitation.expires_at > now
+    granted = select(Grant.label_id).where(Grant.label_id.is_not(None))
+    invited = select(Invitation.label_id).where(Invitation.label_id.is_not(None), valid)
+    queries = (
+        select(Grant.deck_id).where(Grant.deck_id.in_(deck_ids)),
+        select(Invitation.deck_id).where(Invitation.deck_id.in_(deck_ids), valid),
+        select(LabelItem.deck_id).where(
+            LabelItem.deck_id.in_(deck_ids),
+            or_(LabelItem.label_id.in_(granted), LabelItem.label_id.in_(invited)),
+        ),
+    )
+    return {deck for query in queries for deck in session.scalars(query)}
+
+
 def pseudonyms(session: Session, persons: Iterable[UUID]) -> dict[UUID, str]:
     """What the others see of them (D-60). A guest has none."""
     rows = session.execute(

@@ -1,24 +1,7 @@
-import type { Browser, Page } from "@playwright/test";
-import { createCards, deckIdOf, expect, expectReadable, signIn, test } from "./app.ts";
+import { access, createCards, deckIdOf, expect, expectReadable, share, signIn, someoneElse, test } from "./app.ts";
 
 // Des refus sont provoqués exprès : le navigateur les écrit dans la console.
 test.use({ allowedErrors: /status of 4(04|22)/ });
-
-/** Une autre personne, dans son propre navigateur. */
-async function someoneElse(browser: Browser, email?: string) {
-  const context = await browser.newContext({ locale: "fr-FR" });
-  const page = await context.newPage();
-  const pseudonym = await signIn(page, { email });
-  return { page, pseudonym, leave: () => context.close() };
-}
-
-async function share(page: Page, to: string, right?: string) {
-  await page.getByLabel("Pseudonyme ou e-mail").fill(to);
-  if (right) await page.getByLabel("Droit").selectOption(right);
-  await page.getByRole("button", { name: "Partager" }).click();
-}
-
-const access = (page: Page, name: string) => page.getByRole("listitem").filter({ hasText: name });
 
 test("je partage un deck, la personne le révise sans pouvoir le modifier @CA-13 @CA-14 @CA-45 @SB-partager-un-deck-avec-une-camarade", async ({
   page,
@@ -30,7 +13,8 @@ test("je partage un deck, la personne le révise sans pouvoir le modifier @CA-13
   const deck = deckIdOf(page);
   await page.getByRole("link", { name: "Partager" }).click();
   await expectReadable(page);
-  await share(page, "personne_de_ce_nom");
+  await page.getByLabel("Pseudonyme ou e-mail").fill("personne_de_ce_nom");
+  await page.getByRole("button", { name: "Partager" }).click();
   await expect(page.getByLabel("Pseudonyme ou e-mail")).toHaveAccessibleDescription(/Aucune personne/);
   await share(page, `@${friend.pseudonym}`);
   await expect(page.getByText(`Partagé avec @${friend.pseudonym}`)).toBeVisible();

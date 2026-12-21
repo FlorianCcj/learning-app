@@ -208,7 +208,7 @@ Parcours : je partage un deck en lecture ou en édition, en saisissant un pseudo
 
 ## Lot 12 · Déléguer des droits sur un deck
 
-- Statut : à faire
+- Statut : livré, en revue
 - Issue : aucune
 - Dépend de : lots 4 et 11
 - Exigences : CA-06, CA-07, CA-18, CA-37
@@ -216,11 +216,11 @@ Parcours : je partage un deck en lecture ou en édition, en saisissant un pseudo
 
 Parcours : je confie la gestion ou la propriété de mon deck à quelqu'un, qui peut le partager à son tour. Personne ne peut donner plus que son propre droit, ni me retirer mon deck.
 
-- [ ] Étant donné le droit de gestion sur un deck, quand je le partage, alors je donne au plus mon propre droit ; ajouter un propriétaire ou supprimer le deck m'est refusé, API comprise. (CA-18)
-- [ ] Étant donné un propriétaire que j'ai ajouté, quand il gère le deck, alors il partage et ajoute des propriétaires, mais il ne peut ni me retirer ni supprimer le deck. (CA-37)
-- [ ] Étant donné le droit de gestion, quand je suspends une carte pour tous, alors elle n'est plus proposée à aucun de ceux qui ont accès au deck. (CA-07)
-- [ ] Étant donné le seul droit d'édition, quand je veux suspendre une carte pour tous, alors c'est refusé, et je peux la suspendre pour moi. (CA-07)
-- [ ] Étant donné un deck que nous sommes deux à réviser, quand je suspends une carte pour moi ou que je la remets à zéro, alors rien ne change pour l'autre personne. (CA-06)
+- [x] Étant donné le droit de gestion sur un deck, quand je le partage, alors je donne au plus mon propre droit ; ajouter un propriétaire ou supprimer le deck m'est refusé, API comprise. (CA-18)
+- [x] Étant donné un propriétaire que j'ai ajouté, quand il gère le deck, alors il partage et ajoute des propriétaires, mais il ne peut ni me retirer ni supprimer le deck. (CA-37)
+- [x] Étant donné le droit de gestion, quand je suspends une carte pour tous, alors elle n'est plus proposée à aucun de ceux qui ont accès au deck. (CA-07)
+- [x] Étant donné le seul droit d'édition, quand je veux suspendre une carte pour tous, alors c'est refusé, et je peux la suspendre pour moi. (CA-07)
+- [x] Étant donné un deck que nous sommes deux à réviser, quand je suspends une carte pour moi ou que je la remets à zéro, alors rien ne change pour l'autre personne. (CA-06)
 
 ## Lot 13 · Corriger des cartes que d'autres révisent
 

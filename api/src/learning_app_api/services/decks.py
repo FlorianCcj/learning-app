@@ -18,6 +18,7 @@ from learning_app_api.domain.cards.content import (
     parts_of,
 )
 from learning_app_api.domain.cards.text import clean_line
+from learning_app_api.services import clock
 from learning_app_api.services.access import (
     card_path,
     reach_of,
@@ -46,6 +47,8 @@ class DeckSummary:
     # The pseudonym of who created it. None: the person who asks.
     creator: str | None
     in_review: bool
+    # Someone else has a right on it, or will have one.
+    shared: bool
 
 
 @dataclass(frozen=True)
@@ -54,9 +57,13 @@ class CardContent:
     content: Content
     can_edit: bool = True
     can_delete: bool = True
+    can_manage: bool = True
     # For the person who asks: they set it aside; they already reviewed it.
     suspended: bool = False
     started: bool = False
+    # For everyone, and the pseudonym of who did it when they have one.
+    suspended_for_all: bool = False
+    suspended_by: str | None = None
 
 
 @dataclass(frozen=True)
@@ -84,7 +91,8 @@ def create_deck(context: Context, person: UUID | None, name: str, *, now: dateti
             person, token = open_guest_session(context, session, now=now)
         deck = store.add_deck(session, person, name, now=now)
         return CreatedDeck(
-            DeckSummary(deck.id, deck.name, 0, Right.CREATE, None, in_review=True), token
+            DeckSummary(deck.id, deck.name, 0, Right.CREATE, None, in_review=True, shared=False),
+            token,
         )
 
 
@@ -115,6 +123,7 @@ def summaries(
         return []
     counts = store.count_cards(session, [deck.id for deck in decks])
     names = access_store.pseudonyms(session, {deck.creator_id for deck in decks})
+    shared = access_store.shared_among(session, [deck.id for deck in decks], clock.now())
     in_review = {deck.id for deck in among_reviewed(session, person, decks)}
     return [
         DeckSummary(
@@ -124,6 +133,7 @@ def summaries(
             path.right,
             None if deck.creator_id == person else names.get(deck.creator_id),
             deck.id in in_review,
+            deck.id in shared,
         )
         for deck, path in decks.items()
     ]
@@ -157,16 +167,23 @@ def list_cards(context: Context, person: UUID | None, deck_id: UUID) -> list[Car
         progress, _ = review_store.progress_in(session, person, [deck.id], [])
         started = {card_id for card_id, _ in progress}
         suspended = review_store.suspended_in(session, person, [deck.id], [])
+        for_all = review_store.suspended_for_all(session, [deck.id], [])
+        names = access_store.pseudonyms(session, set(filter(None, for_all.values())))
+        cards = store.cards_of(session, deck)
+        rights = {card.id: card_path(person, card, deck, reach).right for card in cards}
         return [
             CardContent(
                 card.id,
                 store.content_of(card),
-                can_edit=card_path(person, card, deck, reach).right >= Right.EDIT,
+                can_edit=rights[card.id] >= Right.EDIT,
                 can_delete=person in (card.creator_id, deck.creator_id),
+                can_manage=rights[card.id] >= Right.MANAGE,
                 suspended=card.id in suspended,
                 started=card.id in started,
+                suspended_for_all=card.id in for_all,
+                suspended_by=names.get(for_all.get(card.id)),
             )
-            for card in store.cards_of(session, deck)
+            for card in cards
         ]
 
 

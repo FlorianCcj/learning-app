@@ -45,7 +45,10 @@
     "notInReview": "This deck is not in your reviews.",
     "by": "by @{name}",
     "noCards": "No cards yet.",
-    "private": "Private"
+    "private": "Private",
+    "shared": "Shared",
+    "suspendedForAll": "Suspended for everyone",
+    "suspendedForAllBy": "Suspended for everyone by @{name}"
   },
   "CardActions": {
     "title": "Actions",
@@ -54,7 +57,10 @@
     "reset": "Start over",
     "resetWarning": "The card becomes new again, for you only.",
     "delete": "Delete",
-    "deleteWarning": "The card disappears, with its progress. This is final."
+    "deleteWarning": "The card disappears, with its progress. This is final.",
+    "suspendForAll": "Suspend for everyone",
+    "resumeForAll": "Resume for everyone",
+    "suspendForAllWarning": "This card will no longer be offered to anyone who has access to the deck. Everyone keeps their progress."
   },
   "DeckActions": {
     "title": "Manage the deck",
@@ -413,7 +419,8 @@
     "removeWarning": "@{name} will lose access. Their progress is kept if they get access again.",
     "stillHas": "@{name} will keep this right: {right}, {origin}.",
     "cancelWarning": "The address will be deleted and access will not open.",
-    "leaveWarning": "You will lose access."
+    "leaveWarning": "You will lose access.",
+    "tooHigh": "{right} · above your own right"
   },
   "Profile": {
     "edit": "Edit my profile",

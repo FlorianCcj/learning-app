@@ -45,7 +45,10 @@
     "notInReview": "Ce deck n'est pas dans vos révisions.",
     "by": "de @{name}",
     "noCards": "Aucune carte pour l'instant.",
-    "private": "Privé"
+    "private": "Privé",
+    "shared": "Partagé",
+    "suspendedForAll": "Suspendue pour tous",
+    "suspendedForAllBy": "Suspendue pour tous par @{name}"
   },
   "CardActions": {
     "title": "Actions",
@@ -54,7 +57,10 @@
     "reset": "Remettre à zéro",
     "resetWarning": "La carte redevient nouvelle, pour vous seulement.",
     "delete": "Supprimer",
-    "deleteWarning": "La carte disparaît, avec sa progression. C'est définitif."
+    "deleteWarning": "La carte disparaît, avec sa progression. C'est définitif.",
+    "suspendForAll": "Suspendre pour tous",
+    "resumeForAll": "Réactiver pour tous",
+    "suspendForAllWarning": "Cette carte ne sera plus proposée à aucune des personnes qui ont accès au deck. Chacun garde sa progression."
   },
   "DeckActions": {
     "title": "Gérer le deck",
@@ -413,7 +419,8 @@
     "removeWarning": "@{name} n'y aura plus accès. Sa progression est gardée si l'accès lui est rendu.",
     "stillHas": "@{name} gardera ce droit : {right}, {origin}.",
     "cancelWarning": "L'adresse sera effacée et l'accès ne s'ouvrira pas.",
-    "leaveWarning": "Vous n'y aurez plus accès."
+    "leaveWarning": "Vous n'y aurez plus accès.",
+    "tooHigh": "{right} · au-dessus de votre droit"
   },
   "Profile": {
     "edit": "Modifier mon profil",

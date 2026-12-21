@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { AxeBuilder } from "@axe-core/playwright";
-import { expect, test as base, type Page } from "@playwright/test";
+import { expect, test as base, type Browser, type Page } from "@playwright/test";
 
 /** Un test échoue si la page écrit une erreur dans la console, sauf celles qu'il annonce. */
 export const test = base.extend<{ allowedErrors: RegExp | null; noConsoleError: void }>({
@@ -107,3 +107,22 @@ export async function signIn(
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Decks");
   return pseudonym;
 }
+
+/** Une autre personne, avec un compte, dans son propre navigateur. */
+export async function someoneElse(browser: Browser, email?: string) {
+  const context = await browser.newContext({ locale: "fr-FR" });
+  const page = await context.newPage();
+  const pseudonym = await signIn(page, { email });
+  return { page, pseudonym, leave: () => context.close() };
+}
+
+/** Depuis la page d'accès d'un objet. */
+export async function share(page: Page, to: string, right?: string) {
+  await page.getByLabel("Pseudonyme ou e-mail").fill(to);
+  if (right) await page.getByLabel("Droit").selectOption(right);
+  await page.getByRole("button", { name: "Partager" }).click();
+  await expect(page.getByLabel("Pseudonyme ou e-mail")).toHaveValue("");
+}
+
+export const access = (page: Page, name: string) =>
+  page.getByRole("listitem").filter({ hasText: name });
