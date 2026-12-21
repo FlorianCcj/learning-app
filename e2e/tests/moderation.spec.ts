@@ -73,7 +73,9 @@ test("je signale un deck public ; un administrateur le retire ; son créateur co
   // Redevenu privé : le bouton propose de nouveau de publier.
   await page.getByRole("link", { name: "Publier" }).click();
   await page.getByRole("button", { name: "Publier" }).click();
-  await expect(page.getByText("il faut l'accord d'un administrateur")).toBeVisible();
+  await expect(
+    page.getByText("il faut l'accord de l'administration de l'instance"),
+  ).toBeVisible();
 
   await moderator.reload();
   const removal = moderator.getByRole("listitem").filter({ hasText: name });

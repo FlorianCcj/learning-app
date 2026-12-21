@@ -57,9 +57,11 @@ test("je crée un groupe avec une liste, on accepte, je nomme un modérateur qui
     .filter({ hasText: "vous invite dans le groupe « élève-2nde »" })
     .getByRole("link", { name: "Ouvrir" })
     .click();
-  await expect(lea.page.getByText("Vous êtes invité dans ce groupe")).toBeVisible();
+  await expect(lea.page.getByText("Une invitation vous attend dans ce groupe")).toBeVisible();
   await lea.page.getByRole("button", { name: "Refuser" }).click();
-  await expect(lea.page.getByRole("heading", { name: "Cette page n'existe pas" })).toBeVisible();
+  await expect(
+    lea.page.getByRole("heading", { name: "Cette page n'existe pas" }),
+  ).toBeVisible();
   await page.reload();
   await expect(page.getByText("sans suite")).toBeVisible();
   await sam.leave();

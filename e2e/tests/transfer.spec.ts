@@ -11,9 +11,7 @@ test("je transmets le rôle de créateur d'un deck : je le garde jusqu'à l'acce
   const sam = await someoneElse(browser);
 
   await page.getByRole("link", { name: "Partager" }).click();
-  await expect(
-    page.getByRole("heading", { name: "Transmettre le rôle de créateur" }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Transmettre la Création" })).toBeVisible();
   await page.getByLabel("Pseudonyme de la personne").fill(sam.pseudonym);
   await page.getByRole("button", { name: "Proposer le rôle" }).click();
   await expect(page.getByText(`Proposé à @${sam.pseudonym}`)).toBeVisible();
@@ -21,9 +19,7 @@ test("je transmets le rôle de créateur d'un deck : je le garde jusqu'à l'acce
 
   await sam.page.goto("/notifications");
   await sam.page.getByRole("link", { name: "Ouvrir" }).first().click();
-  await expect(sam.page.getByRole("heading", { level: 1 })).toHaveText(
-    "Rôles de créateur proposés",
-  );
+  await expect(sam.page.getByRole("heading", { level: 1 })).toHaveText("Créations proposées");
   await expect(sam.page.getByText(`Deck « ${name} »`)).toBeVisible();
   await expectReadable(sam.page);
   await sam.page.getByRole("button", { name: "Accepter le rôle" }).click();

@@ -60,10 +60,12 @@ test("j'enseigne à un groupe et je suis la classe ; l'élève le sait et peut a
   ).toBeVisible();
   await lea.page.goto(group);
   await expect(lea.page.getByText(`visible de @${teacher}`)).toBeVisible();
-  await expect(lea.page.getByText("Ce que l'enseignant voit de vous")).toBeVisible();
+  await expect(
+    lea.page.getByText("Ce que voit la personne qui enseigne au groupe"),
+  ).toBeVisible();
   await expectReadable(lea.page);
   await lea.page
-    .getByRole("checkbox", { name: "Partager ma progression avec l'enseignant" })
+    .getByRole("checkbox", { name: "Partager ma progression avec qui enseigne au groupe" })
     .uncheck();
   await expect(lea.page.getByText("ne partage pas")).toBeVisible();
   await page.goto(tracking);
@@ -79,7 +81,9 @@ test("j'enseigne à un groupe et je suis la classe ; l'élève le sait et peut a
   await hugo.page.goto(`/join/${code}`);
   await expect(hugo.page.getByText(`visible de @${teacher}`)).toBeVisible();
   await expect(
-    hugo.page.getByRole("checkbox", { name: "Partager ma progression avec l'enseignant" }),
+    hugo.page.getByRole("checkbox", {
+      name: "Partager ma progression avec qui enseigne au groupe",
+    }),
   ).toBeChecked();
   await lea.leave();
   await hugo.leave();
