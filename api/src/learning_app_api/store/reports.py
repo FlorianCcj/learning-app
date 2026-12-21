@@ -3,7 +3,7 @@
 from datetime import datetime
 from uuid import UUID
 
-from sqlalchemy import delete, select
+from sqlalchemy import delete, or_, select
 from sqlalchemy.orm import Session
 
 from learning_app_api.store.tables import CatalogRemoval, Deck, Report, ReportComment, User
@@ -40,8 +40,14 @@ def reports_by(session: Session, person: UUID) -> list[Report]:
     )
 
 
-def all_reports(session: Session, *, open_only: bool) -> list[Report]:
-    query = select(Report).order_by(Report.created_at)
+def all_reports(session: Session, *, open_only: bool, seen_by: UUID) -> list[Report]:
+    """Without the reports on the decks that `seen_by` created (D-73)."""
+    mine = select(Deck.id).where(Deck.creator_id == seen_by)
+    query = (
+        select(Report)
+        .where(or_(Report.deck_id.is_(None), Report.deck_id.not_in(mine)))
+        .order_by(Report.created_at)
+    )
     if open_only:
         query = query.where(Report.state.in_(OPEN))
     return list(session.scalars(query))

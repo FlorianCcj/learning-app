@@ -59,6 +59,7 @@ Décisions produit et techniques. Une décision ne s'efface pas : elle est rempl
 | 1.50    | 2026-12-21 | D-148 ajoutée (exporter demande un compte). |
 | 1.51    | 2026-12-21 | D-149 remplace D-82 (les nouveaux textes ne sont plus tenus d'être neutres). |
 | 1.52    | 2026-12-21 | D-150 ajoutée (chaque erreur montre son code). |
+| 1.53    | 2026-12-21 | D-151 ajoutée (un administrateur ne traite pas les signalements de ses propres decks). |
 
 ## Décisions
 
@@ -214,6 +215,7 @@ Décisions produit et techniques. Une décision ne s'efface pas : elle est rempl
 | D-148 | Export (précise D-45 et CA-68) : exporter demande un compte, comme copier. Une personne sans compte, venue par un lien de lecture ou qui crée ses propres decks, révise, mais n'exporte ni un deck au format Anki ni ses données. | Proposée |
 | D-149 | Mots à l'écran (remplace D-82) : un nouveau texte d'interface n'est plus tenu d'être neutre ; il peut nommer la personne (« le créateur », « l'administrateur »). Les textes déjà écrits restent tels quels. Nommer le droit (Lecture, Édition, Gestion, Propriété, Création, Modération) reste possible. | Proposée |
 | D-150 | Code des erreurs (complète D-86) : chaque erreur affichée est suivie de son code, pour savoir d'où elle vient et la déboguer : « Ce fichier n'est pas un deck Anki lisible. (code : anki_unreadable) ». Un code que le site ne connaît pas est montré tel que l'API l'a envoyé ; une réponse sans code montre son statut HTTP (`http_502`) ; une coupure du réseau, `network`. | Proposée |
+| D-151 | Signalement d'un deck d'administrateur (précise D-73) : un administrateur ne voit ni ne traite les signalements des decks qu'il a créés ; un autre administrateur s'en charge. Avec un seul administrateur, ces signalements attendent qu'un second soit nommé (`ADMIN_GOOGLE_IDS`). | Proposée |
 
 ## Points ouverts
 

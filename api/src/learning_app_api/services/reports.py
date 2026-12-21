@@ -116,6 +116,8 @@ def comment(
         admin = is_admin(context, me)
         if report is None or (report.reporter_id != me.id and not admin):
             raise NotFound("report_not_found")
+        if report.reporter_id != me.id:
+            _not_on_my_deck(session, me, report)
         store.add_comment(
             session, report.id, by_admin=report.reporter_id != me.id, text=text, now=now
         )
@@ -126,11 +128,11 @@ def comment(
 def list_reports(context: Context, person: UUID | None, *, open_only: bool) -> list[SentReport]:
     """Administrators only (CA-98)."""
     with context.database.read() as session:
-        _admin(context, session, person)
+        admin = _admin(context, session, person)
         names = {user.id: user.pseudonym or "" for user in store.reporters(session)}
         return [
             _sent(session, report, names.get(report.reporter_id))
-            for report in store.all_reports(session, open_only=open_only)
+            for report in store.all_reports(session, open_only=open_only, seen_by=admin.id)
         ]
 
 
@@ -144,10 +146,11 @@ def set_state(
 ) -> None:
     """In progress, done and kept, or open again. Removing goes through `remove_deck`."""
     with context.database.write() as session:
-        _admin(context, session, person)
+        admin = _admin(context, session, person)
         report = store.find_report(session, report_id)
         if report is None:
             raise NotFound("report_not_found")
+        _not_on_my_deck(session, admin, report)
         report.state = state
         report.decision = Decision.KEPT if state is State.DONE else None
         report.decided_at = now if state is State.DONE else None
@@ -247,6 +250,14 @@ def _admin(context: Context, session: Session, person: UUID | None) -> User:
     if not is_admin(context, me):
         raise Forbidden
     return me
+
+
+def _not_on_my_deck(session: Session, admin: User, report: Report) -> None:
+    """An administrator who created the deck never sees who reported it, nor what (D-73):
+    another administrator deals with it (#27)."""
+    deck = report.deck_id and deck_store.find_deck(session, report.deck_id)
+    if deck and deck.creator_id == admin.id:
+        raise NotFound("report_not_found")
 
 
 def _tell(session: Session, report: Report, kind: NotificationKind, now: datetime) -> None:

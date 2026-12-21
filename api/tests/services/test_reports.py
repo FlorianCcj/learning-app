@@ -135,3 +135,25 @@ def test_only_a_public_deck_of_someone_else_is_reported(
         report_deck(context, alice, deck, Category.OTHER, "x", now=NOW)
     nina = account(context, "nina")
     assert report_deck(context, nina, deck, Category.OTHER, "x", now=NOW)
+
+
+def test_an_administrator_never_sees_the_reports_on_a_deck_they_created(
+    make_settings, database_url: str, sam: UUID
+) -> None:
+    """#27, D-73: the creator never learns who reported nor what, even as an administrator;
+    another administrator deals with it."""
+    two = make_settings(database_url=database_url, admin_google_ids="google-admin,google-other")
+    context = Context.open(two)
+    admin, other = account(context, "admin"), account(context, "other")
+    deck = public_deck(context, admin)
+    report = report_deck(context, sam, deck, Category.OTHER, "Recopié d'un livre", now=NOW)
+
+    assert list_reports(context, admin, open_only=False) == []
+    for act in (
+        lambda: set_state(context, admin, report, State.IN_PROGRESS, now=NOW),
+        lambda: comment(context, admin, report, "Je regarde", now=NOW),
+    ):
+        with pytest.raises(NotFound):
+            act()
+    (seen,) = list_reports(context, other, open_only=False)
+    assert (seen.id, seen.reporter, seen.text) == (report, "sam_k", "Recopié d'un livre")
