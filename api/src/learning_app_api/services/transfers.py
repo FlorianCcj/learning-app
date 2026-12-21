@@ -18,6 +18,7 @@ from learning_app_api.services.notifications import Opens, named, notify, opens
 from learning_app_api.services.sharing import TargetKind, reached
 from learning_app_api.store import access as access_store
 from learning_app_api.store import accounts as account_store
+from learning_app_api.store import reports as report_store
 from learning_app_api.store import transfers as store
 from learning_app_api.store.tables import Card, Deck, Label, Transfer, User
 
@@ -161,6 +162,8 @@ def answer(
             _next(context, session, transfer, target, now)
             return
         target.creator_id = me.id
+        if isinstance(target, Deck):
+            report_store.follow_creator(session, target.id, me.id)
         mine = access_store.find_grant_of(session, target, me.id)
         if mine is not None:
             access_store.delete_row(session, mine)

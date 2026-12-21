@@ -50,9 +50,9 @@ def test_reading_needs_no_origin(client: TestClient) -> None:
     ("address", "origin"),
     [
         ("http://localhost:3000", "http://localhost:3000"),
-        ("https://Example.org/", "https://example.org"),
-        ("https://example.org:443/app", "https://example.org"),
-        ("https://example.org:8443", "https://example.org:8443"),
+        ("https://Example.test/", "https://example.test"),
+        ("https://example.test:443/app", "https://example.test"),
+        ("https://example.test:8443", "https://example.test:8443"),
     ],
 )
 def test_the_origin_is_the_one_a_browser_sends(make_settings, address: str, origin: str) -> None:

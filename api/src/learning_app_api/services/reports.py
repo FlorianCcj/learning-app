@@ -256,7 +256,7 @@ def _not_on_my_deck(session: Session, admin: User, report: Report) -> None:
     """An administrator who created the deck never sees who reported it, nor what (D-73):
     another administrator deals with it (#27)."""
     deck = report.deck_id and deck_store.find_deck(session, report.deck_id)
-    if deck and deck.creator_id == admin.id:
+    if report.deck_creator_id == admin.id or (deck and deck.creator_id == admin.id):
         raise NotFound("report_not_found")
 
 

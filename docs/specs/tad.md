@@ -4,6 +4,8 @@ Comment l'app est construite. Ce qu'elle doit faire est dans [INTENT.md](../INTE
 
 | Version | Date | Changement |
 |---------|------|------------|
+| 0.40 | 2026-12-21 | Revue de la PR 36 (#37 à #41) : les signalements d'un deck suivent son rôle de créateur ; une note Anki sans texte est lue vide ; une note va dans le deck de sa première carte ; section 9 et modes à jour pour D-152 (`CLIENT_IP_HEADER`, `VERCEL`). |
+| 0.39 | 2026-12-21 | Contrôle de sécurité avant production (#31 à #35) : lecture Anki bornée en entier (notes comptées avant d'être chargées) ; `CLIENT_IP_HEADER` obligatoire en production ; `reports.deck_creator_id` (migration 0025) ; mode développement refusé en ligne (`VERCEL`, `PUBLIC_URL` hors de la machine). |
 | 0.38 | 2026-12-21 | Contrôle de sécurité, #26 : l'analyse d'un fichier importé croît avec sa longueur, jamais avec son carré ; une collection Anki n'est lue que dans ses tables, sans fonction de schéma non sûre, et dans un temps limité (`IMPORT_MAX_SECONDS`, code `anki_too_slow` au-delà) ; sans usage anonyme, la personne est contrôlée avant la lecture du fichier. |
 | 0.37 | 2026-12-21 | Revue de la PR 20 : une étiquette qu'un lien de lecture montre compte comme un dossier partagé (#21) ; retour en arrière des migrations 0013 et 0016 qui efface aussi ce qui dépend des lignes effacées (`store/cascade.py`, #22) ; exporter demande un compte (D-148, #23) ; le paquet Anki (zip, zstd, base SQLite) passe dans `store/anki_package.py`, `domain` ne garde que ce qui devient une carte, et les codes de groupe reçoivent leur hasard (#25). |
 | 0.36 | 2026-12-20 | Lot 29 : suppression de compte en deux temps (`account_deletions`, `services/account_deletion.py`) : compte déconnecté partout et désactivé (`visitor` refuse `account_being_deleted`, seul `leaving_visitor` lit le profil et annule) ; à la fin du délai `ACCOUNT_DELETION_DAYS`, étape quotidienne `accounts` : lignes personnelles effacées d'après les clés étrangères, compte gardé comme pierre tombale sans donnée personnelle, succession proposée tout de suite à la personne suivante (`transfers.succession`), objet effacé si personne ne reste ; affichage « barré, suppression en cours » et « succession en cours » (D-80) non fait |
@@ -301,7 +303,7 @@ Une échéance dépassée compte tout de suite, même avant ce passage : les ser
 - **Première connexion** : rien n'est écrit en base avant l'âge déclaré et le pseudonyme choisi (D-89). D'ici là, l'identité tient dans un cookie chiffré de 15 minutes.
 - **Session** : un identifiant aléatoire de 256 bits dans un cookie `HttpOnly`, `Secure`, `SameSite=Lax`. La base n'en garde que l'empreinte. Se déconnecter la supprime.
 - **Requêtes venues d'un autre site** : toute écriture exige un en-tête `Origin` identique à l'adresse de l'app.
-- **Modes** : `AUTH_MODE` vaut `google`, `mock` ou `off`. `APP_ENV` vaut `production` par défaut ; l'API refuse alors de démarrer si le mode n'est pas `google` (D-85), car n'importe qui pourrait entrer sous l'identité d'un autre.
+- **Modes** : `AUTH_MODE` vaut `google`, `mock` ou `off`. `APP_ENV` vaut `production` par défaut ; l'API refuse alors de démarrer si le mode n'est pas `google` (D-85), car n'importe qui pourrait entrer sous l'identité d'un autre. Elle refuse aussi le mode développement sur Vercel ou avec une `PUBLIC_URL` qui n'est pas sur la machine, et la production sans `CLIENT_IP_HEADER` (D-152).
 
 ### Scripts injectés (CSP)
 
@@ -457,7 +459,8 @@ Chacune est une variable d'environnement, documentée dans `.env.example` (D-134
 | `EXAM_MAX_DAYS` | 730 | Date d'examen la plus lointaine |
 | `SESSION_DAYS` | 30 | Session sans visite |
 | `RATE_LIMIT_SESSION`, `RATE_LIMIT_ADDRESS` | 300, 3000 | Écritures par minute, par navigateur et par adresse (D-134) |
-| `CLIENT_IP_HEADER` | vide | En-tête où le proxy écrit l'adresse du visiteur |
+| `CLIENT_IP_HEADER` | vide ; obligatoire en production | En-tête où le proxy écrit l'adresse du visiteur ; sur Vercel, `x-vercel-forwarded-for` (D-152) |
+| `VERCEL` | vide | Mis à 1 par Vercel, jamais à la main : le mode développement est alors refusé (D-152) |
 | `PSEUDONYM_MAX_CHARS` | 30 | Longueur d'un pseudonyme |
 | `MIN_AGE`, `MIN_AGE_LAW`, `MIN_AGE_LAW_URL` | 15, article 45, son lien | Âge minimum (D-89, D-90) |
 | `BACKUP_DAYS` | 1 | Conservation des sauvegardes ; 1 jour chez Turso gratuit |

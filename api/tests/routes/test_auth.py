@@ -80,6 +80,17 @@ def test_the_address_is_read_where_the_proxy_writes_it(make_client) -> None:
         assert answer.status_code == status
 
 
+def test_a_write_without_the_address_header_is_counted_too(make_client) -> None:
+    """#32: without it, nobody would be limited by address."""
+    client = make_client(rate_limit_address=1, client_ip_header="x-real-ip")
+    answers = []
+    for _ in range(2):
+        client.cookies.clear()
+        answers.append(client.post("/api/decks", json={"name": "Bio"}).status_code)
+
+    assert answers == [201, 429]
+
+
 def test_no_address_is_kept(make_client, database_url: str) -> None:
     client = make_client(client_ip_header="x-real-ip")
     client.post("/api/decks", json={"name": "Bio"}, headers={"x-real-ip": "203.0.113.7"})

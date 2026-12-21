@@ -10,6 +10,9 @@ from pydantic import Field, HttpUrl, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 SECRET_MIN_CHARS = 32
+# Where development may run: this machine only (#34).
+LOCAL_HOSTS = {"localhost", "127.0.0.1", "[::1]", "::1"}
+LOCAL_SUFFIXES = (".localhost", ".test")
 # docker-compose.yml gives secrets that start with this: they are public, like the repository.
 LOCAL_SECRET_PREFIX = "local-only"  # noqa: S105 - a marker, not a secret
 
@@ -25,6 +28,8 @@ class Settings(BaseSettings):
     app_env: Literal["production", "development"] = "production"
     auth_mode: Literal["google", "mock", "off"] = "google"
     public_url: HttpUrl
+    # Set to 1 by Vercel itself, never by hand: the app runs online (#34).
+    vercel: bool = False
 
     database_url: str = Field(pattern=r"^(sqlite:///|libsql://|https?://)")
     database_auth_token: SecretStr | None = None
@@ -122,6 +127,12 @@ class Settings(BaseSettings):
         problems = [*self._contradictions()]
         if self.app_env == "production":
             problems += self._holes_in_production()
+        elif self.vercel or not _is_local(self.public_url):
+            # Development lifts every check below, the fake Google login included (#34).
+            problems.append(
+                "APP_ENV must be production once online: on Vercel, or with a PUBLIC_URL"
+                " that is not on this machine"
+            )
         if problems:
             raise ValueError("; ".join(problems))
         return self
@@ -144,6 +155,9 @@ class Settings(BaseSettings):
             problems.append("PUBLIC_URL must use https in production")
         if self.database_url.startswith("http://"):
             problems.append("DATABASE_URL must be encrypted in production")
+        if not self.client_ip_header:
+            # Behind a host, the address of the connection is the host's: one count for all (#32).
+            problems.append("CLIENT_IP_HEADER must name the header of the visitor's address")
         for name in ("session_secret", "cron_secret"):
             if _is_weak(getattr(self, name)):
                 problems.append(
@@ -151,6 +165,11 @@ class Settings(BaseSettings):
                     " characters in production"
                 )
         return problems
+
+
+def _is_local(url: HttpUrl) -> bool:
+    host = url.host or ""
+    return host in LOCAL_HOSTS or host.endswith(LOCAL_SUFFIXES)
 
 
 def _is_weak(secret: SecretStr | None) -> bool:

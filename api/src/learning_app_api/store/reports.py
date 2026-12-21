@@ -3,7 +3,7 @@
 from datetime import datetime
 from uuid import UUID
 
-from sqlalchemy import delete, or_, select
+from sqlalchemy import delete, or_, select, update
 from sqlalchemy.orm import Session
 
 from learning_app_api.store.tables import CatalogRemoval, Deck, Report, ReportComment, User
@@ -17,6 +17,7 @@ def add_report(
     report = Report(
         deck_id=deck.id,
         deck_name=deck.name,
+        deck_creator_id=deck.creator_id,
         reporter_id=reporter,
         category=category,
         text=text,
@@ -41,11 +42,13 @@ def reports_by(session: Session, person: UUID) -> list[Report]:
 
 
 def all_reports(session: Session, *, open_only: bool, seen_by: UUID) -> list[Report]:
-    """Without the reports on the decks that `seen_by` created (D-73)."""
+    """Without the reports on the decks that `seen_by` created, or had created when reported,
+    even once gone (D-73, D-151)."""
     mine = select(Deck.id).where(Deck.creator_id == seen_by)
     query = (
         select(Report)
         .where(or_(Report.deck_id.is_(None), Report.deck_id.not_in(mine)))
+        .where(or_(Report.deck_creator_id.is_(None), Report.deck_creator_id != seen_by))
         .order_by(Report.created_at)
     )
     if open_only:
@@ -103,3 +106,8 @@ def delete_decided_before(session: Session, before: datetime) -> int:
     return session.execute(
         delete(Report).where(Report.decided_at.is_not(None), Report.decided_at < before)
     ).rowcount
+
+
+def follow_creator(session: Session, deck_id: UUID, creator: UUID) -> None:
+    """The reports on a deck follow its role of creator: hidden from whoever holds it (#37)."""
+    session.execute(update(Report).where(Report.deck_id == deck_id).values(deck_creator_id=creator))

@@ -46,7 +46,7 @@ def test_a_simple_visit_opens_no_session(client: TestClient) -> None:
 
 
 @pytest.mark.parametrize(
-    ("address", "secure"), [("http://localhost:3000", False), ("https://example.org", True)]
+    ("address", "secure"), [("http://localhost:3000", False), ("https://example.test", True)]
 )
 def test_the_session_cookie_is_protected(make_client: MakeClient, address, secure) -> None:
     client = make_client(public_url=address)

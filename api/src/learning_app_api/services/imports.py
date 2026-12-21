@@ -208,14 +208,14 @@ def import_anki(
             content,
             unpacked_max=settings.import_max_unpacked_mb * BYTES_PER_MB,
             max_seconds=settings.import_max_seconds,
+            max_cards=settings.import_max_cards,
         )
         reading = read_anki(package, limits=_limits(context))
     except AnkiRefused as refused:
-        limit = (
-            settings.import_max_seconds
-            if refused.code == "anki_too_slow"
-            else settings.import_max_unpacked_mb
-        )
+        limit = {
+            "anki_too_slow": settings.import_max_seconds,
+            "too_many_cards": settings.import_max_cards,
+        }.get(refused.code, settings.import_max_unpacked_mb)
         raise Refused(refused.code, limit=limit) from None
     total = sum(len(cards) for cards in reading.decks.values())
     if total == 0:

@@ -9,13 +9,19 @@ Statuts : `fait` · `partiel` · `à faire` · `sans objet`. Le tableau se met �
 | 3 | CDC / TAD / CDR | fait | 2026-12-20 | TAD 0.8 (`docs/specs/tad.md`). CDC et CDR sans objet (D-124) |
 | 4 | Architecture, design system, règles | fait | 2026-12-20 | Thèmes (D-48, `web/app/themes.css`) et storyboards. API et site : couches en place, un test par couche. Composants dans les six thèmes. Une règle par couche dans `.claude/rules/`, chacune avec ses vérifications essayées |
 | 5 | Découpage en lots | fait | 2026-12-20 | `lots.md` : 29 lots en 4 versions, chacun des 104 critères de la première version dans un lot et un seul. Issues GitHub pour la V1 (lots 1 à 10) |
-| 6 | Lots | partiel | 2026-12-20 | 29 lots sur 29 livrés, en revue (lots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29) |
-| 7 | Revue et sécurité | à faire | | Revue UX des storyboards faite (`docs/revues-ux/`) |
-| 8 | Production | à faire | | |
+| 6 | Lots | fait | 2026-12-21 | 29 lots sur 29 livrés, PR 20 fusionnée dans `dev` (73c96db) |
+| 7 | Revue et sécurité | fait | 2026-12-21 | Revue de la PR 20 et contrôle de sécurité : 10 constats, 10 corrigés (#21 à #30, `lots.md`). Revue UX des storyboards (`docs/revues-ux/`) |
+| 8 | Production | partiel | 2026-12-21 | `vercel.json` ajouté ; comptes, variables et mise en ligne à faire (`docs/deploiement.md`) |
 
 ## Changelog
 
 Entrée la plus récente en premier. Une entrée passée ne se réécrit pas.
+
+### 2026-12-21 · Phase 7 · Revue, sécurité, corrections
+
+- Revue de la PR 20 : 5 constats (#21 à #25), dont un grave (lien de lecture sur une étiquette). Contrôle de sécurité : 5 constats (#26 à #30), dont un grave (analyse non bornée d'un fichier importé). Tous corrigés, un commit par issue.
+- Décisions : D-148 (exporter demande un compte), D-149 (remplace D-82, mots neutres), D-150 (chaque erreur montre son code), D-151 (un administrateur ne traite pas les signalements de ses propres decks).
+- PR 20 fusionnée dans `dev` (73c96db). Contrôles : API 791, Turso 791, e2e 170, stack 32, CI verte.
 
 ### 2026-12-20 · Lot 29 · Supprimer son compte
 

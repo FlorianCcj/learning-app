@@ -25,6 +25,11 @@ from learning_app_api.domain.imports.anki import (
 
 # How often, in SQLite steps, the reading checks that it still has time (#26).
 PROGRESS_STEPS = 1_000
+# The note types and decks of a legacy collection are JSON, read in memory at once: a generous
+# bound, kept here as no instance has a reason to change it (#31).
+DESCRIPTION_MAX_CHARS = 20_000_000
+# What a malformed collection raises while it is read: refused with a code, never a 500 (#31).
+MALFORMED = (ValueError, KeyError, TypeError, AttributeError, RecursionError)
 LATEST = "collection.anki21b"
 LEGACY_2 = "collection.anki21"
 LEGACY_1 = "collection.anki2"
@@ -67,10 +72,12 @@ CREATE INDEX ix_notes_csum ON notes (csum);
 """
 
 
-def open_collection(content: bytes, *, unpacked_max: int, max_seconds: float) -> AnkiCollection:
+def open_collection(
+    content: bytes, *, unpacked_max: int, max_seconds: float, max_cards: int | None = None
+) -> AnkiCollection:
     """The collection comes from the person who imports it: only its tables are read, its
     schema runs no function that is not harmless, and the reading stops after `max_seconds`
-    (#26)."""
+    (#26). One note gives one card at most: past `max_cards` notes, nothing is loaded (#31)."""
     with tempfile.TemporaryDirectory() as folder:
         database = Path(folder) / "collection"
         database.write_bytes(_collection(content, unpacked_max))
@@ -84,10 +91,14 @@ def open_collection(content: bytes, *, unpacked_max: int, max_seconds: float) ->
         try:
             connection.execute("PRAGMA trusted_schema = OFF")
             connection.create_collation("unicase", _unicase)
-            return _read(connection)
+            return _read(connection, max_cards)
+        except AnkiRefused:
+            raise
         except sqlite3.DatabaseError:
             # Its own code, so that the person and whoever looks at the logs know why.
             raise AnkiRefused("anki_too_slow" if out_of_time() else "anki_unreadable") from None
+        except MALFORMED:
+            raise AnkiRefused("anki_unreadable") from None
         finally:
             connection.close()
 
@@ -177,7 +188,7 @@ def _unicase(a: str, b: str) -> int:
     return (a > b) - (a < b)
 
 
-def _read(connection: sqlite3.Connection) -> AnkiCollection:
+def _read(connection: sqlite3.Connection, max_cards: int | None) -> AnkiCollection:
     tables = {
         name
         for (name,) in connection.execute("SELECT name FROM sqlite_master WHERE type = 'table'")
@@ -188,19 +199,48 @@ def _read(connection: sqlite3.Connection) -> AnkiCollection:
     )
     if not read <= tables:  # a view could run for as long as it likes
         raise AnkiRefused("anki_unreadable")
+    if max_cards is not None:
+        (count,) = connection.execute("SELECT count(*) FROM notes").fetchone()
+        if count > max_cards:
+            raise AnkiRefused("too_many_cards")
     if latest:
         types, decks = _latest_types(connection), _latest_decks(connection)
     else:
         types, decks = _legacy_types_and_decks(connection)
-    cards = list(connection.execute("SELECT nid, did, ord FROM cards ORDER BY id"))
-    notes = list(connection.execute("SELECT id, mid, flds, tags FROM notes ORDER BY id"))
+    cards = _cards(connection)
+    # Always text, empty when missing: a malformed note is refused by `domain`, never a 500 (#38).
+    notes = list(
+        connection.execute(
+            "SELECT id, mid, coalesce(CAST(flds AS TEXT), ''), coalesce(CAST(tags AS TEXT), '')"
+            " FROM notes ORDER BY id"
+        )
+    )
     return AnkiCollection(types, decks, cards, notes)
+
+
+def _cards(connection: sqlite3.Connection) -> list[tuple[int, int, int]]:
+    """One line per note, two when it has a back card: all that `domain` uses. The deck is that
+    of its first card, numbered within the note by a window: an aggregate would not say which
+    card it comes from (#39). At most two lines per note, so bounded by the notes counted
+    before (#31)."""
+    cards = []
+    for note, deck, back in connection.execute(
+        "SELECT nid, did, back FROM ("
+        " SELECT nid, did, id, row_number() OVER (PARTITION BY nid ORDER BY id) AS rank,"
+        " max(ord = 1) OVER (PARTITION BY nid) AS back"
+        " FROM cards WHERE nid IN (SELECT id FROM notes)"
+        ") WHERE rank = 1 ORDER BY id"
+    ):
+        cards += [(note, deck, 0), (note, deck, 1)] if back else [(note, deck, 0)]
+    return cards
 
 
 def _legacy_types_and_decks(
     connection: sqlite3.Connection,
 ) -> tuple[dict[int, NoteType], dict[int, str]]:
     models, decks = connection.execute("SELECT models, decks FROM col").fetchone()
+    if len(models) > DESCRIPTION_MAX_CHARS or len(decks) > DESCRIPTION_MAX_CHARS:
+        raise AnkiRefused("anki_unreadable")
     types = {}
     for model in json.loads(models).values():
         templates = model.get("tmpls", [])

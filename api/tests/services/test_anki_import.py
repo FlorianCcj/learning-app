@@ -4,7 +4,7 @@ from uuid import UUID
 
 import pytest
 from sqlalchemy import func, select
-from tests.anki_files import BASIC, CLOZE, Note, apkg
+from tests.anki_files import BASIC, CLOZE, OCCLUSION, Note, apkg
 from tests.services.conftest import NOW
 
 from learning_app_api.domain.imports.anki import AnkiRefused
@@ -67,7 +67,7 @@ def test_a_package_too_slow_to_read_says_so_with_the_time_given(
     """#26: the person learns why, and how many seconds the reading had."""
     context = Context.open(make_settings(database_url=database_url, import_max_seconds=7))
 
-    def too_slow(content: bytes, *, unpacked_max: int, max_seconds: float) -> None:
+    def too_slow(content: bytes, *, unpacked_max: int, max_seconds: float, max_cards: int) -> None:
         assert max_seconds == 7
         raise AnkiRefused("anki_too_slow")
 
@@ -75,3 +75,19 @@ def test_a_package_too_slow_to_read_says_so_with_the_time_given(
     with pytest.raises(Refused) as refused:
         import_anki(context, alice, PACKAGE, file_name="lent.apkg", now=NOW)
     assert (refused.value.code, refused.value.limit) == ("anki_too_slow", 7)
+
+
+def test_too_many_notes_say_how_many_cards_are_allowed(
+    make_settings, database_url: str, alice: UUID
+) -> None:
+    """#31, #40: the notes are counted before they are read. Here, one card only would come in,
+    under the limit: the two image occlusions are left out once read. Counted after, it would
+    pass."""
+    context = Context.open(make_settings(database_url=database_url, import_max_cards=1))
+    hidden = Note(OCCLUSION.id, ["{{c1::image-occlusion:rect:left=.1}}", ""], 1)
+    package = apkg(
+        [BASIC, OCCLUSION], {1: "Default"}, [Note(BASIC.id, ["a", "b"], 1), hidden, hidden]
+    )
+    with pytest.raises(Refused) as refused:
+        import_anki(context, alice, package, file_name="masques.apkg", now=NOW)
+    assert (refused.value.code, refused.value.limit) == ("too_many_cards", 1)

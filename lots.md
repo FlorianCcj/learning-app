@@ -517,6 +517,16 @@ Relevés par la revue ou le contrôle de sécurité. Un constat = une ligne.
 | 8 | 2026-12-21 | Sécurité PR 20 | Faible : `.gitignore` n'ignore ni `.vercel/`, ni `*secrets*.env`, ni `*.pwd`, ni les bases `*.sqlite*`, ni `.claude/settings.local.json`. | `.gitignore` | #28 | corrigé |
 | 9 | 2026-12-21 | Sécurité PR 20 | Faible : sur Vercel, `/api` va droit à l'API, qui n'envoie aucun en-tête de sécurité (CSP, `nosniff`) ; HSTS n'est défini nulle part. Comportement de Vercel non vérifié. | `vercel.json` (`docs/deploiement.md`), API | #29 | corrigé |
 | 10 | 2026-12-21 | Sécurité PR 20 | Faible : par défaut, `docker-compose.yml` lance le mock Google avec un administrateur et publie ses ports sur toutes les interfaces : une personne du même réseau peut s'y connecter en administrateur. | `docker-compose.yml` | #30 | corrigé |
+| 11 | 2026-12-21 | Sécurité avant production | Moyenne : l'import Anki n'est borné que pendant la lecture SQLite ; la suite (nombre de notes, contenu JSON de la collection) ne l'est pas, et une collection mal formée donne une erreur 500 sans code. | `store/anki_package.py`, `services/imports.py` | #31 | corrigé |
+| 12 | 2026-12-21 | Sécurité avant production | Moyenne : la limite de débit dépend de `CLIENT_IP_HEADER`, facultatif en production ; une requête sans cet en-tête n'est pas comptée. Comportement de Vercel non vérifié. | `config.py`, `auth/limits.py` | #32 | corrigé |
+| 13 | 2026-12-21 | Sécurité avant production | Faible : une fois un deck supprimé, ses signalements redeviennent visibles de l'administrateur qui l'avait créé (D-73, D-151). | `store/reports.py`, `services/reports.py` | #33 | corrigé |
+| 14 | 2026-12-21 | Sécurité avant production | Faible : rien n'empêche de lancer l'app en ligne avec `APP_ENV=development`, qui lève toutes les protections de production. | `config.py` | #34 | corrigé |
+| 15 | 2026-12-21 | Sécurité avant production | Faible : le guide de déploiement ne nomme pas `ADMIN_GOOGLE_IDS` : l'app irait en ligne sans personne pour traiter les signalements. | `docs/deploiement.md` | #35 | corrigé |
+| 16 | 2026-12-21 | Revue PR 36 | Moyenne : quand le rôle de créateur est transmis, le signalement garde l'ancien créateur ; une fois le deck supprimé, le nouveau créateur, s'il est administrateur, le voit (D-73, D-151). | `services/transfers.py`, `store/reports.py` | #37 | corrigé |
+| 17 | 2026-12-21 | Revue PR 36 | Moyenne : une note dont le contenu est vide (NULL) donne encore une erreur 500 sans code à l'import Anki (#31 en partie). | `domain/imports/anki.py`, `services/imports.py` | #38 | corrigé |
+| 18 | 2026-12-21 | Revue PR 36 | Moyenne : régression, une note dont les cartes sont dans deux decks peut arriver dans le deck de sa seconde carte au lieu de la première. | `store/anki_package.py` | #39 | corrigé |
+| 19 | 2026-12-21 | Revue PR 36 | Faible : le test du service « trop de notes » passerait sans la correction : il ne prouve pas que les notes sont comptées avant d'être lues. | `tests/services/test_anki_import.py` | #40 | corrigé |
+| 20 | 2026-12-21 | Revue PR 36 | Faible : le TAD (section 9) et les décisions ne disent pas les deux nouveaux refus de démarrage (`CLIENT_IP_HEADER` en production, développement en ligne) ; `.env.example` coupe un commentaire. | `docs/specs/tad.md`, `docs/DECISIONS.md`, `.env.example` | #41 | corrigé |
 
 ## Idées hors lot
 

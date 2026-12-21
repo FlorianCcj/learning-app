@@ -49,7 +49,7 @@ Aucun jeton ne va dans le dépôt, dans une PR ou dans une conversation avec un 
 
 ## 1. Ajouter `vercel.json`
 
-À créer à la racine du dépôt, par une PR vers `dev`. Le fichier n'existe pas encore.
+À la racine du dépôt, ajouté le 2026-12-21. Son contenu :
 
 ```json
 {
@@ -142,12 +142,13 @@ Variables de l'environnement **Production** :
 | `GOOGLE_CLIENT_ID` | Étape 3 | Config |
 | `GOOGLE_CLIENT_SECRET` | Étape 3 | Secret |
 | `CLIENT_IP_HEADER` | `x-vercel-forwarded-for` | Config |
+| `ADMIN_GOOGLE_IDS` | Identifiants Google des administrateurs, séparés par des virgules : voir « Nommer les administrateurs », étape 6 | Config |
 
-`CLIENT_IP_HEADER` sert à limiter les requêtes par adresse. La documentation de Vercel ne garantit pas qu'un visiteur ne puisse pas écrire lui-même cet en-tête. À vérifier une fois en ligne : l'envoyer soi-même avec `curl`, 3 001 écritures avec des valeurs différentes doivent quand même être refusées.
+`CLIENT_IP_HEADER` sert à limiter les requêtes par adresse ; sans lui, l'app refuse de démarrer en production (#32), et une écriture qui arrive sans cet en-tête est comptée avec toutes celles qui n'en ont pas. La documentation de Vercel ne garantit pas qu'un visiteur ne puisse pas écrire lui-même cet en-tête. À vérifier une fois en ligne : l'envoyer soi-même avec `curl`, 3 001 écritures avec des valeurs différentes doivent quand même être refusées.
 
 En-têtes de sécurité (#29) : sur Vercel, `/api` va droit à l'API, qui envoie elle-même `Content-Security-Policy`, `X-Content-Type-Options`, `Referrer-Policy` et, en production, `Strict-Transport-Security`. Le site envoie aussi `Strict-Transport-Security`. À vérifier une fois en ligne : `curl -sI https://<adresse>/api/version` et `curl -sI https://<adresse>/` montrent ces en-têtes.
 
-Ne pas définir `APP_ENV` ni `AUTH_MODE` : leurs valeurs par défaut, `production` et `google`, sont les seules acceptées en ligne (D-85). Les autres réglages de [`.env.example`](../.env.example) sont facultatifs ; les ports n'y servent pas.
+Ne pas définir `APP_ENV` ni `AUTH_MODE` : leurs valeurs par défaut, `production` et `google`, sont les seules acceptées en ligne (D-85). Sur Vercel, ou avec une `PUBLIC_URL` qui n'est pas sur la machine, l'app refuse de démarrer en développement (#34). Les autres réglages de [`.env.example`](../.env.example) sont facultatifs ; les ports n'y servent pas.
 
 Ces trois commandes créent un secret et l'enregistrent sans l'afficher :
 
@@ -201,6 +202,24 @@ curl -i https://mon-projet.vercel.app/api/health
 | `/api/docs` | `404` : la documentation de l'API est coupée en production |
 | Vercel, détail du déploiement | Les fonctions sont dans la région `dub1` |
 | `vercel crons run /api/internal/deadlines`, puis les journaux de l'API | Un appel, réponse `200` |
+
+### Nommer les administrateurs
+
+Sans `ADMIN_GOOGLE_IDS`, personne ne traite les signalements des decks publics (D-14, D-73). Il en faut **deux** : un administrateur ne voit pas les signalements des decks qu'il a créés, l'autre s'en charge (D-151). L'identifiant est celui que Google donne à un compte (`sub`), pas l'adresse e-mail. L'app ne le montre pas ; il se lit dans la base une fois la personne inscrite, en remplaçant le pseudonyme :
+
+```bash
+turso db shell learning-app "SELECT google_id FROM users WHERE pseudonym = 'mon_pseudo'"
+```
+
+Puis enregistrer la liste :
+
+```bash
+vercel env add ADMIN_GOOGLE_IDS --environment production --type config
+```
+
+Une variable n'est lue qu'au déploiement : redéployer la version en ligne depuis Vercel (« Redeploy » sur le dernier déploiement de production ; le chemin exact est à vérifier dans l'interface), plutôt que `vercel --prod`, qui enverrait les fichiers locaux sans passer par `main`.
+
+À vérifier : la page de modération s'ouvre pour l'un, et reste introuvable pour une personne qui n'est pas dans la liste.
 
 **Manque connu** : le site et `/api/version` affichent « dev ». La version vient de `APP_VERSION` et `APP_COMMIT`, que Vercel ne remplit pas ; il fournit `VERCEL_GIT_COMMIT_SHA`. D-122 demande donc un petit changement de code. En attendant, le commit en ligne se lit dans Vercel.
 

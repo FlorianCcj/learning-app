@@ -36,7 +36,11 @@ async def not_too_many(
     return await call_next(request)
 
 
-def _address(request: Request, settings: Settings) -> str | None:
+# Whoever comes without a known address: all counted together, never let through (#32).
+UNKNOWN = "unknown"
+
+
+def _address(request: Request, settings: Settings) -> str:
     if settings.client_ip_header:
-        return request.headers.get(settings.client_ip_header)
-    return request.client.host if request.client else None
+        return request.headers.get(settings.client_ip_header) or UNKNOWN
+    return request.client.host if request.client else UNKNOWN
