@@ -43,6 +43,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/cards/{card_id}/copy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Copy Card */
+        post: operations["copy_card_api_cards__card_id__copy_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/decks": {
         parameters: {
             query?: never;
@@ -110,6 +127,26 @@ export interface paths {
         put?: never;
         /** Add Card */
         post: operations["add_card_api_decks__deck_id__cards_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/decks/{deck_id}/copy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Copy Deck
+         * @description A deck of my own, with the same cards. It does not follow the original.
+         */
+        post: operations["copy_deck_api_decks__deck_id__copy_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -739,6 +776,45 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/shared-cards": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Shared Cards
+         * @description The cards given to me one by one, without their deck.
+         */
+        get: operations["list_shared_cards_api_shared_cards_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/shared-cards/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Open Shared Review */
+        get: operations["open_shared_review_api_shared_cards_review_get"];
+        /** Add To Review */
+        put: operations["add_to_review_api_shared_cards_review_put"];
+        post?: never;
+        /** Remove From Review */
+        delete: operations["remove_from_review_api_shared_cards_review_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/accesses/{kind}/{target_id}": {
         parameters: {
             query?: never;
@@ -891,6 +967,8 @@ export interface components {
             version: number;
             /** Can Manage */
             can_manage: boolean;
+            /** Copied From */
+            copied_from: string | null;
             /** Suspended For All */
             suspended_for_all: boolean;
             /** Suspended By */
@@ -951,6 +1029,8 @@ export interface components {
              * Format: uuid
              */
             deck_id: string;
+            /** Deck Name */
+            deck_name: string | null;
             kind: components["schemas"]["Kind"];
             /** Front */
             front: string;
@@ -984,6 +1064,29 @@ export interface components {
              *     }
              */
             labels: components["schemas"]["ImportedLabelsModel"];
+        };
+        /** CopiedCard */
+        CopiedCard: {
+            /**
+             * Deck Id
+             * Format: uuid
+             */
+            deck_id: string;
+        };
+        /** CopiedDeck */
+        CopiedDeck: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+        };
+        /** CopyTarget */
+        CopyTarget: {
+            /** Deck Id */
+            deck_id?: string | null;
+            /** Deck Name */
+            deck_name?: string | null;
         };
         /** Corrections */
         Corrections: {
@@ -1029,6 +1132,8 @@ export interface components {
             in_review: boolean;
             /** Shared */
             shared: boolean;
+            /** Copied From */
+            copied_from: string | null;
         };
         /** DeckLabelsAnswer */
         DeckLabelsAnswer: {
@@ -1039,15 +1144,15 @@ export interface components {
                 [key: string]: string[];
             };
         };
-        /** DeckProgressAnswer */
+        /**
+         * DeckProgressAnswer
+         * @description Without `id` nor `name`: the cards shared with me one by one.
+         */
         DeckProgressAnswer: {
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
+            /** Id */
+            id: string | null;
             /** Name */
-            name: string;
+            name: string | null;
             /** Card Count */
             card_count: number;
             counts: components["schemas"]["CountsAnswer"];
@@ -1306,7 +1411,7 @@ export interface components {
              */
             id: string;
             /** Deck Name */
-            deck_name: string;
+            deck_name: string | null;
             /** Front */
             front: string;
         };
@@ -1602,7 +1707,7 @@ export interface components {
             /** Part */
             part: string;
             /** Deck Name */
-            deck_name: string;
+            deck_name: string | null;
             /** Front */
             front: string;
             /** Back */
@@ -1656,6 +1761,21 @@ export interface components {
              * Format: uuid
              */
             deck_id: string;
+        };
+        /** SharedCardsAnswer */
+        SharedCardsAnswer: {
+            /** Cards */
+            cards: components["schemas"]["CardAnswer"][];
+            /** Creators */
+            creators: {
+                [key: string]: string;
+            };
+            /** Labels */
+            labels: {
+                [key: string]: string[];
+            };
+            /** In Review */
+            in_review: boolean;
         };
         /**
          * SignedInAnswer
@@ -1862,6 +1982,68 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    copy_card_api_cards__card_id__copy_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                card_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CopyTarget"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CopiedCard"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
             };
             /** @description Forbidden */
             403: {
@@ -2226,6 +2408,55 @@ export interface operations {
             };
             /** @description Forbidden */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    copy_deck_api_decks__deck_id__copy_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                deck_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CopiedDeck"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -3838,6 +4069,139 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_shared_cards_api_shared_cards_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SharedCardsAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    open_shared_review_api_shared_cards_review_get: {
+        parameters: {
+            query?: {
+                mode?: components["schemas"]["Mode"];
+                size?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    add_to_review_api_shared_cards_review_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    remove_from_review_api_shared_cards_review_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
                 };
             };
         };

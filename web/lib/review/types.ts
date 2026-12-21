@@ -18,5 +18,10 @@ export const MAX_SIZE = 1000;
 
 export type Choice = { mode: Mode; size?: number };
 
-/** Ce que l'on révise : un deck, une étiquette, un examen, ou tous mes decks. */
-export type Source = { deckId?: string; labelId?: string; examId?: string };
+/** Ce que l'on révise : un deck, une étiquette, un examen, les cartes partagées une à une, ou tout. */
+export type Source = {
+  deckId?: string;
+  labelId?: string;
+  examId?: string;
+  sharedCards?: true;
+};

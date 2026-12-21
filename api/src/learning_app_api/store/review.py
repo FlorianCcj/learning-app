@@ -184,6 +184,10 @@ def resume(session: Session, person: UUID, card_id: UUID) -> None:
     )
 
 
+def reviews_shared_cards(session: Session, person: UUID) -> bool:
+    return session.scalar(select(User.shared_cards_added_at).where(User.id == person)) is not None
+
+
 def chosen_decks(session: Session, person: UUID) -> tuple[set[UUID], set[UUID]]:
     """The decks of others that a person added to their reviews, and those they took out."""
     added = select(ReviewSource.deck_id).where(

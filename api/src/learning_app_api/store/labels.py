@@ -6,6 +6,7 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from learning_app_api.domain.labels.names import key_of
+from learning_app_api.store.decks import among
 from learning_app_api.store.tables import Card, Deck, Label, LabelItem, PublicTag
 
 OBJECTS = "objects"
@@ -61,14 +62,17 @@ def labels_on(session: Session, found: Deck | Card) -> set[UUID]:
     return set(session.scalars(select(LabelItem.label_id).where(_is(found))))
 
 
-def labels_by_card(session: Session, deck: Deck) -> list[tuple[UUID, UUID]]:
-    """(card, label) for each label on a card of this deck."""
+def labels_by_card(
+    session: Session, person: UUID, deck_ids: list[UUID], card_ids: list[UUID]
+) -> list[tuple[UUID, str]]:
+    """(card, name) for each label of this person on these cards."""
     rows = session.execute(
-        select(LabelItem.card_id, LabelItem.label_id)
+        select(LabelItem.card_id, Label.name)
         .join(Card, Card.id == LabelItem.card_id)
-        .where(Card.deck_id == deck.id)
+        .join(Label, Label.id == LabelItem.label_id)
+        .where(Label.creator_id == person, Label.kind == OBJECTS, among(deck_ids, card_ids))
     )
-    return [(card, label) for card, label in rows]
+    return [(card, name) for card, name in rows]
 
 
 def items_of(session: Session, label_id: UUID) -> tuple[list[UUID], list[UUID]]:

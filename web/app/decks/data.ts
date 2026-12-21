@@ -25,6 +25,22 @@ export const getDeck = cache(async (deck_id: string) => {
   return data;
 });
 
+export const getCard = cache(async (card_id: string) => {
+  const { data, response } = await (
+    await personApi()
+  ).GET("/api/cards/{card_id}", { params: { path: { card_id } } });
+  if (NO_DECK.includes(response.status)) notFound();
+  if (!data) throw new Error(`GET /api/cards/{card_id}: ${response.status}`);
+  return data;
+});
+
+/** Les cartes qu'on m'a partagées une à une. */
+export async function getSharedCards() {
+  const { data, response } = await (await personApi()).GET("/api/shared-cards");
+  if (!data) throw new Error(`GET /api/shared-cards: ${response.status}`);
+  return data;
+}
+
 export async function getCards(deck_id: string) {
   const { data, response } = await (
     await personApi()

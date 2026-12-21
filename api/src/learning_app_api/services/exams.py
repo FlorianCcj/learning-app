@@ -11,7 +11,7 @@ from learning_app_api.domain.cards.text import clean_line
 from learning_app_api.domain.review.day import review_day
 from learning_app_api.domain.review.exam import Plan, days_left, last_round_starts, plan_exam
 from learning_app_api.domain.review.session import Counts
-from learning_app_api.services.access import readable_deck, readable_decks_among
+from learning_app_api.services.access import CardAlone, readable_deck, readable_decks_among
 from learning_app_api.services.context import AccountRequired, Context, NotFound, Refused
 from learning_app_api.services.labels import own_label, readable_items
 from learning_app_api.services.review import (
@@ -26,7 +26,7 @@ from learning_app_api.services.text import accepted
 from learning_app_api.store import exams as store
 from learning_app_api.store import labels as label_store
 from learning_app_api.store import review as review_store
-from learning_app_api.store.tables import Card, Deck, Exam
+from learning_app_api.store.tables import Deck, Exam
 
 
 @dataclass(frozen=True)
@@ -69,7 +69,7 @@ class ExamReview:
 @dataclass(frozen=True)
 class _Scope:
     decks: list[Deck]
-    alone: list[tuple[Card, Deck]]
+    alone: list[CardAlone]
 
 
 def preview_exam(
@@ -212,7 +212,7 @@ def _scope(
 ) -> _Scope:
     """Without what the person can no longer read."""
     decks = readable_decks_among(session, person, deck_ids)
-    alone: list[tuple[Card, Deck]] = []
+    alone: list[CardAlone] = []
     for label_id in label_ids:
         label = label_store.find_label(session, label_id)
         if label:

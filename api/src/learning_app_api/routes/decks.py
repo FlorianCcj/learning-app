@@ -10,7 +10,7 @@ from learning_app_api.auth.session import now, set_cookie
 from learning_app_api.domain.cards.content import Kind
 from learning_app_api.routes.errors import errors
 from learning_app_api.routes.sharing import RightName
-from learning_app_api.services import decks
+from learning_app_api.services import copies, decks
 from learning_app_api.services.context import AccountRequired, Forbidden, NotFound
 
 router = APIRouter(prefix="/decks")
@@ -30,6 +30,8 @@ class DeckAnswer(BaseModel):
     creator: str | None
     in_review: bool
     shared: bool
+    # The name of the deck it was copied from.
+    copied_from: str | None
 
     @classmethod
     def of(cls, deck: decks.DeckSummary) -> Self:
@@ -54,6 +56,7 @@ class CardAnswer(BaseModel):
     due: bool
     version: int
     can_manage: bool
+    copied_from: str | None
     suspended_for_all: bool
     suspended_by: str | None
 
@@ -116,3 +119,17 @@ def list_cards(context: CurrentContext, person: Visitor, deck_id: UUID) -> list[
 def add_card(context: CurrentContext, person: Visitor, deck_id: UUID, new: NewCard) -> CardAnswer:
     card = decks.add_card(context, person, deck_id, **new.model_dump(), now=now())
     return CardAnswer.of(card)
+
+
+class CopiedDeck(BaseModel):
+    id: UUID
+
+
+@router.post(
+    "/{deck_id}/copy",
+    status_code=status.HTTP_201_CREATED,
+    responses=errors(AccountRequired, NotFound),
+)
+def copy_deck(context: CurrentContext, person: Visitor, deck_id: UUID) -> CopiedDeck:
+    """A deck of my own, with the same cards. It does not follow the original."""
+    return CopiedDeck(id=copies.copy_deck(context, person, deck_id, now=now()))

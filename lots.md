@@ -239,7 +239,7 @@ Parcours : je cherche des cartes dans mon deck, j'en sélectionne plusieurs et j
 
 ## Lot 14 · Partager une carte, copier un deck
 
-- Statut : à faire
+- Statut : livré, en revue
 - Issue : aucune
 - Dépend de : lots 6 et 11
 - Exigences : CA-19, CA-94
@@ -247,10 +247,10 @@ Parcours : je cherche des cartes dans mon deck, j'en sélectionne plusieurs et j
 
 Parcours : je donne une seule carte sans montrer le reste de mon deck. Quand un deck partagé me plaît, j'en fais une copie à moi, que je modifie librement.
 
-- [ ] Étant donné une carte partagée seule avec moi, quand j'ouvre « Cartes partagées avec moi », alors je la trouve et je la révise. (CA-19)
-- [ ] Étant donné cette même carte, quand j'essaie de voir le reste de son deck, alors c'est refusé, API comprise. (CA-19)
-- [ ] Étant donné un deck que je peux lire, quand je le copie, alors la copie m'appartient, mentionne son origine, démarre sans progression et ne porte pas les étiquettes personnelles de son auteur. (CA-94)
-- [ ] Étant donné ma copie, quand l'original change, alors elle ne change pas. (CA-94)
+- [x] Étant donné une carte partagée seule avec moi, quand j'ouvre « Cartes partagées avec moi », alors je la trouve et je la révise. (CA-19)
+- [x] Étant donné cette même carte, quand j'essaie de voir le reste de son deck, alors c'est refusé, API comprise. (CA-19)
+- [x] Étant donné un deck que je peux lire, quand je le copie, alors la copie m'appartient, mentionne son origine, démarre sans progression et ne porte pas les étiquettes personnelles de son auteur. (CA-94)
+- [x] Étant donné ma copie, quand l'original change, alors elle ne change pas. (CA-94)
 
 ## Lot 15 · Être prévenu de ce qui change
 

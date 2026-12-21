@@ -13,8 +13,9 @@ export async function generateMetadata({ params }: PageProps<"/labels/[id]">): P
 
 export default async function LabelPage({ params }: PageProps<"/labels/[id]">) {
   const { id } = await params;
-  const [t, decks, review, label, { counts }] = await Promise.all([
+  const [t, shared, decks, review, label, { counts }] = await Promise.all([
     getTranslations("Labels"),
+    getTranslations("SharedCards"),
     getTranslations("Decks"),
     getTranslations("Review"),
     getLabel(id),
@@ -68,7 +69,9 @@ export default async function LabelPage({ params }: PageProps<"/labels/[id]">) {
               <li key={card.id}>
                 <Card className="flex flex-col gap-1">
                   <span className="font-semibold">{card.front}</span>
-                  <span className="text-sm text-muted">{card.deck_name}</span>
+                  <span className="text-sm text-muted">
+                    {card.deck_name ?? shared("title")}
+                  </span>
                 </Card>
               </li>
             ))}

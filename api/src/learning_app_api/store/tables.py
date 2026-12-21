@@ -73,6 +73,8 @@ class User(Table):
     age_declared_at: Mapped[datetime | None]
     # For a guest: when they came back shortly before everything was deleted (D-77).
     nearly_deleted_at: Mapped[datetime | None]
+    # Set when the cards shared one by one are in their reviews (D-53).
+    shared_cards_added_at: Mapped[datetime | None]
 
 
 class LoginSession(Table):
@@ -93,6 +95,8 @@ class Deck(Table):
     # No cascade: the decks of a person who leaves are handed over first (D-38).
     creator_id: Mapped[UUID] = mapped_column(ForeignKey("users.id"), index=True)
     name: Mapped[str]
+    # The name of the deck it was copied from, as a mention only (D-55).
+    copied_from: Mapped[str | None]
     created_at: Mapped[datetime]
 
 
@@ -109,6 +113,8 @@ class Card(Table):
     created_at: Mapped[datetime]
     # Ratings given before are about another card: they do not count any more.
     meaning_changed_at: Mapped[datetime | None]
+    # The name of the deck it was copied from. Empty: one that the copier could not see.
+    copied_from: Mapped[str | None]
     # Goes up with each change: two people cannot overwrite each other without knowing.
     version: Mapped[int] = mapped_column(default=1, server_default="1")
     # Deleted a moment ago, until it can no longer be undone (D-100). No query sees it any more:

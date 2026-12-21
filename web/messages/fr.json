@@ -22,7 +22,14 @@
     "new": "Nouveau deck",
     "import": "Importer un fichier",
     "labels": "Étiquettes",
-    "by": "de @{name}"
+    "by": "de @{name}",
+    "show": "Afficher",
+    "filters": {
+      "all": "Tous",
+      "mine": "Les miens",
+      "shared": "Partagés avec moi"
+    },
+    "noneHere": "Aucun deck ici."
   },
   "NewDeck": {
     "title": "Nouveau deck",
@@ -60,7 +67,8 @@
     "deleteWarning": "La carte disparaît, avec sa progression. Vous pourrez annuler pendant quelques secondes.",
     "suspendForAll": "Suspendre pour tous",
     "resumeForAll": "Réactiver pour tous",
-    "suspendForAllWarning": "Cette carte ne sera plus proposée à aucune des personnes qui ont accès au deck. Chacun garde sa progression."
+    "suspendForAllWarning": "Cette carte ne sera plus proposée à aucune des personnes qui ont accès au deck. Chacun garde sa progression.",
+    "share": "Partager"
   },
   "DeckActions": {
     "title": "Gérer le deck",
@@ -172,7 +180,8 @@
     "reviewAnyway": "Réviser quand même",
     "cramNote": "Toutes les cartes, jusqu'à « bien » ou « facile ». Le rythme de celles qui n'étaient pas à réviser aujourd'hui ne change pas.",
     "finish": "Terminer",
-    "beforeExam": "avant l'examen"
+    "beforeExam": "avant l'examen",
+    "addDecks": "Vos decks ne sont pas dans vos révisions. Ouvrez-en un, puis ajoutez-le."
   },
   "Ratings": {
     "waiting": "{count, plural, one {Pas de réseau. # note sera envoyée plus tard.} other {Pas de réseau. # notes seront envoyées plus tard.}}",
@@ -478,5 +487,25 @@
     "nothing": "Aucune carte modifiée pour l'instant.",
     "save": "{count, plural, =0 {Enregistrer les cartes} one {Enregistrer la carte} other {Enregistrer les # cartes}}",
     "tooMany": "{limit} cartes au plus à la fois pour corriger."
+  },
+  "SharedCards": {
+    "title": "Cartes partagées avec moi",
+    "about": "Les cartes qu'on vous partage une à une arrivent ici. Le reste de leur deck ne vous est pas accessible.",
+    "none": "Personne ne vous a partagé de carte seule.",
+    "review": "Réviser",
+    "notInReview": "Ces cartes ne sont pas dans vos révisions."
+  },
+  "Copy": {
+    "card": "Copier dans un de mes decks",
+    "into": "Deck",
+    "new": "Nouveau deck",
+    "name": "Nom du nouveau deck",
+    "independent": "La copie vous appartient et ne suit plus l'original.",
+    "noProgress": "Vous révisez déjà l'original : la copie démarre sans progression.",
+    "copy": "Copier",
+    "deck": "Copier ce deck",
+    "deckWarning": "Vous obtenez un deck à vous avec les mêmes cartes, sans progression ni étiquettes. Il ne suivra pas l'original.",
+    "from": "Copié de « {name} »",
+    "fromHidden": "Copiée d'une carte partagée"
   }
 }

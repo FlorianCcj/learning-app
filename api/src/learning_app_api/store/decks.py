@@ -16,8 +16,10 @@ IDS_PER_QUERY = 500
 # Identifiers are in order of creation (UUID version 7).
 
 
-def add_deck(session: Session, creator_id: UUID, name: str, *, now: datetime) -> Deck:
-    deck = Deck(creator_id=creator_id, name=name, created_at=now)
+def add_deck(
+    session: Session, creator_id: UUID, name: str, *, copied_from: str | None = None, now: datetime
+) -> Deck:
+    deck = Deck(creator_id=creator_id, name=name, copied_from=copied_from, created_at=now)
     session.add(deck)
     session.flush()
     return deck
@@ -84,7 +86,9 @@ def content_of(card: Card) -> Content:
 
 
 def contents_of(session: Session, deck: Deck) -> list[Content]:
-    rows = session.execute(select(Card.kind, Card.front, Card.back).where(Card.deck_id == deck.id))
+    rows = session.execute(
+        select(Card.kind, Card.front, Card.back).where(Card.deck_id == deck.id).order_by(Card.id)
+    )
     return [Content(Kind(kind), front, back) for kind, front, back in rows]
 
 

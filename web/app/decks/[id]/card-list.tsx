@@ -43,12 +43,16 @@ type Props = {
   mine: string[];
   shared: boolean;
   canEdit: boolean;
+  /** Copier demande un compte. */
+  canCopy: boolean;
+  /** De qui vient chaque carte, quand elles n'ont pas de deck commun. */
+  creators?: Record<string, string>;
   /** Les autres decks que je gère. Absent si je ne gère pas celui-ci. */
   moveTo?: { id: string; name: string }[];
 };
 
 /** Chercher des cartes, et agir sur une ou plusieurs à la fois (D-100). */
-export function CardList({ cards, labels, mine, shared, canEdit, moveTo }: Props) {
+export function CardList({ cards, labels, mine, shared, canEdit, canCopy, creators, moveTo }: Props) {
   const t = useTranslations("CardList");
   const errors = useTranslations("Errors");
   const router = useRouter();
@@ -207,6 +211,8 @@ export function CardList({ cards, labels, mine, shared, canEdit, moveTo }: Props
               labels={labels[card.id] ?? []}
               mine={mine}
               shared={shared}
+              canCopy={canCopy}
+              creator={creators?.[card.id]}
               chosen={choosing ? chosen.has(card.id) : undefined}
               onChoose={(wanted) => choose(card.id, wanted)}
               onDelete={() => run("delete", onSelection.delete([card.id]))}
@@ -230,16 +236,29 @@ type RowProps = {
   labels: string[];
   mine: string[];
   shared: boolean;
+  canCopy: boolean;
+  creator?: string;
   /** Absent quand on ne choisit pas de cartes. */
   chosen?: boolean;
   onChoose: (wanted: boolean) => void;
   onDelete: () => Promise<Refusal | undefined>;
 };
 
-function CardRow({ card, labels, mine, shared, chosen, onChoose, onDelete }: RowProps) {
+function CardRow({
+  card,
+  labels,
+  mine,
+  shared,
+  canCopy,
+  creator,
+  chosen,
+  onChoose,
+  onDelete,
+}: RowProps) {
   const t = useTranslations("Deck");
   const list = useTranslations("CardList");
   const editor = useTranslations("CardEditor");
+  const copy = useTranslations("Copy");
   const badges = [
     card.suspended && t("suspended"),
     card.suspended_for_all &&
@@ -267,6 +286,12 @@ function CardRow({ card, labels, mine, shared, chosen, onChoose, onDelete }: Row
         <Markdown>{card.front}</Markdown>
       </div>
       {card.back && <Markdown>{card.back}</Markdown>}
+      {creator && <p className="text-sm text-muted">{t("by", { name: creator })}</p>}
+      {card.copied_from !== null && (
+        <p className="text-sm text-muted">
+          {card.copied_from ? copy("from", { name: card.copied_from }) : copy("fromHidden")}
+        </p>
+      )}
       <Tags tags={labels.map((name) => ({ name }))} />
       {chosen === undefined && (
         <CardActions
@@ -277,6 +302,8 @@ function CardRow({ card, labels, mine, shared, chosen, onChoose, onDelete }: Row
           mine={mine}
           canEdit={card.can_edit}
           canDelete={card.can_delete}
+          canShare={card.can_manage}
+          canCopy={canCopy}
           forAll={
             card.can_manage && (shared || card.suspended_for_all)
               ? { suspended: card.suspended_for_all }

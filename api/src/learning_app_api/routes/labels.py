@@ -38,7 +38,7 @@ class LabelledCardAnswer(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: UUID
-    deck_name: str
+    deck_name: str | None
     front: str
 
 

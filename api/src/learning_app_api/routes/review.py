@@ -48,7 +48,8 @@ class ReviewCardAnswer(BaseModel):
 
     id: UUID
     part: str
-    deck_name: str
+    # Null: a card shared alone.
+    deck_name: str | None
     front: str
     back: str
     # Shown with the answer, never before (D-92).
@@ -106,10 +107,12 @@ class ReviewAnswer(BaseModel):
 
 
 class DeckProgressAnswer(BaseModel):
+    """Without `id` nor `name`: the cards shared with me one by one."""
+
     model_config = ConfigDict(from_attributes=True)
 
-    id: UUID
-    name: str
+    id: UUID | None
+    name: str | None
     card_count: int
     counts: CountsAnswer
 

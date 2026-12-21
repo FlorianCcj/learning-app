@@ -24,6 +24,7 @@ from learning_app_api.services.access import (
     reach_of,
     reached_card,
     reached_deck,
+    readable_decks_among,
 )
 from learning_app_api.services.accounts import require_account
 from learning_app_api.services.context import Context, Forbidden, NotFound, Refused
@@ -73,8 +74,9 @@ def list_accesses(
     with context.database.read() as session:
         target, mine = _reached(session, person, kind, target_id, Right.MANAGE)
         entries = _entries(session, person, target, mine.right)
-        if isinstance(target, Card):
-            deck = deck_store.find_deck(session, target.deck_id)
+        deck = isinstance(target, Card) and deck_store.find_deck(session, target.deck_id)
+        # Who reaches the deck is said to those who do too.
+        if deck and readable_decks_among(session, person, [deck.id]):
             entries += [
                 _through_deck(entry, deck)
                 for entry in _entries(session, person, deck, Right.READ)
@@ -137,7 +139,7 @@ def right_left(
             return None
         target = store.target_of(session, given)
         path = _path_to(session, given.user_id, target, without=given.id)
-        return path and (path.right, path.origin, _name_of(session, path))
+        return path and (path.right, path.origin, _name_of(session, person, path))
 
 
 def known_persons(context: Context, person: UUID | None) -> list[str]:
@@ -270,7 +272,8 @@ def _through_deck(entry: Access, deck: Deck) -> Access:
     )
 
 
-def _name_of(session: Session, path: Path) -> str | None:
+def _name_of(session: Session, person: UUID, path: Path) -> str | None:
     if path.origin is Origin.DECK:
-        return deck_store.find_deck(session, path.via).name
+        deck = readable_decks_among(session, person, [path.via]).get(path.via)
+        return deck and deck.name
     return store.label_name(session, path.via) if path.origin is Origin.FOLDER else None

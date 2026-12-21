@@ -3,7 +3,8 @@
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { LabelEditor } from "@/components/labels/label-editor";
-import { Button } from "@/components/ui/button";
+import { CopyCard } from "@/components/cards/copy-card";
+import { Button, ButtonLink } from "@/components/ui/button";
 import { ConfirmButton } from "@/components/ui/confirm";
 import { Menu } from "@/components/ui/menu";
 import { Message } from "@/components/ui/message";
@@ -22,6 +23,8 @@ type Props = {
   /** Un confort : le refus vient de l'API. */
   canEdit: boolean;
   canDelete: boolean;
+  canShare: boolean;
+  canCopy: boolean;
   /** Absent sans le droit de gestion, ou si personne d'autre n'a accès au deck (D-59). */
   forAll?: { suspended: boolean };
   onDelete: () => Promise<Refusal | undefined>;
@@ -35,6 +38,8 @@ export function CardActions({
   mine,
   canEdit,
   canDelete,
+  canShare,
+  canCopy,
   forAll,
   onDelete,
 }: Props) {
@@ -65,6 +70,12 @@ export function CardActions({
       )}
       {canEdit && <EditCard cardId={cardId} />}
       <LabelEditor target={{ cardId }} current={labels} mine={mine} />
+      {canShare && (
+        <ButtonLink href={`/cards/${cardId}/access`} variant="secondary">
+          {t("share")}
+        </ButtonLink>
+      )}
+      {canCopy && <CopyCard cardId={cardId} started={started} />}
       {/* Suspendre et remettre à zéro ne valent que pour soi (D-50). */}
       <Button variant="secondary" onClick={() => run(suspended ? "resume" : "suspend")}>
         {suspended ? t("resume") : t("suspend")}

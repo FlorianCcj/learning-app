@@ -6,8 +6,9 @@ import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { LabelEditor } from "@/components/labels/label-editor";
 import { Tags } from "@/components/ui/tags";
-import { getCards, getDeck, getDeckLabels, getDecks, getLabels, getReview } from "../data";
+import { getCards, getDeck, getDeckLabels, getDecks, getLabels, getMe, getReview } from "../data";
 import { CardList } from "./card-list";
+import { CopyDeck } from "./copy-deck";
 import { DeckActions } from "./deck-actions";
 import { ReviewChoice } from "./review-choice";
 
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/decks/[id]">): Pr
 
 export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
   const { id } = await params;
-  const [t, access, decks, allDecks, deck, cards, allLabels, labels, { counts }] = await Promise.all([
+  const [t, access, decks, allDecks, deck, cards, allLabels, labels, { counts }, { kind }, copy] = await Promise.all([
     getTranslations("Deck"),
     getTranslations("Access"),
     getTranslations("Decks"),
@@ -30,6 +31,8 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
     getLabels(),
     getDeckLabels(id),
     getReview({ deckId: id }, { mode: "due", size: 1 }),
+    getMe(),
+    getTranslations("Copy"),
   ]);
 
   const mine = allLabels.map(({ name }) => name);
@@ -41,6 +44,9 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
         <Badge>{deck.creator ? access(`rights.${deck.right}`) : deck.shared ? t("shared") : t("private")}</Badge>
         {deck.creator && <span>{t("by", { name: deck.creator })}</span>}
       </div>
+      {deck.copied_from && (
+        <p className="text-sm text-muted">{copy("from", { name: deck.copied_from })}</p>
+      )}
       {deck.creator && <ReviewChoice deckId={id} inReview={deck.in_review} />}
       {cards.length > 0 && (
         <p>
@@ -83,6 +89,7 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
           current={labels.deck.map(({ name }) => name)}
           mine={mine}
         />
+        {kind === "account" && cards.length > 0 && <CopyDeck deckId={id} />}
       </div>
       {cards.length > 0 && (
         <CardList
@@ -91,6 +98,7 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
           mine={mine}
           shared={deck.shared}
           canEdit={deck.right !== "read"}
+          canCopy={kind === "account"}
           // Déplacer demande la gestion des deux decks (D-100).
           moveTo={
             MANAGERS.includes(deck.right)

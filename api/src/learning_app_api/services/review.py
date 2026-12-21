@@ -10,7 +10,14 @@ from learning_app_api.domain.access.right import Right
 from learning_app_api.domain.cards.content import FRONT, Faces, Kind, faces_of, parts_of
 from learning_app_api.domain.review.schedule import Grade, Progress, Rules, rate, returns
 from learning_app_api.domain.review.session import Counts, Mode, count, next_return, select
-from learning_app_api.services.access import reachable_decks, readable_card, readable_deck
+from learning_app_api.services.access import (
+    CardAlone,
+    cards_alone,
+    reachable_decks,
+    readable_card,
+    readable_deck,
+    readable_decks_among,
+)
 from learning_app_api.services.context import AccountRequired, Context, NotFound, Refused
 from learning_app_api.services.decks import among_reviewed
 from learning_app_api.services.labels import own_label, readable_items
@@ -23,7 +30,8 @@ from learning_app_api.store.tables import Card, Deck
 class ReviewCard:
     id: UUID
     part: str
-    deck_name: str
+    # None: a card shared alone, without its deck.
+    deck_name: str | None
     faces: Faces
     # How long before the card comes back, for each grade.
     returns: dict[Grade, timedelta]
@@ -44,8 +52,10 @@ class Review:
 
 @dataclass(frozen=True)
 class DeckProgress:
-    id: UUID
-    name: str
+    """Without `id` nor `name`: the cards shared one by one."""
+
+    id: UUID | None
+    name: str | None
     card_count: int
     counts: Counts
 
@@ -60,9 +70,8 @@ class Overview:
 class PersonCards:
     """The cards of some decks, as one person sees them."""
 
-    # The names of the decks.
-    names: dict[UUID, str]
-    decks: dict[UUID, UUID]
+    # The name of the deck of each card, when the person can read it.
+    names: dict[UUID, str | None]
     # Without the suspended cards: no mode offers them (D-58).
     progress: dict[store.Key, Progress | None]
     failed: set[store.Key]
@@ -75,21 +84,25 @@ def open_review(
     deck_id: UUID | None,
     *,
     label_id: UUID | None = None,
+    shared: bool = False,
     mode: Mode = Mode.DUE,
     size: int | None = None,
     now: datetime,
 ) -> Review:
-    """The cards of one deck, of one label, or of all the decks I review."""
+    """The cards of one deck, of one label, those shared one by one, or all that I review."""
     with context.database.read() as session:
-        alone: list[tuple[Card, Deck]] = []
+        if person is None and not (deck_id or label_id):
+            return Review([], None, True, Counts(), context.settings.new_cards_per_session)
+        decks: list[Deck] = []
+        alone: list[CardAlone] = []
         if deck_id:
             decks = [readable_deck(session, person, deck_id)]
         elif label_id:
             decks, alone = readable_items(session, person, own_label(session, person, label_id))
+        elif shared:
+            alone = [(card, None) for card in cards_alone(session, person)]
         else:
-            decks = _reviewed(session, person) if person else []
-        if person is None:
-            return Review([], None, True, Counts(), context.settings.new_cards_per_session)
+            decks, alone = _reviewed(session, person)
         cards = person_cards(session, person, decks, alone)
         offered = select(
             cards.progress, mode, failed=cards.failed, size=size, now=now, rules=rules_of(context)
@@ -131,7 +144,7 @@ def open_cards(
             _shown(
                 contents[card],
                 part,
-                cards.names[cards.decks[card]],
+                cards.names[card],
                 cards.progress[card, part],
                 now,
                 rules,
@@ -179,19 +192,24 @@ def overview(context: Context, person: UUID | None, *, now: datetime) -> Overvie
         return Overview([], context.settings.new_cards_per_session)
     rules = rules_of(context)
     with context.database.read() as session:
-        decks = _reviewed(session, person)
-        cards = person_cards(session, person, decks)
+        decks, alone = _reviewed(session, person)
+        cards = person_cards(session, person, decks, alone)
+        own_cards: dict[UUID | None, set[UUID]] = {deck.id: set() for deck in decks}
+        if alone:
+            own_cards[None] = {card.id for card, _ in alone}
+        for card, deck_id, _ in deck_store.outlines(session, [deck.id for deck in decks], []):
+            own_cards[deck_id].add(card)
+        names = {deck.id: deck.name for deck in decks}
         found = []
-        for deck in decks:
-            own = {key for key, deck_id in cards.decks.items() if deck_id == deck.id}
+        for deck_id, own in own_cards.items():
             part = PersonCards(
                 cards.names,
-                {key: deck.id for key in own},
                 {key: progress for key, progress in cards.progress.items() if key[0] in own},
                 cards.failed,
                 cards.suspended & own,
             )
-            found.append(DeckProgress(deck.id, deck.name, len(own), _count(part, now, rules)))
+            counts = _count(part, now, rules)
+            found.append(DeckProgress(deck_id, names.get(deck_id), len(own), counts))
         return Overview(found, _new_cards(context, session, person))
 
 
@@ -264,7 +282,7 @@ def rate_card(
             store.add_rating(
                 session, person, rating_id, key=key, grade=grade, after=progress, now=rated_at
             )
-        return _shown(card, part, deck.name, progress, now, rules)
+        return _shown(card, part, _name_for(session, person, deck), progress, now, rules)
 
 
 def forget_old_ratings(context: Context, now: datetime) -> int:
@@ -289,7 +307,8 @@ def undo_rating(
             raise Refused("rating_not_last")
         store.take_back(session, rating)
         back = store.find_progress(session, person, key)
-        return _shown(card, key[1], deck.name, back[0] if back else None, now, rules)
+        shown = _name_for(session, person, deck)
+        return _shown(card, key[1], shown, back[0] if back else None, now, rules)
 
 
 def rules_of(context: Context) -> Rules:
@@ -302,8 +321,12 @@ def rules_of(context: Context) -> Rules:
     )
 
 
-def _reviewed(session: Session, person: UUID) -> list[Deck]:
-    return among_reviewed(session, person, reachable_decks(session, person))
+def _reviewed(session: Session, person: UUID) -> tuple[list[Deck], list[CardAlone]]:
+    added = store.reviews_shared_cards(session, person)
+    return (
+        among_reviewed(session, person, reachable_decks(session, person)),
+        [(card, None) for card in cards_alone(session, person)] if added else [],
+    )
 
 
 def _new_cards(context: Context, session: Session, person: UUID) -> int:
@@ -312,7 +335,7 @@ def _new_cards(context: Context, session: Session, person: UUID) -> int:
 
 
 def person_cards(
-    session: Session, person: UUID, decks: list[Deck], alone: Iterable[tuple[Card, Deck]] = ()
+    session: Session, person: UUID, decks: list[Deck], alone: Iterable[CardAlone] = ()
 ) -> PersonCards:
     """These decks and these cards alone. A card reached both ways counts once (CA-95)."""
     alone = list(alone)
@@ -323,9 +346,9 @@ def person_cards(
         *store.suspended_in(session, person, deck_ids, card_ids),
         *store.suspended_for_all(session, deck_ids, card_ids),
     }
+    names = {deck.id: deck.name for deck in [*decks, *(deck for _, deck in alone if deck)]}
     return PersonCards(
-        {deck.id: deck.name for deck in [*decks, *(deck for _, deck in alone)]},
-        {card: deck for card, deck, _ in cards},
+        {card: names.get(deck) for card, deck, _ in cards},
         {
             (card, part): progress.get((card, part))
             for card, _, parts in cards
@@ -352,8 +375,18 @@ def _own_view(
         yield session, person
 
 
+def _name_for(session: Session, person: UUID, deck: Deck) -> str | None:
+    """Nothing about a deck that the person cannot read."""
+    return deck.name if readable_decks_among(session, person, [deck.id]) else None
+
+
 def _shown(
-    card: Card, part: str, deck_name: str, progress: Progress | None, now: datetime, rules: Rules
+    card: Card,
+    part: str,
+    deck_name: str | None,
+    progress: Progress | None,
+    now: datetime,
+    rules: Rules,
 ) -> ReviewCard:
     return ReviewCard(
         card.id,

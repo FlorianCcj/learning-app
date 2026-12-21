@@ -27,6 +27,7 @@ from learning_app_api.services.access import (
     reached_deck,
     readable_card,
     readable_deck,
+    readable_decks_among,
 )
 from learning_app_api.services.accounts import check_room
 from learning_app_api.services.context import Conflict, Context, Forbidden, Refused
@@ -36,7 +37,7 @@ from learning_app_api.services.text import accepted
 from learning_app_api.store import access as access_store
 from learning_app_api.store import decks as store
 from learning_app_api.store import review as review_store
-from learning_app_api.store.tables import Deck
+from learning_app_api.store.tables import Card, Deck
 
 
 @dataclass(frozen=True)
@@ -50,6 +51,7 @@ class DeckSummary:
     in_review: bool
     # Someone else has a right on it, or will have one.
     shared: bool
+    copied_from: str | None = None
 
 
 @dataclass(frozen=True)
@@ -59,6 +61,8 @@ class CardContent:
     can_edit: bool = True
     can_delete: bool = True
     can_manage: bool = True
+    # The name of the deck it was copied from, empty if it could not be seen.
+    copied_from: str | None = None
     # For the person who asks: they set it aside; they already reviewed it.
     suspended: bool = False
     started: bool = False
@@ -74,6 +78,8 @@ class CardContent:
 class CardToEdit:
     id: UUID
     deck_id: UUID
+    # None: the person cannot read the deck.
+    deck_name: str | None
     content: Content
     # How many people would start over (D-104).
     reviewers: int
@@ -139,6 +145,7 @@ def summaries(
             None if deck.creator_id == person else names.get(deck.creator_id),
             deck.id in in_review,
             deck.id in shared,
+            deck.copied_from,
         )
         for deck, path in decks.items()
     ]
@@ -168,23 +175,35 @@ def choose_for_review(
 def list_cards(context: Context, person: UUID | None, deck_id: UUID) -> list[CardContent]:
     with context.database.read() as session:
         deck = readable_deck(session, person, deck_id)
-        reach = reach_of(session, person)
-        progress, _ = review_store.progress_in(session, person, [deck.id], [])
-        started = {card_id for card_id, _ in progress}
-        today = review_day(clock.now(), context.settings.day_start_hour_utc)
-        due = {card_id for (card_id, _), known in progress.items() if known.due_on <= today}
-        suspended = review_store.suspended_in(session, person, [deck.id], [])
-        for_all = review_store.suspended_for_all(session, [deck.id], [])
-        names = access_store.pseudonyms(session, set(filter(None, for_all.values())))
-        cards = store.cards_of(session, deck)
-        rights = {card.id: card_path(person, card, deck, reach).right for card in cards}
-        return [
+        return card_contents(context, session, person, [deck.id], store.cards_of(session, deck))
+
+
+def card_contents(
+    context: Context, session: Session, person: UUID, deck_ids: list[UUID], cards: list[Card]
+) -> list[CardContent]:
+    """These cards as this person sees them. `deck_ids`: when they are all those of some decks."""
+    scope = deck_ids, [] if deck_ids else [card.id for card in cards]
+    reach = reach_of(session, person)
+    decks = {deck.id: deck for deck in store.find_decks(session, list({c.deck_id for c in cards}))}
+    progress, _ = review_store.progress_in(session, person, *scope)
+    started = {card_id for card_id, _ in progress}
+    today = review_day(clock.now(), context.settings.day_start_hour_utc)
+    due = {card_id for (card_id, _), known in progress.items() if known.due_on <= today}
+    suspended = review_store.suspended_in(session, person, *scope)
+    for_all = review_store.suspended_for_all(session, *scope)
+    names = access_store.pseudonyms(session, set(filter(None, for_all.values())))
+    found = []
+    for card in cards:
+        deck = decks[card.deck_id]
+        right = card_path(person, card, deck, reach).right
+        found.append(
             CardContent(
                 card.id,
                 store.content_of(card),
-                can_edit=rights[card.id] >= Right.EDIT,
+                can_edit=right >= Right.EDIT,
                 can_delete=person in (card.creator_id, deck.creator_id),
-                can_manage=rights[card.id] >= Right.MANAGE,
+                can_manage=right >= Right.MANAGE,
+                copied_from=card.copied_from,
                 suspended=card.id in suspended,
                 started=card.id in started,
                 due=card.id in due,
@@ -192,8 +211,8 @@ def list_cards(context: Context, person: UUID | None, deck_id: UUID) -> list[Car
                 suspended_for_all=card.id in for_all,
                 suspended_by=names.get(for_all.get(card.id)),
             )
-            for card in cards
-        ]
+        )
+    return found
 
 
 def add_card(
@@ -222,9 +241,17 @@ def preview_card(context: Context, kind: Kind, front: str, back: str) -> list[Fa
 
 def read_card(context: Context, person: UUID | None, card_id: UUID) -> CardToEdit:
     with context.database.read() as session:
-        card, _ = readable_card(session, person, card_id)
+        card, deck = readable_card(session, person, card_id)
+        shown = deck.id in readable_decks_among(session, person, [deck.id])
         reviewers = review_store.count_reviewers(session, [card.id])
-        return CardToEdit(card.id, card.deck_id, store.content_of(card), reviewers, card.version)
+        return CardToEdit(
+            card.id,
+            deck.id,
+            deck.name if shown else None,
+            store.content_of(card),
+            reviewers,
+            card.version,
+        )
 
 
 def edit_card(

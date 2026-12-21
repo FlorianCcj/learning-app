@@ -27,13 +27,14 @@ export function ReviewCard({
   onGrade,
 }: Props) {
   const t = useTranslations("Review");
+  const shared = useTranslations("SharedCards");
   const question = useId();
 
   return (
     <>
       <Card paper className="flex min-h-48 flex-col gap-4 wrap-anywhere">
         <div className="flex flex-wrap justify-between gap-x-4 text-sm text-muted">
-          {showDeck && <span>{card.deck_name}</span>}
+          {showDeck && <span>{card.deck_name ?? shared("title")}</span>}
           <span>{position}</span>
         </div>
         <div id={question} className="text-xl font-semibold">

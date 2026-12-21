@@ -11,15 +11,16 @@ from sqlalchemy.orm import Session
 from learning_app_api.domain.cards.text import clean_line
 from learning_app_api.domain.labels.names import clean_names, key_of
 from learning_app_api.services.access import (
+    CardAlone,
     reachable_decks,
     readable_card,
+    readable_cards_among,
     readable_deck,
     readable_decks_among,
 )
 from learning_app_api.services.context import Context, NotFound, Refused
 from learning_app_api.services.decks import DeckSummary, summaries
 from learning_app_api.services.text import accepted
-from learning_app_api.store import decks as deck_store
 from learning_app_api.store import labels as store
 from learning_app_api.store.tables import Card, Deck, Label
 
@@ -34,7 +35,8 @@ class LabelSummary:
 @dataclass(frozen=True)
 class LabelledCard:
     id: UUID
-    deck_name: str
+    # None: shared alone, without its deck.
+    deck_name: str | None
     front: str
 
 
@@ -66,7 +68,7 @@ def read_label(context: Context, person: UUID | None, label_id: UUID) -> LabelCo
             label.id,
             label.name,
             summaries(session, person, {deck: reachable[deck] for deck in decks}),
-            [LabelledCard(card.id, deck.name, card.front) for card, deck in cards],
+            [LabelledCard(card.id, deck and deck.name, card.front) for card, deck in cards],
         )
 
 
@@ -110,14 +112,20 @@ def deck_labels(
         deck = readable_deck(session, person, deck_id)
         mine = {label.id: label.name for label in store.labels_of(session, person)}
         on_deck = store.labels_on(session, deck)
-        on_cards: dict[UUID, list[str]] = {}
-        for card, label in store.labels_by_card(session, deck):
-            if label in mine:
-                on_cards.setdefault(card, []).append(mine[label])
         return (
             [LabelSummary(key, name, 0) for key, name in mine.items() if key in on_deck],
-            on_cards,
+            card_labels(session, person, [deck.id], []),
         )
+
+
+def card_labels(
+    session: Session, person: UUID, deck_ids: list[UUID], card_ids: list[UUID]
+) -> dict[UUID, list[str]]:
+    """My labels on the cards of these decks, and on these cards."""
+    found: dict[UUID, list[str]] = {}
+    for card, name in store.labels_by_card(session, person, deck_ids, card_ids):
+        found.setdefault(card, []).append(name)
+    return found
 
 
 def own_label(session: Session, person: UUID | None, label_id: UUID) -> Label:
@@ -129,16 +137,13 @@ def own_label(session: Session, person: UUID | None, label_id: UUID) -> Label:
 
 def readable_items(
     session: Session, person: UUID, label: Label
-) -> tuple[list[Deck], list[tuple[Card, Deck]]]:
+) -> tuple[list[Deck], list[CardAlone]]:
     """What carries the label, without what the person can no longer read."""
     deck_ids, card_ids = store.items_of(session, label.id)
-    cards = deck_store.find_cards(session, card_ids)
-    decks = readable_decks_among(
-        session, person, {*deck_ids, *(card.deck_id for card in cards.values())}
-    )
+    decks = readable_decks_among(session, person, deck_ids)
     return (
         [decks[key] for key in deck_ids if key in decks],
-        [(card, decks[card.deck_id]) for card in cards.values() if card.deck_id in decks],
+        readable_cards_among(session, person, card_ids),
     )
 
 

@@ -21,6 +21,9 @@ from learning_app_api.store import access as store
 from learning_app_api.store import decks as deck_store
 from learning_app_api.store.tables import Card, Deck, Grant, Invitation
 
+# A card, and its deck when the person can read it. Otherwise not even its name is shown.
+type CardAlone = tuple[Card, Deck | None]
+
 
 @dataclass(frozen=True)
 class Reach:
@@ -91,6 +94,26 @@ def readable_decks_among(
     reach = reach_of(session, person)
     decks = deck_store.find_decks(session, list(deck_ids))
     return {deck.id: deck for deck in decks if deck_path(person, deck, reach)}
+
+
+def readable_cards_among(
+    session: Session, person: UUID | None, card_ids: Iterable[UUID]
+) -> list[CardAlone]:
+    """In order of creation."""
+    reach = reach_of(session, person)
+    cards = deck_store.find_cards(session, list(card_ids))
+    decks = readable_decks_among(session, person, {card.deck_id for card in cards.values()})
+    return [
+        (card, decks.get(card.deck_id))
+        for _, card in sorted(cards.items())
+        if card.deck_id in decks or card.id in reach.cards or card.creator_id == person
+    ]
+
+
+def cards_alone(session: Session, person: UUID) -> list[Card]:
+    """The cards given one by one, whose deck stays out of reach (D-53)."""
+    given = readable_cards_among(session, person, reach_of(session, person).cards)
+    return [card for card, deck in given if deck is None and card.creator_id != person]
 
 
 def readable_deck(

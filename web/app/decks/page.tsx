@@ -7,32 +7,68 @@ import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Message } from "@/components/ui/message";
 import { Tags } from "@/components/ui/tags";
-import { getDecks, getLabels, getMe } from "./data";
+import type { components } from "@/lib/api/schema";
+import { getDecks, getLabels, getMe, getSharedCards } from "./data";
+
+type Deck = components["schemas"]["DeckAnswer"];
+const FILTERS = ["all", "mine", "shared"] as const;
+const LISTED: Record<(typeof FILTERS)[number], (decks: Deck[]) => Deck[]> = {
+  all: (decks) => decks,
+  mine: (decks) => decks.filter((deck) => deck.creator === null),
+  shared: (decks) => decks.filter((deck) => deck.creator !== null),
+};
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTranslations("Decks"))("title") };
 }
 
 export default async function DecksPage({ searchParams }: PageProps<"/decks">) {
-  const added = Number((await searchParams).added);
+  const { added: addedText, show } = await searchParams;
+  const added = Number(addedText);
+  const shown = FILTERS.find((filter) => filter === show) ?? "all";
   const t = await getTranslations("Decks");
-  const [decks, labels, { guest }, account, access] = await Promise.all([
+  const [decks, labels, { guest }, account, access, alone, sharedCards] = await Promise.all([
     getDecks(),
     getLabels(),
     getMe(),
     getTranslations("Account"),
     getTranslations("Access"),
+    getSharedCards(),
+    getTranslations("SharedCards"),
   ]);
+  const mine = LISTED.mine(decks);
 
   return (
     <Screen title={t("title")}>
       {added > 0 && !guest && <Message>{account("added", { count: added })}</Message>}
       {guest && <GuestNotices guest={guest} hasDecks={decks.length > 0} />}
+      {mine.length > 0 && mine.length < decks.length && (
+        <nav aria-label={t("show")} className="flex flex-wrap gap-3">
+          {FILTERS.map((filter) => (
+            <ButtonLink
+              key={filter}
+              href={filter === "all" ? "/decks" : `/decks?show=${filter}`}
+              variant={filter === shown ? "secondary" : "ghost"}
+              aria-current={filter === shown ? "page" : undefined}
+            >
+              {t(`filters.${filter}`)}
+            </ButtonLink>
+          ))}
+        </nav>
+      )}
+      {alone.cards.length > 0 && shown !== "mine" && (
+        <Card className="flex flex-col gap-1">
+          <Link href="/shared-cards" className="font-semibold underline">
+            {sharedCards("title")}
+          </Link>
+          <span className="text-sm text-muted">{t("count", { count: alone.cards.length })}</span>
+        </Card>
+      )}
       {decks.length === 0 ? (
-        <p>{t("none")}</p>
+        alone.cards.length === 0 && <p>{t("none")}</p>
       ) : (
         <ul className="flex flex-col gap-3">
-          {decks.map((deck) => (
+          {LISTED[shown](decks).map((deck) => (
             <li key={deck.id}>
               <Card className="flex flex-col gap-1">
                 <Link href={`/decks/${deck.id}`} className="font-semibold underline wrap-anywhere">

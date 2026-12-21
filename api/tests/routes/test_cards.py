@@ -37,6 +37,7 @@ def test_i_review_change_then_delete_a_card(client: TestClient) -> None:
         "deck_id": deck,
         "reviewers": 1,
         "version": 1,
+        "deck_name": "Biologie",
         **CLOZE,
     }
     change = {"kind": "one_way", "front": "Q", "back": "R"}

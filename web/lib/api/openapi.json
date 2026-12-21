@@ -220,6 +220,86 @@
         }
       }
     },
+    "/api/cards/{card_id}/copy": {
+      "post": {
+        "summary": "Copy Card",
+        "operationId": "copy_card_api_cards__card_id__copy_post",
+        "parameters": [
+          {
+            "name": "card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Card Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CopyTarget"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CopiedCard"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
     "/api/decks": {
       "get": {
         "summary": "List Decks",
@@ -646,6 +726,67 @@
               }
             },
             "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/decks/{deck_id}/copy": {
+      "post": {
+        "summary": "Copy Deck",
+        "description": "A deck of my own, with the same cards. It does not follow the original.",
+        "operationId": "copy_deck_api_decks__deck_id__copy_post",
+        "parameters": [
+          {
+            "name": "deck_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Deck Id"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CopiedDeck"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unauthorized"
           },
           "404": {
             "content": {
@@ -2598,6 +2739,150 @@
         }
       }
     },
+    "/api/shared-cards": {
+      "get": {
+        "summary": "List Shared Cards",
+        "description": "The cards given to me one by one, without their deck.",
+        "operationId": "list_shared_cards_api_shared_cards_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SharedCardsAnswer"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/shared-cards/review": {
+      "get": {
+        "summary": "Open Shared Review",
+        "operationId": "open_shared_review_api_shared_cards_review_get",
+        "parameters": [
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/Mode",
+              "default": "due"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 1000,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewAnswer"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      },
+      "put": {
+        "summary": "Add To Review",
+        "operationId": "add_to_review_api_shared_cards_review_put",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Remove From Review",
+        "operationId": "remove_from_review_api_shared_cards_review_delete",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
     "/api/accesses/{kind}/{target_id}": {
       "get": {
         "summary": "List Accesses",
@@ -3055,6 +3340,17 @@
             "type": "boolean",
             "title": "Can Manage"
           },
+          "copied_from": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Copied From"
+          },
           "suspended_for_all": {
             "type": "boolean",
             "title": "Suspended For All"
@@ -3084,6 +3380,7 @@
           "due",
           "version",
           "can_manage",
+          "copied_from",
           "suspended_for_all",
           "suspended_by"
         ],
@@ -3205,6 +3502,17 @@
             "format": "uuid",
             "title": "Deck Id"
           },
+          "deck_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deck Name"
+          },
           "kind": {
             "$ref": "#/components/schemas/Kind"
           },
@@ -3229,6 +3537,7 @@
         "required": [
           "id",
           "deck_id",
+          "deck_name",
           "kind",
           "front",
           "back",
@@ -3280,6 +3589,63 @@
         "type": "object",
         "title": "Confirmation",
         "description": "`deck_id`: a deck that exists. Otherwise `deck_name` names a new one."
+      },
+      "CopiedCard": {
+        "properties": {
+          "deck_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Deck Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "deck_id"
+        ],
+        "title": "CopiedCard"
+      },
+      "CopiedDeck": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "title": "CopiedDeck"
+      },
+      "CopyTarget": {
+        "properties": {
+          "deck_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deck Id"
+          },
+          "deck_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deck Name"
+          }
+        },
+        "type": "object",
+        "title": "CopyTarget"
       },
       "Corrections": {
         "properties": {
@@ -3382,6 +3748,17 @@
           "shared": {
             "type": "boolean",
             "title": "Shared"
+          },
+          "copied_from": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Copied From"
           }
         },
         "type": "object",
@@ -3392,7 +3769,8 @@
           "right",
           "creator",
           "in_review",
-          "shared"
+          "shared",
+          "copied_from"
         ],
         "title": "DeckAnswer"
       },
@@ -3429,12 +3807,26 @@
       "DeckProgressAnswer": {
         "properties": {
           "id": {
-            "type": "string",
-            "format": "uuid",
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Id"
           },
           "name": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Name"
           },
           "card_count": {
@@ -3452,7 +3844,8 @@
           "card_count",
           "counts"
         ],
-        "title": "DeckProgressAnswer"
+        "title": "DeckProgressAnswer",
+        "description": "Without `id` nor `name`: the cards shared with me one by one."
       },
       "Deleted": {
         "properties": {
@@ -4015,7 +4408,14 @@
             "title": "Id"
           },
           "deck_name": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Deck Name"
           },
           "front": {
@@ -4718,7 +5118,14 @@
             "title": "Part"
           },
           "deck_name": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Deck Name"
           },
           "front": {
@@ -4912,6 +5319,52 @@
           "deck_id"
         ],
         "title": "SelectedToMove"
+      },
+      "SharedCardsAnswer": {
+        "properties": {
+          "cards": {
+            "items": {
+              "$ref": "#/components/schemas/CardAnswer"
+            },
+            "type": "array",
+            "title": "Cards"
+          },
+          "creators": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "format": "uuid"
+            },
+            "type": "object",
+            "title": "Creators"
+          },
+          "labels": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "propertyNames": {
+              "format": "uuid"
+            },
+            "type": "object",
+            "title": "Labels"
+          },
+          "in_review": {
+            "type": "boolean",
+            "title": "In Review"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cards",
+          "creators",
+          "labels",
+          "in_review"
+        ],
+        "title": "SharedCardsAnswer"
       },
       "SignedInAnswer": {
         "properties": {
