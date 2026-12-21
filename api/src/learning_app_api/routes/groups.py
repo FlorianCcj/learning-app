@@ -102,6 +102,9 @@ class GroupAnswer(BaseModel):
     invitations: list[SentInvitationAnswer]
     show_name: bool | None
     invitation_id: UUID | None
+    # Who sees the progress of members (CA-77).
+    tracked_by: list[str]
+    sharing_progress: bool | None
 
 
 class ReceivedInvitationAnswer(BaseModel):
@@ -112,13 +115,16 @@ class ReceivedInvitationAnswer(BaseModel):
     group_name: str
     invited_by: str | None
     expires_at: datetime
+    tracked_by: list[str]
 
 
 class Answer(BaseModel):
-    """`show_name`: needed to accept; nothing is chosen in advance (D-96)."""
+    """`show_name`: needed to accept; nothing is chosen in advance (D-96). `share_progress`:
+    shared by default where someone teaches the group, stopped at will (D-115)."""
 
     accept: bool
     show_name: bool | None = None
+    share_progress: bool = True
 
 
 class Choice(BaseModel):
@@ -170,7 +176,13 @@ def answer_invitation(
     context: CurrentContext, person: Visitor, invitation_id: UUID, answer: Answer
 ) -> None:
     groups.answer_invitation(
-        context, person, invitation_id, accept=answer.accept, show_name=answer.show_name, now=now()
+        context,
+        person,
+        invitation_id,
+        accept=answer.accept,
+        show_name=answer.show_name,
+        share_progress=answer.share_progress,
+        now=now(),
     )
 
 

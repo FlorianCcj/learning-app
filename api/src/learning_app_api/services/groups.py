@@ -19,6 +19,7 @@ from learning_app_api.services.notifications import Opens, notify
 from learning_app_api.services.text import accepted
 from learning_app_api.store import access as access_store
 from learning_app_api.store import accounts as account_store
+from learning_app_api.store import class_tracking as tracking_store
 from learning_app_api.store import groups as store
 from learning_app_api.store.tables import GroupInvitation, Label, User
 
@@ -82,6 +83,10 @@ class GroupContent:
     show_name: bool | None
     # For an invited person: the invitation to answer.
     invitation_id: UUID | None
+    # Who sees the progress of members: told before entering (D-108, CA-77).
+    tracked_by: list[str]
+    # For a member of a group with a teacher: whether they share it (D-115).
+    sharing_progress: bool | None
 
 
 @dataclass(frozen=True)
@@ -91,6 +96,7 @@ class ReceivedInvitation:
     group_name: str
     invited_by: str | None
     expires_at: datetime
+    tracked_by: list[str]
 
 
 @dataclass(frozen=True)
@@ -167,6 +173,8 @@ def read_group(
             _sent(session, person, group, now) if responsible else [],
             mine.show_name if mine else None,
             invitation.id if invitation else None,
+            tracked_by(session, group.id),
+            person not in tracking_store.stopped_in(session, group.id) if mine else None,
         )
 
 
@@ -193,6 +201,7 @@ def my_invitations(context: Context, person: UUID | None, *, now: datetime):
                 groups[invitation.group_id].name,
                 names.get(invitation.invited_by),
                 invitation.expires_at,
+                tracked_by(session, invitation.group_id),
             )
             for invitation in waiting
             if groups[invitation.group_id]
@@ -206,6 +215,7 @@ def answer_invitation(
     *,
     accept: bool,
     show_name: bool | None,
+    share_progress: bool = True,
     now: datetime,
 ) -> None:
     """Showing one's name is asked, never answered in advance (D-96)."""
@@ -219,6 +229,7 @@ def answer_invitation(
             raise Refused("show_name_missing")
         if store.find_membership(session, invitation.group_id, me.id) is None:
             store.add_member(session, invitation.group_id, me.id, show_name=show_name, now=now)
+            tracking_store.set_sharing(session, invitation.group_id, me.id, share_progress, now)
         store.delete_answered(session, invitation.group_id, me.id, me.email)
 
 
@@ -330,7 +341,7 @@ def _invite(
 
 
 def _read(context: Context, session: Session, text: str):
-    max_lines = context.settings.group_invitees_max
+    max_lines = context.settings.member_list_max
     candidates = [part.strip().removeprefix("@") for part in SEPARATORS.split(text)]
     known = {
         pseudonym_key(candidate)
@@ -401,6 +412,12 @@ def _invitation_to(
         if invitation.id == invitation_id:
             return invitation
     raise NotFound("invitation_not_found")
+
+
+def tracked_by(session: Session, group_id: UUID) -> list[str]:
+    """The pseudonyms of those who declared teaching the group."""
+    names = access_store.pseudonyms(session, tracking_store.teachers_of(session, group_id))
+    return sorted(names.values(), key=str.casefold)
 
 
 def full_name(user: User) -> str | None:

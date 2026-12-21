@@ -191,3 +191,38 @@ export async function getGroupLinks(group_id: string) {
   if (!data) throw new Error(`GET /api/groups/{group_id}/links: ${response.status}`);
   return data;
 }
+
+export type TrackingFilter = {
+  text?: string;
+  deck_id?: string;
+  added?: boolean;
+  known_below?: number;
+};
+
+export async function getTracking(group_id: string, query: TrackingFilter) {
+  const { data, response } = await (
+    await personApi()
+  ).GET("/api/groups/{group_id}/tracking", { params: { path: { group_id }, query } });
+  if ([403, ...NO_DECK].includes(response.status)) notFound();
+  if (!data) throw new Error(`GET /api/groups/{group_id}/tracking: ${response.status}`);
+  return data;
+}
+
+export async function getStudentWeeks(group_id: string, membership_id: string) {
+  const { data, response } = await (
+    await personApi()
+  ).GET("/api/groups/{group_id}/tracking/{membership_id}/weeks", {
+    params: { path: { group_id, membership_id } },
+  });
+  if ([403, ...NO_DECK].includes(response.status)) notFound();
+  if (!data) throw new Error(`GET weeks: ${response.status}`);
+  return data;
+}
+
+export async function getMyLine(group_id: string) {
+  const { data, response } = await (
+    await personApi()
+  ).GET("/api/groups/{group_id}/tracking/me", { params: { path: { group_id } } });
+  if (!data) throw new Error(`GET /api/groups/{group_id}/tracking/me: ${response.status}`);
+  return data.line;
+}

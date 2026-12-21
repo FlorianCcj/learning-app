@@ -2859,6 +2859,442 @@
         }
       }
     },
+    "/api/groups/{group_id}/teaching": {
+      "put": {
+        "summary": "Declare Teaching",
+        "description": "An owner declares teaching the group; never checked, members are told (D-108).",
+        "operationId": "declare_teaching_api_groups__group_id__teaching_put",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Group Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Choice"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/groups/{group_id}/progress-sharing": {
+      "put": {
+        "summary": "Share Progress",
+        "operationId": "share_progress_api_groups__group_id__progress_sharing_put",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Group Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Choice"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/groups/{group_id}/tracking": {
+      "get": {
+        "summary": "Read Tracking",
+        "description": "To an owner who declared teaching only: never a moderator (CA-76).",
+        "operationId": "read_tracking_api_groups__group_id__tracking_get",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Group Id"
+            }
+          },
+          {
+            "name": "text",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 100,
+              "default": "",
+              "title": "Text"
+            }
+          },
+          {
+            "name": "deck_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Deck Id"
+            }
+          },
+          {
+            "name": "added",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Added"
+            }
+          },
+          {
+            "name": "known_below",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 100,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Known Below"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrackingAnswer"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/groups/{group_id}/tracking/{membership_id}/weeks": {
+      "get": {
+        "summary": "Student Weeks",
+        "description": "Since they entered the group (CA-103).",
+        "operationId": "student_weeks_api_groups__group_id__tracking__membership_id__weeks_get",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Group Id"
+            }
+          },
+          {
+            "name": "membership_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Membership Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/WeekAnswer"
+                  },
+                  "title": "Response Student Weeks Api Groups  Group Id  Tracking  Membership Id  Weeks Get"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/groups/{group_id}/tracking/me": {
+      "get": {
+        "summary": "My Line",
+        "description": "What the teacher sees of me (D-108).",
+        "operationId": "my_line_api_groups__group_id__tracking_me_get",
+        "parameters": [
+          {
+            "name": "group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Group Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyLineAnswer"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
     "/api/auth/mock": {
       "post": {
         "summary": "Sign In As",
@@ -6046,6 +6482,11 @@
               }
             ],
             "title": "Show Name"
+          },
+          "share_progress": {
+            "type": "boolean",
+            "title": "Share Progress",
+            "default": true
           }
         },
         "type": "object",
@@ -6053,7 +6494,7 @@
           "accept"
         ],
         "title": "Answer",
-        "description": "`show_name`: needed to accept; nothing is chosen in advance (D-96)."
+        "description": "`show_name`: needed to accept; nothing is chosen in advance (D-96). `share_progress`:\nshared by default where someone teaches the group, stopped at will (D-115)."
       },
       "Approval": {
         "properties": {
@@ -6440,6 +6881,13 @@
                 "type": "null"
               }
             ]
+          },
+          "tracked_by": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tracked By"
           }
         },
         "type": "object",
@@ -6447,7 +6895,8 @@
           "group_id",
           "group_name",
           "needs_approval",
-          "entry"
+          "entry",
+          "tracked_by"
         ],
         "title": "CodePreviewAnswer"
       },
@@ -6798,6 +7247,47 @@
           "folders"
         ],
         "title": "DeckLabelsAnswer"
+      },
+      "DeckLineAnswer": {
+        "properties": {
+          "deck_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Deck Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "added": {
+            "type": "boolean",
+            "title": "Added"
+          },
+          "progress": {
+            "$ref": "#/components/schemas/ProgressAnswer"
+          },
+          "last_review": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Review"
+          }
+        },
+        "type": "object",
+        "required": [
+          "deck_id",
+          "name",
+          "added",
+          "progress",
+          "last_review"
+        ],
+        "title": "DeckLineAnswer"
       },
       "DeckProgressAnswer": {
         "properties": {
@@ -7275,6 +7765,24 @@
               }
             ],
             "title": "Invitation Id"
+          },
+          "tracked_by": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tracked By"
+          },
+          "sharing_progress": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sharing Progress"
           }
         },
         "type": "object",
@@ -7287,9 +7795,30 @@
           "members",
           "invitations",
           "show_name",
-          "invitation_id"
+          "invitation_id",
+          "tracked_by",
+          "sharing_progress"
         ],
         "title": "GroupAnswer"
+      },
+      "GroupDeckAnswer": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "GroupDeckAnswer"
       },
       "GroupLinkAnswer": {
         "properties": {
@@ -7705,6 +8234,11 @@
               }
             ],
             "title": "Show Name"
+          },
+          "share_progress": {
+            "type": "boolean",
+            "title": "Share Progress",
+            "default": true
           }
         },
         "type": "object",
@@ -8122,6 +8656,26 @@
         "title": "Mode",
         "description": "Three of the four modes of D-58. Exams come with their own feature."
       },
+      "MyLineAnswer": {
+        "properties": {
+          "line": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StudentLineAnswer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "line"
+        ],
+        "title": "MyLineAnswer",
+        "description": "None: nobody teaches the group."
+      },
       "NewAccess": {
         "properties": {
           "to": {
@@ -8538,7 +9092,8 @@
           "card_error_fixed",
           "card_error_closed",
           "folder_deck_added",
-          "group_invited"
+          "group_invited",
+          "class_tracking_started"
         ],
         "title": "NotificationKind",
         "description": "One sentence each, written by the site in the language of the person (D-86)."
@@ -8835,6 +9390,35 @@
         "title": "ProfileAnswer",
         "description": "Of the person who asks, and of nobody else."
       },
+      "ProgressAnswer": {
+        "properties": {
+          "cards": {
+            "type": "integer",
+            "title": "Cards"
+          },
+          "new": {
+            "type": "integer",
+            "title": "New"
+          },
+          "fragile": {
+            "type": "integer",
+            "title": "Fragile"
+          },
+          "known": {
+            "type": "integer",
+            "title": "Known"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cards",
+          "new",
+          "fragile",
+          "known"
+        ],
+        "title": "ProgressAnswer",
+        "description": "Cards new, fragile and known (D-102). Never a grade (CA-79)."
+      },
       "Reason": {
         "type": "string",
         "enum": [
@@ -8888,6 +9472,13 @@
             "type": "string",
             "format": "date-time",
             "title": "Expires At"
+          },
+          "tracked_by": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tracked By"
           }
         },
         "type": "object",
@@ -8896,7 +9487,8 @@
           "group_id",
           "group_name",
           "invited_by",
-          "expires_at"
+          "expires_at",
+          "tracked_by"
         ],
         "title": "ReceivedInvitationAnswer"
       },
@@ -9427,6 +10019,75 @@
         "title": "SignedInAnswer",
         "description": "The page where to go next."
       },
+      "StudentLineAnswer": {
+        "properties": {
+          "membership_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Membership Id"
+          },
+          "pseudonym": {
+            "type": "string",
+            "title": "Pseudonym"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "sharing": {
+            "type": "boolean",
+            "title": "Sharing"
+          },
+          "decks": {
+            "items": {
+              "$ref": "#/components/schemas/DeckLineAnswer"
+            },
+            "type": "array",
+            "title": "Decks"
+          },
+          "progress": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProgressAnswer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "last_review": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Review"
+          }
+        },
+        "type": "object",
+        "required": [
+          "membership_id",
+          "pseudonym",
+          "name",
+          "sharing",
+          "decks",
+          "progress",
+          "last_review"
+        ],
+        "title": "StudentLineAnswer",
+        "description": "`sharing` false: nothing else of them (D-115)."
+      },
       "TargetKind": {
         "type": "string",
         "enum": [
@@ -9435,6 +10096,40 @@
           "label"
         ],
         "title": "TargetKind"
+      },
+      "TrackingAnswer": {
+        "properties": {
+          "decks": {
+            "items": {
+              "$ref": "#/components/schemas/GroupDeckAnswer"
+            },
+            "type": "array",
+            "title": "Decks"
+          },
+          "students": {
+            "items": {
+              "$ref": "#/components/schemas/StudentLineAnswer"
+            },
+            "type": "array",
+            "title": "Students"
+          },
+          "not_sharing": {
+            "type": "integer",
+            "title": "Not Sharing"
+          },
+          "progress": {
+            "$ref": "#/components/schemas/ProgressAnswer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "decks",
+          "students",
+          "not_sharing",
+          "progress"
+        ],
+        "title": "TrackingAnswer",
+        "description": "The totals are on the students shown who share (CA-78)."
       },
       "ValidationError": {
         "properties": {
@@ -9523,6 +10218,24 @@
           "count"
         ],
         "title": "Wait"
+      },
+      "WeekAnswer": {
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "At"
+          },
+          "progress": {
+            "$ref": "#/components/schemas/ProgressAnswer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "at",
+          "progress"
+        ],
+        "title": "WeekAnswer"
       }
     }
   }

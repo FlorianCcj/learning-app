@@ -48,6 +48,7 @@ export default async function MyGroupsPage() {
                     })}
                   </p>
                   <InvitationAnswer
+                    trackedBy={invitation.tracked_by}
                     invitationId={invitation.id}
                     groupId={invitation.group_id}
                   />

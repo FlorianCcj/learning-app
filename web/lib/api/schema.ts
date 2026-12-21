@@ -679,6 +679,103 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/groups/{group_id}/teaching": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Declare Teaching
+         * @description An owner declares teaching the group; never checked, members are told (D-108).
+         */
+        put: operations["declare_teaching_api_groups__group_id__teaching_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/groups/{group_id}/progress-sharing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Share Progress */
+        put: operations["share_progress_api_groups__group_id__progress_sharing_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/groups/{group_id}/tracking": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read Tracking
+         * @description To an owner who declared teaching only: never a moderator (CA-76).
+         */
+        get: operations["read_tracking_api_groups__group_id__tracking_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/groups/{group_id}/tracking/{membership_id}/weeks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Student Weeks
+         * @description Since they entered the group (CA-103).
+         */
+        get: operations["student_weeks_api_groups__group_id__tracking__membership_id__weeks_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/groups/{group_id}/tracking/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My Line
+         * @description What the teacher sees of me (D-108).
+         */
+        get: operations["my_line_api_groups__group_id__tracking_me_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/auth/mock": {
         parameters: {
             query?: never;
@@ -1623,13 +1720,19 @@ export interface components {
         };
         /**
          * Answer
-         * @description `show_name`: needed to accept; nothing is chosen in advance (D-96).
+         * @description `show_name`: needed to accept; nothing is chosen in advance (D-96). `share_progress`:
+         *     shared by default where someone teaches the group, stopped at will (D-115).
          */
         Answer: {
             /** Accept */
             accept: boolean;
             /** Show Name */
             show_name?: boolean | null;
+            /**
+             * Share Progress
+             * @default true
+             */
+            share_progress: boolean;
         };
         /** Approval */
         Approval: {
@@ -1787,6 +1890,8 @@ export interface components {
             /** Needs Approval */
             needs_approval: boolean;
             entry: components["schemas"]["Entry"] | null;
+            /** Tracked By */
+            tracked_by: string[];
         };
         /**
          * Confirmation
@@ -1930,6 +2035,21 @@ export interface components {
             };
             /** Folders */
             folders: components["schemas"]["FolderNameAnswer"][];
+        };
+        /** DeckLineAnswer */
+        DeckLineAnswer: {
+            /**
+             * Deck Id
+             * Format: uuid
+             */
+            deck_id: string;
+            /** Name */
+            name: string;
+            /** Added */
+            added: boolean;
+            progress: components["schemas"]["ProgressAnswer"];
+            /** Last Review */
+            last_review: string | null;
         };
         /**
          * DeckProgressAnswer
@@ -2120,6 +2240,20 @@ export interface components {
             show_name: boolean | null;
             /** Invitation Id */
             invitation_id: string | null;
+            /** Tracked By */
+            tracked_by: string[];
+            /** Sharing Progress */
+            sharing_progress: boolean | null;
+        };
+        /** GroupDeckAnswer */
+        GroupDeckAnswer: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
         };
         /** GroupLinkAnswer */
         GroupLinkAnswer: {
@@ -2299,6 +2433,11 @@ export interface components {
             code: string;
             /** Show Name */
             show_name?: boolean | null;
+            /**
+             * Share Progress
+             * @default true
+             */
+            share_progress: boolean;
         };
         /** JoinedAnswer */
         JoinedAnswer: {
@@ -2475,6 +2614,13 @@ export interface components {
          * @enum {string}
          */
         Mode: "due" | "learn" | "cram";
+        /**
+         * MyLineAnswer
+         * @description None: nobody teaches the group.
+         */
+        MyLineAnswer: {
+            line: components["schemas"]["StudentLineAnswer"] | null;
+        };
         /**
          * NewAccess
          * @description `to`: an exact pseudonym or an exact address.
@@ -2677,7 +2823,7 @@ export interface components {
          * @description One sentence each, written by the site in the language of the person (D-86).
          * @enum {string}
          */
-        NotificationKind: "share_received" | "access_lost" | "deck_deleted_later" | "deck_deleted" | "deck_deleted_cards_kept" | "deck_kept" | "cards_reset" | "card_suspended" | "card_error" | "card_error_fixed" | "card_error_closed" | "folder_deck_added" | "group_invited";
+        NotificationKind: "share_received" | "access_lost" | "deck_deleted_later" | "deck_deleted" | "deck_deleted_cards_kept" | "deck_kept" | "cards_reset" | "card_suspended" | "card_error" | "card_error_fixed" | "card_error_closed" | "folder_deck_added" | "group_invited" | "class_tracking_started";
         /**
          * NotificationType
          * @description What a person chooses to see or not.
@@ -2788,6 +2934,20 @@ export interface components {
             unread_notifications: number;
         };
         /**
+         * ProgressAnswer
+         * @description Cards new, fragile and known (D-102). Never a grade (CA-79).
+         */
+        ProgressAnswer: {
+            /** Cards */
+            cards: number;
+            /** New */
+            new: number;
+            /** Fragile */
+            fragile: number;
+            /** Known */
+            known: number;
+        };
+        /**
          * Reason
          * @enum {string}
          */
@@ -2813,6 +2973,8 @@ export interface components {
              * Format: date-time
              */
             expires_at: string;
+            /** Tracked By */
+            tracked_by: string[];
         };
         /** RefusedCard */
         RefusedCard: {
@@ -3004,10 +3166,45 @@ export interface components {
             destination: string;
         };
         /**
+         * StudentLineAnswer
+         * @description `sharing` false: nothing else of them (D-115).
+         */
+        StudentLineAnswer: {
+            /**
+             * Membership Id
+             * Format: uuid
+             */
+            membership_id: string;
+            /** Pseudonym */
+            pseudonym: string;
+            /** Name */
+            name: string | null;
+            /** Sharing */
+            sharing: boolean;
+            /** Decks */
+            decks: components["schemas"]["DeckLineAnswer"][];
+            progress: components["schemas"]["ProgressAnswer"] | null;
+            /** Last Review */
+            last_review: string | null;
+        };
+        /**
          * TargetKind
          * @enum {string}
          */
         TargetKind: "deck" | "card" | "label";
+        /**
+         * TrackingAnswer
+         * @description The totals are on the students shown who share (CA-78).
+         */
+        TrackingAnswer: {
+            /** Decks */
+            decks: components["schemas"]["GroupDeckAnswer"][];
+            /** Students */
+            students: components["schemas"]["StudentLineAnswer"][];
+            /** Not Sharing */
+            not_sharing: number;
+            progress: components["schemas"]["ProgressAnswer"];
+        };
         /** ValidationError */
         ValidationError: {
             /** Location */
@@ -3040,6 +3237,15 @@ export interface components {
             unit: "minute" | "day";
             /** Count */
             count: number;
+        };
+        /** WeekAnswer */
+        WeekAnswer: {
+            /**
+             * At
+             * Format: date-time
+             */
+            at: string;
+            progress: components["schemas"]["ProgressAnswer"];
         };
     };
     responses: never;
@@ -5354,6 +5560,306 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    declare_teaching_api_groups__group_id__teaching_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                group_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Choice"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    share_progress_api_groups__group_id__progress_sharing_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                group_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Choice"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    read_tracking_api_groups__group_id__tracking_get: {
+        parameters: {
+            query?: {
+                text?: string;
+                deck_id?: string | null;
+                added?: boolean | null;
+                known_below?: number | null;
+            };
+            header?: never;
+            path: {
+                group_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrackingAnswer"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    student_weeks_api_groups__group_id__tracking__membership_id__weeks_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                group_id: string;
+                membership_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WeekAnswer"][];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    my_line_api_groups__group_id__tracking_me_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                group_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyLineAnswer"];
+                };
             };
             /** @description Unauthorized */
             401: {

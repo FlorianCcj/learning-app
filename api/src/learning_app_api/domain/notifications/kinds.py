@@ -44,6 +44,8 @@ class NotificationKind(StrEnum):
     # A deck was put in a folder that the person follows: it is in their reviews.
     FOLDER_DECK_ADDED = "folder_deck_added"
     GROUP_INVITED = "group_invited"
+    # A teacher now sees the progress of the members: always shown (D-115).
+    CLASS_TRACKING_STARTED = "class_tracking_started"
 
 
 TYPES: dict[NotificationKind, NotificationType] = {
@@ -60,4 +62,5 @@ TYPES: dict[NotificationKind, NotificationType] = {
     NotificationKind.CARD_ERROR_CLOSED: NotificationType.CARD_ERROR,
     NotificationKind.FOLDER_DECK_ADDED: NotificationType.SHARE,
     NotificationKind.GROUP_INVITED: NotificationType.GROUP_INVITATION,
+    NotificationKind.CLASS_TRACKING_STARTED: NotificationType.CLASS_TRACKING,
 }

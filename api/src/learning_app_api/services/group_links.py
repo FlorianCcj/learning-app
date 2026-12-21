@@ -11,7 +11,8 @@ from sqlalchemy.orm import Session
 from learning_app_api.domain.groups.codes import new_code, read_code, shown
 from learning_app_api.services.access import require_account
 from learning_app_api.services.context import Context, NotFound, Refused
-from learning_app_api.services.groups import full_name, responsible, role_of
+from learning_app_api.services.groups import full_name, responsible, role_of, tracked_by
+from learning_app_api.store import class_tracking as tracking_store
 from learning_app_api.store import group_links as store
 from learning_app_api.store import groups as group_store
 from learning_app_api.store.tables import GroupLink
@@ -61,6 +62,8 @@ class CodePreview:
     needs_approval: bool
     # Already in it, or already waiting: nothing to ask.
     entry: Entry | None
+    # Who will see the progress (CA-77).
+    tracked_by: list[str]
 
 
 @dataclass(frozen=True)
@@ -149,11 +152,23 @@ def look_up(context: Context, person: UUID | None, code: str, *, now: datetime) 
         group = group_store.find_group(session, link.group_id)
         if group is None:
             raise NotFound("group_code_not_valid")
-        return CodePreview(group.id, group.name, link.needs_approval, _entry(session, me.id, group))
+        return CodePreview(
+            group.id,
+            group.name,
+            link.needs_approval,
+            _entry(session, me.id, group),
+            tracked_by(session, group.id),
+        )
 
 
 def join(
-    context: Context, person: UUID | None, code: str, *, show_name: bool | None, now: datetime
+    context: Context,
+    person: UUID | None,
+    code: str,
+    *,
+    show_name: bool | None,
+    share_progress: bool = True,
+    now: datetime,
 ) -> Joined:
     """Showing one's name is asked, never answered in advance (D-96)."""
     with context.database.write() as session:
@@ -176,6 +191,7 @@ def join(
             session, link.id, me.id, show_name=show_name, waiting=link.needs_approval, now=now
         )
         use.show_name = show_name
+        tracking_store.set_sharing(session, group.id, me.id, share_progress, now)
         if link.needs_approval:
             use.waiting = True
             return Joined(group.id, Entry.WAITING)

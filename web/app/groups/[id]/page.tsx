@@ -1,13 +1,23 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { getGroup, getGroupLinks, getInstance } from "@/app/decks/data";
+import { getGroup, getGroupLinks, getInstance, getMyLine } from "@/app/decks/data";
+import { StudentLine } from "@/components/groups/tracking-parts";
+import { ButtonLink } from "@/components/ui/button";
+import { Message } from "@/components/ui/message";
 import { GroupLinks } from "@/components/groups/group-links";
 import { InvitationAnswer } from "@/components/groups/invitation-answer";
 import { InviteesForm } from "@/components/groups/invitees-form";
 import { Screen } from "@/components/screen";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
-import { CancelInvitation, GroupActions, MemberActions, ShowName } from "./group-actions";
+import {
+  CancelInvitation,
+  GroupActions,
+  MemberActions,
+  SharingProgress,
+  ShowName,
+  Teaching,
+} from "./group-actions";
 
 export async function generateMetadata({
   params,
@@ -18,7 +28,16 @@ export async function generateMetadata({
 /** Un groupe : les responsables gèrent les membres ; un membre ne voit que ce qui le concerne. */
 export default async function GroupPage({ params }: PageProps<"/groups/[id]">) {
   const { id } = await params;
-  const [t, group] = await Promise.all([getTranslations("Groups"), getGroup(id)]);
+  const [t, tracking, group] = await Promise.all([
+    getTranslations("Groups"),
+    getTranslations("Tracking"),
+    getGroup(id),
+  ]);
+  const member = group.role === "member" || group.role === "moderator";
+  const tracked = group.tracked_by.length > 0;
+  const teacher = group.role === "owner" && group.tracked_by.includes(group.owner);
+  const myLine = member && tracked ? await getMyLine(id) : null;
+  const trackedBy = group.tracked_by.map((name) => `@${name}`).join(", ");
   const responsible = group.role === "owner" || group.role === "moderator";
   const [links, instance] = responsible
     ? await Promise.all([getGroupLinks(id), getInstance()])
@@ -35,10 +54,43 @@ export default async function GroupPage({ params }: PageProps<"/groups/[id]">) {
           ].join(" · ")}
         </span>
       </div>
+      {tracked && group.role !== "owner" && (
+        <Message>{tracking("visibleTo", { names: trackedBy })}</Message>
+      )}
+      {group.role === "owner" && (
+        <section className="flex flex-col gap-3">
+          <h2 className="text-xl">{tracking("title")}</h2>
+          <p className="text-sm text-muted">{tracking("teachingHint")}</p>
+          <Teaching groupId={id} teaching={teacher} />
+          {teacher && (
+            <div>
+              <ButtonLink href={`/groups/${id}/tracking`} variant="secondary">
+                {tracking("open")}
+              </ButtonLink>
+            </div>
+          )}
+        </section>
+      )}
+      {member && tracked && group.sharing_progress !== null && (
+        <section className="flex flex-col gap-3">
+          <h2 className="text-xl">{tracking("myProgress")}</h2>
+          <SharingProgress groupId={id} sharing={group.sharing_progress} />
+          {myLine && (
+            <Card className="flex flex-col gap-2">
+              <p className="text-sm text-muted">{tracking("asSeen")}</p>
+              <StudentLine line={myLine} />
+            </Card>
+          )}
+        </section>
+      )}
       {group.role === "invited" && group.invitation_id && (
         <Card className="flex flex-col gap-3">
           <p className="font-semibold">{t("invitedHere")}</p>
-          <InvitationAnswer invitationId={group.invitation_id} groupId={id} />
+          <InvitationAnswer
+            invitationId={group.invitation_id}
+            groupId={id}
+            trackedBy={group.tracked_by}
+          />
         </Card>
       )}
       {(group.role === "member" || group.role === "moderator") && group.show_name !== null && (

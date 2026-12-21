@@ -5,6 +5,7 @@ from fastapi import APIRouter
 from learning_app_api.routes import (
     auth,
     cards,
+    class_tracking,
     decks,
     exams,
     group_links,
@@ -32,6 +33,7 @@ router.include_router(instance.router)
 router.include_router(exams.router)
 router.include_router(groups.router)
 router.include_router(group_links.router)
+router.include_router(class_tracking.router)
 router.include_router(auth.router)
 router.include_router(labels.router)
 router.include_router(me.router)

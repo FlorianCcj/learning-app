@@ -334,6 +334,7 @@
     "not_a_folder": "This is no longer a shared folder.",
     "notification_imposed": "These notifications stay on.",
     "person_unknown": "Nobody has this username. Check it, or enter a full email address.",
+    "progress_not_shared": "This student does not share their progress.",
     "pseudonym_invalid": "From 3 to {limit, number} letters, digits, dots, hyphens or underscores.",
     "pseudonym_taken": "This username is already taken.",
     "public_tag_too_long": "A public tag is too long: {limit, number} characters at most.",
@@ -582,7 +583,8 @@
       "deck_deleted_cards_kept": "{actor} deleted the deck “{name}”. {count, plural, one {Your card is} other {Your # cards are}} in your trash for {days, plural, one {# day} other {# days}}.",
       "deck_kept": "{actor} cancelled the deletion of the deck “{name}”.",
       "folder_deck_added": "{actor} put “{name}” in the folder “{folder}”: it is now in your reviews.",
-      "group_invited": "{actor} invites you to the group “{name}”."
+      "group_invited": "{actor} invites you to the group “{name}”.",
+      "class_tracking_started": "{actor} teaches the group “{name}”: your progress on its decks is visible to them. You can stop sharing from the group's page."
     },
     "types": {
       "share": "Something shared with you",
@@ -786,5 +788,36 @@
     "needsApproval": "Someone responsible for the group will approve your entry.",
     "ask": "Ask to enter",
     "enter": "Enter"
+  },
+  "Tracking": {
+    "title": "Class tracking",
+    "about": "For each student who shares their progress: their new, fragile and known cards in the decks given to the group. Never their grades, nor their other decks.",
+    "teaching": "I teach this group",
+    "teachingHint": "By declaring it, you see the members' progress on the group's decks. They are told and can stop sharing. Moderators never see it.",
+    "open": "Open the tracking",
+    "visibleTo": "Your progress on this group's decks is visible to {names}, who teaches it. Never your grades, nor your other decks.",
+    "shareProgress": "Share my progress with the teacher",
+    "myProgress": "My progress",
+    "asSeen": "What the teacher sees of you:",
+    "notSharing": "does not share",
+    "progress": "{new} new · {fragile} fragile · {known} known ({percent}% known)",
+    "lastReview": "Last review on {date}",
+    "neverReviewed": "No review yet",
+    "added": "added to reviews",
+    "notAdded": "not added",
+    "shown": "{count, plural, =0 {No students shown} one {# student shown} other {# students shown}}",
+    "notSharingCount": "{count, plural, =0 {All share} one {# does not share, left out of the totals} other {# do not share, left out of the totals}}",
+    "weeksOf": "Progress of {name}",
+    "weeks": "Week by week",
+    "weeksAbout": "Since entering the group: nothing before.",
+    "text": "Name or pseudonym",
+    "textHint": "Only the names that students show you.",
+    "deck": "Deck",
+    "allDecks": "All the group's decks",
+    "addedFilter": "Added to reviews",
+    "any": "Any",
+    "below": "Share of known cards",
+    "belowPercent": "less than {percent}% known",
+    "filter": "Filter"
   }
 }

@@ -55,6 +55,7 @@ export const ERROR_CODES = [
   "not_a_folder",
   "notification_imposed",
   "person_unknown",
+  "progress_not_shared",
   "pseudonym_invalid",
   "pseudonym_taken",
   "public_tag_too_long",

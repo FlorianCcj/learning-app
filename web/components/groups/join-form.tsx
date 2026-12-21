@@ -11,6 +11,7 @@ import { browserApi } from "@/lib/api/browser";
 import { attempt } from "@/lib/api/refusal";
 import type { components } from "@/lib/api/schema";
 import { useAction, useSend } from "@/lib/use-send";
+import { TrackingNotice } from "./tracking-notice";
 
 type Preview = components["schemas"]["CodePreviewAnswer"];
 
@@ -25,6 +26,7 @@ export function JoinForm({ initial }: { initial?: string }) {
   const [preview, setPreview] = useState<Preview>();
   const [show, setShow] = useState<"" | "yes" | "no">("");
   const [waiting, setWaiting] = useState(false);
+  const [share, setShare] = useState(true);
 
   const { onSubmit, refusal } = useSend(async () => {
     setPreview(undefined);
@@ -47,6 +49,7 @@ export function JoinForm({ initial }: { initial?: string }) {
         body: {
           code: code.current?.value ?? "",
           show_name: show === "" ? null : show === "yes",
+          share_progress: share,
         },
       }),
     );
@@ -103,6 +106,7 @@ export function JoinForm({ initial }: { initial?: string }) {
                 onChange={setShow}
               />
               <p className="text-sm text-muted">{g("showNameHint")}</p>
+              <TrackingNotice trackedBy={preview.tracked_by} share={share} onShare={setShare} />
               {joining.refusal && (
                 <Message kind="error">
                   {errors(joining.refusal.code, { limit: joining.refusal.limit })}

@@ -63,6 +63,7 @@ class JoinWith(Code):
     """`show_name`: never chosen in advance (D-96)."""
 
     show_name: bool | None = None
+    share_progress: bool = True
 
 
 class CodePreviewAnswer(BaseModel):
@@ -72,6 +73,7 @@ class CodePreviewAnswer(BaseModel):
     group_name: str
     needs_approval: bool
     entry: Entry | None
+    tracked_by: list[str]
 
 
 class JoinedAnswer(BaseModel):
@@ -138,7 +140,14 @@ def look_up_group_code(context: CurrentContext, person: Visitor, code: Code) -> 
 
 @router.post("/group-links/join", responses=errors(AccountRequired, NotFound, Refused))
 def join_group(context: CurrentContext, person: Visitor, join: JoinWith) -> JoinedAnswer:
-    joined = group_links.join(context, person, join.code, show_name=join.show_name, now=now())
+    joined = group_links.join(
+        context,
+        person,
+        join.code,
+        show_name=join.show_name,
+        share_progress=join.share_progress,
+        now=now(),
+    )
     return JoinedAnswer.model_validate(joined)
 
 

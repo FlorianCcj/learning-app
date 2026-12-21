@@ -385,7 +385,7 @@ Parcours : j'affiche un code en classe, les élèves le saisissent et entrent da
 
 ## Lot 23 · Suivre la progression de la classe
 
-- Statut : à faire
+- Statut : livré, en revue
 - Issue : aucune
 - Dépend de : lots 21 et 22
 - Exigences : CA-76, CA-77, CA-78, CA-79, CA-103
@@ -393,13 +393,13 @@ Parcours : j'affiche un code en classe, les élèves le saisissent et entrent da
 
 Parcours : je déclare que j'enseigne à un groupe et je vois où en est chaque élève, semaine par semaine. Les élèves le savent et peuvent arrêter le partage. Je ne vois jamais leurs notes.
 
-- [ ] Étant donné un groupe dont je suis propriétaire, quand je n'ai pas déclaré y enseigner, alors je ne vois aucun suivi ; quand je le déclare, alors les membres sont prévenus et je vois la progression de ceux qui n'ont pas arrêté le partage ; un modérateur ne voit jamais rien, API comprise. (CA-76)
-- [ ] Étant donné un groupe suivi, quand j'y entre, alors la page dit que ma progression sera visible, et de qui ; quand j'arrête le partage, alors l'enseignant ne voit plus rien de moi, API comprise ; quand je le reprends, alors elle redevient visible. (CA-77)
-- [ ] Étant donné une invitation non acceptée, quand l'enseignant ouvre le suivi, alors il ne voit rien de la progression de cette personne, API comprise. (CA-83)
-- [ ] Étant donné le suivi, quand je filtre sur « a » puis sur « moins de 50 % acquis », alors les deux filtres se combinent et la progression d'ensemble ne porte que sur les élèves affichés. (CA-78)
-- [ ] Étant donné un élève, quand j'ouvre son évolution, alors je vois ses cartes nouvelles, fragiles et acquises semaine par semaine, et rien d'avant son entrée dans le groupe. (CA-103)
-- [ ] Étant donné le suivi et ses réponses d'API, quand je les lis, alors je n'y trouve ni note, ni deck qui n'est pas partagé avec le groupe. (CA-79, CA-103)
-- [ ] Étant donné les réglages de notifications, quand je cherche l'activation d'un suivi de classe, alors elle est activée, bloquée et expliquée. (CA-23)
+- [x] Étant donné un groupe dont je suis propriétaire, quand je n'ai pas déclaré y enseigner, alors je ne vois aucun suivi ; quand je le déclare, alors les membres sont prévenus et je vois la progression de ceux qui n'ont pas arrêté le partage ; un modérateur ne voit jamais rien, API comprise. (CA-76)
+- [x] Étant donné un groupe suivi, quand j'y entre, alors la page dit que ma progression sera visible, et de qui ; quand j'arrête le partage, alors l'enseignant ne voit plus rien de moi, API comprise ; quand je le reprends, alors elle redevient visible. (CA-77)
+- [x] Étant donné une invitation non acceptée, quand l'enseignant ouvre le suivi, alors il ne voit rien de la progression de cette personne, API comprise. (CA-83)
+- [x] Étant donné le suivi, quand je filtre sur « a » puis sur « moins de 50 % acquis », alors les deux filtres se combinent et la progression d'ensemble ne porte que sur les élèves affichés. (CA-78)
+- [x] Étant donné un élève, quand j'ouvre son évolution, alors je vois ses cartes nouvelles, fragiles et acquises semaine par semaine, et rien d'avant son entrée dans le groupe. (CA-103)
+- [x] Étant donné le suivi et ses réponses d'API, quand je les lis, alors je n'y trouve ni note, ni deck qui n'est pas partagé avec le groupe. (CA-79, CA-103)
+- [x] Étant donné les réglages de notifications, quand je cherche l'activation d'un suivi de classe, alors elle est activée, bloquée et expliquée. (CA-23)
 
 # V4 · Ouvrir au public
 

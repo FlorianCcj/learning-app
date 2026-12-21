@@ -572,3 +572,32 @@ class GroupLinkUse(Table):
     used_at: Mapped[datetime]
     # Until someone responsible lets them in.
     waiting: Mapped[bool]
+
+
+class GroupTeacher(Table):
+    """An owner who declared teaching this group: they alone see its tracking (D-108). The app
+    does not check the declaration."""
+
+    __tablename__ = "group_teachers"
+
+    group_id: Mapped[UUID] = mapped_column(
+        ForeignKey("labels.id", ondelete="CASCADE"), primary_key=True
+    )
+    user_id: Mapped[UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True, index=True
+    )
+    declared_at: Mapped[datetime]
+
+
+class ProgressStop(Table):
+    """A member who stopped sharing their progress with this group's teachers (D-115)."""
+
+    __tablename__ = "progress_stops"
+
+    group_id: Mapped[UUID] = mapped_column(
+        ForeignKey("labels.id", ondelete="CASCADE"), primary_key=True
+    )
+    user_id: Mapped[UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True, index=True
+    )
+    stopped_at: Mapped[datetime]

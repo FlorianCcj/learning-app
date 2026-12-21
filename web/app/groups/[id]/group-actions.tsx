@@ -202,3 +202,73 @@ export function GroupActions({ groupId, name, isOwner }: Actions) {
     </Menu>
   );
 }
+
+/** Une déclaration, jamais vérifiée ni cochée d'avance ; les membres sont prévenus (D-108). */
+export function Teaching({ groupId, teaching }: { groupId: string; teaching: boolean }) {
+  return (
+    <Toggle
+      label="teaching"
+      checked={teaching}
+      send={(value) =>
+        browserApi.PUT("/api/groups/{group_id}/teaching", {
+          params: { path: { group_id: groupId } },
+          body: { value },
+        })
+      }
+    />
+  );
+}
+
+/** Partagée par défaut ; l'élève l'arrête ou la reprend, groupe par groupe (D-115). */
+export function SharingProgress({ groupId, sharing }: { groupId: string; sharing: boolean }) {
+  return (
+    <Toggle
+      label="shareProgress"
+      checked={sharing}
+      send={(value) =>
+        browserApi.PUT("/api/groups/{group_id}/progress-sharing", {
+          params: { path: { group_id: groupId } },
+          body: { value },
+        })
+      }
+    />
+  );
+}
+
+function Toggle({
+  label,
+  checked,
+  send,
+}: {
+  label: "teaching" | "shareProgress";
+  checked: boolean;
+  send: (value: boolean) => Parameters<typeof refused>[0];
+}) {
+  const t = useTranslations("Tracking");
+  const errors = useTranslations("Errors");
+  const router = useRouter();
+  const [shown, setShown] = useOptimistic(checked);
+  const [, start] = useTransition();
+  const { run, refusal } = useAction(async (value: boolean) => {
+    const refusal = await refused(send(value));
+    if (!refusal) router.refresh();
+    return refusal;
+  });
+  return (
+    <div className="flex flex-col gap-1">
+      <CheckboxField
+        label={t(label)}
+        checked={shown}
+        onChange={({ target }) =>
+          start(async () => {
+            setShown(target.checked);
+            await run(target.checked);
+          })
+        }
+      />
+      {refusal && (
+        <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
+      )}
+    </div>
+  );
+}

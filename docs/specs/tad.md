@@ -4,6 +4,7 @@ Comment l'app est construite. Ce qu'elle doit faire est dans [INTENT.md](../INTE
 
 | Version | Date | Changement |
 |---------|------|------------|
+| 0.30 | 2026-12-20 | Lot 23 : suivi de classe (`group_teachers`, `progress_stops`, `services/class_tracking.py`) : déclaration du propriétaire, progression partagée par défaut et arrêtable, évolution semaine par semaine recalculée depuis l'historique des notes en code pur (`domain/review/history.py`), jamais une note ; le réglage de la liste collée prend le nom du TAD, `MEMBER_LIST_MAX` |
 | 0.29 | 2026-12-20 | Lot 22 : liens d'entrée dans un groupe (`group_links`, `group_link_uses`, `services/group_links.py`) : code de 8 caractères sans ambiguïté lu en code pur (`domain/groups/codes.py`), limité en utilisations, en jours ou les deux, avec ou sans validation ; réglages `INVITE_LINK_DAYS`, `INVITE_LINK_USES` |
 | 0.28 | 2026-12-20 | Lot 21 : partage avec un groupe : `grants.group_id`, droit atteint par l'appartenance (`Origin.GROUP`), seul un responsable du groupe qui gère l'objet partage ; la modération ne donne aucun droit sur les objets |
 | 0.27 | 2026-12-20 | Lot 20 : groupes (`memberships`, `group_invitations`, `services/groups.py`) : responsables = créateur et modérateurs, liste collée lue en code pur (`domain/groups/invitees.py`), invitation acceptée ou sans suite ; réglage `GROUP_INVITEES_MAX` |
