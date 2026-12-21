@@ -5,7 +5,51 @@
     "version": "Version {version}"
   },
   "Home": {
-    "soon": "L'app est en construction : les decks et les révisions arrivent bientôt."
+    "withoutAccount": "Sans compte, vos decks restent liés à ce navigateur.",
+    "create": "Créer un deck",
+    "decks": "Mes decks"
+  },
+  "Decks": {
+    "title": "Decks",
+    "none": "Aucun deck pour l'instant.",
+    "count": "{count, plural, =0 {Aucune carte} one {# carte} other {# cartes}}",
+    "new": "Nouveau deck"
+  },
+  "NewDeck": {
+    "title": "Nouveau deck",
+    "name": "Nom",
+    "private": "Privé : visible par vous seulement.",
+    "create": "Créer",
+    "cancel": "Annuler"
+  },
+  "Deck": {
+    "private": "Privé",
+    "addCards": "Ajouter des cartes"
+  },
+  "NewCard": {
+    "title": "Nouvelle carte",
+    "front": "Recto",
+    "back": "Verso",
+    "addAndContinue": "Ajouter et continuer",
+    "add": "Ajouter",
+    "added": "Carte ajoutée. Dans ce deck : {total}."
+  },
+  "Errors": {
+    "account_required": "Il faut un compte pour créer un deck ici.",
+    "back_empty": "Écrivez le verso de la carte.",
+    "back_too_long": "Le verso est trop long : {limit, number} caractères au plus.",
+    "deck_not_found": "Ce deck n'est plus accessible.",
+    "front_empty": "Écrivez le recto de la carte.",
+    "front_too_long": "Le recto est trop long : {limit, number} caractères au plus.",
+    "name_empty": "Donnez un nom à ce deck.",
+    "name_too_long": "Ce nom est trop long : {limit, number} caractères au plus.",
+    "network": "Rien n'est enregistré : la connexion a échoué. Réessayez.",
+    "unexpected": "Rien n'est enregistré : un problème est survenu. Réessayez."
+  },
+  "Failure": {
+    "title": "Un problème est survenu",
+    "explanation": "Cette page ne peut pas s'afficher pour l'instant. Vos cartes ne sont pas touchées.",
+    "retry": "Réessayer"
   },
   "NotFound": {
     "title": "Cette page n'existe pas",

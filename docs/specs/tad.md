@@ -4,6 +4,7 @@ Comment l'app est construite. Ce qu'elle doit faire est dans [INTENT.md](../INTE
 
 | Version | Date | Changement |
 |---------|------|------------|
+| 0.9 | 2026-12-20 | Lot 1 : premières tables, session sans compte, contrôle de l'origine d'une écriture, tests dans un navigateur (`make test-e2e`). `DECK_NAME_MAX_CHARS` ajouté. |
 | 0.8 | 2026-12-20 | Lignes d'en-tête des fichiers CSV (D-146), voir [format-import.md](format-import.md). |
 | 0.7 | 2026-12-20 | Retour en arrière d'une migration (D-145). Règles par couche dans `.claude/rules/`. |
 | 0.6 | 2026-12-20 | Architecture du site en place : `/api` relayé par `proxy.ts`, CSP à nonce, `next-intl`, types générés. |
@@ -412,6 +413,7 @@ Chacune est une variable d'environnement, documentée dans `.env.example` (D-134
 | `OFFLINE_RATING_MAX_DAYS` | 30 | Note renvoyée après une coupure |
 | `CARD_UNDO_SECONDS` | 10 | Annuler la suppression d'une carte (D-100) |
 | `CARD_FIELD_MAX_CHARS` | 10000 | Longueur d'une face |
+| `DECK_NAME_MAX_CHARS` | 100 | Longueur du nom d'un deck |
 | `CATALOG_SAMPLE_CARDS` | 5 | Cartes d'exemple (D-71) |
 | `PUBLIC_TAGS_MAX`, `PUBLIC_TAG_MAX_CHARS` | 5, 30 | Étiquettes publiques (D-111) |
 | `NEW_CARDS_PER_SESSION` | 20 | Proposition de départ, réglable par chacun (D-93) |
@@ -436,7 +438,7 @@ Sans valeur par défaut, car elles dépendent de l'instance : `PUBLIC_URL`, `DAT
 | Services et routes | Vraie base : un fichier SQLite par test, et le serveur de Turso en CI | `pytest` | `make check` |
 | Site | Fonctions pures | `node --test` | `make check` |
 | Stack | Conteneurs, en-têtes, version | `pytest` | `make test-stack` |
-| Parcours | Chaque critère CA-xx | Playwright et `axe` (accessibilité) | skill `e2e` |
+| Parcours | Chaque critère CA-xx | Playwright et `axe` (accessibilité) | `make test-e2e`, skill `e2e` |
 
 Propriétés vérifiées sur des cas tirés au hasard :
 - personne ne donne plus que son propre droit ;

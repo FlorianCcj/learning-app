@@ -14,6 +14,12 @@ STACK_WEB_PORT ?= 13000
 STACK_ENV = STACK_PROJECT=$(STACK_PROJECT) API_PORT=$(STACK_API_PORT) WEB_PORT=$(STACK_WEB_PORT)
 STACK = $(STACK_ENV) docker compose -p $(STACK_PROJECT) --env-file .env.example
 
+# Same for the tests in a browser. Compose reads its project and settings from these variables.
+E2E_STACK = COMPOSE_PROJECT_NAME=learning-app-e2e COMPOSE_ENV_FILES=.env.example \
+  API_PORT=$(STACK_API_PORT) WEB_PORT=$(STACK_WEB_PORT)
+# make test-e2e E2E_FLAGS="--project=desktop -g clavier"
+E2E_FLAGS ?=
+
 CONTRACT = lib/api/openapi.json --output lib/api/schema.ts
 
 TURSO = docker compose -p learning-app-turso -f tests/turso/docker-compose.yml
@@ -26,17 +32,18 @@ TRIVY ?= trivy
 TRIVY_FLAGS ?= --quiet --exit-code 1 --severity HIGH,CRITICAL
 TRIVY_SKIP = --skip-dirs '**/node_modules' --skip-dirs '**/.venv' --skip-dirs '**/.next' --skip-files '**/.env'
 
-.PHONY: help install up down check check-api check-web test-stack test-turso dev-api contract migration rollback deadlines security audit security-images version
+.PHONY: help install up down check check-api check-web test-stack test-e2e test-turso dev-api contract migration rollback deadlines security audit security-images version
 
 help: ## List the commands
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
 
-install: ## Install API and web dependencies
+install: ## Install the dependencies, and the browser used by the tests
 	cd api && uv sync --locked
 	cd web && pnpm install --frozen-lockfile
+	cd e2e && pnpm install --frozen-lockfile && pnpm exec playwright install --only-shell chromium
 
 up: ## Build and start the whole app in Docker
-	docker compose up --build
+	docker compose up --build $(UP_FLAGS)
 
 down: ## Stop the app
 	docker compose down
@@ -58,6 +65,13 @@ check-web: ## Site: style, types, tests, production build
 test-stack: ## Build the Docker stack, test it, remove it
 	@trap '$(STACK) down --volumes --remove-orphans' EXIT; \
 	$(STACK) up --build --wait && $(STACK_ENV) uv run --project api pytest -c api/pyproject.toml tests/stack
+
+test-e2e: ## Start the app as `make up` does, use it in a real browser, remove it
+	cd e2e && pnpm typecheck
+	@trap '$(E2E_STACK) docker compose down --volumes --remove-orphans' EXIT; \
+	$(E2E_STACK) $(MAKE) --no-print-directory up UP_FLAGS=--wait \
+	  && $(E2E_STACK) E2E_BASE_URL=http://localhost:$(STACK_WEB_PORT) \
+	    pnpm --dir e2e exec playwright test $(E2E_FLAGS)
 
 test-turso: ## API tests again, on Turso's own database server, in Docker
 	@trap '$(TURSO) down' EXIT; $(TURSO) run --rm --quiet-pull tests

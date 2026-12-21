@@ -1,9 +1,10 @@
-"""Base of every table. The tables themselves arrive with the features that need them."""
+"""Every table. Each one arrives with the feature that needs it (TAD, section 3)."""
 
 from datetime import UTC, datetime
+from uuid import UUID, uuid7
 
-from sqlalchemy import DateTime, Dialect, MetaData, TypeDecorator
-from sqlalchemy.orm import DeclarativeBase
+from sqlalchemy import DateTime, Dialect, ForeignKey, MetaData, TypeDecorator
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
 class UtcDateTime(TypeDecorator[datetime]):
@@ -35,3 +36,45 @@ class Table(DeclarativeBase):
         }
     )
     type_annotation_map = {datetime: UtcDateTime}
+
+
+class User(Table):
+    """A person. Without an account, a `guest`: same decks, same cards, no profile (D-45)."""
+
+    __tablename__ = "users"
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid7)
+    kind: Mapped[str]
+    created_at: Mapped[datetime]
+
+
+class LoginSession(Table):
+    """A browser that is recognized. Only a fingerprint of what it sends is kept."""
+
+    __tablename__ = "sessions"
+
+    token_hash: Mapped[str] = mapped_column(primary_key=True)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    created_at: Mapped[datetime]
+    last_seen_at: Mapped[datetime]
+
+
+class Deck(Table):
+    __tablename__ = "decks"
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid7)
+    # No cascade: the decks of a person who leaves are handed over first (D-38).
+    creator_id: Mapped[UUID] = mapped_column(ForeignKey("users.id"), index=True)
+    name: Mapped[str]
+    created_at: Mapped[datetime]
+
+
+class Card(Table):
+    __tablename__ = "cards"
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid7)
+    deck_id: Mapped[UUID] = mapped_column(ForeignKey("decks.id", ondelete="CASCADE"), index=True)
+    creator_id: Mapped[UUID] = mapped_column(ForeignKey("users.id"), index=True)
+    front: Mapped[str]
+    back: Mapped[str]
+    created_at: Mapped[datetime]

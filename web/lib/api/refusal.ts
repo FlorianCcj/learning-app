@@ -1,0 +1,46 @@
+// Ce que l'API refuse, par un code que le site traduit (D-86).
+
+/** Un texte par code dans messages/, sous « Errors ». Un code inconnu devient `unexpected`. */
+export const ERROR_CODES = [
+  "account_required",
+  "back_empty",
+  "back_too_long",
+  "deck_not_found",
+  "front_empty",
+  "front_too_long",
+  "name_empty",
+  "name_too_long",
+  "network",
+  "unexpected",
+] as const;
+export type ErrorCode = (typeof ERROR_CODES)[number];
+
+export type Refusal = { code: ErrorCode; limit: number };
+
+type Answer<Data> = { data?: Data; error?: { detail?: string; limit?: number | null } };
+
+const isKnown = (code: string | undefined): code is ErrorCode =>
+  ERROR_CODES.some((known) => known === code);
+
+/** Attend la réponse. Une coupure du réseau est un refus comme un autre : rien n'est perdu. */
+export async function attempt<Data>(
+  call: Promise<Answer<Data>>,
+): Promise<{ data: Data; refusal?: undefined } | { data?: undefined; refusal: Refusal }> {
+  let answer: Answer<Data>;
+  try {
+    answer = await call;
+  } catch {
+    return { refusal: { code: "network", limit: 0 } };
+  }
+  if (answer.data !== undefined) return { data: answer.data };
+  const code = answer.error?.detail;
+  return {
+    refusal: { code: isKnown(code) ? code : "unexpected", limit: answer.error?.limit ?? 0 },
+  };
+}
+
+/** Champ à corriger : « front_too_long » concerne `front`. */
+export const fieldOf = <Field extends string>(
+  refusal: Refusal | undefined,
+  fields: readonly Field[],
+): Field | undefined => fields.find((field) => refusal?.code.startsWith(`${field}_`));

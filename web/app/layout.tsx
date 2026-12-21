@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { headers } from "next/headers";
+import Link from "next/link";
 import { Suspense } from "react";
 import {
   Atkinson_Hyperlegible,
@@ -44,7 +45,10 @@ const fontVariables = [fraunces, sourceSans, geistMono, kalam, atkinson, fredoka
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("App");
-  return { title: t("name"), description: t("description") };
+  return {
+    title: { default: t("name"), template: `%s · ${t("name")}` },
+    description: t("description"),
+  };
 }
 
 // Couleur de la barre du navigateur : fond du style Fiche, clair ou sombre.
@@ -79,7 +83,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider>
           <header className="flex flex-wrap items-center justify-between gap-4 border-b border-border px-6 py-3">
-            <span className="font-head text-xl">{t("name")}</span>
+            <Link href="/" className="font-head text-xl">
+              {t("name")}
+            </Link>
             <div className="flex flex-wrap items-center gap-3">
               <LanguagePicker />
               <AppearancePicker />

@@ -34,6 +34,11 @@ class Settings(BaseSettings):
     google_client_id: str | None = None
     google_client_secret: SecretStr | None = None
 
+    anonymous_enabled: bool = True
+    session_days: int = Field(default=30, ge=1)
+    deck_name_max_chars: int = Field(default=100, ge=1)
+    card_field_max_chars: int = Field(default=10_000, ge=1)
+
     day_start_hour_utc: int = Field(default=2, ge=0, le=23)
     account_deletion_days: int = Field(default=30, ge=0)
     backup_days: int = Field(default=1, ge=0)

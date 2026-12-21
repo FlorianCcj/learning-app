@@ -28,7 +28,7 @@ Découpage validé le 2026-12-20. Ce fichier fait foi ; les issues GitHub en son
 
 ## Lot 1 · Créer un deck et ses premières cartes
 
-- Statut : à faire
+- Statut : livré, en revue
 - Issue : [#9](https://github.com/FlorianCcj/learning-app/issues/9)
 - Dépend de : aucun
 - Exigences : CA-01, CA-29, CA-91
@@ -36,10 +36,10 @@ Découpage validé le 2026-12-20. Ce fichier fait foi ; les issues GitHub en son
 
 Parcours : sans compte, j'ouvre l'app, je crée un deck et j'y ajoute des cartes recto/verso. Je les retrouve dans la liste de mes decks, même après un redémarrage de l'app. Ce lot installe aussi les tests dans un vrai navigateur (Playwright, dossier `e2e/`).
 
-- [ ] Étant donné une session sans compte, quand je crée un deck et que j'y ajoute une carte recto/verso, alors je retrouve le deck dans ma liste et la carte dans le deck. (CA-01)
-- [ ] Étant donné le deck d'une autre session, quand j'appelle son adresse dans l'app ou dans l'API, alors l'accès est refusé et rien ne dit que ce deck existe. (CA-01)
-- [ ] Étant donné un deck et ses cartes, quand l'app redémarre, alors ils sont toujours là. (CA-29)
-- [ ] Étant donné un dépôt tout juste récupéré, quand je lance la commande unique de la documentation, alors toute l'app démarre et je crée un deck ; la CI utilise la même commande. (CA-91)
+- [x] Étant donné une session sans compte, quand je crée un deck et que j'y ajoute une carte recto/verso, alors je retrouve le deck dans ma liste et la carte dans le deck. (CA-01)
+- [x] Étant donné le deck d'une autre session, quand j'appelle son adresse dans l'app ou dans l'API, alors l'accès est refusé et rien ne dit que ce deck existe. (CA-01)
+- [x] Étant donné un deck et ses cartes, quand l'app redémarre, alors ils sont toujours là. (CA-29)
+- [x] Étant donné un dépôt tout juste récupéré, quand je lance la commande unique de la documentation, alors toute l'app démarre et je crée un deck ; la CI utilise la même commande. (CA-91)
 
 ## Lot 2 · Réviser ses cartes
 
@@ -108,6 +108,8 @@ Parcours : en créant une carte, je choisis son type : recto/verso, dans les deu
 - [ ] Étant donné une carte à trois trous, quand je révise, alors elle donne une carte à réviser par trou. (CA-03)
 - [ ] Étant donné une carte à trous qui a un complément, quand je la révise, alors il n'apparaît qu'avec la réponse. (CA-02)
 - [ ] Étant donné une carte déjà créée, quand je change son type, alors un message me prévient pendant l'édition que la progression repartira de zéro, et c'est le cas après l'enregistrement. (CA-16)
+- [ ] Étant donné une carte que j'écris, quand j'utilise la barre d'outils ou le Markdown, alors un aperçu montre les deux faces mises en forme, et aucun script contenu dans le texte ne s'exécute. (D-49)
+- [ ] Étant donné un deck ou une carte que j'ai créés et que je suis seul à utiliser, quand je les supprime et que je confirme, alors ils disparaissent ; pour une autre personne, c'est refusé, API comprise. (D-21)
 
 ## Lot 6 · Trier et réviser par étiquette
 
@@ -184,6 +186,7 @@ Parcours : j'ai essayé l'app sans compte et je veux garder mon travail. Je me c
 - [ ] Étant donné des decks et une progression créés sans compte, quand je me connecte, alors ils sont sur mon compte. (CA-54)
 - [ ] Étant donné une session sans compte, quand elle approche de son effacement ou du nombre maximal de cartes, alors l'app m'avertit avant ; elle me dit une seule fois que vider le navigateur fait perdre mes decks. (CA-96)
 - [ ] Étant donné une configuration de production sans authentification, ou avec le faux Google, quand l'app démarre, alors elle refuse et dit pourquoi. (CA-61)
+- [ ] Étant donné trop de requêtes d'une même session ou d'une même adresse IP, quand une nouvelle arrive, alors elle est refusée pour un temps, et l'adresse IP n'est jamais gardée en clair. (D-134)
 
 # V2 · Partager
 

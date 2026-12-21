@@ -75,7 +75,9 @@ def context(make_settings: MakeSettings, database_url: str) -> Context:
 @pytest.fixture
 def make_client(make_settings: MakeSettings, database_url: str) -> Callable[..., TestClient]:
     def make(**changes: object) -> TestClient:
-        return TestClient(create_app(make_settings(**{"database_url": database_url} | changes)))
+        app = create_app(make_settings(**{"database_url": database_url} | changes))
+        # What a browser sends with every write made from the site.
+        return TestClient(app, headers={"origin": "http://localhost:3000"})
 
     return make
 

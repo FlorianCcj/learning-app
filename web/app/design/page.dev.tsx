@@ -5,6 +5,7 @@ import { Button, ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { SelectField, TextAreaField, TextField } from "@/components/ui/field";
 import { Icon, ICON_NAMES } from "@/components/ui/icon";
+import { Message } from "@/components/ui/message";
 
 // Les composants dans les six thèmes, sur /design. En développement seulement : l'extension
 // `.dev.tsx` n'est pas lue en production (next.config.ts).
@@ -38,6 +39,8 @@ function Components() {
         <option value="read">Lecture</option>
         <option value="edit">Édition</option>
       </SelectField>
+      <Message>Sans compte, vos decks restent liés à ce navigateur.</Message>
+      <Message kind="error">Rien n&apos;est enregistré : la connexion a échoué.</Message>
       <Card paper>
         <h3 className="text-xl">Quel organite produit l&apos;énergie ?</h3>
         <p className="mt-2">La mitochondrie</p>

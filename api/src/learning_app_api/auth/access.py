@@ -2,10 +2,13 @@
 
 import hmac
 from typing import Annotated
+from uuid import UUID
 
 from fastapi import Depends, Header, HTTPException, Request, status
 
+from learning_app_api.auth.session import now, read_cookie
 from learning_app_api.services.context import Context
+from learning_app_api.services.sessions import identify
 
 
 def get_context(request: Request) -> Context:
@@ -31,4 +34,12 @@ def scheduler_only(
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "scheduler_only")
 
 
-ACCESS_RULES = frozenset({anyone, scheduler_only})
+def visitor(context: CurrentContext, request: Request) -> UUID | None:
+    """Open to all; says who is asking, if their session is known. What they may do with an
+    object is decided by the service."""
+    return identify(context, read_cookie(request), now=now())
+
+
+Visitor = Annotated[UUID | None, Depends(visitor)]
+
+ACCESS_RULES = frozenset({anyone, scheduler_only, visitor})

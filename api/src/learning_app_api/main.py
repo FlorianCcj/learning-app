@@ -3,8 +3,10 @@
 from fastapi import FastAPI
 
 from learning_app_api import routes
+from learning_app_api.auth.origin import same_origin_only
 from learning_app_api.config import Settings
 from learning_app_api.deadlines import route as deadlines
+from learning_app_api.routes import errors
 from learning_app_api.services.context import Context
 
 PREFIX = "/api"  # the site and the API share one address (D-143)
@@ -21,6 +23,8 @@ def create_app(settings: Settings) -> FastAPI:
         swagger_ui_oauth2_redirect_url=None,
     )
     app.state.context = Context.open(settings)
+    app.middleware("http")(same_origin_only)
+    errors.install(app)
     app.include_router(routes.router, prefix=PREFIX)
     app.include_router(deadlines.router, prefix=PREFIX)
     return app

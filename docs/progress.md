@@ -9,13 +9,22 @@ Statuts : `fait` · `partiel` · `à faire` · `sans objet`. Le tableau se met �
 | 3 | CDC / TAD / CDR | fait | 2026-12-20 | TAD 0.8 (`docs/specs/tad.md`). CDC et CDR sans objet (D-124) |
 | 4 | Architecture, design system, règles | fait | 2026-12-20 | Thèmes (D-48, `web/app/themes.css`) et storyboards. API et site : couches en place, un test par couche. Composants dans les six thèmes. Une règle par couche dans `.claude/rules/`, chacune avec ses vérifications essayées |
 | 5 | Découpage en lots | fait | 2026-12-20 | `lots.md` : 29 lots en 4 versions, chacun des 104 critères de la première version dans un lot et un seul. Issues GitHub pour la V1 (lots 1 à 10) |
-| 6 | Lots | à faire | | |
+| 6 | Lots | partiel | 2026-12-20 | 1 lot sur 29 livré, en revue (lot 1) |
 | 7 | Revue et sécurité | à faire | | Revue UX des storyboards faite (`docs/revues-ux/`) |
 | 8 | Production | à faire | | |
 
 ## Changelog
 
 Entrée la plus récente en premier. Une entrée passée ne se réécrit pas.
+
+### 2026-12-20 · Lot 1 · Créer un deck et ses premières cartes
+
+- Fait : sans compte, on crée un deck et ses cartes, et on les retrouve après un redémarrage. Premières tables (migration `0002`), session sans compte, écriture refusée si elle vient d'un autre site.
+- Tests dans un vrai navigateur, sur ordinateur et sur téléphone : `make test-e2e`, lancé aussi par la CI.
+- Nouveaux réglages : `ANONYMOUS_ENABLED`, `SESSION_DAYS`, `DECK_NAME_MAX_CHARS`, `CARD_FIELD_MAX_CHARS`.
+- Découpage complété : éditeur avec aperçu et suppression simple au lot 5, limite du nombre de requêtes au lot 10.
+- Reste : la barre de navigation arrive au lot 2, la mise en forme du texte au lot 5.
+- Commit / PR : `feat(decks): create a deck and its first cards [#9]`, branche `feat/create-deck`.
 
 ### 2026-12-20 · Phase 5, découpage en lots
 

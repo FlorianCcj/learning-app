@@ -1,14 +1,22 @@
 import { useTranslations } from "next-intl";
+import { Screen } from "@/components/screen";
+import { ButtonLink } from "@/components/ui/button";
+import { Message } from "@/components/ui/message";
 
 export default function Home() {
   const app = useTranslations("App");
   const t = useTranslations("Home");
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center gap-4 px-6 py-10">
-      <h1 className="text-3xl">{app("name")}</h1>
+    <Screen title={app("name")}>
       <p className="text-lg">{app("description")}</p>
-      <p className="text-muted">{t("soon")}</p>
-    </main>
+      <Message>{t("withoutAccount")}</Message>
+      <div className="flex flex-wrap gap-3">
+        <ButtonLink href="/decks/new">{t("create")}</ButtonLink>
+        <ButtonLink href="/decks" variant="secondary" icon="decks">
+          {t("decks")}
+        </ButtonLink>
+      </div>
+    </Screen>
   );
 }

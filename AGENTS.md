@@ -15,7 +15,7 @@ Lis `docs/INTENT.md` avant tout travail.
 
 App de flash cards multi-utilisateur : decks de cartes, révision par répétition espacée, partage de decks et de cartes avec des utilisateurs ou des labels d'utilisateurs (pas de groupes), decks publics, usage anonyme sans fichier, rôle de créateur, délégation de droits, labels servant de dossiers et de groupes (modèle ReBAC), modération, export des données, import de fichiers (CSV/TSV, Markdown), import et export de decks Anki (`.apkg`). **Sans IA**.
 
-`docs/INTENT.md` est la référence produit : périmètre, contraintes, hors-périmètre et critères d'acceptation. Lis-le avant toute fonctionnalité. `docs/DECISIONS.md` tient les décisions (D-xx) et les points ouverts (Q-x). Le dépôt n'est pour l'instant qu'un squelette : une API FastAPI en couches, sans fonctionnalité (version, santé), et le template `create-next-app` avec les thèmes.
+`docs/INTENT.md` est la référence produit : périmètre, contraintes, hors-périmètre et critères d'acceptation. Lis-le avant toute fonctionnalité. `docs/DECISIONS.md` tient les décisions (D-xx) et les points ouverts (Q-x). `lots.md` dit ce qui est livré et ce qui reste à faire.
 
 ## Commandes
 
@@ -26,6 +26,7 @@ make up              # construit et démarre, avec la version tirée de git
 make check           # avant chaque commit : style, sécurité du code, types, tests, build (-j2 : plus rapide)
 make test-turso      # tests de l'API sur le serveur de Turso : si le changement touche la base
 make test-stack      # démarre une stack jetable (ports 18000 et 13000), la teste, la supprime
+make test-e2e        # même stack, mêmes ports, dans un vrai navigateur : si le changement touche un écran
 make security        # secrets, dépendances, Dockerfiles et images (Trivy)
 ```
 
@@ -52,7 +53,7 @@ pnpm build
 pnpm lint      # eslint (next core-web-vitals + typescript)
 ```
 
-Tests : `pytest` (`api/tests/`, et `tests/stack/` sur la stack Docker), `node --test` (`web/**/*.test.ts`). Style Python : `ruff`, configuré dans `ruff.toml`, règles de sécurité comprises. Pas encore de test dans un vrai navigateur.
+Tests : `pytest` (`api/tests/`, et `tests/stack/` sur la stack Docker), `node --test` (`web/**/*.test.ts`), Playwright et axe (`e2e/`, sur la stack Docker, étiquetés `@CA-xx`). Style Python : `ruff`, configuré dans `ruff.toml`, règles de sécurité comprises.
 
 ## Architecture cible
 

@@ -19,3 +19,25 @@ class Context:
             settings=settings,
             database=Database(settings.database_url, token.get_secret_value() if token else None),
         )
+
+
+class UseCaseError(Exception):
+    """A use case that cannot go on. The code is for the site, which translates it (D-86)."""
+
+    def __init__(self, code: str, *, limit: int | None = None) -> None:
+        super().__init__(code)
+        self.code = code
+        self.limit = limit
+
+
+class AccountRequired(UseCaseError):
+    def __init__(self) -> None:
+        super().__init__("account_required")
+
+
+class NotFound(UseCaseError):
+    """Also raised for an object that exists but that the person cannot read."""
+
+
+class Refused(UseCaseError):
+    """What was sent cannot be accepted as it is."""
