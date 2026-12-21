@@ -26,6 +26,7 @@ from learning_app_api.services.reports import (
     report_deck,
     set_state,
 )
+from learning_app_api.services.trash import delete_now
 
 
 @pytest.fixture
@@ -157,3 +158,21 @@ def test_an_administrator_never_sees_the_reports_on_a_deck_they_created(
             act()
     (seen,) = list_reports(context, other, open_only=False)
     assert (seen.id, seen.reporter, seen.text) == (report, "sam_k", "Recopié d'un livre")
+
+
+def test_once_the_deck_is_deleted_its_creator_still_never_sees_the_reports(
+    make_settings, database_url: str, sam: UUID
+) -> None:
+    """#33, D-151: the report keeps who created the deck, even once the deck is gone."""
+    two = make_settings(database_url=database_url, admin_google_ids="google-admin,google-other")
+    context = Context.open(two)
+    admin, other = account(context, "admin"), account(context, "other")
+    deck = public_deck(context, admin)
+    report = report_deck(context, sam, deck, Category.OTHER, "Recopié d'un livre", now=NOW)
+    delete_now(context, admin, deck, now=NOW)
+
+    assert list_reports(context, admin, open_only=False) == []
+    with pytest.raises(NotFound):
+        set_state(context, admin, report, State.IN_PROGRESS, now=NOW)
+    (seen,) = list_reports(context, other, open_only=False)
+    assert (seen.id, seen.deck_id) == (report, None)

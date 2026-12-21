@@ -643,6 +643,11 @@ class Report(Table):
         ForeignKey("decks.id", ondelete="SET NULL"), index=True
     )
     deck_name: Mapped[str]
+    # Who created the deck when it was reported: they never see the report, even once the deck
+    # is gone (D-151, #33). None for a report made before, or once their account is erased.
+    deck_creator_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL")
+    )
     reporter_id: Mapped[UUID] = mapped_column(
         ForeignKey("users.id", ondelete="CASCADE"), index=True
     )

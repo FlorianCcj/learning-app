@@ -17,6 +17,7 @@ def add_report(
     report = Report(
         deck_id=deck.id,
         deck_name=deck.name,
+        deck_creator_id=deck.creator_id,
         reporter_id=reporter,
         category=category,
         text=text,
@@ -41,11 +42,13 @@ def reports_by(session: Session, person: UUID) -> list[Report]:
 
 
 def all_reports(session: Session, *, open_only: bool, seen_by: UUID) -> list[Report]:
-    """Without the reports on the decks that `seen_by` created (D-73)."""
+    """Without the reports on the decks that `seen_by` created, or had created when reported,
+    even once gone (D-73, D-151)."""
     mine = select(Deck.id).where(Deck.creator_id == seen_by)
     query = (
         select(Report)
         .where(or_(Report.deck_id.is_(None), Report.deck_id.not_in(mine)))
+        .where(or_(Report.deck_creator_id.is_(None), Report.deck_creator_id != seen_by))
         .order_by(Report.created_at)
     )
     if open_only:
