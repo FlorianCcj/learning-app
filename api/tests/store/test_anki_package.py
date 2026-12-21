@@ -168,3 +168,17 @@ def test_an_oversized_description_is_refused(monkeypatch: pytest.MonkeyPatch) ->
     package = apkg(TYPES, DECKS, NOTES, version="legacy_2")
     with pytest.raises(AnkiRefused, match="anki_unreadable"):
         open_collection(package, unpacked_max=MB, max_seconds=10)
+
+
+@pytest.mark.parametrize(
+    "sql",
+    [
+        "UPDATE notes SET flds = NULL;",
+        "UPDATE notes SET tags = NULL;",
+        "UPDATE notes SET flds = 1;",
+    ],
+)
+def test_a_note_without_text_is_read_as_empty(sql: str) -> None:
+    """#38: never an answer without code; the note is read as text, empty when it has none."""
+    package = _changed(apkg(TYPES, DECKS, NOTES, version="legacy_2"), sql)
+    read_anki(open_collection(package, unpacked_max=MB, max_seconds=10), limits=LIMITS)

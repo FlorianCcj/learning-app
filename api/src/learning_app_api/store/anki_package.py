@@ -208,7 +208,13 @@ def _read(connection: sqlite3.Connection, max_cards: int | None) -> AnkiCollecti
     else:
         types, decks = _legacy_types_and_decks(connection)
     cards = _cards(connection)
-    notes = list(connection.execute("SELECT id, mid, flds, tags FROM notes ORDER BY id"))
+    # Always text, empty when missing: a malformed note is refused by `domain`, never a 500 (#38).
+    notes = list(
+        connection.execute(
+            "SELECT id, mid, coalesce(CAST(flds AS TEXT), ''), coalesce(CAST(tags AS TEXT), '')"
+            " FROM notes ORDER BY id"
+        )
+    )
     return AnkiCollection(types, decks, cards, notes)
 
 
