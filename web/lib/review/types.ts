@@ -1,6 +1,7 @@
 import type { components } from "@/lib/api/schema";
 
-export type Review = components["schemas"]["ReviewAnswer"];
+export type Review = components["schemas"]["ReviewAnswer"] &
+  Partial<Pick<components["schemas"]["ExamReviewAnswer"], "brought_back_after">>;
 export type ReviewCard = components["schemas"]["ReviewCardAnswer"];
 export type Grade = components["schemas"]["GradeName"];
 export type Mode = components["schemas"]["Mode"];
@@ -15,5 +16,5 @@ export const MAX_SIZE = 1000;
 
 export type Choice = { mode: Mode; size?: number };
 
-/** Ce que l'on révise : un deck, une étiquette, ou tous mes decks. */
-export type Source = { deckId?: string; labelId?: string };
+/** Ce que l'on révise : un deck, une étiquette, un examen, ou tous mes decks. */
+export type Source = { deckId?: string; labelId?: string; examId?: string };

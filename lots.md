@@ -128,7 +128,7 @@ Parcours : je pose des étiquettes personnelles sur mes decks et mes cartes, ou 
 
 ## Lot 7 · Préparer un examen
 
-- Statut : à faire
+- Statut : livré, en revue
 - Issue : [#15](https://github.com/FlorianCcj/learning-app/issues/15)
 - Dépend de : lot 4
 - Exigences : CA-12
@@ -136,9 +136,9 @@ Parcours : je pose des étiquettes personnelles sur mes decks et mes cartes, ou 
 
 Parcours : je crée un examen avec une date et des decks. L'app me dit combien de cartes réviser par jour, puis tout redevient normal après la date.
 
-- [ ] Étant donné des decks à savoir, quand je crée un examen avec une date, alors l'app m'annonce la charge par jour. (CA-12)
-- [ ] Étant donné un examen en cours, quand je note ses cartes, alors aucune n'est planifiée après la date. (CA-12)
-- [ ] Étant donné un examen dont la date est passée, quand je révise, alors ses cartes ont repris leur rythme normal. (CA-12)
+- [x] Étant donné des decks à savoir, quand je crée un examen avec une date, alors l'app m'annonce la charge par jour. (CA-12)
+- [x] Étant donné un examen en cours, quand je note ses cartes, alors aucune n'est planifiée après la date. (CA-12)
+- [x] Étant donné un examen dont la date est passée, quand je révise, alors ses cartes ont repris leur rythme normal. (CA-12)
 
 ## Lot 8 · Réviser sur téléphone, même sans réseau
 

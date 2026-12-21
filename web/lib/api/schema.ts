@@ -182,6 +182,82 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/exams": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Exams
+         * @description The nearest first.
+         */
+        get: operations["list_exams_api_exams_get"];
+        put?: never;
+        /** Create Exam */
+        post: operations["create_exam_api_exams_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/exams/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview Exam
+         * @description The work per day, before creating anything.
+         */
+        post: operations["preview_exam_api_exams_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/exams/{exam_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Exam */
+        get: operations["read_exam_api_exams__exam_id__get"];
+        put?: never;
+        post?: never;
+        /** Delete Exam */
+        delete: operations["delete_exam_api_exams__exam_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/exams/{exam_id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Open Exam */
+        get: operations["open_exam_api_exams__exam_id__review_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/labels": {
         parameters: {
             query?: never;
@@ -535,6 +611,14 @@ export interface components {
             /** Suspended */
             suspended: number;
         };
+        /** CreatedExam */
+        CreatedExam: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+        };
         /** DeckAnswer */
         DeckAnswer: {
             /**
@@ -575,6 +659,93 @@ export interface components {
             detail: string;
             /** Limit */
             limit?: number | null;
+        };
+        /** ExamAnswer */
+        ExamAnswer: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * Exam On
+             * Format: date
+             */
+            exam_on: string;
+            /** Days Left */
+            days_left: number;
+            load: components["schemas"]["LoadAnswer"] | null;
+            /** Decks */
+            decks: string[];
+            /** Labels */
+            labels: string[];
+        };
+        /**
+         * ExamDraft
+         * @description A date, and the decks and labels to know on that day.
+         */
+        ExamDraft: {
+            /**
+             * Exam On
+             * Format: date
+             */
+            exam_on: string;
+            /**
+             * Deck Ids
+             * @default []
+             */
+            deck_ids: string[];
+            /**
+             * Label Ids
+             * @default []
+             */
+            label_ids: string[];
+        };
+        /** ExamPreview */
+        ExamPreview: {
+            /** Days Left */
+            days_left: number;
+            load: components["schemas"]["LoadAnswer"];
+        };
+        /**
+         * ExamReviewAnswer
+         * @description `counts.due`: what is left for today. `brought_back_after`: a card that its rhythm would
+         *     bring back after this many days, or more, comes back before the exam.
+         */
+        ExamReviewAnswer: {
+            /** Cards */
+            cards: components["schemas"]["ReviewCardAnswer"][];
+            next_return: components["schemas"]["NextReturn"] | null;
+            /** First Time */
+            first_time: boolean;
+            counts: components["schemas"]["CountsAnswer"];
+            /** New Cards Per Session */
+            new_cards_per_session: number;
+            /** Brought Back After */
+            brought_back_after: number | null;
+        };
+        /**
+         * ExamSummaryAnswer
+         * @description `days_left` is negative once the date has passed; then there is no load.
+         */
+        ExamSummaryAnswer: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * Exam On
+             * Format: date
+             */
+            exam_on: string;
+            /** Days Left */
+            days_left: number;
+            load: components["schemas"]["LoadAnswer"] | null;
         };
         /** FacesAnswer */
         FacesAnswer: {
@@ -708,6 +879,21 @@ export interface components {
             /** Front */
             front: string;
         };
+        /** LoadAnswer */
+        LoadAnswer: {
+            /** Card Count */
+            card_count: number;
+            /** Seen Count */
+            seen_count: number;
+            /** New Today */
+            new_today: number;
+            /** Known Today */
+            known_today: number;
+            /** New Per Day */
+            new_per_day: number;
+            /** Known Per Day */
+            known_per_day: number;
+        };
         /**
          * Mode
          * @description Three of the four modes of D-58. Exams come with their own feature.
@@ -725,6 +911,26 @@ export interface components {
         };
         /** NewDeck */
         NewDeck: {
+            /** Name */
+            name: string;
+        };
+        /** NewExam */
+        NewExam: {
+            /**
+             * Exam On
+             * Format: date
+             */
+            exam_on: string;
+            /**
+             * Deck Ids
+             * @default []
+             */
+            deck_ids: string[];
+            /**
+             * Label Ids
+             * @default []
+             */
+            label_ids: string[];
             /** Name */
             name: string;
         };
@@ -1476,6 +1682,248 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Instance"];
+                };
+            };
+        };
+    };
+    list_exams_api_exams_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExamSummaryAnswer"][];
+                };
+            };
+        };
+    };
+    create_exam_api_exams_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewExam"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreatedExam"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    preview_exam_api_exams_preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExamDraft"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExamPreview"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    read_exam_api_exams__exam_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                exam_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExamAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    delete_exam_api_exams__exam_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                exam_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    open_exam_api_exams__exam_id__review_get: {
+        parameters: {
+            query?: {
+                size?: number | null;
+            };
+            header?: never;
+            path: {
+                exam_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExamReviewAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
                 };
             };
         };

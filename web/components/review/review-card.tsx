@@ -11,11 +11,21 @@ type Props = {
   showDeck: boolean;
   position: string;
   answerShown: boolean;
+  /** Examen : une carte qui reviendrait après ce nombre de jours revient avant la date. */
+  broughtBackAfter?: number;
   onShowAnswer: () => void;
   onGrade: (grade: Grade) => void;
 };
 
-export function ReviewCard({ card, showDeck, position, answerShown, onShowAnswer, onGrade }: Props) {
+export function ReviewCard({
+  card,
+  showDeck,
+  position,
+  answerShown,
+  broughtBackAfter,
+  onShowAnswer,
+  onGrade,
+}: Props) {
   const t = useTranslations("Review");
   const question = useId();
 
@@ -40,7 +50,7 @@ export function ReviewCard({ card, showDeck, position, answerShown, onShowAnswer
         </div>
       </Card>
       {answerShown ? (
-        <Grades card={card} onGrade={onGrade} />
+        <Grades card={card} broughtBackAfter={broughtBackAfter} onGrade={onGrade} />
       ) : (
         <Button autoFocus aria-describedby={question} onClick={onShowAnswer}>
           {t("showAnswer")}
@@ -50,7 +60,11 @@ export function ReviewCard({ card, showDeck, position, answerShown, onShowAnswer
   );
 }
 
-function Grades({ card, onGrade }: Pick<Props, "card" | "onGrade">) {
+function Grades({
+  card,
+  broughtBackAfter = Infinity,
+  onGrade,
+}: Pick<Props, "card" | "broughtBackAfter" | "onGrade">) {
   const t = useTranslations("Review");
   const group = useRef<HTMLDivElement>(null);
   // Le bouton « Voir la réponse » vient de disparaître : le focus passe aux notes.
@@ -66,6 +80,10 @@ function Grades({ card, onGrade }: Pick<Props, "card" | "onGrade">) {
     >
       {GRADES.map((grade, index) => {
         const { unit, count } = card.returns[grade];
+        const wait =
+          unit === "day" && count >= broughtBackAfter
+            ? t("beforeExam")
+            : t(`in.${unit}`, { count });
         return (
           <Button
             key={grade}
@@ -75,7 +93,7 @@ function Grades({ card, onGrade }: Pick<Props, "card" | "onGrade">) {
             onClick={() => onGrade(grade)}
           >
             <span>{t(`grades.${grade}`)}</span>{" "}
-            <span className="text-sm font-normal text-muted">{t(`in.${unit}`, { count })}</span>
+            <span className="text-sm font-normal text-muted">{wait}</span>
             <kbd aria-hidden="true" className="hidden text-xs text-muted sm:inline">
               {index + 1}
             </kbd>

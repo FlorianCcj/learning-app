@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { getOverview } from "@/app/decks/data";
+import { getExams, getOverview } from "@/app/decks/data";
 import { Screen } from "@/components/screen";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -12,13 +12,14 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** Comment je révise : la révision du jour d'abord, puis apprendre, puis deck par deck (D-99). */
 export default async function ReviewHome() {
-  const [t, nav, deckTexts, home] = await Promise.all([
+  const [t, nav, deckTexts, home, examTexts] = await Promise.all([
     getTranslations("Review"),
     getTranslations("Nav"),
     getTranslations("Decks"),
     getTranslations("Home"),
+    getTranslations("Exams"),
   ]);
-  const { decks } = await getOverview();
+  const [{ decks }, exams] = await Promise.all([getOverview(), getExams()]);
   const total = (of: "due" | "new" | "fragile") =>
     decks.reduce((sum, deck) => sum + deck.counts[of], 0);
   const [due, fresh, fragile] = [total("due"), total("new"), total("fragile")];
@@ -57,6 +58,33 @@ export default async function ReviewHome() {
           </ButtonLink>
         </Card>
       )}
+      <section className="flex flex-col items-start gap-3">
+        <h2 className="text-xl">{examTexts("title")}</h2>
+        {exams.length > 0 && (
+          <ul className="flex w-full flex-col gap-3">
+            {exams.map(({ id, name, days_left, load }) => (
+              <li key={id}>
+                <Card className="flex flex-col gap-1">
+                  <Link href={`/exams/${id}`} className="font-semibold underline wrap-anywhere">
+                    {name}
+                  </Link>
+                  <span className="text-sm text-muted">
+                    {load
+                      ? [
+                          examTexts("daysLeft", { count: days_left }),
+                          examTexts("cardsToday", { count: load.new_today + load.known_today }),
+                        ].join(" · ")
+                      : examTexts("passed")}
+                  </span>
+                </Card>
+              </li>
+            ))}
+          </ul>
+        )}
+        <ButtonLink href="/exams/new" variant="secondary">
+          {examTexts("new")}
+        </ButtonLink>
+      </section>
       <section className="flex flex-col gap-3">
         <h2 className="text-xl">{t("byDeck")}</h2>
         <ul className="flex flex-col gap-3">

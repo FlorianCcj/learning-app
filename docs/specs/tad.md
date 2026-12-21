@@ -4,6 +4,7 @@ Comment l'app est construite. Ce qu'elle doit faire est dans [INTENT.md](../INTE
 
 | Version | Date | Changement |
 |---------|------|------------|
+| 0.15 | 2026-12-20 | Lot 7 : examens (`exams`, `exam_targets`) : plan calculé par `domain/review/exam.py`, jamais enregistré ; `EXAM_MAX_DAYS` |
 | 0.14 | 2026-12-20 | Lot 6 : étiquettes personnelles (`labels`, `label_items`), étiquettes publiques préparées (`public_tags`), source de révision « étiquette » |
 | 0.13 | 2026-12-20 | Lot 5 : types de cartes (colonne `kind`), parties déduites du texte ; pour une carte à trous, le verso porte le complément ; `react-markdown` et `remark-breaks` affichent les cartes |
 | 0.12 | 2026-12-20 | Lot 3 : import CSV, TSV et Markdown ; table `import_drafts` ; `IMPORT_MAX_MB` de 1 à 10, car le relais du site coupe à 10 Mo ; le HTML d'un fichier est converti par la bibliothèque standard, qui n'en garde que le texte et quelques marques |

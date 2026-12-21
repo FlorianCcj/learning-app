@@ -2,19 +2,30 @@ import { attempt } from "@/lib/api/refusal";
 import { browserApi } from "@/lib/api/browser";
 import type { Choice, Source } from "./types";
 
-/** Les cartes d'une source. Sans `size`, toutes. */
-export function openReview({ deckId, labelId }: Source, query: Choice) {
+type Api = Pick<typeof browserApi, "GET">;
+
+/** Les cartes d'une source. Sans `size`, toutes. Le serveur et le navigateur s'en servent. */
+export function openSource(api: Api, { deckId, labelId, examId }: Source, query: Choice) {
   if (deckId) {
-    const path = { deck_id: deckId };
-    return attempt(browserApi.GET("/api/decks/{deck_id}/review", { params: { path, query } }));
+    return api.GET("/api/decks/{deck_id}/review", { params: { path: { deck_id: deckId }, query } });
   }
   if (labelId) {
     const path = { label_id: labelId };
-    return attempt(browserApi.GET("/api/labels/{label_id}/review", { params: { path, query } }));
+    return api.GET("/api/labels/{label_id}/review", { params: { path, query } });
   }
-  return attempt(browserApi.GET("/api/review", { params: { query } }));
+  if (examId) {
+    const params = { path: { exam_id: examId }, query: { size: query.size } };
+    return api.GET("/api/exams/{exam_id}/review", { params });
+  }
+  return api.GET("/api/review", { params: { query } });
 }
 
+export const openReview = (source: Source, query: Choice) =>
+  attempt(openSource(browserApi, source, query));
+
 /** Où revenir après la session. */
-export const sourcePage = ({ deckId, labelId }: Source) =>
-  deckId ? `/decks/${deckId}` : labelId ? `/labels/${labelId}` : "/review";
+export function sourcePage({ deckId, labelId, examId }: Source) {
+  if (deckId) return `/decks/${deckId}`;
+  if (labelId) return `/labels/${labelId}`;
+  return examId ? `/exams/${examId}` : "/review";
+}

@@ -208,3 +208,31 @@ class PublicTag(Table):
     # The name without capitals nor accents: the same tag is found whatever the spelling.
     key: Mapped[str] = mapped_column(primary_key=True, index=True)
     name: Mapped[str]
+
+
+class Exam(Table):
+    __tablename__ = "exams"
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid7)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    name: Mapped[str]
+    exam_on: Mapped[date]
+    created_at: Mapped[datetime]
+
+
+class ExamTarget(Table):
+    """A deck or a label to know on the day of the exam."""
+
+    __tablename__ = "exam_targets"
+    __table_args__ = (
+        CheckConstraint("(deck_id IS NULL) <> (label_id IS NULL)", name="one_object"),
+    )
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid7)
+    exam_id: Mapped[UUID] = mapped_column(ForeignKey("exams.id", ondelete="CASCADE"), index=True)
+    deck_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("decks.id", ondelete="CASCADE"), index=True
+    )
+    label_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("labels.id", ondelete="CASCADE"), index=True
+    )

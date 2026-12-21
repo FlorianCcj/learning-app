@@ -50,6 +50,18 @@ def find_rating(session: Session, person: UUID, rating_id: UUID) -> Rating | Non
     return session.get(Rating, (person, rating_id))
 
 
+def ratings_since(
+    session: Session, person: UUID, start: datetime
+) -> list[tuple[Key, datetime, bool]]:
+    """What was graded, when, and whether it was new then. The oldest first."""
+    rows = session.scalars(
+        select(Rating)
+        .where(Rating.user_id == person, Rating.rated_at >= start)
+        .order_by(Rating.rated_at)
+    )
+    return [((row.card_id, row.part), row.rated_at, row.before is None) for row in rows]
+
+
 def add_rating(
     session: Session,
     person: UUID,

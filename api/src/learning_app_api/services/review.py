@@ -55,9 +55,11 @@ class Overview:
 
 
 @dataclass(frozen=True)
-class _Cards:
+class PersonCards:
     """The cards of some decks, as one person sees them."""
 
+    # The names of the decks.
+    names: dict[UUID, str]
     decks: dict[UUID, UUID]
     # Without the suspended cards: no mode offers them (D-58).
     progress: dict[store.Key, Progress | None]
@@ -76,7 +78,6 @@ def open_review(
     now: datetime,
 ) -> Review:
     """The cards of one deck, of one label, or of all my decks."""
-    rules = _rules(context)
     with context.database.read() as session:
         alone: list[tuple[Card, Deck]] = []
         if deck_id:
@@ -87,39 +88,102 @@ def open_review(
             decks = readable_decks(session, person) if person else []
         if person is None:
             return Review([], None, True, Counts(), context.settings.new_cards_per_session)
-        cards = _cards_in(session, person, decks, [card.id for card, _ in alone])
-        offered = select(cards.progress, mode, failed=cards.failed, size=size, now=now, rules=rules)
-        contents = deck_store.find_cards(session, list({card for card, _ in offered}))
-        names = {deck.id: deck.name for deck in [*decks, *(deck for _, deck in alone)]}
-        shown = [
-            _shown(contents[card], part, names[deck], cards.progress[card, part], now, rules)
-            for card, part in offered
-            for deck in [cards.decks[card]]
-        ]
-        if mode is Mode.CRAM:
-            # Cramming starts over: no card waits for later in the day (D-50).
-            shown = [replace(card, again_at=None) for card in shown]
-        return Review(
-            shown,
-            next_return(filter(None, cards.progress.values()), now=now, rules=rules),
-            first_time=not store.has_progress(session, person),
-            counts=_count(cards, now, rules),
-            new_cards_per_session=_new_cards(context, session, person),
+        cards = person_cards(session, person, decks, alone)
+        offered = select(
+            cards.progress, mode, failed=cards.failed, size=size, now=now, rules=rules_of(context)
         )
+        return _opened(context, session, person, cards, offered, mode=mode, now=now)
+
+
+def open_due(
+    context: Context,
+    session: Session,
+    person: UUID,
+    cards: PersonCards,
+    *,
+    size: int | None,
+    now: datetime,
+) -> Review:
+    offered = select(
+        cards.progress, Mode.DUE, failed=cards.failed, size=size, now=now, rules=rules_of(context)
+    )
+    return _opened(context, session, person, cards, offered, mode=Mode.DUE, now=now)
+
+
+def open_cards(
+    context: Context,
+    session: Session,
+    person: UUID,
+    cards: PersonCards,
+    offered: list[store.Key],
+    *,
+    next_return: tuple[int, int] | None,
+    counts: Counts,
+    now: datetime,
+) -> Review:
+    """These cards, in this order."""
+    rules = rules_of(context)
+    contents = deck_store.find_cards(session, list({card for card, _ in offered}))
+    return Review(
+        [
+            _shown(
+                contents[card],
+                part,
+                cards.names[cards.decks[card]],
+                cards.progress[card, part],
+                now,
+                rules,
+            )
+            for card, part in offered
+        ],
+        next_return,
+        # The grades are only explained once.
+        first_time=not store.has_progress(session, person),
+        counts=counts,
+        new_cards_per_session=_new_cards(context, session, person),
+    )
+
+
+def _opened(
+    context: Context,
+    session: Session,
+    person: UUID,
+    cards: PersonCards,
+    offered: list[store.Key],
+    *,
+    mode: Mode,
+    now: datetime,
+) -> Review:
+    rules = rules_of(context)
+    review = open_cards(
+        context,
+        session,
+        person,
+        cards,
+        offered,
+        next_return=next_return(filter(None, cards.progress.values()), now=now, rules=rules),
+        counts=_count(cards, now, rules),
+        now=now,
+    )
+    if mode is not Mode.CRAM:
+        return review
+    # Cramming starts over: no card waits for later in the day (D-50).
+    return replace(review, cards=[replace(card, again_at=None) for card in review.cards])
 
 
 def overview(context: Context, person: UUID | None, *, now: datetime) -> Overview:
     """Where I am in each deck (D-102)."""
     if person is None:
         return Overview([], context.settings.new_cards_per_session)
-    rules = _rules(context)
+    rules = rules_of(context)
     with context.database.read() as session:
         decks = readable_decks(session, person)
-        cards = _cards_in(session, person, decks)
+        cards = person_cards(session, person, decks)
         found = []
         for deck in decks:
             own = {key for key, deck_id in cards.decks.items() if deck_id == deck.id}
-            part = _Cards(
+            part = PersonCards(
+                cards.names,
                 {key: deck.id for key in own},
                 {key: progress for key, progress in cards.progress.items() if key[0] in own},
                 cards.failed,
@@ -164,7 +228,7 @@ def rate_card(
     now: datetime,
 ) -> ReviewCard:
     """Being able to read a card is enough to review it: the progress is one's own."""
-    rules = _rules(context)
+    rules = rules_of(context)
     with context.database.write() as session:
         card, deck = readable_card(session, person, card_id)
         if part not in parts_of(Kind(card.kind), card.front):
@@ -184,7 +248,7 @@ def undo_rating(
     context: Context, person: UUID | None, rating_id: UUID, *, now: datetime
 ) -> ReviewCard:
     """Only the last rating of a card: the others are already counted in the next ones."""
-    rules = _rules(context)
+    rules = rules_of(context)
     with context.database.write() as session:
         rating = store.find_rating(session, person, rating_id) if person else None
         if rating is None:
@@ -199,7 +263,7 @@ def undo_rating(
         return _shown(card, key[1], deck.name, back[0] if back else None, now, rules)
 
 
-def _rules(context: Context) -> Rules:
+def rules_of(context: Context) -> Rules:
     settings = context.settings
     return Rules(
         settings.day_start_hour_utc,
@@ -214,16 +278,17 @@ def _new_cards(context: Context, session: Session, person: UUID) -> int:
     return chosen or context.settings.new_cards_per_session
 
 
-def _cards_in(
-    session: Session, person: UUID, decks: list[Deck], card_ids: Iterable[UUID] = ()
-) -> _Cards:
-    """A card reached both through its deck and by itself counts once (CA-95)."""
-    card_ids = list(card_ids)
-    deck_ids = [deck.id for deck in decks]
+def person_cards(
+    session: Session, person: UUID, decks: list[Deck], alone: Iterable[tuple[Card, Deck]] = ()
+) -> PersonCards:
+    """These decks and these cards alone. A card reached both ways counts once (CA-95)."""
+    alone = list(alone)
+    deck_ids, card_ids = [deck.id for deck in decks], list({card.id for card, _ in alone})
     cards = deck_store.outlines(session, deck_ids, card_ids)
     progress, failed = store.progress_in(session, person, deck_ids, card_ids)
     suspended = store.suspended_in(session, person, deck_ids, card_ids)
-    return _Cards(
+    return PersonCards(
+        {deck.id: deck.name for deck in [*decks, *(deck for _, deck in alone)]},
         {card: deck for card, deck, _ in cards},
         {
             (card, part): progress.get((card, part))
@@ -236,7 +301,7 @@ def _cards_in(
     )
 
 
-def _count(cards: _Cards, now: datetime, rules: Rules) -> Counts:
+def _count(cards: PersonCards, now: datetime, rules: Rules) -> Counts:
     counts = count(cards.progress, failed=cards.failed, now=now, rules=rules)
     return replace(counts, suspended=len(cards.suspended))
 

@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { personApi } from "@/lib/api/person";
+import { openSource } from "@/lib/review/open";
 import { SIZES, type Choice, type Mode, type Source } from "@/lib/review/types";
 
 /** Réponses où il n'y a pas de deck à montrer : il n'existe pas, il est à quelqu'un d'autre, ou
@@ -33,21 +34,27 @@ export async function getCards(deck_id: string) {
 }
 
 /** Les cartes d'une source, et où j'en suis. */
-export async function getReview({ deckId, labelId }: Source, query: Choice) {
-  const api = await personApi();
-  const { data, response } = deckId
-    ? await api.GET("/api/decks/{deck_id}/review", {
-        params: { path: { deck_id: deckId }, query },
-      })
-    : labelId
-      ? await api.GET("/api/labels/{label_id}/review", {
-          params: { path: { label_id: labelId }, query },
-        })
-      : await api.GET("/api/review", { params: { query } });
+export async function getReview(source: Source, query: Choice) {
+  const { data, response } = await openSource(await personApi(), source, query);
   if (NO_DECK.includes(response.status)) notFound();
   if (!data) throw new Error(`GET review: ${response.status}`);
   return data;
 }
+
+export async function getExams() {
+  const { data, response } = await (await personApi()).GET("/api/exams");
+  if (!data) throw new Error(`GET /api/exams: ${response.status}`);
+  return data;
+}
+
+export const getExam = cache(async (exam_id: string) => {
+  const { data, response } = await (
+    await personApi()
+  ).GET("/api/exams/{exam_id}", { params: { path: { exam_id } } });
+  if (NO_DECK.includes(response.status)) notFound();
+  if (!data) throw new Error(`GET /api/exams/{exam_id}: ${response.status}`);
+  return data;
+});
 
 export async function getLabels() {
   const { data, response } = await (await personApi()).GET("/api/labels");

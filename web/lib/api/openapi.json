@@ -757,6 +757,303 @@
         }
       }
     },
+    "/api/exams": {
+      "get": {
+        "summary": "List Exams",
+        "description": "The nearest first.",
+        "operationId": "list_exams_api_exams_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ExamSummaryAnswer"
+                  },
+                  "type": "array",
+                  "title": "Response List Exams Api Exams Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create Exam",
+        "operationId": "create_exam_api_exams_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewExam"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatedExam"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/exams/preview": {
+      "post": {
+        "summary": "Preview Exam",
+        "description": "The work per day, before creating anything.",
+        "operationId": "preview_exam_api_exams_preview_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExamDraft"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExamPreview"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/exams/{exam_id}": {
+      "get": {
+        "summary": "Read Exam",
+        "operationId": "read_exam_api_exams__exam_id__get",
+        "parameters": [
+          {
+            "name": "exam_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Exam Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExamAnswer"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete Exam",
+        "operationId": "delete_exam_api_exams__exam_id__delete",
+        "parameters": [
+          {
+            "name": "exam_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Exam Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/exams/{exam_id}/review": {
+      "get": {
+        "summary": "Open Exam",
+        "operationId": "open_exam_api_exams__exam_id__review_get",
+        "parameters": [
+          {
+            "name": "exam_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Exam Id"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 1000,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExamReviewAnswer"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
     "/api/labels": {
       "get": {
         "summary": "List Labels",
@@ -1798,6 +2095,20 @@
         ],
         "title": "CountsAnswer"
       },
+      "CreatedExam": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "title": "CreatedExam"
+      },
       "DeckAnswer": {
         "properties": {
           "id": {
@@ -1903,6 +2214,209 @@
           "detail"
         ],
         "title": "ErrorAnswer"
+      },
+      "ExamAnswer": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "exam_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Exam On"
+          },
+          "days_left": {
+            "type": "integer",
+            "title": "Days Left"
+          },
+          "load": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LoadAnswer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "decks": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Decks"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Labels"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "exam_on",
+          "days_left",
+          "load",
+          "decks",
+          "labels"
+        ],
+        "title": "ExamAnswer"
+      },
+      "ExamDraft": {
+        "properties": {
+          "exam_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Exam On"
+          },
+          "deck_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Deck Ids",
+            "default": []
+          },
+          "label_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Label Ids",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "exam_on"
+        ],
+        "title": "ExamDraft",
+        "description": "A date, and the decks and labels to know on that day."
+      },
+      "ExamPreview": {
+        "properties": {
+          "days_left": {
+            "type": "integer",
+            "title": "Days Left"
+          },
+          "load": {
+            "$ref": "#/components/schemas/LoadAnswer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "days_left",
+          "load"
+        ],
+        "title": "ExamPreview"
+      },
+      "ExamReviewAnswer": {
+        "properties": {
+          "cards": {
+            "items": {
+              "$ref": "#/components/schemas/ReviewCardAnswer"
+            },
+            "type": "array",
+            "title": "Cards"
+          },
+          "next_return": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NextReturn"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "first_time": {
+            "type": "boolean",
+            "title": "First Time"
+          },
+          "counts": {
+            "$ref": "#/components/schemas/CountsAnswer"
+          },
+          "new_cards_per_session": {
+            "type": "integer",
+            "title": "New Cards Per Session"
+          },
+          "brought_back_after": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brought Back After"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cards",
+          "next_return",
+          "first_time",
+          "counts",
+          "new_cards_per_session",
+          "brought_back_after"
+        ],
+        "title": "ExamReviewAnswer",
+        "description": "`counts.due`: what is left for today. `brought_back_after`: a card that its rhythm would\nbring back after this many days, or more, comes back before the exam."
+      },
+      "ExamSummaryAnswer": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "exam_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Exam On"
+          },
+          "days_left": {
+            "type": "integer",
+            "title": "Days Left"
+          },
+          "load": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LoadAnswer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "exam_on",
+          "days_left",
+          "load"
+        ],
+        "title": "ExamSummaryAnswer",
+        "description": "`days_left` is negative once the date has passed; then there is no load."
       },
       "FacesAnswer": {
         "properties": {
@@ -2172,6 +2686,44 @@
         ],
         "title": "LabelledCardAnswer"
       },
+      "LoadAnswer": {
+        "properties": {
+          "card_count": {
+            "type": "integer",
+            "title": "Card Count"
+          },
+          "seen_count": {
+            "type": "integer",
+            "title": "Seen Count"
+          },
+          "new_today": {
+            "type": "integer",
+            "title": "New Today"
+          },
+          "known_today": {
+            "type": "integer",
+            "title": "Known Today"
+          },
+          "new_per_day": {
+            "type": "integer",
+            "title": "New Per Day"
+          },
+          "known_per_day": {
+            "type": "integer",
+            "title": "Known Per Day"
+          }
+        },
+        "type": "object",
+        "required": [
+          "card_count",
+          "seen_count",
+          "new_today",
+          "known_today",
+          "new_per_day",
+          "known_per_day"
+        ],
+        "title": "LoadAnswer"
+      },
       "Mode": {
         "type": "string",
         "enum": [
@@ -2216,6 +2768,43 @@
           "name"
         ],
         "title": "NewDeck"
+      },
+      "NewExam": {
+        "properties": {
+          "exam_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Exam On"
+          },
+          "deck_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Deck Ids",
+            "default": []
+          },
+          "label_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Label Ids",
+            "default": []
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "exam_on",
+          "name"
+        ],
+        "title": "NewExam"
       },
       "NewRating": {
         "properties": {

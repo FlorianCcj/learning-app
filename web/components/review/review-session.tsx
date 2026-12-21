@@ -106,6 +106,7 @@ export function ReviewSession({ source, review, mode, onBegin }: Props) {
         <ReviewCard
           key={turn}
           card={current}
+          broughtBackAfter={review.brought_back_after ?? undefined}
           showDeck={!source.deckId}
           position={t("position", { position: total - queue.length + 1, total })}
           answerShown={answerShown}

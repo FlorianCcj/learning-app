@@ -39,6 +39,9 @@ class Settings(BaseSettings):
     deck_name_max_chars: int = Field(default=100, ge=1)
     card_field_max_chars: int = Field(default=10_000, ge=1)
 
+    exam_final_days: int = Field(default=3, ge=1)
+    exam_max_days: int = Field(default=730, ge=1)
+
     label_name_max_chars: int = Field(default=50, ge=1)
     public_tags_max: int = Field(default=5, ge=0)
     public_tag_max_chars: int = Field(default=30, ge=1)
