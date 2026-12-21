@@ -1,14 +1,21 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Message } from "@/components/ui/message";
-import { browserApi } from "@/lib/api/browser";
-import { attempt } from "@/lib/api/refusal";
 import { openReview, sourcePage } from "@/lib/review/open";
 import { newRatingId, nextCard, withCard, withoutCard } from "@/lib/review/queue";
-import { GRADES, SIZES, type Grade, type Mode, type Review, type Source } from "@/lib/review/types";
+import { ratings } from "@/lib/review/ratings";
+import {
+  GRADES,
+  SIZES,
+  type Grade,
+  type Mode,
+  type Review,
+  type ReviewCard as CardToReview,
+  type Source,
+} from "@/lib/review/types";
 import { useAction } from "@/lib/use-send";
 import { Ended } from "./ended";
 import { GradesExplained } from "./grades-explained";
@@ -21,21 +28,29 @@ type Props = {
   onBegin: (mode: Mode, size?: number) => Promise<void>;
 };
 
+/** La carte telle que l'app la connaît sans réponse de l'API : elle attend, ou elle est finie. */
+function withoutAnswer(card: CardToReview, grade: Grade): CardToReview {
+  const wait = card.returns?.again.unit === "minute" ? card.returns.again.count : 0;
+  const again_at = grade === "again" ? new Date(Date.now() + wait * 60_000).toISOString() : null;
+  return { ...card, returns: undefined, again_at };
+}
+
 export function ReviewSession({ source, review, mode, onBegin }: Props) {
   const t = useTranslations("Review");
   const errors = useTranslations("Errors");
   const total = review.cards.length;
   const [explained, setExplained] = useState(!review.first_time || total === 0);
-  const [queue, setQueue] = useState(review.cards);
-  const [current, setCurrent] = useState(review.cards.at(0));
+  const [queue, setQueue] = useState<CardToReview[]>(review.cards);
+  const [current, setCurrent] = useState<CardToReview | undefined>(review.cards.at(0));
   const [answerShown, setAnswerShown] = useState(false);
-  const [ratings, setRatings] = useState<string[]>([]);
-  const [after, setAfter] = useState<Omit<Review, "cards">>(review);
+  // Les notes données, et la carte telle qu'elle était avant chacune.
+  const [given, setGiven] = useState<{ id: string; before: CardToReview }[]>([]);
+  // Inconnu quand le réseau est coupé à la fin de la session.
+  const [after, setAfter] = useState<Omit<Review, "cards"> | undefined>(review);
   // Change à chaque carte présentée, même si la même revient aussitôt.
   const [turn, setTurn] = useState(0);
-  const unsent = useRef<{ card: Review["cards"][number]; grade: Grade; id: string }>(undefined);
 
-  function present(cards: Review["cards"], card: Review["cards"][number] | undefined) {
+  function present(cards: CardToReview[], card: CardToReview | undefined) {
     setQueue(cards);
     setCurrent(card);
     setAnswerShown(false);
@@ -44,36 +59,31 @@ export function ReviewSession({ source, review, mode, onBegin }: Props) {
 
   const { run, refusal } = useAction(async (action: Grade | "undo") => {
     if (action === "undo") {
-      const last = ratings.at(-1);
+      const last = given.at(-1);
       if (!last) return;
-      const { data, refusal } = await attempt(
-        browserApi.DELETE("/api/ratings/{rating_id}", { params: { path: { rating_id: last } } }),
-      );
-      if (refusal) return refusal;
-      setRatings(ratings.slice(0, -1));
-      present(withCard(queue, data), data);
+      const sent = await ratings.deliver({ id: last.id, undo: true });
+      if (sent?.refusal) return sent.refusal;
+      const card = sent?.data ?? last.before;
+      setGiven(given.slice(0, -1));
+      present(withCard(queue, card), card);
       return;
     }
 
     if (!current) return;
-    // Après une coupure, la même note repart avec le même identifiant : elle ne compte qu'une fois.
-    if (unsent.current?.card !== current || unsent.current.grade !== action) {
-      unsent.current = { card: current, grade: action, id: newRatingId() };
-    }
-    const { id } = unsent.current;
-    const { data, refusal } = await attempt(
-      browserApi.POST("/api/ratings", { body: { id, card_id: current.id, part: current.part, grade: action } }),
-    );
-    if (refusal) return refusal;
-    unsent.current = undefined;
+    const id = newRatingId();
+    const { id: card_id, part } = current;
+    const sent = await ratings.deliver({ id, card_id, part, grade: action, at: Date.now() });
+    if (sent?.refusal) return sent.refusal;
+    // Sans réponse, la note partira plus tard et la session continue (D-101).
+    const card = sent?.data ?? withoutAnswer(current, action);
     // En bachotage, une carte hésitante revient aussi, jusqu'à « bien » ou « facile » (D-58).
-    const comesBack = data.again_at || (mode === "cram" && action === "hard");
-    const rest = comesBack ? withCard(queue, data) : withoutCard(queue, data);
+    const comesBack = card.again_at || (mode === "cram" && action === "hard");
+    const rest = comesBack ? withCard(queue, card) : withoutCard(queue, card);
     if (rest.length === 0) {
-      const { data } = await openReview(source, { mode: "due", size: SIZES[0] });
-      if (data) setAfter(data);
+      const next = sent && (await openReview(source, { mode: "due", size: SIZES[0] }));
+      setAfter(next?.data);
     }
-    setRatings([...ratings, id]);
+    setGiven([...given, { id, before: current }]);
     present(rest, nextCard(rest, Date.now()));
   });
 
@@ -126,7 +136,7 @@ export function ReviewSession({ source, review, mode, onBegin }: Props) {
           </ButtonLink>
         )}
         {total > 0 && (
-          <Button variant="ghost" disabled={ratings.length === 0} onClick={() => run("undo")}>
+          <Button variant="ghost" disabled={given.length === 0} onClick={() => run("undo")}>
             {t("undo")}
           </Button>
         )}

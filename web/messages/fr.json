@@ -160,6 +160,12 @@
     "finish": "Terminer",
     "beforeExam": "avant l'examen"
   },
+  "Ratings": {
+    "waiting": "{count, plural, one {Pas de réseau. # note sera envoyée plus tard.} other {Pas de réseau. # notes seront envoyées plus tard.}}",
+    "saved": "Réseau retrouvé. Vos notes sont enregistrées.",
+    "leftOut": "{count, plural, one {# note n'a pas compté : la carte a changé ou n'est plus là.} other {# notes n'ont pas compté : les cartes ont changé ou ne sont plus là.}}",
+    "close": "Fermer"
+  },
   "Exams": {
     "title": "Examens",
     "new": "Préparer un examen",
@@ -269,6 +275,8 @@
     "public_tag_too_long": "Une étiquette publique est trop longue : {limit, number} caractères au plus.",
     "rating_not_found": "Cette note n'existe plus.",
     "rating_not_last": "Cette carte a été notée de nouveau : seule sa dernière note s'annule.",
+    "rating_outdated": "Cette carte a changé de sens depuis votre note.",
+    "rating_too_old": "Cette note a plus de {limit, number} jours : elle ne compte plus.",
     "right_too_low": "Vous n'avez pas le droit de faire cela ici.",
     "separator_invalid": "Ce séparateur ne convient pas : un seul caractère, ni lettre ni chiffre.",
     "too_many_cards": "Ce fichier a trop de cartes : {limit, number} au plus. Découpez-le et importez-le en plusieurs fois.",

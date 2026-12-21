@@ -135,6 +135,7 @@ def edit_card(
     front: str,
     back: str,
     new_meaning: bool,
+    now: datetime,
 ) -> None:
     """A new meaning makes everyone start over (D-51). A new kind always is one."""
     with context.database.write() as session:
@@ -145,6 +146,7 @@ def edit_card(
             return
         if new_meaning or content.kind is not before.kind:
             review_store.delete_everyones_progress(session, card.id)
+            card.meaning_changed_at = now
         card.kind, card.front, card.back = content.kind, content.front, content.back
 
 

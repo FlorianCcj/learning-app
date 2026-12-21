@@ -7,8 +7,8 @@ import { LearnForm } from "./learn-form";
 type Props = {
   /** 0 : il n'y avait rien à réviser. */
   reviewed: number;
-  /** Où j'en suis maintenant. */
-  review: Omit<Review, "cards">;
+  /** Où j'en suis maintenant. Inconnu sans réseau. */
+  review?: Omit<Review, "cards">;
   onBegin: (mode: Mode, size?: number) => Promise<void>;
 };
 
@@ -18,7 +18,7 @@ export function Ended({ reviewed, review, onBegin }: Props) {
   const title = useRef<HTMLHeadingElement>(null);
   // La dernière carte vient de disparaître : le focus, et donc l'annonce, passe au bilan.
   useEffect(() => title.current?.focus(), []);
-  const { counts, next_return: next } = review;
+  const next = review?.next_return;
 
   return (
     <>
@@ -29,6 +29,16 @@ export function Ended({ reviewed, review, onBegin }: Props) {
         {reviewed > 0 && <p>{t("reviewed", { count: reviewed })}</p>}
         {next && <p>{t(next.days === 1 ? "nextTomorrow" : "nextInDays", next)}</p>}
       </div>
+      {review && <Next reviewed={reviewed} review={review} onBegin={onBegin} />}
+    </>
+  );
+}
+
+function Next({ reviewed, review, onBegin }: Props & Required<Pick<Props, "review">>) {
+  const t = useTranslations("Review");
+  const { counts } = review;
+  return (
+    <>
       {counts.due > 0 ? (
         <div className="flex flex-col items-start gap-3">
           <p>{t("stillDue", { count: counts.due })}</p>

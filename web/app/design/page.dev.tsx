@@ -9,6 +9,7 @@ import { Icon, ICON_NAMES } from "@/components/ui/icon";
 import { Markdown } from "@/components/ui/markdown";
 import { Menu } from "@/components/ui/menu";
 import { Message } from "@/components/ui/message";
+import { Tags } from "@/components/ui/tags";
 
 // Les composants dans les six thèmes, sur /design. En développement seulement : l'extension
 // `.dev.tsx` n'est pas lue en production (next.config.ts).
@@ -76,6 +77,7 @@ function Components() {
         <Badge icon="folder">Maths</Badge>
         <Badge icon="group">2nde</Badge>
       </div>
+      <Tags tags={[{ name: "Partiel", href: "/design" }, { name: "Anglais" }]} />
       <ul className="flex flex-wrap gap-4 text-sm">
         {ICON_NAMES.map((name) => (
           <li key={name}>

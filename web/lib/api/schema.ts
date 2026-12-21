@@ -952,6 +952,11 @@ export interface components {
              */
             part: string;
             grade: components["schemas"]["GradeName"];
+            /**
+             * Age Seconds
+             * @default 0
+             */
+            age_seconds: number;
         };
         /** NextReturn */
         NextReturn: {

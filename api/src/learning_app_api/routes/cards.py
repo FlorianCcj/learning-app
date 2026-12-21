@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends, status
 from pydantic import BaseModel
 
 from learning_app_api.auth.access import CurrentContext, Visitor, anyone
+from learning_app_api.auth.session import now
 from learning_app_api.domain.cards.content import Kind
 from learning_app_api.routes.errors import errors
 from learning_app_api.services import decks
@@ -57,7 +58,7 @@ def read_card(context: CurrentContext, person: Visitor, card_id: UUID) -> CardTo
 
 @router.put("/{card_id}", status_code=status.HTTP_204_NO_CONTENT, responses=errors(NotFound))
 def edit_card(context: CurrentContext, person: Visitor, card_id: UUID, change: CardChange) -> None:
-    decks.edit_card(context, person, card_id, **change.model_dump())
+    decks.edit_card(context, person, card_id, **change.model_dump(), now=now())
 
 
 @router.delete(

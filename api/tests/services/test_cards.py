@@ -103,7 +103,9 @@ def test_changing_a_card(
         )
     assert read_card(context, lea, card).reviewers == 2
 
-    edit_card(context, lea, card, kind=kind, front="Q !", back="R", new_meaning=new_meaning)
+    edit_card(
+        context, lea, card, kind=kind, front="Q !", back="R", new_meaning=new_meaning, now=NOW
+    )
 
     assert read_card(context, lea, card).content.front == "Q !"
     assert read_card(context, lea, card).reviewers == (2 if kept else 0)
@@ -112,7 +114,9 @@ def test_changing_a_card(
 def test_saving_without_a_change_keeps_everything(context: Context, lea: UUID, deck: UUID) -> None:
     card = add_card(context, lea, deck, front="Q", back="R", now=NOW).id
     rate(context, lea, card, "front")
-    edit_card(context, lea, card, kind=Kind.ONE_WAY, front=" Q ", back="R", new_meaning=True)
+    edit_card(
+        context, lea, card, kind=Kind.ONE_WAY, front=" Q ", back="R", new_meaning=True, now=NOW
+    )
 
     assert read_card(context, lea, card).reviewers == 1
 
@@ -122,7 +126,14 @@ def test_a_correction_that_removes_a_hole(context: Context, lea: UUID, deck: UUI
     for part in ("c1", "c3"):
         rate(context, lea, card, part)
     edit_card(
-        context, lea, card, kind=Kind.CLOZE, front="Le {{c1::noyau}}", back="", new_meaning=False
+        context,
+        lea,
+        card,
+        kind=Kind.CLOZE,
+        front="Le {{c1::noyau}}",
+        back="",
+        new_meaning=False,
+        now=NOW,
     )
 
     review = open_review(context, lea, deck, now=NOW)
@@ -162,7 +173,14 @@ def test_someone_else_changes_and_deletes_nothing(
             lambda who: read_card(context, who, card),
             lambda who: delete_card(context, who, card),
             lambda who: edit_card(
-                context, who, card, kind=Kind.ONE_WAY, front="X", back="X", new_meaning=False
+                context,
+                who,
+                card,
+                kind=Kind.ONE_WAY,
+                front="X",
+                back="X",
+                new_meaning=False,
+                now=NOW,
             ),
         ):
             with pytest.raises(NotFound, match="card_not_found"):

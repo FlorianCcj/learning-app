@@ -142,7 +142,7 @@ Parcours : je crée un examen avec une date et des decks. L'app me dit combien d
 
 ## Lot 8 · Réviser sur téléphone, même sans réseau
 
-- Statut : à faire
+- Statut : livré, en revue
 - Issue : [#16](https://github.com/FlorianCcj/learning-app/issues/16)
 - Dépend de : lot 2
 - Exigences : CA-71, CA-99
@@ -150,10 +150,10 @@ Parcours : je crée un examen avec une date et des decks. L'app me dit combien d
 
 Parcours : j'installe l'app sur l'écran d'accueil de mon téléphone et je révise dans les transports. Si le réseau coupe, je continue ma session et mes notes partent au retour du réseau.
 
-- [ ] Étant donné un écran de 375 px de large, quand je crée une carte et que je révise, alors rien ne défile horizontalement. (CA-99)
+- [x] Étant donné un écran de 375 px de large, quand je crée une carte et que je révise, alors rien ne défile horizontalement. (CA-99)
 - [ ] Étant donné un iPhone et un téléphone Android, quand j'installe l'app sur l'écran d'accueil, alors elle s'ouvre comme une app. À essayer sur de vrais appareils. (CA-99)
-- [ ] Étant donné une session commencée, quand le réseau coupe, alors je continue à noter, et l'app dit combien de notes attendent. (CA-71)
-- [ ] Étant donné des notes en attente, quand le réseau revient, alors chacune compte une seule fois, même si elle est envoyée deux fois. (CA-71)
+- [x] Étant donné une session commencée, quand le réseau coupe, alors je continue à noter, et l'app dit combien de notes attendent. (CA-71)
+- [x] Étant donné des notes en attente, quand le réseau revient, alors chacune compte une seule fois, même si elle est envoyée deux fois. (CA-71)
 
 ## Lot 9 · Régler l'app
 

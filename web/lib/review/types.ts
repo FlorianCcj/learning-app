@@ -2,7 +2,9 @@ import type { components } from "@/lib/api/schema";
 
 export type Review = components["schemas"]["ReviewAnswer"] &
   Partial<Pick<components["schemas"]["ExamReviewAnswer"], "brought_back_after">>;
-export type ReviewCard = components["schemas"]["ReviewCardAnswer"];
+type CardFromApi = components["schemas"]["ReviewCardAnswer"];
+/** Sans `returns`, l'app ne sait pas quand la carte reviendra : la note n'est pas encore partie. */
+export type ReviewCard = Omit<CardFromApi, "returns"> & Partial<Pick<CardFromApi, "returns">>;
 export type Grade = components["schemas"]["GradeName"];
 export type Mode = components["schemas"]["Mode"];
 

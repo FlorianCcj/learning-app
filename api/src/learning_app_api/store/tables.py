@@ -92,6 +92,8 @@ class Card(Table):
     front: Mapped[str]
     back: Mapped[str]
     created_at: Mapped[datetime]
+    # Ratings given before are about another card: they do not count any more.
+    meaning_changed_at: Mapped[datetime | None]
 
 
 class CardProgress(Table):

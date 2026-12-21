@@ -132,21 +132,3 @@ test(
     await expect(page.getByRole("heading", { name: "Session terminée" })).toBeFocused();
   },
 );
-
-test.describe("sans réseau", () => {
-  test.use({ allowedErrors: /ERR_FAILED/ });
-
-  test("la carte reste là et la note peut être redonnée", async ({ page }) => {
-    await createCards(page, "Biologie", CARDS.slice(0, 1));
-    await startLearning(page);
-    await showAnswer(page).click();
-    await page.route("**/api/ratings", (route) => route.abort());
-    await grade(page, "Bien").click();
-    await expect(page.getByRole("main").getByRole("alert")).toContainText("connexion");
-    await expect(page.getByText(CARDS[0][1])).toBeVisible();
-
-    await page.unroute("**/api/ratings");
-    await grade(page, "Bien").click();
-    await expect(page.getByText("1 carte révisée", { exact: true })).toBeVisible();
-  });
-});

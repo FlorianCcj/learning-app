@@ -160,6 +160,12 @@
     "finish": "Finish",
     "beforeExam": "before the exam"
   },
+  "Ratings": {
+    "waiting": "{count, plural, one {No network. # grade will be sent later.} other {No network. # grades will be sent later.}}",
+    "saved": "Back online. Your grades are saved.",
+    "leftOut": "{count, plural, one {# grade did not count: the card changed or is gone.} other {# grades did not count: the cards changed or are gone.}}",
+    "close": "Close"
+  },
   "Exams": {
     "title": "Exams",
     "new": "Prepare an exam",
@@ -269,6 +275,8 @@
     "public_tag_too_long": "A public tag is too long: {limit, number} characters at most.",
     "rating_not_found": "This rating no longer exists.",
     "rating_not_last": "This card was rated again: only its last rating can be undone.",
+    "rating_outdated": "This card has changed its meaning since your grade.",
+    "rating_too_old": "This grade is more than {limit, number} days old: it does not count any more.",
     "right_too_low": "You are not allowed to do this here.",
     "separator_invalid": "This separator does not work: a single character, neither a letter nor a digit.",
     "too_many_cards": "This file has too many cards: {limit, number} at most. Split it and import it in several parts.",

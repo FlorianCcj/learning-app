@@ -79,11 +79,11 @@ function Grades({
       className="grid grid-cols-2 gap-3 sm:grid-cols-4"
     >
       {GRADES.map((grade, index) => {
-        const { unit, count } = card.returns[grade];
+        const { unit, count } = card.returns?.[grade] ?? {};
         const wait =
-          unit === "day" && count >= broughtBackAfter
+          unit === "day" && count !== undefined && count >= broughtBackAfter
             ? t("beforeExam")
-            : t(`in.${unit}`, { count });
+            : unit && t(`in.${unit}`, { count: count ?? 0 });
         return (
           <Button
             key={grade}
@@ -93,7 +93,7 @@ function Grades({
             onClick={() => onGrade(grade)}
           >
             <span>{t(`grades.${grade}`)}</span>{" "}
-            <span className="text-sm font-normal text-muted">{wait}</span>
+            {wait && <span className="text-sm font-normal text-muted">{wait}</span>}
             <kbd aria-hidden="true" className="hidden text-xs text-muted sm:inline">
               {index + 1}
             </kbd>

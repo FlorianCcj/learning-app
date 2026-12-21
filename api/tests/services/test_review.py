@@ -6,10 +6,11 @@ from uuid import UUID, uuid7
 import pytest
 from sqlalchemy import text
 
+from learning_app_api.domain.cards.content import Kind
 from learning_app_api.domain.review.schedule import Grade
 from learning_app_api.domain.review.session import Counts, Mode
 from learning_app_api.services.context import AccountRequired, Context, NotFound, Refused
-from learning_app_api.services.decks import add_card, create_deck, list_cards
+from learning_app_api.services.decks import add_card, create_deck, edit_card, list_cards
 from learning_app_api.services.review import (
     ReviewCard,
     open_review,
@@ -333,3 +334,77 @@ def test_all_my_decks_are_reviewed_at_once(context: Context) -> None:
     assert len(decks) == len(overview(context, stranger, now=NOW).decks) + 1
     assert overview(context, None, now=NOW).decks == []
     assert open_review(context, None, None, now=NOW).cards == []
+
+
+def test_a_rating_sent_late_counts_at_the_time_it_was_given(context: Context) -> None:
+    """CA-71: given in a train, sent four hours or two days later, even twice."""
+    person, deck = person_with_deck(context, cards=1)
+    [card] = offered(context, person, deck)
+    later = NOW + timedelta(days=2)
+    for _ in range(2):
+        rate_card(
+            context,
+            person,
+            UUID(int=1),
+            card_id=card.id,
+            grade=Grade.GOOD,
+            age=timedelta(days=2),
+            now=later,
+        )
+
+    assert rows(context, "review_log") == 1
+    back = NOW + card.returns[Grade.GOOD]
+    assert offered(context, person, deck, back - timedelta(days=1)) == []
+    assert len(offered(context, person, deck, back)) == 1
+
+
+def test_a_late_rating_does_not_undo_a_newer_one(context: Context) -> None:
+    person, deck = person_with_deck(context, cards=1)
+    [card] = offered(context, person, deck)
+    grade(context, person, card, Grade.EASY, now=NOW)
+    before = open_review(context, person, deck, now=NOW).next_return
+    rate_card(
+        context,
+        person,
+        uuid7(),
+        card_id=card.id,
+        grade=Grade.AGAIN,
+        age=timedelta(days=1),
+        now=NOW,
+    )
+
+    assert open_review(context, person, deck, now=NOW).next_return == before
+
+
+def test_a_rating_too_old_or_about_another_meaning_is_left_out(context: Context) -> None:
+    person, deck = person_with_deck(context, cards=1)
+    [card] = offered(context, person, deck)
+
+    def late(days: int) -> None:
+        rate_card(
+            context,
+            person,
+            uuid7(),
+            card_id=card.id,
+            grade=Grade.GOOD,
+            age=timedelta(days=days),
+            now=NOW + timedelta(days=40),
+        )
+
+    with pytest.raises(Refused, match="rating_too_old"):
+        late(31)
+    changed = NOW + timedelta(days=20)
+    edit_card(
+        context,
+        person,
+        card.id,
+        kind=Kind.ONE_WAY,
+        front="x",
+        back="y",
+        new_meaning=True,
+        now=changed,
+    )
+    with pytest.raises(Refused, match="rating_outdated"):
+        late(21)
+    late(19)
+    assert rows(context, "review_log") == 1

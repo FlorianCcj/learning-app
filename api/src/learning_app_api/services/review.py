@@ -225,10 +225,13 @@ def rate_card(
     card_id: UUID,
     part: str = FRONT,
     grade: Grade,
+    age: timedelta = timedelta(),
     now: datetime,
 ) -> ReviewCard:
-    """Being able to read a card is enough to review it: the progress is one's own."""
+    """Being able to read a card is enough to review it: the progress is one's own. `age`: how
+    long ago it was graded, when it could not be sent at once (D-101)."""
     rules = rules_of(context)
+    rated_at = now - age
     with context.database.write() as session:
         card, deck = readable_card(session, person, card_id)
         if part not in parts_of(Kind(card.kind), card.front):
@@ -237,9 +240,14 @@ def rate_card(
         found = store.find_progress(session, person, key)
         progress = found[0] if found else None
         if store.find_rating(session, person, rating_id) is None:
-            progress = rate(progress, grade, now=now, rules=rules)
+            max_days = context.settings.rating_max_age_days
+            if age > timedelta(days=max_days):
+                raise Refused("rating_too_old", limit=max_days)
+            if card.meaning_changed_at and rated_at < card.meaning_changed_at:
+                raise Refused("rating_outdated")
+            progress = rate(progress, grade, now=rated_at, rules=rules)
             store.add_rating(
-                session, person, rating_id, key=key, grade=grade, after=progress, now=now
+                session, person, rating_id, key=key, grade=grade, after=progress, now=rated_at
             )
         return _shown(card, part, deck.name, progress, now, rules)
 

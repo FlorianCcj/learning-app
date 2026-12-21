@@ -13,6 +13,7 @@ import {
   Nunito,
   Source_Sans_3,
 } from "next/font/google";
+import { RatingsStatus } from "@/components/review/ratings-status";
 import { AppVersion } from "./app-version";
 import { AppearancePicker } from "./appearance-picker";
 import { appearanceScript } from "./appearance";
@@ -48,6 +49,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { default: t("name"), template: `%s · ${t("name")}` },
     description: t("description"),
+    // Sur iPhone, une app installée s'ouvre sans la barre de Safari.
+    appleWebApp: { capable: true, title: t("name") },
   };
 }
 
@@ -91,6 +94,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
               <AppearancePicker />
             </div>
           </header>
+          <RatingsStatus />
           {children}
           <footer className="px-6 py-3 text-sm text-muted">
             <Suspense fallback="…">

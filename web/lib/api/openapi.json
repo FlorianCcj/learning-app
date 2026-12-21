@@ -2825,6 +2825,13 @@
           },
           "grade": {
             "$ref": "#/components/schemas/GradeName"
+          },
+          "age_seconds": {
+            "type": "integer",
+            "maximum": 31622400.0,
+            "minimum": 0.0,
+            "title": "Age Seconds",
+            "default": 0
           }
         },
         "type": "object",

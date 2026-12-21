@@ -129,12 +129,18 @@ class ReviewSettings(BaseModel):
     new_cards_per_session: int = Field(ge=1, le=SESSION_MAX_CARDS)
 
 
+YEAR = 366 * 24 * 3600
+
+
 class NewRating(BaseModel):
     # Chosen by the browser: the same rating sent twice counts once (D-101).
     id: UUID
     card_id: UUID
     part: str = FRONT
     grade: GradeName
+    # How long ago, when it could not be sent at once. An age rather than a time: the clock of
+    # the device can be wrong.
+    age_seconds: int = Field(default=0, ge=0, le=YEAR)
 
 
 @router.get("/review", responses=errors())
@@ -227,6 +233,7 @@ def rate_card(context: CurrentContext, person: Visitor, rating: NewRating) -> Re
         card_id=rating.card_id,
         part=rating.part,
         grade=Grade[rating.grade.name],
+        age=timedelta(seconds=rating.age_seconds),
         now=now(),
     )
     return ReviewCardAnswer.of(card)

@@ -4,6 +4,7 @@ Comment l'app est construite. Ce qu'elle doit faire est dans [INTENT.md](../INTE
 
 | Version | Date | Changement |
 |---------|------|------------|
+| 0.16 | 2026-12-20 | Lot 8 : notes gardées sur l'appareil et envoyées avec leur âge (`age_seconds`) ; colonne `meaning_changed_at` ; `RATING_MAX_AGE_DAYS` ; manifeste et icônes |
 | 0.15 | 2026-12-20 | Lot 7 : examens (`exams`, `exam_targets`) : plan calculé par `domain/review/exam.py`, jamais enregistré ; `EXAM_MAX_DAYS` |
 | 0.14 | 2026-12-20 | Lot 6 : étiquettes personnelles (`labels`, `label_items`), étiquettes publiques préparées (`public_tags`), source de révision « étiquette » |
 | 0.13 | 2026-12-20 | Lot 5 : types de cartes (colonne `kind`), parties déduites du texte ; pour une carte à trous, le verso porte le complément ; `react-markdown` et `remark-breaks` affichent les cartes |
@@ -204,7 +205,7 @@ sequenceDiagram
   participant A as API
   N->>A: ouvrir une session
   A-->>N: cartes, états, 4 intervalles possibles par carte
-  Note over N: note donnée : identifiant unique + heure,<br/>gardée sur l'appareil (IndexedDB)
+  Note over N: note donnée : identifiant unique + heure,<br/>gardée sur l'appareil (localStorage)
   N--xA: envoi impossible
   Note over N: « 3 notes en attente »
   N->>A: envoi des notes, au retour du réseau
@@ -212,7 +213,9 @@ sequenceDiagram
 ```
 
 - L'identifiant, avec la personne, est la clé de `review_log` : une note renvoyée ne compte qu'une fois, et personne n'apprend quels identifiants les autres ont utilisés.
-- L'API refait le calcul avec l'heure de la note, bornée entre l'ouverture de la session et maintenant.
+- Le navigateur envoie l'âge de la note, en secondes, et non son heure : l'horloge d'un téléphone peut être fausse. L'API refait le calcul au moment où la note a été donnée.
+- Sans réponse au bout de 8 secondes, le réseau est considéré comme coupé. Les notes repartent dans l'ordre : au retour du réseau, au chargement d'une page, sinon toutes les 15 secondes.
+- Sans réseau, l'app n'annonce pas quand une carte ratée reviendra : seule l'API le calcule.
 - Note écartée, et la personne en est informée : accès perdu entre-temps, carte changée de sens depuis, ou note trop ancienne (défaut : 30 jours).
 - « Annuler la dernière note » rétablit l'état d'avant, gardé dans `review_log`.
 
@@ -427,7 +430,9 @@ Chacune est une variable d'environnement, documentée dans `.env.example` (D-134
 | `AGAIN_MINUTES` | 10 | Retour d'une carte « à revoir » |
 | `FSRS_RETENTION` | 0.9 | Part de cartes dont on veut se souvenir |
 | `FRAGILE_BELOW` | 0.7 | Seuil de « fragile » |
+| `RATING_MAX_AGE_DAYS` | 30 | Note donnée sans réseau : âge maximal à l'arrivée |
 | `EXAM_FINAL_DAYS` | 3 | Derniers jours d'un examen |
+| `EXAM_MAX_DAYS` | 730 | Date d'examen la plus lointaine |
 | `SESSION_DAYS` | 30 | Session sans visite |
 | `MIN_AGE`, `MIN_AGE_LAW`, `MIN_AGE_LAW_URL` | 15, article 45, son lien | Âge minimum (D-89, D-90) |
 | `BACKUP_DAYS` | 1 | Conservation des sauvegardes ; 1 jour chez Turso gratuit |

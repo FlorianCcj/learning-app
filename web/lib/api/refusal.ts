@@ -30,6 +30,8 @@ export const ERROR_CODES = [
   "public_tag_too_long",
   "rating_not_found",
   "rating_not_last",
+  "rating_outdated",
+  "rating_too_old",
   "right_too_low",
   "separator_invalid",
   "too_many_cards",
