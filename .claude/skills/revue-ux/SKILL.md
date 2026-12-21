@@ -37,7 +37,7 @@ Une étape absente des écrans est un constat : chercher ce qui manque, pas seul
 ## 4. Passer la grille de l'app
 
 - **Révision** : une action principale par écran ; note annulable tout de suite ; tout au clavier ; réponse annoncée aux lecteurs d'écran (D-83).
-- **Mots** : Étiquette, Dossier, Groupe, jamais « label » (D-69) ; mots neutres (D-82) ; aucun terme de spec à l'écran.
+- **Mots** : Étiquette, Dossier, Groupe, jamais « label » (D-69) ; aucun terme de spec à l'écran.
 - **Vie privée** : que des pseudonymes (D-60) ; aucun écran ne révèle si une adresse a un compte (D-62), ni qui a signalé (D-73).
 - **Actions qui touchent les autres** : nombre de personnes annoncé, confirmation, retour arrière quand il existe. Le bouton dangereux est en contour, avec une icône (D-105).
 - **États** : vide, chargement, erreur, sans réseau, droit insuffisant, sans compte, très gros deck.

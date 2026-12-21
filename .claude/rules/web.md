@@ -12,7 +12,7 @@ Avant d'écrire du Next.js, lis `web/AGENTS.md` et le guide utile dans `web/node
 - **Apparence par les tokens** (D-48) : couleurs, polices et rayons passent par les utilitaires et classes de `web/app/globals.css` (`bg-surface`, `text-muted`, `.btn`, `.card`…). Une nouvelle couleur se définit dans les six blocs de `web/app/themes.css`, une forme dans les trois blocs de style.
 - **Composants d'abord** : boutons, champs, cartes, badges et icônes viennent de `web/components/ui`. Un nouveau composant s'ajoute à `web/app/design/page.dev.tsx`.
 - **Aucun texte d'interface en dur** : français et anglais (D-86). Ils vont dans `web/messages/`, dans chaque langue.
-- **Vocabulaire** : Étiquette, Dossier ou Groupe, jamais « label » (D-69). Mots neutres (D-82).
+- **Vocabulaire** : Étiquette, Dossier ou Groupe, jamais « label » (D-69).
 - **Accessible** : utilisable au clavier, avec un lecteur d'écran, et à 320 px de large sans défilement horizontal.
 - **En-têtes de sécurité** : ils vivent dans `web/proxy.ts` (CSP) et `web/next.config.ts`. Un script en ligne porte le nonce de la page. On ne les assouplit pas sans décision.
 
