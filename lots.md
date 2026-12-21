@@ -516,7 +516,7 @@ Relevés par la revue ou le contrôle de sécurité. Un constat = une ligne.
 | 7 | 2026-12-21 | Sécurité PR 20 | Moyenne : un administrateur qui a créé un deck signalé voit qui l'a signalé et le texte du signalement (contraire à D-73). | `services/reports.py` | #27 | corrigé |
 | 8 | 2026-12-21 | Sécurité PR 20 | Faible : `.gitignore` n'ignore ni `.vercel/`, ni `*secrets*.env`, ni `*.pwd`, ni les bases `*.sqlite*`, ni `.claude/settings.local.json`. | `.gitignore` | #28 | corrigé |
 | 9 | 2026-12-21 | Sécurité PR 20 | Faible : sur Vercel, `/api` va droit à l'API, qui n'envoie aucun en-tête de sécurité (CSP, `nosniff`) ; HSTS n'est défini nulle part. Comportement de Vercel non vérifié. | `vercel.json` (`docs/deploiement.md`), API | #29 | corrigé |
-| 10 | 2026-12-21 | Sécurité PR 20 | Faible : par défaut, `docker-compose.yml` lance le mock Google avec un administrateur et publie ses ports sur toutes les interfaces : une personne du même réseau peut s'y connecter en administrateur. | `docker-compose.yml` | #30 | ouvert |
+| 10 | 2026-12-21 | Sécurité PR 20 | Faible : par défaut, `docker-compose.yml` lance le mock Google avec un administrateur et publie ses ports sur toutes les interfaces : une personne du même réseau peut s'y connecter en administrateur. | `docker-compose.yml` | #30 | corrigé |
 
 ## Idées hors lot
 

@@ -2,6 +2,8 @@
 
 Mettre en ligne le site, l'API et la base, puis vérifier, revenir en arrière et dépanner. Le pourquoi est dans [DECISIONS.md](DECISIONS.md) (D-140 à D-145), l'architecture dans le [TAD](specs/tad.md), sections 1 et 8.
 
+> **`docker-compose.yml` ne sert pas à déployer.** Il lance l'app pour cette machine, en développement, avec le faux Google et un administrateur de test, ports ouverts sur `127.0.0.1` seulement (`BIND_ADDRESS`, #30). Le déploiement passe par Vercel et Turso, comme ci-dessous.
+
 > **Comptes de test seulement.** Les offres gratuites de Vercel et de Turso n'ont pas de contrat de traitement des données, et celle de Vercel exclut l'usage commercial. Avant d'accueillir une vraie personne, voir le TAD, section 8.
 
 ## Ce qui est essayé, ce qui ne l'est pas
