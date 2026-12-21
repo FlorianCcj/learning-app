@@ -12,7 +12,7 @@ from uuid import UUID
 
 from learning_app_api.domain.cards.content import Content, Kind
 from learning_app_api.domain.exports.anki import ExportedCard, write_anki
-from learning_app_api.services.access import readable_deck
+from learning_app_api.services.access import readable_deck, require_account
 from learning_app_api.services.context import AccountRequired, Context
 from learning_app_api.store import accounts as account_store
 from learning_app_api.store import decks as deck_store
@@ -126,15 +126,16 @@ def _pieces(context: Context, person: UUID, now: datetime) -> Iterator[str]:
 def export_deck_to_anki(
     context: Context, person: UUID | None, deck_id: UUID, *, now: datetime
 ) -> AnkiFile:
-    """A deck I can read, with my own labels as tags; never the progress (D-25)."""
+    """A deck I can read, with my own labels as tags; never the progress (D-25). As a copy,
+    it needs an account (CA-68)."""
     with context.database.read() as session:
-        deck = readable_deck(session, person, deck_id)
+        me = require_account(session, person)
+        deck = readable_deck(session, me.id, deck_id)
         contents = deck_store.cards_of(session, deck)
         mine: dict[UUID, list[str]] = defaultdict(list)
-        if person is not None:
-            for name, _, card_id in store.my_label_items(session, person):
-                if card_id:
-                    mine[card_id].append(name)
+        for name, _, card_id in store.my_label_items(session, me.id):
+            if card_id:
+                mine[card_id].append(name)
         cards = [
             ExportedCard(
                 Content(Kind(card.kind), card.front, card.back), tuple(sorted(mine[card.id]))

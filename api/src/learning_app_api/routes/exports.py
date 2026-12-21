@@ -40,7 +40,7 @@ def export_my_data(context: CurrentContext, person: Visitor) -> StreamingRespons
 
 @router.get(
     "/decks/{deck_id}/anki",
-    responses=errors(NotFound)
+    responses=errors(AccountRequired, NotFound)
     | {200: {"content": {"application/octet-stream": {"schema": {"type": "string"}}}}},
 )
 async def export_deck_to_anki(context: CurrentContext, person: Visitor, deck_id: UUID) -> Response:

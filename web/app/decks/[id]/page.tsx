@@ -198,7 +198,7 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
           />
         )}
         {kind === "account" && cards.length > 0 && <CopyDeck deckId={id} />}
-        {cards.length > 0 && (
+        {kind === "account" && cards.length > 0 && (
           <ButtonDownload href={`/api/decks/${id}/anki`}>{exportTexts("anki")}</ButtonDownload>
         )}
         {publication?.public && deck.creator && (

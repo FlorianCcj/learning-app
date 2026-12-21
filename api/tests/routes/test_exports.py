@@ -48,3 +48,20 @@ def test_a_deck_for_anki(join) -> None:
     assert "filename*=UTF-8''%C3%89t%C3%A9.apkg" in answer.headers["content-disposition"]
     assert "collection.anki21" in ZipFile(BytesIO(answer.content)).namelist()
     assert sam.get(f"/api/decks/{deck}/anki").status_code == 404
+
+
+def test_exporting_a_deck_needs_an_account(join, make_client) -> None:
+    """CA-68, #23: as for a copy, someone without an account who reads by a link cannot export."""
+    alice = join("alice")
+    deck = alice.post("/api/decks", json={"name": "Analyse"}).json()["id"]
+    alice.post(f"/api/decks/{deck}/cards", json={"front": "f", "back": "b"})
+    made = alice.post(f"/api/accesses/deck/{deck}/links", json={"days": 7, "max_uses": None})
+    assert made.status_code == 200
+    guest = make_client()
+    assert (
+        guest.post("/api/reading-links/open", json={"token": made.json()["token"]}).status_code
+        == 200
+    )
+    assert guest.get(f"/api/decks/{deck}").status_code == 200
+    assert guest.get(f"/api/decks/{deck}/anki").status_code == 401
+    assert alice.get(f"/api/decks/{deck}/anki").status_code == 200
