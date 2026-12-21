@@ -1,8 +1,9 @@
 from collections import Counter
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 from functools import partial
+from math import ceil
 from uuid import UUID
 
 from sqlalchemy.orm import Session
@@ -56,6 +57,10 @@ class DeckSummary:
     # Someone else has a right on it, or will have one.
     shared: bool
     copied_from: str | None = None
+    # Deleted: how many days are left before it is erased.
+    erased_in_days: int | None = None
+    # Only my cards, from a deck that someone else deleted.
+    kept: bool = False
 
 
 @dataclass(frozen=True)
@@ -150,9 +155,16 @@ def summaries(
             deck.id in in_review,
             deck.id in shared,
             deck.copied_from,
+            _days_left(deck),
+            bool(deck.kept),
         )
         for deck, path in decks.items()
     ]
+
+
+def _days_left(deck: Deck) -> int | None:
+    left = deck.erase_at and deck.erase_at - clock.now()
+    return left and ceil(left / timedelta(days=1))
 
 
 def among_reviewed(session: Session, person: UUID, decks: Iterable[Deck]) -> list[Deck]:
@@ -205,7 +217,7 @@ def card_contents(
                 card.id,
                 store.content_of(card),
                 can_edit=right >= Right.EDIT,
-                can_delete=person in (card.creator_id, deck.creator_id),
+                can_delete=right >= Right.EDIT and person in (card.creator_id, deck.creator_id),
                 can_manage=right >= Right.MANAGE,
                 copied_from=card.copied_from,
                 suspended=card.id in suspended,
@@ -361,16 +373,9 @@ def put_aside(session: Session, person: UUID | None, card_id: UUID, *, now: date
     card, deck = readable_card(session, person, card_id)
     if person not in (card.creator_id, deck.creator_id):
         raise Forbidden("card_of_someone_else")
+    if deck.erase_at:
+        raise Forbidden("deck_being_deleted")
     store.put_aside(session, card, person, now=now)
-
-
-def delete_deck(context: Context, person: UUID | None, deck_id: UUID) -> None:
-    """By its creator only (D-21)."""
-    with context.database.write() as session:
-        deck = readable_deck(session, person, deck_id)
-        if deck.creator_id != person:
-            raise Forbidden
-        store.delete(session, deck)
 
 
 def accepted_content(context: Context, kind: Kind, front: str, back: str) -> Content:

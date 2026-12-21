@@ -11,7 +11,7 @@ from learning_app_api.domain.cards.content import Kind
 from learning_app_api.domain.review.schedule import Grade
 from learning_app_api.domain.review.session import Mode
 from learning_app_api.services.context import Context, Forbidden, NotFound, Refused
-from learning_app_api.services.decks import delete_deck, edit_card, list_cards, list_decks
+from learning_app_api.services.decks import edit_card, list_cards, list_decks
 from learning_app_api.services.review import (
     open_review,
     rate_card,
@@ -21,6 +21,7 @@ from learning_app_api.services.review import (
     suspend_for_all,
 )
 from learning_app_api.services.sharing import list_accesses, revoke
+from learning_app_api.services.trash import delete_now
 
 
 @pytest.fixture
@@ -50,7 +51,7 @@ def test_managing_gives_at_most_the_management(
         with pytest.raises(Forbidden):
             give(context, sam, deck, "nina", right)
     with pytest.raises(Forbidden):
-        delete_deck(context, sam, deck)
+        delete_now(context, sam, deck, now=NOW)
     with pytest.raises(Refused, match="share_with_creator"):
         give(context, sam, deck, "alice_d")
     give(context, sam, deck, "nina", Right.MANAGE)
@@ -74,7 +75,7 @@ def test_an_owner_adds_owners_but_never_touches_the_creator(
     creator = list_accesses(context, sam, DECK, deck).entries[0]
     assert (creator.name, creator.id, creator.removable) == ("alice_d", None, False)
     with pytest.raises(Forbidden):
-        delete_deck(context, sam, deck)
+        delete_now(context, sam, deck, now=NOW)
     revoke(context, nina, access_of(context, nina, deck, "sam_k"), now=NOW)
     assert entries(context, alice, deck) == [
         ("alice_d", Right.CREATE, Origin.CREATOR),

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { GuestNotices } from "@/components/account/guest-notices";
 import { Screen } from "@/components/screen";
+import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Message } from "@/components/ui/message";
@@ -27,7 +28,7 @@ export default async function DecksPage({ searchParams }: PageProps<"/decks">) {
   const added = Number(addedText);
   const shown = FILTERS.find((filter) => filter === show) ?? "all";
   const t = await getTranslations("Decks");
-  const [decks, labels, { guest }, account, access, alone, sharedCards] = await Promise.all([
+  const [decks, labels, { guest }, account, access, alone, sharedCards, trash] = await Promise.all([
     getDecks(),
     getLabels(),
     getMe(),
@@ -35,6 +36,7 @@ export default async function DecksPage({ searchParams }: PageProps<"/decks">) {
     getTranslations("Access"),
     getSharedCards(),
     getTranslations("SharedCards"),
+    getTranslations("Trash"),
   ]);
   const mine = LISTED.mine(decks);
 
@@ -70,12 +72,14 @@ export default async function DecksPage({ searchParams }: PageProps<"/decks">) {
         <ul className="flex flex-col gap-3">
           {LISTED[shown](decks).map((deck) => (
             <li key={deck.id}>
-              <Card className="flex flex-col gap-1">
+              <Card className="flex flex-col items-start gap-1">
                 <Link href={`/decks/${deck.id}`} className="font-semibold underline wrap-anywhere">
                   {deck.name}
                 </Link>
+                {deck.erased_in_days !== null && <Badge>{trash("deleted")}</Badge>}
                 <span className="text-sm text-muted">
                   {[
+                    deck.erased_in_days !== null && trash("left", { days: deck.erased_in_days }),
                     t("count", { count: deck.card_count }),
                     deck.creator && t("by", { name: deck.creator }),
                     deck.creator && access(`rights.${deck.right}`),
@@ -92,6 +96,9 @@ export default async function DecksPage({ searchParams }: PageProps<"/decks">) {
         <ButtonLink href="/decks/new">{t("new")}</ButtonLink>
         <ButtonLink href="/import" variant="secondary">
           {t("import")}
+        </ButtonLink>
+        <ButtonLink href="/decks/trash" variant="ghost">
+          {trash("title")}
         </ButtonLink>
       </div>
       {labels.length > 0 && (

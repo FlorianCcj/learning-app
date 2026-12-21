@@ -45,6 +45,7 @@ type Props = {
   canEdit: boolean;
   /** Copier demande un compte. */
   canCopy: boolean;
+  canReport: boolean;
   /** De qui vient chaque carte, quand elles n'ont pas de deck commun. */
   creators?: Record<string, string>;
   /** Les autres decks que je gère. Absent si je ne gère pas celui-ci. */
@@ -52,7 +53,7 @@ type Props = {
 };
 
 /** Chercher des cartes, et agir sur une ou plusieurs à la fois (D-100). */
-export function CardList({ cards, labels, mine, shared, canEdit, canCopy, creators, moveTo }: Props) {
+export function CardList({ cards, labels, mine, shared, canEdit, canCopy, canReport, creators, moveTo }: Props) {
   const t = useTranslations("CardList");
   const errors = useTranslations("Errors");
   const router = useRouter();
@@ -212,6 +213,7 @@ export function CardList({ cards, labels, mine, shared, canEdit, canCopy, creato
               mine={mine}
               shared={shared}
               canCopy={canCopy}
+              canReport={canReport}
               creator={creators?.[card.id]}
               chosen={choosing ? chosen.has(card.id) : undefined}
               onChoose={(wanted) => choose(card.id, wanted)}
@@ -237,6 +239,7 @@ type RowProps = {
   mine: string[];
   shared: boolean;
   canCopy: boolean;
+  canReport: boolean;
   creator?: string;
   /** Absent quand on ne choisit pas de cartes. */
   chosen?: boolean;
@@ -250,6 +253,7 @@ function CardRow({
   mine,
   shared,
   canCopy,
+  canReport,
   creator,
   chosen,
   onChoose,
@@ -304,6 +308,7 @@ function CardRow({
           canDelete={card.can_delete}
           canShare={card.can_manage}
           canCopy={canCopy}
+              canReport={canReport}
           forAll={
             card.can_manage && (shared || card.suspended_for_all)
               ? { suspended: card.suspended_for_all }

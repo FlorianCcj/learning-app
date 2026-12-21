@@ -271,7 +271,7 @@ Parcours : une cloche me montre ce qui a changé, et un historique garde tout. J
 
 ## Lot 16 · Supprimer un deck et le récupérer
 
-- Statut : à faire
+- Statut : livré, en revue
 - Issue : aucune
 - Dépend de : lots 12, 14 et 15
 - Exigences : CA-21, CA-22, CA-60
@@ -279,10 +279,10 @@ Parcours : une cloche me montre ce qui a changé, et un historique garde tout. J
 
 Parcours : je supprime un deck partagé, tout de suite ou à une date annoncée. Les autres sont prévenus, ont le temps de le copier, et retrouvent leurs propres cartes. Je peux changer d'avis avant la date.
 
-- [ ] Étant donné un deck partagé, quand je le supprime en différé, alors ceux qui y avaient accès sont prévenus, le voient encore avec sa date d'effacement et peuvent le copier. (CA-21)
-- [ ] Étant donné une suppression différée, quand le délai passe, alors le deck est effacé et les copies restent. (CA-21)
-- [ ] Étant donné une suppression différée, quand je l'annule avant la date, alors le deck revient avec ses droits et la progression de chacun. (CA-60)
-- [ ] Étant donné un deck partagé où quelqu'un a ajouté ou modifié 6 cartes, quand je le supprime tout de suite, alors plus personne n'y a accès, et cette personne trouve dans sa corbeille un deck de ces 6 cartes, qu'elle peut copier. (CA-22)
+- [x] Étant donné un deck partagé, quand je le supprime en différé, alors ceux qui y avaient accès sont prévenus, le voient encore avec sa date d'effacement et peuvent le copier. (CA-21)
+- [x] Étant donné une suppression différée, quand le délai passe, alors le deck est effacé et les copies restent. (CA-21)
+- [x] Étant donné une suppression différée, quand je l'annule avant la date, alors le deck revient avec ses droits et la progression de chacun. (CA-60)
+- [x] Étant donné un deck partagé où quelqu'un a ajouté ou modifié 6 cartes, quand je le supprime tout de suite, alors plus personne n'y a accès, et cette personne trouve dans sa corbeille un deck de ces 6 cartes, qu'elle peut copier. (CA-22)
 
 ## Lot 17 · Partager un dossier
 

@@ -73,7 +73,16 @@
   "DeckActions": {
     "title": "Gérer le deck",
     "delete": "Supprimer le deck",
-    "deleteWarning": "{count, plural, =0 {Le deck disparaît.} one {Le deck et sa carte disparaissent, avec leur progression.} other {Le deck et ses # cartes disparaissent, avec leur progression.}} C'est définitif."
+    "question": "Supprimer le deck ?",
+    "content": "{count, plural, =0 {Aucune carte} one {# carte} other {# cartes}}",
+    "contributor": "dont {count} de {name}",
+    "persons": "{count, plural, one {# autre personne y a accès.} other {# autres personnes y ont accès.}}",
+    "when": "Quand ?",
+    "later": "Dans {days, plural, one {# jour} other {# jours}}",
+    "now": "Tout de suite",
+    "aboutLater": "D'ici là, le deck se lit, se révise et se copie, mais ne change plus. Vous pouvez changer d'avis.",
+    "aboutNow": "Plus personne n'y a accès, et c'est définitif. Les personnes qui ont ajouté ou modifié des cartes retrouvent les leurs dans leur corbeille.",
+    "nowAlone": "Le deck disparaît avec votre progression. C'est définitif."
   },
   "CardEditor": {
     "kind": "Type de carte",
@@ -279,6 +288,7 @@
     "card_error_not_found": "Ce message n'existe plus.",
     "card_not_found": "Cette carte n'est plus accessible.",
     "card_of_someone_else": "Seules la personne qui a créé la carte et celle qui a créé le deck peuvent la supprimer.",
+    "deck_being_deleted": "Ce deck est supprimé : il ne change plus.",
     "deck_not_found": "Ce deck n'est plus accessible.",
     "email_not_verified": "Google n'a pas vérifié cette adresse e-mail. Vérifiez-la, puis réessayez.",
     "encoding_unknown": "Ce fichier n'est pas un texte lisible. Enregistrez-le en UTF-8, puis réessayez.",
@@ -537,7 +547,11 @@
       "card_suspended": "{actor} a suspendu la carte « {name} » pour tous.",
       "card_error": "{actor} signale une erreur dans la carte « {name} ».",
       "card_error_fixed": "{actor} a corrigé la carte « {name} » que vous aviez signalée.",
-      "card_error_closed": "{actor} a lu votre message sur la carte « {name} » et l'a laissée telle quelle."
+      "card_error_closed": "{actor} a lu votre message sur la carte « {name} » et l'a laissée telle quelle.",
+      "deck_deleted_later": "{actor} a supprimé le deck « {name} ». Il sera effacé {days, plural, one {# jour} other {# jours}} plus tard : pour le garder, copiez-le.",
+      "deck_deleted": "{actor} a supprimé le deck « {name} ».",
+      "deck_deleted_cards_kept": "{actor} a supprimé le deck « {name} ». {count, plural, one {Votre carte est} other {Vos # cartes sont}} dans votre corbeille pendant {days, plural, one {# jour} other {# jours}}.",
+      "deck_kept": "{actor} a annulé la suppression du deck « {name} »."
     },
     "types": {
       "share": "Partage reçu",
@@ -573,5 +587,19 @@
     "from": "{author} a écrit :",
     "close": "Classer sans modifier",
     "closed": "C'est traité. La personne a été prévenue."
+  },
+  "Trash": {
+    "title": "Corbeille",
+    "none": "La corbeille est vide.",
+    "about": "Un deck supprimé attend ici sa date d'effacement.",
+    "left": "Effacé dans {days, plural, one {# jour} other {# jours}}",
+    "deleted": "Supprimé",
+    "deletedBy": "Supprimé par {name}.",
+    "deletedByMe": "Vous avez supprimé ce deck.",
+    "toKeep": "Pour garder ses cartes, copiez-le.",
+    "kept": "{name} · vos cartes",
+    "aboutKept": "Les cartes que vous aviez ajoutées ou modifiées dans un deck supprimé.",
+    "cancel": "Annuler la suppression",
+    "aboutCancel": "Annuler rend le deck à tout le monde, avec les droits et la progression de chacun."
   }
 }

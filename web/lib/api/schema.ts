@@ -78,6 +78,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/decks/trash": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Trash
+         * @description The first to be erased first.
+         */
+        get: operations["list_trash_api_decks_trash_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/decks/{deck_id}": {
         parameters: {
             query?: never;
@@ -89,8 +109,36 @@ export interface paths {
         get: operations["read_deck_api_decks__deck_id__get"];
         put?: never;
         post?: never;
-        /** Delete Deck */
+        /**
+         * Delete Deck
+         * @description Now. Whoever added or changed cards finds those in their trash.
+         */
         delete: operations["delete_deck_api_decks__deck_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/decks/{deck_id}/deletion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read Consequences
+         * @description What deleting this deck would take away, and from how many people.
+         */
+        get: operations["read_consequences_api_decks__deck_id__deletion_get"];
+        /**
+         * Delete Deck Later
+         * @description The others have some days left to copy it.
+         */
+        put: operations["delete_deck_later_api_decks__deck_id__deletion_put"];
+        post?: never;
+        /** Cancel Deletion */
+        delete: operations["cancel_deletion_api_decks__deck_id__deletion_delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1239,6 +1287,19 @@ export interface components {
              */
             labels: components["schemas"]["ImportedLabelsModel"];
         };
+        /** ConsequencesAnswer */
+        ConsequencesAnswer: {
+            /** Card Count */
+            card_count: number;
+            /** Persons */
+            persons: number;
+            /** Contributors */
+            contributors: {
+                [key: string]: number;
+            };
+            /** Days */
+            days: number;
+        };
         /** CopiedCard */
         CopiedCard: {
             /**
@@ -1308,6 +1369,10 @@ export interface components {
             shared: boolean;
             /** Copied From */
             copied_from: string | null;
+            /** Erased In Days */
+            erased_in_days: number | null;
+            /** Kept */
+            kept: boolean;
         };
         /** DeckLabelsAnswer */
         DeckLabelsAnswer: {
@@ -1782,7 +1847,7 @@ export interface components {
          * @description One sentence each, written by the site in the language of the person (D-86).
          * @enum {string}
          */
-        NotificationKind: "share_received" | "access_lost" | "cards_reset" | "card_suspended" | "card_error" | "card_error_fixed" | "card_error_closed";
+        NotificationKind: "share_received" | "access_lost" | "deck_deleted_later" | "deck_deleted" | "deck_deleted_cards_kept" | "deck_kept" | "cards_reset" | "card_suspended" | "card_error" | "card_error_fixed" | "card_error_closed";
         /**
          * NotificationType
          * @description What a person chooses to see or not.
@@ -2384,6 +2449,26 @@ export interface operations {
             };
         };
     };
+    list_trash_api_decks_trash_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeckAnswer"][];
+                };
+            };
+        };
+    };
     read_deck_api_decks__deck_id__get: {
         parameters: {
             query?: never;
@@ -2425,6 +2510,149 @@ export interface operations {
         };
     };
     delete_deck_api_decks__deck_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                deck_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    read_consequences_api_decks__deck_id__deletion_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                deck_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConsequencesAnswer"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    delete_deck_later_api_decks__deck_id__deletion_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                deck_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    cancel_deletion_api_decks__deck_id__deletion_delete: {
         parameters: {
             query?: never;
             header?: never;
@@ -4275,6 +4503,15 @@ export interface operations {
             };
             /** @description Unauthorized */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };

@@ -5,8 +5,10 @@ import { Screen } from "@/components/screen";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { LabelEditor } from "@/components/labels/label-editor";
+import { Message } from "@/components/ui/message";
 import { Tags } from "@/components/ui/tags";
 import { getCards, getDeck, getDeckLabels, getDecks, getLabels, getMe, getReview } from "../data";
+import { CancelDeletion } from "../cancel-deletion";
 import { CardList } from "./card-list";
 import { CopyDeck } from "./copy-deck";
 import { DeckActions } from "./deck-actions";
@@ -21,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/decks/[id]">): Pr
 
 export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
   const { id } = await params;
-  const [t, access, decks, allDecks, deck, cards, allLabels, labels, { counts }, { kind }, copy] = await Promise.all([
+  const [t, access, decks, allDecks, deck, cards, allLabels, labels, { counts }, { kind }, copy, trash] = await Promise.all([
     getTranslations("Deck"),
     getTranslations("Access"),
     getTranslations("Decks"),
@@ -33,17 +35,36 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
     getReview({ deckId: id }, { mode: "due", size: 1 }),
     getMe(),
     getTranslations("Copy"),
+    getTranslations("Trash"),
   ]);
 
   const mine = allLabels.map(({ name }) => name);
 
   return (
-    <Screen title={deck.name} back={{ href: "/decks", label: decks("title") }}>
+    <Screen
+      title={deck.kept ? trash("kept", { name: deck.name }) : deck.name}
+      back={{ href: "/decks", label: decks("title") }}
+    >
       <div className="flex flex-wrap items-center gap-3">
         <span>{decks("count", { count: cards.length })}</span>
         <Badge>{deck.creator ? access(`rights.${deck.right}`) : deck.shared ? t("shared") : t("private")}</Badge>
         {deck.creator && <span>{t("by", { name: deck.creator })}</span>}
       </div>
+      {deck.erased_in_days !== null && (
+        <Message kind="warning">
+          {[
+            !deck.kept &&
+              (deck.creator
+                ? trash("deletedBy", { name: `@${deck.creator}` })
+                : trash("deletedByMe")),
+            deck.kept && trash("aboutKept"),
+            `${trash("left", { days: deck.erased_in_days })}.`,
+            (deck.kept || deck.creator) && trash("toKeep"),
+          ]
+            .filter(Boolean)
+            .join(" ")}
+        </Message>
+      )}
       {deck.copied_from && (
         <p className="text-sm text-muted">{copy("from", { name: deck.copied_from })}</p>
       )}
@@ -90,6 +111,9 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
           mine={mine}
         />
         {kind === "account" && cards.length > 0 && <CopyDeck deckId={id} />}
+        {deck.erased_in_days !== null && !deck.creator && !deck.kept && (
+          <CancelDeletion deckId={id} />
+        )}
       </div>
       {cards.length > 0 && (
         <CardList
@@ -99,6 +123,7 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
           shared={deck.shared}
           canEdit={deck.right !== "read"}
           canCopy={kind === "account"}
+          canReport={kind === "account" && deck.erased_in_days === null}
           // Déplacer demande la gestion des deux decks (D-100).
           moveTo={
             MANAGERS.includes(deck.right)
@@ -109,7 +134,7 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
           }
         />
       )}
-      {deck.right === "create" && <DeckActions deckId={id} cardCount={cards.length} />}
+      {deck.right === "create" && <DeckActions deckId={id} />}
     </Screen>
   );
 }

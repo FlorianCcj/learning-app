@@ -31,6 +31,11 @@ class NotificationKind(StrEnum):
 
     SHARE_RECEIVED = "share_received"
     ACCESS_LOST = "access_lost"
+    DECK_DELETED_LATER = "deck_deleted_later"
+    DECK_DELETED = "deck_deleted"
+    DECK_DELETED_CARDS_KEPT = "deck_deleted_cards_kept"
+    # The deletion was cancelled.
+    DECK_KEPT = "deck_kept"
     CARDS_RESET = "cards_reset"
     CARD_SUSPENDED = "card_suspended"
     CARD_ERROR = "card_error"
@@ -41,6 +46,10 @@ class NotificationKind(StrEnum):
 TYPES: dict[NotificationKind, NotificationType] = {
     NotificationKind.SHARE_RECEIVED: NotificationType.SHARE,
     NotificationKind.ACCESS_LOST: NotificationType.ACCESS_LOST,
+    NotificationKind.DECK_DELETED_LATER: NotificationType.DECK_DELETED,
+    NotificationKind.DECK_DELETED: NotificationType.DECK_DELETED,
+    NotificationKind.DECK_DELETED_CARDS_KEPT: NotificationType.DECK_DELETED,
+    NotificationKind.DECK_KEPT: NotificationType.DECK_DELETED,
     NotificationKind.CARDS_RESET: NotificationType.CARD_FOR_ALL,
     NotificationKind.CARD_SUSPENDED: NotificationType.CARD_FOR_ALL,
     NotificationKind.CARD_ERROR: NotificationType.CARD_ERROR,

@@ -15,7 +15,6 @@ from learning_app_api.services.context import Context, Forbidden, NotFound, Refu
 from learning_app_api.services.decks import (
     add_card,
     delete_card,
-    delete_deck,
     edit_card,
     list_cards,
     list_decks,
@@ -25,6 +24,7 @@ from learning_app_api.services.decks import (
 from learning_app_api.services.review import open_review, rate_card, reset_card, undo_rating
 from learning_app_api.services.selection import erase_deleted_cards
 from learning_app_api.services.sharing import TargetKind, share
+from learning_app_api.services.trash import delete_now
 from learning_app_api.store import decks as store
 from learning_app_api.store import review as review_store
 
@@ -165,7 +165,7 @@ def test_i_delete_my_card_then_my_deck(context: Context, lea: UUID, deck: UUID) 
     assert erase_deleted_cards(context, NOW + timedelta(minutes=1)) == 1
     assert rows(context, "progress") == rows(context, "review_log") == 1
 
-    delete_deck(context, lea, deck)
+    delete_now(context, lea, deck, now=NOW)
     assert [found.name for found in list_decks(context, lea)] == ["Premier deck"]
     assert rows(context, "cards") == rows(context, "progress") == rows(context, "review_log") == 0
 
@@ -192,7 +192,7 @@ def test_someone_else_changes_and_deletes_nothing(
             with pytest.raises(NotFound, match="card_not_found"):
                 action(who)
         with pytest.raises(NotFound, match="deck_not_found"):
-            delete_deck(context, who, deck)
+            delete_now(context, who, deck, now=NOW)
     assert list_cards(context, lea, deck)[0].content.front == "Q"
 
 
@@ -201,7 +201,7 @@ def test_owning_a_deck_is_not_enough_to_delete_it(context: Context, alice: UUID,
     card = add_card(context, alice, deck, front="Q", back="R", now=NOW).id
     share(context, alice, TargetKind.DECK, deck, "sam_k", Right.OWN, now=NOW)
     with pytest.raises(Forbidden):
-        delete_deck(context, sam, deck)
+        delete_now(context, sam, deck, now=NOW)
     with pytest.raises(Forbidden):
         delete_card(context, sam, card, now=NOW)
     with context.database.read() as session:

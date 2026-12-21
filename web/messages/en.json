@@ -73,7 +73,16 @@
   "DeckActions": {
     "title": "Manage the deck",
     "delete": "Delete the deck",
-    "deleteWarning": "{count, plural, =0 {The deck disappears.} one {The deck and its card disappear, with their progress.} other {The deck and its # cards disappear, with their progress.}} This is final."
+    "question": "Delete the deck?",
+    "content": "{count, plural, =0 {No cards} one {# card} other {# cards}}",
+    "contributor": "including {count} by {name}",
+    "persons": "{count, plural, one {# other person has access to it.} other {# other people have access to it.}}",
+    "when": "When?",
+    "later": "In {days, plural, one {# day} other {# days}}",
+    "now": "Right now",
+    "aboutLater": "Until then, the deck can be read, reviewed and copied, but no longer changes. You can change your mind.",
+    "aboutNow": "Nobody has access to it any more, and this is permanent. People who added or edited cards find theirs in their trash.",
+    "nowAlone": "The deck disappears with your progress. This is permanent."
   },
   "CardEditor": {
     "kind": "Kind of card",
@@ -279,6 +288,7 @@
     "card_error_not_found": "This message no longer exists.",
     "card_not_found": "This card is no longer available.",
     "card_of_someone_else": "Only the person who created the card and the one who created the deck can delete it.",
+    "deck_being_deleted": "This deck is deleted: it no longer changes.",
     "deck_not_found": "This deck is no longer available.",
     "email_not_verified": "Google has not verified this email address. Verify it, then try again.",
     "encoding_unknown": "This file is not readable text. Save it in UTF-8, then try again.",
@@ -537,7 +547,11 @@
       "card_suspended": "{actor} suspended the card “{name}” for everyone.",
       "card_error": "{actor} reports an error in the card “{name}”.",
       "card_error_fixed": "{actor} corrected the card “{name}” that you reported.",
-      "card_error_closed": "{actor} read your message about the card “{name}” and left it as it is."
+      "card_error_closed": "{actor} read your message about the card “{name}” and left it as it is.",
+      "deck_deleted_later": "{actor} deleted the deck “{name}”. It will be erased {days, plural, one {# day} other {# days}} later: to keep it, copy it.",
+      "deck_deleted": "{actor} deleted the deck “{name}”.",
+      "deck_deleted_cards_kept": "{actor} deleted the deck “{name}”. {count, plural, one {Your card is} other {Your # cards are}} in your trash for {days, plural, one {# day} other {# days}}.",
+      "deck_kept": "{actor} cancelled the deletion of the deck “{name}”."
     },
     "types": {
       "share": "Something shared with you",
@@ -573,5 +587,19 @@
     "from": "{author} wrote:",
     "close": "Close without editing",
     "closed": "Done. The person was told."
+  },
+  "Trash": {
+    "title": "Trash",
+    "none": "The trash is empty.",
+    "about": "A deleted deck waits here for the date it is erased.",
+    "left": "Erased in {days, plural, one {# day} other {# days}}",
+    "deleted": "Deleted",
+    "deletedBy": "Deleted by {name}.",
+    "deletedByMe": "You deleted this deck.",
+    "toKeep": "To keep its cards, copy it.",
+    "kept": "{name} · your cards",
+    "aboutKept": "The cards you had added or edited in a deleted deck.",
+    "cancel": "Cancel the deletion",
+    "aboutCancel": "Cancelling gives the deck back to everyone, with each person's rights and progress."
   }
 }

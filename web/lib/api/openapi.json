@@ -368,6 +368,29 @@
         }
       }
     },
+    "/api/decks/trash": {
+      "get": {
+        "summary": "List Trash",
+        "description": "The first to be erased first.",
+        "operationId": "list_trash_api_decks_trash_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/DeckAnswer"
+                  },
+                  "type": "array",
+                  "title": "Response List Trash Api Decks Trash Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/decks/{deck_id}": {
       "get": {
         "summary": "Read Deck",
@@ -419,7 +442,172 @@
       },
       "delete": {
         "summary": "Delete Deck",
+        "description": "Now. Whoever added or changed cards finds those in their trash.",
         "operationId": "delete_deck_api_decks__deck_id__delete",
+        "parameters": [
+          {
+            "name": "deck_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Deck Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/decks/{deck_id}/deletion": {
+      "get": {
+        "summary": "Read Consequences",
+        "description": "What deleting this deck would take away, and from how many people.",
+        "operationId": "read_consequences_api_decks__deck_id__deletion_get",
+        "parameters": [
+          {
+            "name": "deck_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Deck Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConsequencesAnswer"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      },
+      "put": {
+        "summary": "Delete Deck Later",
+        "description": "The others have some days left to copy it.",
+        "operationId": "delete_deck_later_api_decks__deck_id__deletion_put",
+        "parameters": [
+          {
+            "name": "deck_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Deck Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Cancel Deletion",
+        "operationId": "cancel_deletion_api_decks__deck_id__deletion_delete",
         "parameters": [
           {
             "name": "deck_id",
@@ -2741,6 +2929,16 @@
             },
             "description": "Unauthorized"
           },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
           "404": {
             "content": {
               "application/json": {
@@ -4114,6 +4312,37 @@
         "title": "Confirmation",
         "description": "`deck_id`: a deck that exists. Otherwise `deck_name` names a new one."
       },
+      "ConsequencesAnswer": {
+        "properties": {
+          "card_count": {
+            "type": "integer",
+            "title": "Card Count"
+          },
+          "persons": {
+            "type": "integer",
+            "title": "Persons"
+          },
+          "contributors": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Contributors"
+          },
+          "days": {
+            "type": "integer",
+            "title": "Days"
+          }
+        },
+        "type": "object",
+        "required": [
+          "card_count",
+          "persons",
+          "contributors",
+          "days"
+        ],
+        "title": "ConsequencesAnswer"
+      },
       "CopiedCard": {
         "properties": {
           "deck_id": {
@@ -4283,6 +4512,21 @@
               }
             ],
             "title": "Copied From"
+          },
+          "erased_in_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Erased In Days"
+          },
+          "kept": {
+            "type": "boolean",
+            "title": "Kept"
           }
         },
         "type": "object",
@@ -4294,7 +4538,9 @@
           "creator",
           "in_review",
           "shared",
-          "copied_from"
+          "copied_from",
+          "erased_in_days",
+          "kept"
         ],
         "title": "DeckAnswer"
       },
@@ -5363,6 +5609,10 @@
         "enum": [
           "share_received",
           "access_lost",
+          "deck_deleted_later",
+          "deck_deleted",
+          "deck_deleted_cards_kept",
+          "deck_kept",
           "cards_reset",
           "card_suspended",
           "card_error",

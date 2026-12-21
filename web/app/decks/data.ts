@@ -118,6 +118,12 @@ export async function getInstance() {
   return data;
 }
 
+export async function getTrash() {
+  const { data, response } = await (await personApi()).GET("/api/decks/trash");
+  if (!data) throw new Error(`GET /api/decks/trash: ${response.status}`);
+  return data;
+}
+
 /** Qui je suis pour l'app : un compte, une session sans compte, ou encore personne. */
 export const getMe = cache(async () => {
   const { data, response } = await (await personApi()).GET("/api/me");

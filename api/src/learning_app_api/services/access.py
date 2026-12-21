@@ -2,7 +2,7 @@
 cannot be read is answered as if it did not exist (TAD, section 4)."""
 
 from collections.abc import Iterable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from uuid import UUID
 
 from sqlalchemy.orm import Session
@@ -69,24 +69,35 @@ def reach_of(session: Session, person: UUID | None, *, without: UUID | None = No
 
 def deck_path(person: UUID | None, deck: Deck, reach: Reach) -> Path | None:
     created = person is not None and deck.creator_id == person
-    return Path(Right.CREATE, Origin.CREATOR) if created else reach.decks.get(deck.id)
+    path = Path(Right.CREATE, Origin.CREATOR) if created else reach.decks.get(deck.id)
+    return _until_erased(path, deck)
 
 
 def card_path(person: UUID | None, card: Card, deck: Deck, reach: Reach) -> Path | None:
     """The creator of a card keeps it even without the deck any more (D-21)."""
     if person is not None and card.creator_id == person:
-        return Path(Right.CREATE, Origin.CREATOR)
+        return _until_erased(Path(Right.CREATE, Origin.CREATOR), deck)
     on_deck = deck_path(person, deck, reach)
-    return best([reach.cards.get(card.id), through_deck(on_deck, deck.id) if on_deck else None])
+    found = best([reach.cards.get(card.id), through_deck(on_deck, deck.id) if on_deck else None])
+    return _until_erased(found, deck)
+
+
+def _until_erased(path: Path | None, deck: Deck) -> Path | None:
+    """A deleted deck can only be read, then it is as if it were gone (D-56)."""
+    if path is None or deck.erase_at is None:
+        return path
+    return replace(path, right=Right.READ) if clock.now() < deck.erase_at else None
 
 
 def reachable_decks(session: Session, person: UUID | None) -> dict[Deck, Path]:
-    """The newest first."""
+    """The newest first. Without what is only in their trash."""
     if person is None:
         return {}
     reach = reach_of(session, person)
     decks = deck_store.decks_among_or_by(session, reach.decks, person)
-    return {deck: path for deck in decks if (path := deck_path(person, deck, reach))}
+    return {
+        deck: path for deck in decks if not deck.kept and (path := deck_path(person, deck, reach))
+    }
 
 
 def readable_decks_among(
@@ -103,11 +114,13 @@ def readable_cards_among(
     """In order of creation."""
     reach = reach_of(session, person)
     cards = deck_store.find_cards(session, list(card_ids))
-    decks = readable_decks_among(session, person, {card.deck_id for card in cards.values()})
+    ids = {card.deck_id for card in cards.values()}
+    decks = {deck.id: deck for deck in deck_store.find_decks(session, list(ids))}
+    readable = {deck.id for deck in decks.values() if deck_path(person, deck, reach)}
     return [
-        (card, decks.get(card.deck_id))
+        (card, decks[card.deck_id] if card.deck_id in readable else None)
         for _, card in sorted(cards.items())
-        if card.deck_id in decks or card.id in reach.cards or card.creator_id == person
+        if card_path(person, card, decks[card.deck_id], reach)
     ]
 
 
@@ -137,6 +150,10 @@ def persons_on(session: Session, target: Deck | Card, deck: Deck | None = None) 
     if deck:
         for person, path in persons_on(session, deck).items():
             _add(found, person, through_deck(path, deck.id))
+    of = deck or target
+    if of.erase_at:
+        kept = {person: _until_erased(path, of) for person, path in found.items()}
+        return {person: path for person, path in kept.items() if path}
     return found
 
 

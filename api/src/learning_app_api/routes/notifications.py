@@ -129,7 +129,7 @@ def change_setting(
 @router.post(
     "/cards/{card_id}/errors",
     status_code=status.HTTP_204_NO_CONTENT,
-    responses=errors(AccountRequired, NotFound),
+    responses=errors(AccountRequired, Forbidden, NotFound),
 )
 def report_error(
     context: CurrentContext, person: Visitor, card_id: UUID, error: NewCardError

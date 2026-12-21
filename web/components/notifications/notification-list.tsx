@@ -87,6 +87,7 @@ function Row({ notification, time }: { notification: Notification; time: string 
           name: params.name ?? "",
           right: String(params.right ?? ""),
           count: Number(params.count ?? 0),
+          days: Number(params.days ?? 0),
         })}
       </p>
       <div className="flex flex-wrap items-center gap-3 text-sm text-muted">

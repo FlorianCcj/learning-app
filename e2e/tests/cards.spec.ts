@@ -136,6 +136,7 @@ test("je supprime une carte, puis le deck @SB-supprimer-un-deck", async ({ page 
 
   await page.getByText("Gérer le deck").click();
   await page.getByRole("button", { name: "Supprimer le deck" }).click();
+  await dialog.getByRole("radio", { name: "Tout de suite" }).check();
   await dialog.getByRole("button", { name: "Supprimer le deck" }).click();
   await page.waitForURL("**/decks");
   await expect(page.getByText("À jeter")).toHaveCount(0);

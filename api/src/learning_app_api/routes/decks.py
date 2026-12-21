@@ -3,14 +3,14 @@ from typing import Self
 from uuid import UUID
 
 from fastapi import APIRouter, Response, status
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 from learning_app_api.auth.access import CurrentContext, Visitor
 from learning_app_api.auth.session import now, set_cookie
 from learning_app_api.domain.cards.content import Kind
 from learning_app_api.routes.errors import errors
 from learning_app_api.routes.sharing import RightName
-from learning_app_api.services import copies, decks
+from learning_app_api.services import copies, decks, trash
 from learning_app_api.services.context import AccountRequired, Forbidden, NotFound
 
 router = APIRouter(prefix="/decks")
@@ -32,6 +32,10 @@ class DeckAnswer(BaseModel):
     shared: bool
     # The name of the deck it was copied from.
     copied_from: str | None
+    # Deleted: it can be read and copied until then.
+    erased_in_days: int | None
+    # In my trash only: my cards, from a deck that someone else deleted.
+    kept: bool
 
     @classmethod
     def of(cls, deck: decks.DeckSummary) -> Self:
@@ -82,6 +86,12 @@ def create_deck(
     return DeckAnswer.of(created.deck)
 
 
+@router.get("/trash")
+def list_trash(context: CurrentContext, person: Visitor) -> list[DeckAnswer]:
+    """The first to be erased first."""
+    return [DeckAnswer.of(deck) for deck in trash.list_trash(context, person)]
+
+
 @router.get("/{deck_id}", responses=errors(NotFound))
 def read_deck(context: CurrentContext, person: Visitor, deck_id: UUID) -> DeckAnswer:
     return DeckAnswer.of(decks.read_deck(context, person, deck_id, now=now()))
@@ -91,7 +101,45 @@ def read_deck(context: CurrentContext, person: Visitor, deck_id: UUID) -> DeckAn
     "/{deck_id}", status_code=status.HTTP_204_NO_CONTENT, responses=errors(Forbidden, NotFound)
 )
 def delete_deck(context: CurrentContext, person: Visitor, deck_id: UUID) -> None:
-    decks.delete_deck(context, person, deck_id)
+    """Now. Whoever added or changed cards finds those in their trash."""
+    trash.delete_now(context, person, deck_id, now=now())
+
+
+class ConsequencesAnswer(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    card_count: int
+    persons: int
+    # By pseudonym.
+    contributors: dict[str, int]
+    days: int
+
+
+@router.get("/{deck_id}/deletion", responses=errors(Forbidden, NotFound))
+def read_consequences(
+    context: CurrentContext, person: Visitor, deck_id: UUID
+) -> ConsequencesAnswer:
+    """What deleting this deck would take away, and from how many people."""
+    return ConsequencesAnswer.model_validate(trash.consequences(context, person, deck_id))
+
+
+@router.put(
+    "/{deck_id}/deletion",
+    status_code=status.HTTP_204_NO_CONTENT,
+    responses=errors(Forbidden, NotFound),
+)
+def delete_deck_later(context: CurrentContext, person: Visitor, deck_id: UUID) -> None:
+    """The others have some days left to copy it."""
+    trash.delete_later(context, person, deck_id, now=now())
+
+
+@router.delete(
+    "/{deck_id}/deletion",
+    status_code=status.HTTP_204_NO_CONTENT,
+    responses=errors(Forbidden, NotFound),
+)
+def cancel_deletion(context: CurrentContext, person: Visitor, deck_id: UUID) -> None:
+    trash.cancel(context, person, deck_id, now=now())
 
 
 @router.put("/{deck_id}/review", status_code=status.HTTP_204_NO_CONTENT, responses=errors(NotFound))

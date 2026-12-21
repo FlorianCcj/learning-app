@@ -9,7 +9,7 @@ from learning_app_api.domain.cards.content import Content
 from learning_app_api.domain.cards.text import clean_text
 from learning_app_api.domain.notifications.kinds import NotificationKind
 from learning_app_api.services.access import persons_on, readable_card, require_account
-from learning_app_api.services.context import Context, NotFound
+from learning_app_api.services.context import Context, Forbidden, NotFound
 from learning_app_api.services.notifications import Opens, named, notify, opens
 from learning_app_api.services.text import accepted
 from learning_app_api.store import access as access_store
@@ -36,6 +36,8 @@ def report_error(
     with context.database.write() as session:
         me = require_account(session, person)
         card, deck = readable_card(session, person, card_id)
+        if deck.erase_at:
+            raise Forbidden("deck_being_deleted")
         report = store.add_error(session, card.id, me.id, message, now=now)
         editors = [
             someone

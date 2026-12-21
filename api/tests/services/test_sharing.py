@@ -24,7 +24,6 @@ from learning_app_api.services.decks import (
     add_card,
     choose_for_review,
     delete_card,
-    delete_deck,
     edit_card,
     list_cards,
     list_decks,
@@ -41,6 +40,7 @@ from learning_app_api.services.sharing import (
     right_left,
     share,
 )
+from learning_app_api.services.trash import delete_now
 
 DECK = TargetKind.DECK
 
@@ -104,7 +104,7 @@ def test_reading_gives_a_progress_of_ones_own_and_nothing_to_change(
             context, sam, card, kind=Kind.ONE_WAY, front="Q", back="R", new_meaning=False, now=NOW
         ),
         lambda: delete_card(context, sam, card, now=NOW),
-        lambda: delete_deck(context, sam, deck),
+        lambda: delete_now(context, sam, deck, now=NOW),
         lambda: give(context, sam, deck, "alice_d"),
         lambda: list_accesses(context, sam, DECK, deck),
         lambda: start_import(

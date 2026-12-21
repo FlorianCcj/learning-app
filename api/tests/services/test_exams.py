@@ -9,7 +9,7 @@ from tests.services.test_decks import new_deck
 
 from learning_app_api.domain.review.schedule import Grade
 from learning_app_api.services.context import AccountRequired, Context, NotFound, Refused
-from learning_app_api.services.decks import add_card, delete_deck
+from learning_app_api.services.decks import add_card
 from learning_app_api.services.exams import (
     create_exam,
     delete_exam,
@@ -20,6 +20,7 @@ from learning_app_api.services.exams import (
 )
 from learning_app_api.services.labels import delete_label, label_card, label_deck, list_labels
 from learning_app_api.services.review import open_review, rate_card, suspend_card
+from learning_app_api.services.trash import delete_now
 
 TODAY = NOW.date()
 
@@ -113,7 +114,7 @@ def test_decks_and_labels_together_count_each_card_once(context: Context, lea: U
     suspend_card(context, lea, cell, now=NOW)
     assert read_exam(context, lea, partiel, now=NOW).summary.load.card_count == 2
     delete_label(context, lea, label.id)
-    delete_deck(context, lea, bio)
+    delete_now(context, lea, bio, now=NOW)
     assert read_exam(context, lea, partiel, now=NOW).summary.load.card_count == 0
 
 

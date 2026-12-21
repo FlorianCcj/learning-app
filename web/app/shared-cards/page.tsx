@@ -41,6 +41,7 @@ export default async function SharedCardsPage() {
             shared
             canEdit={cards.some((card) => card.can_edit)}
             canCopy={kind === "account"}
+            canReport={kind === "account"}
           />
         </>
       )}

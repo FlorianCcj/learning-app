@@ -27,6 +27,7 @@ type Props = {
   canShare: boolean;
   /** Copier et signaler une erreur demandent un compte. */
   canCopy: boolean;
+  canReport: boolean;
   /** Absent sans le droit de gestion, ou si personne d'autre n'a accès au deck (D-59). */
   forAll?: { suspended: boolean };
   onDelete: () => Promise<Refusal | undefined>;
@@ -42,6 +43,7 @@ export function CardActions({
   canDelete,
   canShare,
   canCopy,
+  canReport,
   forAll,
   onDelete,
 }: Props) {
@@ -79,7 +81,7 @@ export function CardActions({
       )}
       {canCopy && <CopyCard cardId={cardId} started={started} />}
       {/* Qui peut modifier la carte la corrige. */}
-      {canCopy && !canEdit && <ReportError cardId={cardId} />}
+      {canReport && !canEdit && <ReportError cardId={cardId} />}
       {/* Suspendre et remettre à zéro ne valent que pour soi (D-50). */}
       <Button variant="secondary" onClick={() => run(suspended ? "resume" : "suspend")}>
         {suspended ? t("resume") : t("suspend")}

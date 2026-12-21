@@ -27,6 +27,8 @@ def test_i_create_a_deck_and_a_card_without_an_account(client: TestClient) -> No
         "in_review": True,
         "shared": False,
         "copied_from": None,
+        "erased_in_days": None,
+        "kept": False,
     }
     assert client.get("/api/decks").json() == [
         {"id": deck, "name": "Biologie", "card_count": 1} | mine

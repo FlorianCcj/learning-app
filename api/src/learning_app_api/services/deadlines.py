@@ -12,11 +12,13 @@ from learning_app_api.services.review import forget_old_ratings
 from learning_app_api.services.selection import erase_deleted_cards
 from learning_app_api.services.sessions import delete_old_sessions
 from learning_app_api.services.sharing import delete_old_invitations
+from learning_app_api.services.trash import erase_deleted_decks
 
 # Name of the step -> what it does, and how many items it handled. Running twice is harmless.
 STEPS: dict[str, Callable[[Context, datetime], int]] = {
     "import_drafts": delete_old_drafts,
     "deleted_cards": erase_deleted_cards,
+    "deleted_decks": erase_deleted_decks,
     "guests": delete_inactive_guests,
     "sessions": delete_old_sessions,
     "ratings": forget_old_ratings,

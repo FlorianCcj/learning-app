@@ -11,6 +11,7 @@ export const ERROR_CODES = [
   "card_error_not_found",
   "card_not_found",
   "card_of_someone_else",
+  "deck_being_deleted",
   "deck_not_found",
   "email_not_verified",
   "encoding_unknown",

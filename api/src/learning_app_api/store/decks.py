@@ -44,6 +44,30 @@ def decks_among_or_by(session: Session, deck_ids: Iterable[UUID], person: UUID) 
     return [found[key] for key in sorted(found, reverse=True)]
 
 
+def deleted_by(session: Session, person: UUID) -> list[Deck]:
+    """The first to be erased first."""
+    query = select(Deck).where(Deck.creator_id == person, Deck.erase_at.is_not(None))
+    return list(session.scalars(query.order_by(Deck.erase_at, Deck.id)))
+
+
+def erase_decks(session: Session, now: datetime) -> int:
+    found: CursorResult = session.execute(delete_rows(Deck).where(Deck.erase_at <= now))
+    return found.rowcount
+
+
+def editors_of(session: Session, deck: Deck) -> dict[UUID, set[UUID]]:
+    """Who changed each card, besides its creator."""
+    rows = session.execute(
+        select(CardEditor.card_id, CardEditor.user_id)
+        .join(Card, Card.id == CardEditor.card_id)
+        .where(Card.deck_id == deck.id)
+    )
+    found: dict[UUID, set[UUID]] = {}
+    for card_id, person in rows:
+        found.setdefault(card_id, set()).add(person)
+    return found
+
+
 def count_cards(session: Session, deck_ids: list[UUID]) -> dict[UUID, int]:
     """Only holds the decks that have cards."""
     counts = session.execute(

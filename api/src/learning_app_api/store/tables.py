@@ -98,6 +98,11 @@ class Deck(Table):
     # The name of the deck it was copied from, as a mention only (D-55).
     copied_from: Mapped[str | None]
     created_at: Mapped[datetime]
+    # Deleted, and read only until then (D-56).
+    erase_at: Mapped[datetime | None] = mapped_column(index=True)
+    # How many cards their creator keeps here from a deck that someone else deleted. Only in
+    # their trash.
+    kept: Mapped[int | None]
 
 
 class Card(Table):
