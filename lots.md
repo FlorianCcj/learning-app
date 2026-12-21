@@ -335,7 +335,7 @@ Parcours : je crée un lien limité et révocable vers un deck ou un dossier. Ce
 
 ## Lot 20 · Créer un groupe et y inviter
 
-- Statut : à faire
+- Statut : livré, en revue
 - Issue : aucune
 - Dépend de : lots 11 et 15
 - Exigences : CA-43, CA-46, CA-47, CA-82, CA-83
@@ -343,11 +343,11 @@ Parcours : je crée un lien limité et révocable vers un deck ou un dossier. Ce
 
 Parcours : je crée un groupe avec son nom et une liste de personnes à inviter. Chacune accepte ou refuse. Je nomme un modérateur, qui invite et retire des membres à ma place.
 
-- [ ] Étant donné un nom et une liste de personnes, quand je crée un groupe, alors il existe, les invitations partent et aucun lien n'est créé. (CA-82)
-- [ ] Étant donné une liste de 28 pseudonymes et adresses, quand je la colle, alors l'aperçu montre les personnes à inviter, les doublons et les lignes non reconnues, sans dire si une adresse a un compte ; après confirmation, seules les lignes valides reçoivent une invitation. (CA-43)
-- [ ] Étant donné une invitation, quand j'ouvre « Moi > Groupes », alors je l'y trouve, même si j'ai désactivé cette notification ; si je refuse ou si elle expire, les responsables voient « sans suite » dans les deux cas. (CA-83)
-- [ ] Étant donné un modérateur, quand il gère le groupe, alors il invite des personnes et retire des membres. (CA-46)
-- [ ] Étant donné un simple membre, quand il veut inviter quelqu'un, alors c'est refusé, API comprise. (CA-47)
+- [x] Étant donné un nom et une liste de personnes, quand je crée un groupe, alors il existe, les invitations partent et aucun lien n'est créé. (CA-82)
+- [x] Étant donné une liste de 28 pseudonymes et adresses, quand je la colle, alors l'aperçu montre les personnes à inviter, les doublons et les lignes non reconnues, sans dire si une adresse a un compte ; après confirmation, seules les lignes valides reçoivent une invitation. (CA-43)
+- [x] Étant donné une invitation, quand j'ouvre « Moi > Groupes », alors je l'y trouve, même si j'ai désactivé cette notification ; si je refuse ou si elle expire, les responsables voient « sans suite » dans les deux cas. (CA-83)
+- [x] Étant donné un modérateur, quand il gère le groupe, alors il invite des personnes et retire des membres. (CA-46)
+- [x] Étant donné un simple membre, quand il veut inviter quelqu'un, alors c'est refusé, API comprise. (CA-47)
 
 ## Lot 21 · Partager avec un groupe
 

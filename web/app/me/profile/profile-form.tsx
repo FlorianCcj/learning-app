@@ -15,7 +15,9 @@ export function ProfileForm({ profile, maxChars }: Props) {
   const t = useTranslations("Profile");
   const router = useRouter();
   const { onSubmit, refusal } = useSend(async ({ currentTarget: form }) => {
-    const refusal = await refused(browserApi.PUT("/api/me/profile", { body: readProfile(form) }));
+    const refusal = await refused(
+      browserApi.PUT("/api/me/profile", { body: readProfile(form) }),
+    );
     if (refusal) {
       focusProfile(form, refusal);
       return refusal;

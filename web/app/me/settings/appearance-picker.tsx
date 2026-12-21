@@ -49,7 +49,10 @@ export function AppearancePicker() {
     <>
       <ChoiceField
         label={t("style")}
-        options={STYLES.map((id) => ({ value: id, label: <Sample style={id} theme={theme} /> }))}
+        options={STYLES.map((id) => ({
+          value: id,
+          label: <Sample style={id} theme={theme} />,
+        }))}
         value={style}
         onChange={(chosen) => save(APPEARANCE.keys.style, chosen)}
       />

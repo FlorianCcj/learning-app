@@ -496,3 +496,40 @@ class ReadingLinkUse(Table):
         ForeignKey("users.id", ondelete="CASCADE"), primary_key=True, index=True
     )
     used_at: Mapped[datetime]
+
+
+class Membership(Table):
+    """A person who accepted to be in a group (D-116). Its creator is not a member: they own it."""
+
+    __tablename__ = "memberships"
+    __table_args__ = (UniqueConstraint("group_id", "user_id"),)
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid7)
+    group_id: Mapped[UUID] = mapped_column(ForeignKey("labels.id", ondelete="CASCADE"))
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    # Invites and removes members, without any right on what the group was given (D-39).
+    moderator: Mapped[bool] = mapped_column(default=False)
+    # Their first and last names, to those responsible for this group only (D-96).
+    show_name: Mapped[bool] = mapped_column(default=False)
+    joined_at: Mapped[datetime]
+
+
+class GroupInvitation(Table):
+    """Waits for the person's answer. Declined or expired, it is "without follow-up" to those
+    responsible, who never learn which (D-116)."""
+
+    __tablename__ = "group_invitations"
+    __table_args__ = (CheckConstraint("(user_id IS NULL) <> (email IS NULL)", name="one_person"),)
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid7)
+    group_id: Mapped[UUID] = mapped_column(ForeignKey("labels.id", ondelete="CASCADE"), index=True)
+    user_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    email: Mapped[str | None] = mapped_column(index=True)
+    invited_by: Mapped[UUID | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), index=True
+    )
+    created_at: Mapped[datetime]
+    expires_at: Mapped[datetime] = mapped_column(index=True)
+    declined_at: Mapped[datetime | None]

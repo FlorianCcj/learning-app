@@ -4,6 +4,7 @@ Comment l'app est construite. Ce qu'elle doit faire est dans [INTENT.md](../INTE
 
 | Version | Date | Changement |
 |---------|------|------------|
+| 0.27 | 2026-12-20 | Lot 20 : groupes (`memberships`, `group_invitations`, `services/groups.py`) : responsables = créateur et modérateurs, liste collée lue en code pur (`domain/groups/invitees.py`), invitation acceptée ou sans suite ; réglage `GROUP_INVITEES_MAX` |
 | 0.26 | 2026-12-20 | Lot 19 : liens de lecture (`reading_links`, `reading_link_uses`, `services/reading_links.py`) : empreinte du secret seulement, chemin de lecture `link` dans `reach_of`, désactivés avec l'usage sans compte ; réglages `READING_LINK_DAYS` et `READING_LINK_USES` |
 | 0.25 | 2026-12-20 | Lot 18 : suivre un dossier (`review_sources.label_id`) : ses decks entrent dans les révisions tant qu'on l'atteint, notification `folder_deck_added` |
 | 0.24 | 2026-12-20 | Lot 17 : dossiers : étiquette partagée (`services/folders.py`), ranger exige la gestion de l'objet et l'édition du dossier, refus `label_holds_others`, sortie des objets rangés par d'autres quand le partage cesse, un nom ne range jamais dans un dossier (`label_is_folder`) |

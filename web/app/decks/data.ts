@@ -162,3 +162,24 @@ export async function getKnownPersons() {
   if (!data) throw new Error(`GET /api/known-persons: ${response.status}`);
   return data;
 }
+
+export async function getGroups() {
+  const { data, response } = await (await personApi()).GET("/api/groups");
+  if (!data) throw new Error(`GET /api/groups: ${response.status}`);
+  return data;
+}
+
+export async function getGroupInvitations() {
+  const { data, response } = await (await personApi()).GET("/api/group-invitations");
+  if (!data) throw new Error(`GET /api/group-invitations: ${response.status}`);
+  return data;
+}
+
+export const getGroup = cache(async (group_id: string) => {
+  const { data, response } = await (
+    await personApi()
+  ).GET("/api/groups/{group_id}", { params: { path: { group_id } } });
+  if (NO_DECK.includes(response.status)) notFound();
+  if (!data) throw new Error(`GET /api/groups/{group_id}: ${response.status}`);
+  return data;
+});

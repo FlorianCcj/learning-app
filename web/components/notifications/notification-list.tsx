@@ -22,6 +22,7 @@ const PAGES: Record<components["schemas"]["Opens"], (id: string) => string> = {
   shared_cards: () => "/shared-cards",
   label: (id) => `/labels/${id}`,
   card_error: (id) => `/card-errors/${id}`,
+  group: (id) => `/groups/${id}`,
 };
 
 const never = () => () => {};

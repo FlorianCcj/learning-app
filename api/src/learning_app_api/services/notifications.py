@@ -17,6 +17,7 @@ from learning_app_api.domain.notifications.kinds import (
     NotificationKind,
     NotificationType,
 )
+from learning_app_api.services import clock
 from learning_app_api.services.access import (
     readable_cards_among,
     readable_decks_among,
@@ -25,7 +26,9 @@ from learning_app_api.services.access import (
 )
 from learning_app_api.services.context import Context, Refused
 from learning_app_api.store import access as access_store
+from learning_app_api.store import accounts as account_store
 from learning_app_api.store import decks as deck_store
+from learning_app_api.store import groups as group_store
 from learning_app_api.store import notifications as store
 from learning_app_api.store.access import Target
 from learning_app_api.store.tables import Card, Deck, Notification
@@ -42,6 +45,8 @@ class Opens(StrEnum):
     CARD_ERROR = "card_error"
     # A card shared alone is in the virtual deck.
     SHARED_CARDS = "shared_cards"
+    # A group, or the invitation to it.
+    GROUP = "group"
 
 
 @dataclass(frozen=True)
@@ -199,6 +204,17 @@ def forget_old_notifications(context: Context, now: datetime) -> int:
         return store.forget(session, now - timedelta(days=context.settings.notification_days))
 
 
+def _in_or_invited(session: Session, person: UUID, group_id: UUID) -> bool:
+    group = group_store.find_group(session, group_id)
+    if group is None:
+        return False
+    if group.creator_id == person or group_store.find_membership(session, group_id, person):
+        return True
+    me = account_store.find_person(session, person)
+    waiting = group_store.waiting_for(session, person, me and me.email, clock.now())
+    return any(invitation.group_id == group_id for invitation in waiting)
+
+
 def _reachable(
     session: Session, person: UUID, notifications: list[Notification]
 ) -> dict[tuple[str, UUID], tuple[Opens, UUID]]:
@@ -219,6 +235,11 @@ def _reachable(
         found[Opens.CARD, card.id] = (
             (Opens.DECK, deck.id) if deck else (Opens.SHARED_CARDS, card.id)
         )
+    found |= {
+        (Opens.GROUP, group): (Opens.GROUP, group)
+        for group in ids.get(Opens.GROUP, ())
+        if _in_or_invited(session, person, group)
+    }
     errors = store.find_errors(session, ids.get(Opens.CARD_ERROR, ()))
     cards = readable_cards_among(session, person, {error.card_id for error in errors.values()})
     readable = {card.id for card, _ in cards}

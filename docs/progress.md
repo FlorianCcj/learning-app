@@ -9,13 +9,21 @@ Statuts : `fait` · `partiel` · `à faire` · `sans objet`. Le tableau se met �
 | 3 | CDC / TAD / CDR | fait | 2026-12-20 | TAD 0.8 (`docs/specs/tad.md`). CDC et CDR sans objet (D-124) |
 | 4 | Architecture, design system, règles | fait | 2026-12-20 | Thèmes (D-48, `web/app/themes.css`) et storyboards. API et site : couches en place, un test par couche. Composants dans les six thèmes. Une règle par couche dans `.claude/rules/`, chacune avec ses vérifications essayées |
 | 5 | Découpage en lots | fait | 2026-12-20 | `lots.md` : 29 lots en 4 versions, chacun des 104 critères de la première version dans un lot et un seul. Issues GitHub pour la V1 (lots 1 à 10) |
-| 6 | Lots | partiel | 2026-12-20 | 19 lots sur 29 livrés, en revue (lots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19) |
+| 6 | Lots | partiel | 2026-12-20 | 20 lots sur 29 livrés, en revue (lots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20) |
 | 7 | Revue et sécurité | à faire | | Revue UX des storyboards faite (`docs/revues-ux/`) |
 | 8 | Production | à faire | | |
 
 ## Changelog
 
 Entrée la plus récente en premier. Une entrée passée ne se réécrit pas.
+
+### 2026-12-20 · Lot 20 · Créer un groupe et y inviter
+
+- Créer un groupe avec un nom et une liste collée ; aperçu ligne par ligne (adresse, pseudonyme, doublon, non reconnu), sans dire si une adresse a un compte ; aucun lien créé.
+- « Moi > Groupes » montre les invitations à accepter, même notification coupée ; accepter demande de choisir si l'on montre son nom, rien n'est coché d'avance.
+- Responsables : « en attente », puis « sans suite » pour un refus comme pour une expiration ; l'adresse n'est montrée qu'à qui l'a saisie.
+- Un modérateur invite et retire des membres ; un membre ne peut ni inviter ni voir les autres membres, API comprise.
+- Tests : `tests/domain/test_invitees.py`, `tests/services/test_groups.py`, `tests/routes/test_groups.py`, `e2e/tests/groups.spec.ts`.
 
 ### 2026-12-20 · Lot 19 · Donner un lien de lecture
 
