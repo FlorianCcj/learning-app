@@ -15,6 +15,7 @@ from learning_app_api.store.tables import (
     Invitation,
     Label,
     LabelItem,
+    Membership,
     User,
 )
 
@@ -22,7 +23,44 @@ type Target = Deck | Card | Label
 
 
 def grants_to(session: Session, person: UUID) -> list[Grant]:
-    return list(session.scalars(select(Grant).where(Grant.user_id == person)))
+    """Given to the person, and to the groups they accepted to be in (D-116)."""
+    groups = select(Membership.group_id).where(Membership.user_id == person)
+    return list(
+        session.scalars(
+            select(Grant).where(or_(Grant.user_id == person, Grant.group_id.in_(groups)))
+        )
+    )
+
+
+def members_of(session: Session, group_ids: Iterable[UUID]) -> dict[UUID, list[UUID]]:
+    rows = session.execute(
+        select(Membership.group_id, Membership.user_id).where(
+            Membership.group_id.in_(list(group_ids))
+        )
+    )
+    found: dict[UUID, list[UUID]] = {}
+    for group, person in rows:
+        found.setdefault(group, []).append(person)
+    return found
+
+
+def grant_group(
+    session: Session, target: Target, group_id: UUID, right: Right, *, by: UUID, now: datetime
+) -> Grant:
+    """A group has one right at most on an object: this one replaces it."""
+    found = find_group_grant(session, target, group_id)
+    if found is None:
+        found = Grant(group_id=group_id, granted_by=by, created_at=now, **_object(target))
+        session.add(found)
+    found.right = int(right)
+    session.flush()
+    return found
+
+
+def find_group_grant(session: Session, target: Target, group_id: UUID) -> Grant | None:
+    return session.scalar(
+        select(Grant).where(column(Grant, target) == target.id, Grant.group_id == group_id)
+    )
 
 
 def invitations_to(session: Session, person: UUID, now: datetime) -> list[Invitation]:
@@ -223,7 +261,11 @@ def known_to(session: Session, person: UUID) -> list[str]:
         session.scalars(
             select(User.pseudonym)
             .where(
-                User.id.in_(select(Grant.user_id).where(Grant.granted_by == person)),
+                User.id.in_(
+                    select(Grant.user_id).where(
+                        Grant.granted_by == person, Grant.user_id.is_not(None)
+                    )
+                ),
                 User.id != person,
             )
             .order_by(User.pseudonym_key)

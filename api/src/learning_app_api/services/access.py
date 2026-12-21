@@ -57,7 +57,7 @@ def reach_of(session: Session, person: UUID | None, *, without: UUID | None = No
         _add(reach.labels, label, Path(Right.CREATE, Origin.CREATOR))
     for grant in store.grants_to(session, person):
         if grant.id != without:
-            _add_given(reach, grant, Origin.DIRECT)
+            _add_given(reach, grant, Origin.GROUP if grant.group_id else Origin.DIRECT)
     for invitation in invitations:
         _add_given(reach, invitation, Origin.INVITATION)
     for link in link_store.links_of(session, person, now):
@@ -150,8 +150,14 @@ def persons_on(session: Session, target: Target, deck: Deck | None = None) -> di
     """Everyone who reaches an object, with their highest right. `deck`: the one of a card.
     An invitation that was not opened does not count."""
     found: dict[UUID, Path] = {target.creator_id: Path(Right.CREATE, Origin.CREATOR)}
-    for grant in store.grants_on(session, target):
-        _add(found, grant.user_id, Path(Right(grant.right), Origin.DIRECT))
+    grants = store.grants_on(session, target)
+    members = store.members_of(session, {grant.group_id for grant in grants if grant.group_id})
+    for grant in grants:
+        if grant.group_id:
+            for person in members.get(grant.group_id, ()):
+                _add(found, person, Path(Right(grant.right), Origin.GROUP, grant.group_id))
+        else:
+            _add(found, grant.user_id, Path(Right(grant.right), Origin.DIRECT))
     if isinstance(target, Label):
         return found
     for folder in store.folders_of(session, target, clock.now()):
@@ -228,7 +234,8 @@ def _enough(path: Path, at_least: Right) -> Path:
 
 
 def _add_given(reach: Reach, given: Grant | Invitation, origin: Origin) -> None:
-    path = Path(Right(given.right), origin)
+    group = given.group_id if isinstance(given, Grant) else None
+    path = Path(Right(given.right), origin, group) if group else Path(Right(given.right), origin)
     if given.deck_id:
         _add(reach.decks, given.deck_id, path)
     elif given.card_id:

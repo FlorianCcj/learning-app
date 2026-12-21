@@ -23,6 +23,8 @@ class Origin(StrEnum):
     INVITATION = "invitation"
     FOLDER = "folder"
     DECK = "deck"
+    # Given to a group that the person is a member of.
+    GROUP = "group"
     # A reading link that the person opened (D-97).
     LINK = "link"
 

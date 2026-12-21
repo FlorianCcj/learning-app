@@ -351,7 +351,7 @@ Parcours : je crée un groupe avec son nom et une liste de personnes à inviter.
 
 ## Lot 21 · Partager avec un groupe
 
-- Statut : à faire
+- Statut : livré, en revue
 - Issue : aucune
 - Dépend de : lots 18 et 20
 - Exigences : CA-17, CA-30, CA-59
@@ -359,12 +359,12 @@ Parcours : je crée un groupe avec son nom et une liste de personnes à inviter.
 
 Parcours : je range mes decks dans le dossier « 2nde » et je le donne au groupe « élève-2nde ». Chaque élève qui a accepté l'invitation y a accès, y compris aux decks que j'ajoute plus tard.
 
-- [ ] Étant donné des decks importés et rangés dans le dossier « 2nde », quand je le partage en lecture avec le groupe « élève-2nde », alors chaque élève qui a accepté les retrouve dans « Decks » et les ajoute à ses révisions. (CA-30, CA-59)
-- [ ] Étant donné ce partage, quand je range un nouveau deck dans « 2nde », alors les élèves le voient ; quand un élève est retiré du groupe, alors il ne voit plus ces decks. (CA-30)
-- [ ] Étant donné un groupe « prof-maths » dont je suis modérateur, quand je lui donne l'édition sur mon deck, alors chaque membre modifie les cartes ; celui qui est retiré, ou qui part, perd ce droit. (CA-17)
-- [ ] Étant donné une personne invitée qui n'a pas accepté, quand elle cherche les decks du groupe, alors elle n'y a aucun accès, API comprise ; quand elle accepte, alors elle y a accès. (CA-83)
-- [ ] Étant donné un modérateur du groupe, quand il veut modifier les decks partagés avec lui ou en donner les droits, alors c'est refusé. (CA-46)
-- [ ] Étant donné un simple membre, quand il veut partager un deck avec le groupe, alors c'est refusé, API comprise. (CA-47)
+- [x] Étant donné des decks importés et rangés dans le dossier « 2nde », quand je le partage en lecture avec le groupe « élève-2nde », alors chaque élève qui a accepté les retrouve dans « Decks » et les ajoute à ses révisions. (CA-30, CA-59)
+- [x] Étant donné ce partage, quand je range un nouveau deck dans « 2nde », alors les élèves le voient ; quand un élève est retiré du groupe, alors il ne voit plus ces decks. (CA-30)
+- [x] Étant donné un groupe « prof-maths » dont je suis modérateur, quand je lui donne l'édition sur mon deck, alors chaque membre modifie les cartes ; celui qui est retiré, ou qui part, perd ce droit. (CA-17)
+- [x] Étant donné une personne invitée qui n'a pas accepté, quand elle cherche les decks du groupe, alors elle n'y a aucun accès, API comprise ; quand elle accepte, alors elle y a accès. (CA-83)
+- [x] Étant donné un modérateur du groupe, quand il veut modifier les decks partagés avec lui ou en donner les droits, alors c'est refusé. (CA-46)
+- [x] Étant donné un simple membre, quand il veut partager un deck avec le groupe, alors c'est refusé, API comprise. (CA-47)
 
 ## Lot 22 · Entrer dans un groupe par un lien ou un code
 

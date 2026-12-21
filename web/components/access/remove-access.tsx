@@ -24,7 +24,7 @@ export function RemoveAccess({ access, leaveTo }: Props) {
   const [left, setLeft] = useState<Left>();
   const params = { path: { access_id: access.id } };
   const invitation = access.origin === "invitation";
-  const name = access.name ?? "";
+  const name = access.group ?? access.name ?? "";
   const label = access.is_me ? t("leave") : invitation ? t("cancel") : t("remove");
 
   const asking = useAction(async () => {

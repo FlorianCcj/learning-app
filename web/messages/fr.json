@@ -448,7 +448,8 @@
       "invitation": "en attente",
       "folder": "via le dossier « {via} »",
       "deck": "via le deck « {via} »",
-      "link": "par un lien de lecture"
+      "link": "par un lien de lecture",
+      "group": "via le groupe « {via} »"
     },
     "byMe": "ajouté par vous",
     "expires": "périme le {date}",
@@ -462,7 +463,11 @@
     "stillHas": "@{name} gardera ce droit : {right}, {origin}.",
     "cancelWarning": "L'adresse sera effacée et l'accès ne s'ouvrira pas.",
     "leaveWarning": "Vous n'y aurez plus accès.",
-    "tooHigh": "{right} · au-dessus de votre droit"
+    "tooHigh": "{right} · au-dessus de votre droit",
+    "withGroup": "Partager avec un groupe",
+    "shareWithGroup": "Partager avec le groupe",
+    "sharedWithGroup": "Partagé avec le groupe « {name} ».",
+    "groupName": "Groupe {name}"
   },
   "Profile": {
     "edit": "Modifier mon profil",

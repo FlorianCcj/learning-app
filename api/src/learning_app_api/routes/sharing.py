@@ -46,6 +46,8 @@ class AccessAnswer(BaseModel):
     given_by_me: bool
     removable: bool
     expires_at: datetime | None
+    # Instead of a person, the members of this group.
+    group: str | None
 
 
 class AccessesAnswer(BaseModel):
@@ -57,6 +59,11 @@ class NewAccess(BaseModel):
     """`to`: an exact pseudonym or an exact address."""
 
     to: str
+    right: RightName
+
+
+class NewGroupAccess(BaseModel):
+    group_id: UUID
     right: RightName
 
 
@@ -89,6 +96,24 @@ def share(
     context: CurrentContext, person: Visitor, kind: TargetKind, target_id: UUID, new: NewAccess
 ) -> None:
     sharing.share(context, person, kind, target_id, new.to, new.right.right, now=now())
+
+
+@router.post(
+    "/accesses/{kind}/{target_id}/groups",
+    status_code=status.HTTP_204_NO_CONTENT,
+    responses=errors(AccountRequired, Forbidden, NotFound, Refused),
+)
+def share_with_group(
+    context: CurrentContext,
+    person: Visitor,
+    kind: TargetKind,
+    target_id: UUID,
+    new: NewGroupAccess,
+) -> None:
+    """To those responsible for the group only: its members receive the right (D-68)."""
+    sharing.share_with_group(
+        context, person, kind, target_id, new.group_id, new.right.right, now=now()
+    )
 
 
 @router.get("/grants/{access_id}/right-left", responses=errors(Forbidden, NotFound))

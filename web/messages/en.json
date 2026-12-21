@@ -448,7 +448,8 @@
       "invitation": "waiting",
       "folder": "through the folder “{via}”",
       "deck": "through the deck “{via}”",
-      "link": "through a reading link"
+      "link": "through a reading link",
+      "group": "through the group “{via}”"
     },
     "byMe": "added by you",
     "expires": "expires on {date}",
@@ -462,7 +463,11 @@
     "stillHas": "@{name} will keep this right: {right}, {origin}.",
     "cancelWarning": "The address will be deleted and access will not open.",
     "leaveWarning": "You will lose access.",
-    "tooHigh": "{right} · above your own right"
+    "tooHigh": "{right} · above your own right",
+    "withGroup": "Share with a group",
+    "shareWithGroup": "Share with the group",
+    "sharedWithGroup": "Shared with the group “{name}”.",
+    "groupName": "Group {name}"
   },
   "Profile": {
     "edit": "Edit my profile",

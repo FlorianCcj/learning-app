@@ -5207,6 +5207,88 @@
         }
       }
     },
+    "/api/accesses/{kind}/{target_id}/groups": {
+      "post": {
+        "summary": "Share With Group",
+        "description": "To those responsible for the group only: its members receive the right (D-68).",
+        "operationId": "share_with_group_api_accesses__kind___target_id__groups_post",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/TargetKind"
+            }
+          },
+          {
+            "name": "target_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Target Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewGroupAccess"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
     "/api/grants/{access_id}/right-left": {
       "get": {
         "summary": "Right Left",
@@ -5430,6 +5512,17 @@
               }
             ],
             "title": "Expires At"
+          },
+          "group": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Group"
           }
         },
         "type": "object",
@@ -5442,7 +5535,8 @@
           "is_me",
           "given_by_me",
           "removable",
-          "expires_at"
+          "expires_at",
+          "group"
         ],
         "title": "AccessAnswer",
         "description": "`name`: a pseudonym, or the address that the person who asks typed themselves; null for an\ninvitation sent by someone else."
@@ -7475,6 +7569,24 @@
         "title": "NewGroup",
         "description": "`invitees`: pseudonyms and addresses, one per line, or separated by commas."
       },
+      "NewGroupAccess": {
+        "properties": {
+          "group_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Group Id"
+          },
+          "right": {
+            "$ref": "#/components/schemas/RightName"
+          }
+        },
+        "type": "object",
+        "required": [
+          "group_id",
+          "right"
+        ],
+        "title": "NewGroupAccess"
+      },
       "NewLink": {
         "properties": {
           "max_uses": {
@@ -7783,6 +7895,7 @@
           "invitation",
           "folder",
           "deck",
+          "group",
           "link"
         ],
         "title": "Origin"

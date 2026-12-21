@@ -1376,6 +1376,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/accesses/{kind}/{target_id}/groups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Share With Group
+         * @description To those responsible for the group only: its members receive the right (D-68).
+         */
+        post: operations["share_with_group_api_accesses__kind___target_id__groups_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/grants/{access_id}/right-left": {
         parameters: {
             query?: never;
@@ -1476,6 +1496,8 @@ export interface components {
             removable: boolean;
             /** Expires At */
             expires_at: string | null;
+            /** Group */
+            group: string | null;
         };
         /** AccessesAnswer */
         AccessesAnswer: {
@@ -2323,6 +2345,15 @@ export interface components {
              */
             invitees: string;
         };
+        /** NewGroupAccess */
+        NewGroupAccess: {
+            /**
+             * Group Id
+             * Format: uuid
+             */
+            group_id: string;
+            right: components["schemas"]["RightName"];
+        };
         /**
          * NewLink
          * @description `max_uses`: null for as many browsers as want. The instance proposes values: see
@@ -2463,7 +2494,7 @@ export interface components {
          * Origin
          * @enum {string}
          */
-        Origin: "creator" | "direct" | "invitation" | "folder" | "deck" | "link";
+        Origin: "creator" | "direct" | "invitation" | "folder" | "deck" | "group" | "link";
         /** OutcomeAnswer */
         OutcomeAnswer: {
             /** Done */
@@ -7006,6 +7037,67 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["NewAccess"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    share_with_group_api_accesses__kind___target_id__groups_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                kind: components["schemas"]["TargetKind"];
+                target_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewGroupAccess"];
             };
         };
         responses: {

@@ -1,7 +1,14 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { getAccesses, getInstance, getKnownPersons, getReadingLinks } from "@/app/decks/data";
+import {
+  getAccesses,
+  getGroups,
+  getInstance,
+  getKnownPersons,
+  getReadingLinks,
+} from "@/app/decks/data";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { GroupShareForm } from "./group-share-form";
 import { ReadingLinks } from "./reading-links";
 import { RemoveAccess } from "./remove-access";
 import { ShareForm } from "./share-form";
@@ -11,19 +18,22 @@ import type { Access, Target } from "./types";
 type Props = { target: Target; confirm?: { items: number } };
 
 export async function AccessPanel({ target, confirm }: Props) {
-  const [t, locale, { entries, giveable }, known, instance] = await Promise.all([
+  const [t, locale, { entries, giveable }, known, instance, groups] = await Promise.all([
     getTranslations("Access"),
     getLocale(),
     getAccesses(target),
     getKnownPersons(),
     getInstance(),
+    getGroups(),
   ]);
+  const mine = groups.filter(({ role }) => role === "owner" || role === "moderator");
   const { reading_link_days: days, reading_link_uses: uses } = instance;
   // Un lien ouvre un deck ou un dossier, jamais une carte seule (D-97).
   const links = target.kind !== "card" && days !== null && uses !== null;
   const date = new Intl.DateTimeFormat(locale, { dateStyle: "long" });
 
-  function nameOf({ name, origin }: Access) {
+  function nameOf({ name, origin, group }: Access) {
+    if (group !== null) return t("groupName", { name: group });
     if (name === null) return t("hiddenInvitation");
     return origin === "invitation" ? name : `@${name}`;
   }
@@ -32,6 +42,7 @@ export async function AccessPanel({ target, confirm }: Props) {
     <>
       <p>{t("original")}</p>
       <ShareForm target={target} giveable={giveable} known={known} confirm={confirm} />
+      {mine.length > 0 && <GroupShareForm target={target} giveable={giveable} groups={mine} />}
       <section className="flex flex-col gap-3">
         <h2 className="text-xl">{t("who")}</h2>
         <ul className="flex flex-col gap-3">

@@ -36,6 +36,7 @@ from learning_app_api.services.notifications import named, notify, tell_share
 from learning_app_api.store import access as store
 from learning_app_api.store import accounts as account_store
 from learning_app_api.store import decks as deck_store
+from learning_app_api.store import groups as group_store
 from learning_app_api.store import labels as label_store
 from learning_app_api.store.access import Target
 from learning_app_api.store.tables import Card, Deck, Grant, Invitation, Label
@@ -65,6 +66,8 @@ class Access:
     removable: bool
     # Until when an invitation can be opened.
     expires_at: datetime | None = None
+    # The name of the group whose members it reaches, instead of a person.
+    group: str | None = None
 
 
 @dataclass(frozen=True)
@@ -137,6 +140,42 @@ def share(
                 tell_share(session, found.id, target, right, actor=me.id, now=now)
 
 
+def share_with_group(
+    context: Context,
+    person: UUID | None,
+    kind: TargetKind,
+    target_id: UUID,
+    group_id: UUID,
+    right: Right,
+    *,
+    now: datetime,
+) -> None:
+    """By who manages the object and is responsible for the group: being a member is not
+    enough (D-68, CA-47). Moderating gives no right on the object itself (D-39, CA-46)."""
+    with context.database.write() as session:
+        me = require_account(session, person)
+        target, mine = reached(session, person, kind, target_id, Right.MANAGE)
+        if not can_give(mine.right, right):
+            raise Forbidden
+        group = group_store.find_group(session, group_id)
+        membership = group and group_store.find_membership(session, group_id, me.id)
+        if group is None or (group.creator_id != me.id and membership is None):
+            raise NotFound("group_not_found")
+        if group.creator_id != me.id and not membership.moderator:
+            raise Forbidden
+        if isinstance(target, Label) and not store.is_shared(session, target, now):
+            check_content(session, person, target)
+        held = store.find_group_grant(session, target, group_id)
+        if held and right < held.right and not can_take_back(mine.right, Right(held.right)):
+            raise Forbidden
+        store.grant_group(session, target, group_id, right, by=me.id, now=now)
+        if held is None or held.right < right:
+            members = store.members_of(session, [group_id]).get(group_id, [])
+            for member in members:
+                if member != target.creator_id:
+                    tell_share(session, member, target, right, actor=me.id, now=now)
+
+
 def revoke(context: Context, person: UUID | None, access_id: UUID, *, now: datetime) -> None:
     """Takes back a right or an invitation, or leaves what was shared with oneself."""
     with context.database.write() as session:
@@ -145,11 +184,19 @@ def revoke(context: Context, person: UUID | None, access_id: UUID, *, now: datet
         store.delete_row(session, given)
         if isinstance(target, Label) and not store.is_shared(session, target, now):
             take_out_others(session, target)
-        if isinstance(given, Grant) and not _path_to(session, given.user_id, target):
+        persons = (
+            store.members_of(session, [given.group_id]).get(given.group_id, [])
+            if isinstance(given, Grant) and given.group_id
+            else [given.user_id]
+            if isinstance(given, Grant)
+            else []
+        )
+        lost = [someone for someone in persons if not _path_to(session, someone, target)]
+        if lost:
             name = named(target)
             notify(
                 session,
-                [given.user_id],
+                lost,
                 NotificationKind.ACCESS_LOST,
                 actor=person,
                 now=now,
@@ -163,7 +210,7 @@ def right_left(
     """What someone would still have without this right, and where from (D-62)."""
     with context.database.read() as session:
         given = _removable(session, person, access_id)
-        if isinstance(given, Invitation):
+        if isinstance(given, Invitation) or given.group_id:
             return None
         target = store.target_of(session, given)
         path = _path_to(session, given.user_id, target, without=given.id)
@@ -305,8 +352,38 @@ def _entries(session: Session, person: UUID | None, target: Target, mine: Right)
             removable=given is not None and (mine_to_leave or can_take_back(mine, right)),
         )
 
+    groups = {
+        group.id: group.name
+        for group in store.find_labels(
+            session,
+            [
+                g.group_id
+                for g in [*grants, *(g for gs in by_folder.values() for g in gs)]
+                if g.group_id
+            ],
+        )
+    }
+
+    def of_group(grant: Grant, path: Path, via: str | None, given: Grant | None) -> Access:
+        return Access(
+            id=given.id if given else None,
+            name=None,
+            right=path.right,
+            origin=path.origin,
+            via=via,
+            is_me=False,
+            given_by_me=given is not None and given.granted_by == person,
+            removable=given is not None and can_take_back(mine, path.right),
+            group=groups.get(grant.group_id),
+        )
+
     found = [entry(target.creator_id, Right.CREATE, Origin.CREATOR)]
-    found += [entry(grant.user_id, Right(grant.right), Origin.DIRECT, grant) for grant in grants]
+    found += [
+        of_group(grant, Path(Right(grant.right), Origin.GROUP), None, grant)
+        if grant.group_id
+        else entry(grant.user_id, Right(grant.right), Origin.DIRECT, grant)
+        for grant in grants
+    ]
     found += [
         Access(
             id=invitation.id,
@@ -322,6 +399,11 @@ def _entries(session: Session, person: UUID | None, target: Target, mine: Right)
         for invitation in store.invitations_on(session, target, now)
     ]
     for folder, given in by_folder.items():
+        for grant in given:
+            if grant.group_id:
+                path = through_folder(Path(Right(grant.right), Origin.DIRECT), folder.id)
+                found.append(of_group(grant, path, folder.name, None))
+        given = [grant for grant in given if grant.user_id]
         held = [(folder.creator_id, Right.CREATE), *((g.user_id, Right(g.right)) for g in given)]
         for user, right in held:
             if user != target.creator_id:
@@ -347,4 +429,6 @@ def _name_of(session: Session, person: UUID, path: Path) -> str | None:
     if path.origin is Origin.DECK:
         deck = readable_decks_among(session, person, [path.via]).get(path.via)
         return deck and deck.name
-    return store.label_name(session, path.via) if path.origin is Origin.FOLDER else None
+    if path.origin in (Origin.FOLDER, Origin.GROUP):
+        return store.label_name(session, path.via)
+    return None
