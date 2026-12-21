@@ -2,6 +2,8 @@
 
 import pytest
 
+from learning_app_api.services.deadlines import STEPS
+
 SECRET = "a-secret-for-this-test"  # noqa: S105
 
 
@@ -9,7 +11,7 @@ def test_runs_with_the_secret(make_client) -> None:
     client = make_client(cron_secret=SECRET)
     response = client.get("/api/internal/deadlines", headers={"Authorization": f"Bearer {SECRET}"})
 
-    assert (response.status_code, response.json()) == (200, {"import_drafts": 0})
+    assert (response.status_code, response.json()) == (200, dict.fromkeys(STEPS, 0))
 
 
 @pytest.mark.parametrize("header", [None, "", "Bearer ", "Bearer wrong", SECRET, "Bearer é"])

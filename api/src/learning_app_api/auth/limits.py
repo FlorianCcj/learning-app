@@ -1,0 +1,42 @@
+"""Counts the writes, and refuses for a while whoever sends too many (D-134)."""
+
+from collections.abc import Awaitable, Callable
+
+from fastapi import Request, Response, status
+from fastapi.concurrency import run_in_threadpool
+from fastapi.responses import JSONResponse
+
+from learning_app_api.auth.origin import READS
+from learning_app_api.auth.session import now, read_cookie
+from learning_app_api.config import Settings
+from learning_app_api.services.context import TooManyRequests
+from learning_app_api.services.limits import WINDOW, count_request
+
+
+async def not_too_many(
+    request: Request, call_next: Callable[[Request], Awaitable[Response]]
+) -> Response:
+    """Reads are not counted: counting costs a write, which would cost more than the read."""
+    context = request.app.state.context
+    if request.method not in READS:
+        try:
+            await run_in_threadpool(
+                count_request,
+                context,
+                token=read_cookie(request),
+                address=_address(request, context.settings),
+                now=now(),
+            )
+        except TooManyRequests as refusal:
+            return JSONResponse(
+                {"detail": refusal.code},
+                status.HTTP_429_TOO_MANY_REQUESTS,
+                {"Retry-After": str(int(WINDOW.total_seconds()))},
+            )
+    return await call_next(request)
+
+
+def _address(request: Request, settings: Settings) -> str | None:
+    if settings.client_ip_header:
+        return request.headers.get(settings.client_ip_header)
+    return request.client.host if request.client else None

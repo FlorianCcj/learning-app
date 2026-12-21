@@ -13,11 +13,11 @@ from learning_app_api.domain.labels.names import clean_names, key_of
 from learning_app_api.services.context import Context, NotFound, Refused
 from learning_app_api.services.decks import (
     DeckSummary,
-    accepted,
     readable_card,
     readable_deck,
     readable_decks_among,
 )
+from learning_app_api.services.text import accepted
 from learning_app_api.store import decks as deck_store
 from learning_app_api.store import labels as store
 from learning_app_api.store.tables import Card, Deck, Label

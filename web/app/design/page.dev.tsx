@@ -62,6 +62,7 @@ function Components() {
         <Button variant="secondary">Suspendre</Button>
       </Menu>
       <Message>Sans compte, vos decks restent liés à ce navigateur.</Message>
+      <Message kind="warning">450 cartes sur 500 sans compte.</Message>
       <Message kind="error">Rien n&apos;est enregistré : la connexion a échoué.</Message>
       <Card paper>
         <h3 className="text-xl">Quel organite produit l&apos;énergie ?</h3>

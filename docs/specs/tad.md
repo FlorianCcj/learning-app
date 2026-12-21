@@ -4,6 +4,7 @@ Comment l'app est construite. Ce qu'elle doit faire est dans [INTENT.md](../INTE
 
 | Version | Date | Changement |
 |---------|------|------------|
+| 0.17 | 2026-12-20 | Lot 10 : connexion par `httpx` et `joserfc` au lieu d'`authlib` ; limites par minute, sur les écritures ; réglages `RATE_LIMIT_*`, `CLIENT_IP_HEADER`, `PSEUDONYM_MAX_CHARS` |
 | 0.16 | 2026-12-20 | Lot 8 : notes gardées sur l'appareil et envoyées avec leur âge (`age_seconds`) ; colonne `meaning_changed_at` ; manifeste et icônes |
 | 0.15 | 2026-12-20 | Lot 7 : examens (`exams`, `exam_targets`) : plan calculé par `domain/review/exam.py`, jamais enregistré ; `EXAM_MAX_DAYS` |
 | 0.14 | 2026-12-20 | Lot 6 : étiquettes personnelles (`labels`, `label_items`), étiquettes publiques préparées (`public_tags`), source de révision « étiquette » |
@@ -275,7 +276,7 @@ Une échéance dépassée compte tout de suite, même avant ce passage : les ser
 
 ### Connexion
 
-- **Google** par OpenID Connect (`authlib`), avec PKCE, et les seules portées `openid email`. Nom et photo ne sont pas demandés (D-63). Une adresse non vérifiée par Google est refusée.
+- **Google** par OpenID Connect (`httpx` et `joserfc`), avec PKCE, et les seules portées `openid email`. Nom et photo ne sont pas demandés (D-63). Une adresse non vérifiée par Google est refusée.
 - **Première connexion** : rien n'est écrit en base avant l'âge déclaré et le pseudonyme choisi (D-89). D'ici là, l'identité tient dans un cookie chiffré de 15 minutes.
 - **Session** : un identifiant aléatoire de 256 bits dans un cookie `HttpOnly`, `Secure`, `SameSite=Lax`. La base n'en garde que l'empreinte. Se déconnecter la supprime.
 - **Requêtes venues d'un autre site** : toute écriture exige un en-tête `Origin` identique à l'adresse de l'app.
@@ -433,6 +434,9 @@ Chacune est une variable d'environnement, documentée dans `.env.example` (D-134
 | `EXAM_FINAL_DAYS` | 3 | Derniers jours d'un examen |
 | `EXAM_MAX_DAYS` | 730 | Date d'examen la plus lointaine |
 | `SESSION_DAYS` | 30 | Session sans visite |
+| `RATE_LIMIT_SESSION`, `RATE_LIMIT_ADDRESS` | 300, 3000 | Écritures par minute, par navigateur et par adresse (D-134) |
+| `CLIENT_IP_HEADER` | vide | En-tête où le proxy écrit l'adresse du visiteur |
+| `PSEUDONYM_MAX_CHARS` | 30 | Longueur d'un pseudonyme |
 | `MIN_AGE`, `MIN_AGE_LAW`, `MIN_AGE_LAW_URL` | 15, article 45, son lien | Âge minimum (D-89, D-90) |
 | `BACKUP_DAYS` | 1 | Conservation des sauvegardes ; 1 jour chez Turso gratuit |
 

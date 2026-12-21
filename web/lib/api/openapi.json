@@ -1054,6 +1054,152 @@
         }
       }
     },
+    "/api/auth/mock": {
+      "post": {
+        "summary": "Sign In As",
+        "description": "The fake Google: anyone, without a password. Never in production (D-85).",
+        "operationId": "sign_in_as_api_auth_mock_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MockPerson"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignedInAnswer"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/pending": {
+      "get": {
+        "summary": "Read Pending",
+        "operationId": "read_pending_api_auth_pending_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pending"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/account": {
+      "post": {
+        "summary": "Create Account",
+        "operationId": "create_account_api_auth_account_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewAccount"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignedInAnswer"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/sign-out": {
+      "post": {
+        "summary": "Sign Out",
+        "operationId": "sign_out_api_auth_sign_out_post",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          }
+        }
+      }
+    },
     "/api/labels": {
       "get": {
         "summary": "List Labels",
@@ -1369,6 +1515,24 @@
               }
             },
             "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/me": {
+      "get": {
+        "summary": "Read Me",
+        "operationId": "read_me_api_me_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeAnswer"
+                }
+              }
+            }
           }
         }
       }
@@ -2451,6 +2615,35 @@
         ],
         "title": "GradeName"
       },
+      "GuestLimitsAnswer": {
+        "properties": {
+          "card_count": {
+            "type": "integer",
+            "title": "Card Count"
+          },
+          "card_limit": {
+            "type": "integer",
+            "title": "Card Limit"
+          },
+          "inactivity_days": {
+            "type": "integer",
+            "title": "Inactivity Days"
+          },
+          "nearly_deleted": {
+            "type": "boolean",
+            "title": "Nearly Deleted"
+          }
+        },
+        "type": "object",
+        "required": [
+          "card_count",
+          "card_limit",
+          "inactivity_days",
+          "nearly_deleted"
+        ],
+        "title": "GuestLimitsAnswer",
+        "description": "Without an account. `nearly_deleted`: they came back just before everything was."
+      },
       "Health": {
         "type": "string",
         "enum": [
@@ -2536,11 +2729,21 @@
           "import_max_mb": {
             "type": "integer",
             "title": "Import Max Mb"
+          },
+          "fake_sign_in": {
+            "type": "boolean",
+            "title": "Fake Sign In"
+          },
+          "pseudonym_max_chars": {
+            "type": "integer",
+            "title": "Pseudonym Max Chars"
           }
         },
         "type": "object",
         "required": [
-          "import_max_mb"
+          "import_max_mb",
+          "fake_sign_in",
+          "pseudonym_max_chars"
         ],
         "title": "Instance",
         "description": "The settings of this instance that the site has to show. Nothing private."
@@ -2724,6 +2927,58 @@
         ],
         "title": "LoadAnswer"
       },
+      "MeAnswer": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "account",
+              "guest",
+              "nobody"
+            ],
+            "title": "Kind"
+          },
+          "profile": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProfileAnswer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "guest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GuestLimitsAnswer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind"
+        ],
+        "title": "MeAnswer",
+        "description": "`nobody`: this browser has not created anything yet."
+      },
+      "MockPerson": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "title": "Email"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email"
+        ],
+        "title": "MockPerson"
+      },
       "Mode": {
         "type": "string",
         "enum": [
@@ -2733,6 +2988,34 @@
         ],
         "title": "Mode",
         "description": "Three of the four modes of D-58. Exams come with their own feature."
+      },
+      "NewAccount": {
+        "properties": {
+          "age_declared": {
+            "type": "boolean",
+            "title": "Age Declared"
+          },
+          "pseudonym": {
+            "type": "string",
+            "title": "Pseudonym"
+          },
+          "first_name": {
+            "type": "string",
+            "title": "First Name",
+            "default": ""
+          },
+          "last_name": {
+            "type": "string",
+            "title": "Last Name",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "age_declared",
+          "pseudonym"
+        ],
+        "title": "NewAccount"
       },
       "NewCard": {
         "properties": {
@@ -2904,6 +3187,35 @@
         ],
         "title": "OverviewAnswer"
       },
+      "Pending": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "min_age": {
+            "type": "integer",
+            "title": "Min Age"
+          },
+          "min_age_law": {
+            "type": "string",
+            "title": "Min Age Law"
+          },
+          "min_age_law_url": {
+            "type": "string",
+            "title": "Min Age Law Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email",
+          "min_age",
+          "min_age_law",
+          "min_age_law_url"
+        ],
+        "title": "Pending",
+        "description": "Someone Google knows and the app does not, yet. Only they can see it."
+      },
       "PreviewAnswer": {
         "properties": {
           "id": {
@@ -2977,6 +3289,49 @@
           "notes"
         ],
         "title": "PreviewAnswer"
+      },
+      "ProfileAnswer": {
+        "properties": {
+          "pseudonym": {
+            "type": "string",
+            "title": "Pseudonym"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "first_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Name"
+          },
+          "last_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "pseudonym",
+          "email",
+          "first_name",
+          "last_name"
+        ],
+        "title": "ProfileAnswer",
+        "description": "Of the person who asks, and of nobody else."
       },
       "Reason": {
         "type": "string",
@@ -3172,6 +3527,20 @@
           "new_cards_per_session"
         ],
         "title": "ReviewSettings"
+      },
+      "SignedInAnswer": {
+        "properties": {
+          "destination": {
+            "type": "string",
+            "title": "Destination"
+          }
+        },
+        "type": "object",
+        "required": [
+          "destination"
+        ],
+        "title": "SignedInAnswer",
+        "description": "The page where to go next."
       },
       "Version": {
         "properties": {

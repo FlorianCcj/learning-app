@@ -258,6 +258,77 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/auth/mock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Sign In As
+         * @description The fake Google: anyone, without a password. Never in production (D-85).
+         */
+        post: operations["sign_in_as_api_auth_mock_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/pending": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Pending */
+        get: operations["read_pending_api_auth_pending_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/account": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create Account */
+        post: operations["create_account_api_auth_account_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/sign-out": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sign Out */
+        post: operations["sign_out_api_auth_sign_out_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/labels": {
         parameters: {
             query?: never;
@@ -325,6 +396,23 @@ export interface paths {
         get?: never;
         /** Label Card */
         put: operations["label_card_api_cards__card_id__labels_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Me */
+        get: operations["read_me_api_me_get"];
+        put?: never;
         post?: never;
         delete?: never;
         options?: never;
@@ -762,6 +850,20 @@ export interface components {
          */
         GradeName: "again" | "hard" | "good" | "easy";
         /**
+         * GuestLimitsAnswer
+         * @description Without an account. `nearly_deleted`: they came back just before everything was.
+         */
+        GuestLimitsAnswer: {
+            /** Card Count */
+            card_count: number;
+            /** Card Limit */
+            card_limit: number;
+            /** Inactivity Days */
+            inactivity_days: number;
+            /** Nearly Deleted */
+            nearly_deleted: boolean;
+        };
+        /**
          * Health
          * @enum {string}
          */
@@ -812,6 +914,10 @@ export interface components {
         Instance: {
             /** Import Max Mb */
             import_max_mb: number;
+            /** Fake Sign In */
+            fake_sign_in: boolean;
+            /** Pseudonym Max Chars */
+            pseudonym_max_chars: number;
         };
         /**
          * Kind
@@ -895,11 +1001,46 @@ export interface components {
             known_per_day: number;
         };
         /**
+         * MeAnswer
+         * @description `nobody`: this browser has not created anything yet.
+         */
+        MeAnswer: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "account" | "guest" | "nobody";
+            profile?: components["schemas"]["ProfileAnswer"] | null;
+            guest?: components["schemas"]["GuestLimitsAnswer"] | null;
+        };
+        /** MockPerson */
+        MockPerson: {
+            /** Email */
+            email: string;
+        };
+        /**
          * Mode
          * @description Three of the four modes of D-58. Exams come with their own feature.
          * @enum {string}
          */
         Mode: "due" | "learn" | "cram";
+        /** NewAccount */
+        NewAccount: {
+            /** Age Declared */
+            age_declared: boolean;
+            /** Pseudonym */
+            pseudonym: string;
+            /**
+             * First Name
+             * @default
+             */
+            first_name: string;
+            /**
+             * Last Name
+             * @default
+             */
+            last_name: string;
+        };
         /** NewCard */
         NewCard: {
             /** @default one_way */
@@ -983,6 +1124,20 @@ export interface components {
             /** New Cards Per Session */
             new_cards_per_session: number;
         };
+        /**
+         * Pending
+         * @description Someone Google knows and the app does not, yet. Only they can see it.
+         */
+        Pending: {
+            /** Email */
+            email: string;
+            /** Min Age */
+            min_age: number;
+            /** Min Age Law */
+            min_age_law: string;
+            /** Min Age Law Url */
+            min_age_law_url: string;
+        };
         /** PreviewAnswer */
         PreviewAnswer: {
             /**
@@ -1007,6 +1162,20 @@ export interface components {
             card_labels: string[];
             /** Notes */
             notes: components["schemas"]["NoteAnswer"][];
+        };
+        /**
+         * ProfileAnswer
+         * @description Of the person who asks, and of nobody else.
+         */
+        ProfileAnswer: {
+            /** Pseudonym */
+            pseudonym: string;
+            /** Email */
+            email: string;
+            /** First Name */
+            first_name: string | null;
+            /** Last Name */
+            last_name: string | null;
         };
         /**
          * Reason
@@ -1075,6 +1244,14 @@ export interface components {
         ReviewSettings: {
             /** New Cards Per Session */
             new_cards_per_session: number;
+        };
+        /**
+         * SignedInAnswer
+         * @description The page where to go next.
+         */
+        SignedInAnswer: {
+            /** Destination */
+            destination: string;
         };
         /**
          * Version
@@ -1933,6 +2110,146 @@ export interface operations {
             };
         };
     };
+    sign_in_as_api_auth_mock_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MockPerson"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SignedInAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    read_pending_api_auth_pending_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Pending"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    create_account_api_auth_account_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewAccount"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SignedInAnswer"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    sign_out_api_auth_sign_out_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     list_labels_api_labels_get: {
         parameters: {
             query?: never;
@@ -2193,6 +2510,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    read_me_api_me_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeAnswer"];
                 };
             };
         };

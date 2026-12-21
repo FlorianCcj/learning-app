@@ -252,6 +252,12 @@ def rate_card(
         return _shown(card, part, deck.name, progress, now, rules)
 
 
+def forget_old_ratings(context: Context, now: datetime) -> int:
+    with context.database.write() as session:
+        before = now - timedelta(days=context.settings.review_log_days)
+        return store.forget_ratings(session, before)
+
+
 def undo_rating(
     context: Context, person: UUID | None, rating_id: UUID, *, now: datetime
 ) -> ReviewCard:

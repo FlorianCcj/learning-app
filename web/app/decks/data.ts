@@ -100,3 +100,10 @@ export async function getInstance() {
   if (!data) throw new Error(`GET /api/instance: ${response.status}`);
   return data;
 }
+
+/** Qui je suis pour l'app : un compte, une session sans compte, ou encore personne. */
+export const getMe = cache(async () => {
+  const { data, response } = await (await personApi()).GET("/api/me");
+  if (!data) throw new Error(`GET /api/me: ${response.status}`);
+  return data;
+});

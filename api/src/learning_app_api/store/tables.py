@@ -59,6 +59,18 @@ class User(Table):
     # None: the number of the instance, NEW_CARDS_PER_SESSION (D-93).
     new_cards_per_session: Mapped[int | None]
 
+    # What follows is empty for a guest. Google's own identifier: an address can change.
+    google_id: Mapped[str | None] = mapped_column(unique=True, index=True)
+    email: Mapped[str | None] = mapped_column(index=True)
+    pseudonym: Mapped[str | None]
+    # The pseudonym without capitals nor accents: two that look the same are the same.
+    pseudonym_key: Mapped[str | None] = mapped_column(unique=True, index=True)
+    first_name: Mapped[str | None]
+    last_name: Mapped[str | None]
+    age_declared_at: Mapped[datetime | None]
+    # For a guest: when they came back shortly before everything was deleted (D-77).
+    nearly_deleted_at: Mapped[datetime | None]
+
 
 class LoginSession(Table):
     """A browser that is recognized. Only a fingerprint of what it sends is kept."""
@@ -132,7 +144,7 @@ class Rating(Table):
     card_id: Mapped[UUID] = mapped_column(ForeignKey("cards.id", ondelete="CASCADE"), index=True)
     part: Mapped[str]
     grade: Mapped[int]
-    rated_at: Mapped[datetime]
+    rated_at: Mapped[datetime] = mapped_column(index=True)
     # The progress to go back to when the rating is undone. None: the card was new.
     before: Mapped[dict[str, str | float | None] | None] = mapped_column(JSON(none_as_null=True))
 
@@ -238,3 +250,13 @@ class ExamTarget(Table):
     label_id: Mapped[UUID | None] = mapped_column(
         ForeignKey("labels.id", ondelete="CASCADE"), index=True
     )
+
+
+class RequestCount(Table):
+    """How many requests came from one place in one minute. The key says nothing about who."""
+
+    __tablename__ = "request_counts"
+
+    key: Mapped[str] = mapped_column(primary_key=True)
+    count: Mapped[int]
+    started_at: Mapped[datetime]

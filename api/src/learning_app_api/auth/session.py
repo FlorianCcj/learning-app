@@ -25,5 +25,9 @@ def set_cookie(response: Response, token: str, settings: Settings) -> None:
     )
 
 
+def forget_cookie(response: Response) -> None:
+    response.delete_cookie(COOKIE)
+
+
 def now() -> datetime:
     return datetime.now(UTC)

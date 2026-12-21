@@ -12,7 +12,7 @@ from learning_app_api.domain.review.day import review_day
 from learning_app_api.domain.review.exam import Plan, days_left, last_round_starts, plan_exam
 from learning_app_api.domain.review.session import Counts
 from learning_app_api.services.context import AccountRequired, Context, NotFound, Refused
-from learning_app_api.services.decks import accepted, readable_deck, readable_decks_among
+from learning_app_api.services.decks import readable_deck, readable_decks_among
 from learning_app_api.services.labels import own_label, readable_items
 from learning_app_api.services.review import (
     PersonCards,
@@ -22,6 +22,7 @@ from learning_app_api.services.review import (
     person_cards,
     rules_of,
 )
+from learning_app_api.services.text import accepted
 from learning_app_api.store import exams as store
 from learning_app_api.store import labels as label_store
 from learning_app_api.store import review as review_store

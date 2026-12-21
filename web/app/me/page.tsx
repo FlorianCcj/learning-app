@@ -1,22 +1,44 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { getMe } from "@/app/decks/data";
+import { SignInLink } from "@/components/account/sign-in-link";
 import { Screen } from "@/components/screen";
 import { ButtonLink } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { SignOut } from "./sign-out";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTranslations("Nav"))("me") };
 }
 
-/** Ce qui me concerne : les réglages pour l'instant (D-99). */
+/** Ce qui me concerne : mon compte et les réglages pour l'instant (D-99). */
 export default async function MePage() {
-  const [nav, t] = await Promise.all([getTranslations("Nav"), getTranslations("Settings")]);
+  const [nav, t, settings, { profile }] = await Promise.all([
+    getTranslations("Nav"),
+    getTranslations("Account"),
+    getTranslations("Settings"),
+    getMe(),
+  ]);
   return (
     <Screen title={nav("me")}>
+      {profile ? (
+        <Card className="flex flex-col gap-1 wrap-anywhere">
+          <span className="text-xl font-semibold">{`@${profile.pseudonym}`}</span>
+          <span>{profile.email}</span>
+          <span className="text-sm text-muted">{t("aboutEmail")}</span>
+        </Card>
+      ) : (
+        <Card className="flex flex-col items-start gap-3">
+          <p>{t("whySignIn")}</p>
+          <SignInLink destination="/me" />
+        </Card>
+      )}
       <div>
         <ButtonLink href="/me/settings" variant="secondary">
-          {t("title")}
+          {settings("title")}
         </ButtonLink>
       </div>
+      {profile && <SignOut />}
     </Screen>
   );
 }

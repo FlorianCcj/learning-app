@@ -25,10 +25,12 @@ from learning_app_api.domain.imports.reading import (
 )
 from learning_app_api.domain.imports.table import is_separator, read_table
 from learning_app_api.domain.labels.names import clean_names
+from learning_app_api.services.accounts import check_room
 from learning_app_api.services.context import Context, NotFound, Refused
-from learning_app_api.services.decks import accepted, readable_deck
+from learning_app_api.services.decks import readable_deck
 from learning_app_api.services.labels import accepted_public_tags, label_cards, set_labels
 from learning_app_api.services.sessions import open_guest_session
+from learning_app_api.services.text import accepted
 from learning_app_api.store import decks as deck_store
 from learning_app_api.store import imports as store
 from learning_app_api.store import labels as label_store
@@ -142,6 +144,7 @@ def confirm_import(
         cards, notes = _sorted_out(draft, existing, keep_duplicates, into_existing=bool(deck_id))
         if not cards:
             raise Refused("import_empty")
+        check_room(context, session, person, len(cards))
         contents = [Content(Kind.ONE_WAY, card.front, card.back) for card in cards]
         added = deck_store.add_cards(session, deck, person, contents, now=now)
         by_card = [

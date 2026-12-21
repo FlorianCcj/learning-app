@@ -92,3 +92,18 @@ export function daysPass(deckId: string, days: number) {
 }
 
 export const deckIdOf = (page: Page) => /decks\/([0-9a-f-]{36})/.exec(page.url())![1];
+
+/** Un compte neuf, par le faux Google. Rend son pseudonyme. */
+export async function signIn(
+  page: Page,
+  { email = `${crypto.randomUUID()}@example.com`, pseudonym = `p.${crypto.randomUUID().slice(0, 12)}` } = {},
+) {
+  await page.goto("/api/auth/start");
+  await page.getByLabel("Adresse e-mail").fill(email);
+  await page.getByRole("button", { name: "Continuer" }).click();
+  await page.getByLabel("J'ai 15 ans ou plus").check();
+  await page.getByLabel("Pseudonyme").fill(pseudonym);
+  await page.getByRole("button", { name: "Créer mon compte" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Decks");
+  return pseudonym;
+}

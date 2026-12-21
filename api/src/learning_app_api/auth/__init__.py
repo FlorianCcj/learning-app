@@ -1,1 +1,1 @@
-"""Who is asking. Google, the mock and sessions arrive with the first account (D-85)."""
+"""Who is asking: Google or its mock, sessions, and who may call each route."""

@@ -112,7 +112,7 @@ turso db show learning-app --url
 
 Dans Google Cloud, « API et services », « Identifiants » : un client OAuth de type « Application Web », avec l'adresse du site comme origine autorisée.
 
-La connexion n'est pas encore codée. L'adresse de retour à déclarer sera ajoutée ici avec elle. D'ici là, l'API exige seulement que les deux valeurs soient remplies pour démarrer.
+Adresse de retour (« URI de redirection autorisé ») : l'adresse du site suivie de `/api/auth/callback`. Les portées demandées sont `openid` et `email`, rien d'autre.
 
 ## 4. Créer le projet Vercel et ses variables
 
@@ -139,6 +139,9 @@ Variables de l'environnement **Production** :
 | `CRON_SECRET` | Aléatoire, 32 caractères au moins, différent du précédent | Secret |
 | `GOOGLE_CLIENT_ID` | Étape 3 | Config |
 | `GOOGLE_CLIENT_SECRET` | Étape 3 | Secret |
+| `CLIENT_IP_HEADER` | `x-vercel-forwarded-for` | Config |
+
+`CLIENT_IP_HEADER` sert à limiter les requêtes par adresse. La documentation de Vercel ne garantit pas qu'un visiteur ne puisse pas écrire lui-même cet en-tête. À vérifier une fois en ligne : l'envoyer soi-même avec `curl`, 3 001 écritures avec des valeurs différentes doivent quand même être refusées.
 
 Ne pas définir `APP_ENV` ni `AUTH_MODE` : leurs valeurs par défaut, `production` et `google`, sont les seules acceptées en ligne (D-85). Les autres réglages de [`.env.example`](../.env.example) sont facultatifs ; les ports n'y servent pas.
 

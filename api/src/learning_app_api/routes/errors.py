@@ -10,6 +10,7 @@ from learning_app_api.services.context import (
     Forbidden,
     NotFound,
     Refused,
+    TooManyRequests,
     UseCaseError,
 )
 
@@ -18,6 +19,7 @@ STATUS = {
     Forbidden: status.HTTP_403_FORBIDDEN,
     NotFound: status.HTTP_404_NOT_FOUND,
     Refused: status.HTTP_422_UNPROCESSABLE_CONTENT,
+    TooManyRequests: status.HTTP_429_TOO_MANY_REQUESTS,
 }
 
 

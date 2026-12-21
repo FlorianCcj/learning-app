@@ -7,6 +7,7 @@ from uuid import UUID
 from fastapi import Depends, Header, HTTPException, Request, status
 
 from learning_app_api.auth.session import now, read_cookie
+from learning_app_api.services.accounts import ensure_test_account
 from learning_app_api.services.context import Context
 from learning_app_api.services.sessions import identify
 
@@ -37,6 +38,8 @@ def scheduler_only(
 def visitor(context: CurrentContext, request: Request) -> UUID | None:
     """Open to all; says who is asking, if their session is known. What they may do with an
     object is decided by the service."""
+    if context.settings.auth_mode == "off":
+        return ensure_test_account(context, now=now())
     return identify(context, read_cookie(request), now=now())
 
 

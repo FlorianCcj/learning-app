@@ -1,7 +1,7 @@
 from datetime import date, datetime
 from uuid import UUID
 
-from sqlalchemy import delete, distinct, func, select
+from sqlalchemy import CursorResult, delete, distinct, func, select
 from sqlalchemy.orm import Session
 
 from learning_app_api.domain.review.schedule import Grade, Progress
@@ -60,6 +60,12 @@ def ratings_since(
         .order_by(Rating.rated_at)
     )
     return [((row.card_id, row.part), row.rated_at, row.before is None) for row in rows]
+
+
+def forget_ratings(session: Session, before: datetime) -> int:
+    """The progress stays: only the history goes (D-138)."""
+    found: CursorResult = session.execute(delete(Rating).where(Rating.rated_at < before))
+    return found.rowcount
 
 
 def add_rating(

@@ -1,0 +1,174 @@
+"""Accounts: signing in, the first time included, and what others see of a person."""
+
+from dataclasses import dataclass
+from datetime import datetime, timedelta
+from uuid import UUID
+
+from sqlalchemy.orm import Session
+
+from learning_app_api.domain.accounts import Identity, clean_pseudonym
+from learning_app_api.domain.cards.text import clean_line
+from learning_app_api.services.context import AccountRequired, Context, Refused
+from learning_app_api.services.sessions import open_session
+from learning_app_api.services.text import accepted
+from learning_app_api.store import accounts as store
+from learning_app_api.store.accounts import ACCOUNT, GUEST
+from learning_app_api.store.tables import User
+
+PERSON_NAME_MAX_CHARS = 100
+# How long someone who came back just in time is told about it.
+REMINDER = timedelta(days=1)
+# AUTH_MODE=off: the only person there is (D-85).
+TEST_PERSON = Identity("auth-off", "test@example.com")
+
+
+@dataclass(frozen=True)
+class SignedIn:
+    token: str
+    # From the session without an account, if there was one.
+    added_decks: int
+
+
+@dataclass(frozen=True)
+class GuestLimits:
+    card_count: int
+    card_limit: int
+    inactivity_days: int
+    # They came back shortly before everything was deleted (D-77).
+    nearly_deleted: bool
+
+
+@dataclass(frozen=True)
+class Profile:
+    """Of the person who asks: nobody else gets it."""
+
+    pseudonym: str
+    email: str
+    first_name: str | None
+    last_name: str | None
+
+
+def sign_in(
+    context: Context, identity: Identity, *, visitor: UUID | None, now: datetime
+) -> SignedIn | None:
+    """None when there is no account yet: nothing is written before the age is declared and the
+    pseudonym chosen (D-89)."""
+    with context.database.write() as session:
+        account = store.find_by_google_id(session, identity.google_id)
+        if account is None:
+            return None
+        account.email = identity.email
+        return _enter(session, account, visitor, now)
+
+
+def create_account(
+    context: Context,
+    identity: Identity,
+    *,
+    visitor: UUID | None,
+    age_declared: bool,
+    pseudonym: str,
+    first_name: str,
+    last_name: str,
+    now: datetime,
+) -> SignedIn:
+    if not age_declared:
+        raise Refused("age_not_declared", limit=context.settings.min_age)
+    with context.database.write() as session:
+        account = store.find_by_google_id(session, identity.google_id)
+        if account is None:
+            account = store.add_account(
+                session,
+                identity,
+                free_pseudonym(context, session, pseudonym),
+                first_name=_optional_name("first_name", first_name),
+                last_name=_optional_name("last_name", last_name),
+                now=now,
+            )
+        return _enter(session, account, visitor, now)
+
+
+def free_pseudonym(
+    context: Context, session: Session, text: str, *, holder: UUID | None = None
+) -> str:
+    limit = context.settings.pseudonym_max_chars
+    pseudonym = clean_pseudonym(text, max_chars=limit)
+    if pseudonym is None:
+        raise Refused("pseudonym_invalid", limit=limit)
+    found = store.find_by_pseudonym(session, pseudonym)
+    if found and found.id != holder:
+        raise Refused("pseudonym_taken")
+    return pseudonym
+
+
+def read_profile(
+    context: Context, person: UUID | None, *, now: datetime
+) -> Profile | GuestLimits | None:
+    """None for someone who has done nothing yet."""
+    if person is None:
+        return None
+    settings = context.settings
+    with context.database.read() as session:
+        found = store.find_person(session, person)
+        if found is None:
+            return None
+        if found.kind == ACCOUNT:
+            return Profile(found.pseudonym, found.email, found.first_name, found.last_name)
+        warned = found.nearly_deleted_at
+        return GuestLimits(
+            store.count_cards_created(session, person),
+            settings.guest_max_cards,
+            settings.guest_inactivity_days,
+            nearly_deleted=warned is not None and now - warned < REMINDER,
+        )
+
+
+def check_room(context: Context, session: Session, person: UUID, adding: int) -> None:
+    """A session without an account holds a limited number of cards (D-45)."""
+    found = store.find_person(session, person)
+    limit = context.settings.guest_max_cards
+    if found is None or found.kind != GUEST:
+        return
+    if store.count_cards_created(session, person) + adding > limit:
+        raise Refused("guest_cards_limit", limit=limit)
+
+
+def require_account(session: Session, person: UUID | None) -> User:
+    """Sharing, publishing and the rest need an account, not only a session (D-45)."""
+    found = store.find_person(session, person) if person else None
+    if found is None or found.kind != ACCOUNT:
+        raise AccountRequired
+    return found
+
+
+def ensure_test_account(context: Context, *, now: datetime) -> UUID:
+    with context.database.read() as session:
+        found = store.find_by_google_id(session, TEST_PERSON.google_id)
+        if found:
+            return found.id
+    with context.database.write() as session:
+        account = store.find_by_google_id(session, TEST_PERSON.google_id) or store.add_account(
+            session, TEST_PERSON, "test", first_name=None, last_name=None, now=now
+        )
+        return account.id
+
+
+def delete_inactive_guests(context: Context, now: datetime) -> int:
+    before = now - timedelta(days=context.settings.guest_inactivity_days)
+    with context.database.write() as session:
+        return store.delete_guests(session, before)
+
+
+def _enter(session: Session, account: User, visitor: UUID | None, now: datetime) -> SignedIn:
+    """Always a new session: the one the browser had could be known to someone else."""
+    added = 0
+    guest = store.find_person(session, visitor) if visitor else None
+    if guest and guest.kind == GUEST:
+        added = store.give_everything(session, guest.id, account.id)
+    return SignedIn(open_session(session, account, now=now), added)
+
+
+def _optional_name(field: str, text: str) -> str | None:
+    if not text.strip():
+        return None
+    return accepted(clean_line, field, text, PERSON_NAME_MAX_CHARS)

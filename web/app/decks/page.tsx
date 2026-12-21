@@ -1,22 +1,32 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { GuestNotices } from "@/components/account/guest-notices";
 import { Screen } from "@/components/screen";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Message } from "@/components/ui/message";
 import { Tags } from "@/components/ui/tags";
-import { getDecks, getLabels } from "./data";
+import { getDecks, getLabels, getMe } from "./data";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTranslations("Decks"))("title") };
 }
 
-export default async function DecksPage() {
+export default async function DecksPage({ searchParams }: PageProps<"/decks">) {
+  const added = Number((await searchParams).added);
   const t = await getTranslations("Decks");
-  const [decks, labels] = await Promise.all([getDecks(), getLabels()]);
+  const [decks, labels, { guest }, account] = await Promise.all([
+    getDecks(),
+    getLabels(),
+    getMe(),
+    getTranslations("Account"),
+  ]);
 
   return (
     <Screen title={t("title")}>
+      {added > 0 && !guest && <Message>{account("added", { count: added })}</Message>}
+      {guest && <GuestNotices guest={guest} hasDecks={decks.length > 0} />}
       {decks.length === 0 ? (
         <p>{t("none")}</p>
       ) : (

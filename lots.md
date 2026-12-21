@@ -173,7 +173,7 @@ Parcours : dans « Moi > Réglages », je choisis le style, le mode clair ou som
 
 ## Lot 10 · Se connecter avec Google
 
-- Statut : à faire
+- Statut : livré, en revue
 - Issue : [#18](https://github.com/FlorianCcj/learning-app/issues/18)
 - Dépend de : lot 2
 - Exigences : CA-41, CA-42, CA-61, CA-96
@@ -181,12 +181,12 @@ Parcours : dans « Moi > Réglages », je choisis le style, le mode clair ou som
 
 Parcours : j'ai essayé l'app sans compte et je veux garder mon travail. Je me connecte avec Google, je déclare avoir l'âge minimum, je choisis un pseudonyme, et je retrouve mes decks. En local et en CI, un faux Google permet de tout tester hors ligne.
 
-- [ ] Étant donné une première connexion, quand je ne donne pas de pseudonyme, ou un pseudonyme déjà pris, alors je ne peux pas continuer ; sans nom ni prénom, je peux. (CA-41)
-- [ ] Étant donné une première connexion, quand je ne déclare pas avoir l'âge minimum, alors aucun compte n'est créé et rien de mon compte Google n'est gardé. (CA-42)
-- [ ] Étant donné des decks et une progression créés sans compte, quand je me connecte, alors ils sont sur mon compte. (CA-54)
-- [ ] Étant donné une session sans compte, quand elle approche de son effacement ou du nombre maximal de cartes, alors l'app m'avertit avant ; elle me dit une seule fois que vider le navigateur fait perdre mes decks. (CA-96)
-- [ ] Étant donné une configuration de production sans authentification, ou avec le faux Google, quand l'app démarre, alors elle refuse et dit pourquoi. (CA-61)
-- [ ] Étant donné trop de requêtes d'une même session ou d'une même adresse IP, quand une nouvelle arrive, alors elle est refusée pour un temps, et l'adresse IP n'est jamais gardée en clair. (D-134)
+- [x] Étant donné une première connexion, quand je ne donne pas de pseudonyme, ou un pseudonyme déjà pris, alors je ne peux pas continuer ; sans nom ni prénom, je peux. (CA-41)
+- [x] Étant donné une première connexion, quand je ne déclare pas avoir l'âge minimum, alors aucun compte n'est créé et rien de mon compte Google n'est gardé. (CA-42)
+- [x] Étant donné des decks et une progression créés sans compte, quand je me connecte, alors ils sont sur mon compte. (CA-54)
+- [x] Étant donné une session sans compte, quand elle approche de son effacement ou du nombre maximal de cartes, alors l'app m'avertit avant ; elle me dit une seule fois que vider le navigateur fait perdre mes decks. (CA-96)
+- [x] Étant donné une configuration de production sans authentification, ou avec le faux Google, quand l'app démarre, alors elle refuse et dit pourquoi. (CA-61)
+- [x] Étant donné trop de requêtes d'une même session ou d'une même adresse IP, quand une nouvelle arrive, alors elle est refusée pour un temps, et l'adresse IP n'est jamais gardée en clair. (D-134)
 
 # V2 · Partager
 

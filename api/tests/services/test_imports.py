@@ -4,6 +4,7 @@ from datetime import timedelta
 from uuid import UUID, uuid7
 
 import pytest
+from tests.services.conftest import person as new_person
 from tests.services.test_decks import NOW, new_deck, rows
 
 from learning_app_api.domain.review.schedule import Grade
@@ -169,7 +170,9 @@ def test_the_name_in_the_file_does_not_rename_an_existing_deck(context: Context,
     assert [note.reason for note in report.notes] == ["header_not_applied"]
 
 
-def test_a_big_import_is_quick(context: Context, lea: UUID) -> None:
+def test_a_big_import_is_quick(make_settings, database_url: str) -> None:
+    context = Context.open(make_settings(database_url=database_url, guest_max_cards=20_000))
+    lea = new_person(context)
     content = "\n".join(f"question {n};réponse {n}" for n in range(10_000)).encode()
     deck = confirm(context, lea, start(context, lea, content).id, name="Gros").deck_id
 

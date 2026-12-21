@@ -3,6 +3,7 @@
 from fastapi import APIRouter
 
 from learning_app_api.routes import (
+    auth,
     cards,
     decks,
     exams,
@@ -10,6 +11,7 @@ from learning_app_api.routes import (
     imports,
     instance,
     labels,
+    me,
     review,
     version,
 )
@@ -21,6 +23,8 @@ router.include_router(health.router)
 router.include_router(imports.router)
 router.include_router(instance.router)
 router.include_router(exams.router)
+router.include_router(auth.router)
 router.include_router(labels.router)
+router.include_router(me.router)
 router.include_router(review.router)
 router.include_router(version.router)

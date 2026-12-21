@@ -1,4 +1,4 @@
-from collections.abc import Callable, Iterable
+from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import datetime
 from functools import partial
@@ -17,9 +17,11 @@ from learning_app_api.domain.cards.content import (
     faces_of,
     parts_of,
 )
-from learning_app_api.domain.cards.text import TextRefused, clean_line
+from learning_app_api.domain.cards.text import clean_line
+from learning_app_api.services.accounts import check_room
 from learning_app_api.services.context import Context, Forbidden, NotFound, Refused
 from learning_app_api.services.sessions import open_guest_session
+from learning_app_api.services.text import accepted
 from learning_app_api.store import decks as store
 from learning_app_api.store import review as review_store
 from learning_app_api.store.tables import Card, Deck
@@ -109,6 +111,7 @@ def add_card(
     with context.database.write() as session:
         deck = readable_deck(session, person, deck_id)
         content = accepted_content(context, kind, front, back)
+        check_room(context, session, person, 1)
         card = store.add_card(session, deck, person, content, now=now)
         return CardContent(card.id, content)
 
@@ -209,11 +212,3 @@ def accepted_content(context: Context, kind: Kind, front: str, back: str) -> Con
     except NoHole:
         raise Refused("front_without_hole") from None
     return Content(kind, front, accepted(partial(clean_back, kind), "back", back, limit))
-
-
-def accepted(clean: Callable[..., str], field: str, text: str, limit: int) -> str:
-    try:
-        return clean(text, max_chars=limit)
-    except TextRefused as refusal:
-        too_long = refusal.problem is refusal.problem.TOO_LONG
-        raise Refused(f"{field}_{refusal.problem}", limit=limit if too_long else None) from None

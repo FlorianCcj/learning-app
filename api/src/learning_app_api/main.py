@@ -3,6 +3,7 @@
 from fastapi import FastAPI
 
 from learning_app_api import routes
+from learning_app_api.auth.limits import not_too_many
 from learning_app_api.auth.origin import same_origin_only
 from learning_app_api.config import Settings
 from learning_app_api.deadlines import route as deadlines
@@ -23,6 +24,8 @@ def create_app(settings: Settings) -> FastAPI:
         swagger_ui_oauth2_redirect_url=None,
     )
     app.state.context = Context.open(settings)
+    # The last one added runs first: a request from another site is not even counted.
+    app.middleware("http")(not_too_many)
     app.middleware("http")(same_origin_only)
     errors.install(app)
     app.include_router(routes.router, prefix=PREFIX)

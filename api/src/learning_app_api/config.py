@@ -34,8 +34,29 @@ class Settings(BaseSettings):
     google_client_id: str | None = None
     google_client_secret: SecretStr | None = None
 
+    # Where the address of the visitor is, when a proxy stands in front of the API. Only name
+    # a header that this proxy always writes itself: a visitor could send any other one.
+    client_ip_header: str | None = None
+    # Writes per minute: for one browser, and for one address, which a whole school can share.
+    rate_limit_session: int = Field(default=300, ge=1)
+    rate_limit_address: int = Field(default=3000, ge=1)
+
     anonymous_enabled: bool = True
+    guest_inactivity_days: int = Field(default=30, ge=1)
+    guest_warning_days: int = Field(default=7, ge=0)
+    guest_max_cards: int = Field(default=500, ge=1)
     session_days: int = Field(default=30, ge=1)
+
+    # The age, the text that sets it and its address go together (D-90).
+    min_age: int = Field(default=15, ge=1)
+    min_age_law: str = (
+        "article 45 de la loi n° 78-17 du 6 janvier 1978, dite Informatique et Libertés"
+    )
+    min_age_law_url: HttpUrl = HttpUrl(
+        "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037823135"
+    )
+    pseudonym_max_chars: int = Field(default=30, ge=3)
+
     deck_name_max_chars: int = Field(default=100, ge=1)
     card_field_max_chars: int = Field(default=10_000, ge=1)
 
