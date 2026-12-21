@@ -136,3 +136,35 @@ def test_reading_a_collection_has_a_time_limit() -> None:
     package = apkg(TYPES, DECKS, many, version="legacy_2")
     with pytest.raises(AnkiRefused, match="anki_too_slow"):
         open_collection(package, unpacked_max=MB, max_seconds=0)
+
+
+@pytest.mark.parametrize(
+    "sql",
+    [
+        "UPDATE col SET models = 'not json';",
+        "UPDATE col SET models = '[]';",
+        """UPDATE col SET models = '{"1": {"name": "sans id"}}';""",
+        "UPDATE col SET decks = '{\"1\": 5}';",
+    ],
+)
+def test_a_malformed_collection_is_refused_with_a_code(sql: str) -> None:
+    """#31: never an answer without code."""
+    package = _changed(apkg(TYPES, DECKS, NOTES, version="legacy_2"), sql)
+    with pytest.raises(AnkiRefused, match="anki_unreadable"):
+        open_collection(package, unpacked_max=MB, max_seconds=10)
+
+
+def test_too_many_notes_are_refused_before_being_read() -> None:
+    """#31: one note gives one card at most; counted before anything is loaded."""
+    package = apkg(TYPES, DECKS, NOTES, version="legacy_2")
+    with pytest.raises(AnkiRefused, match="too_many_cards"):
+        open_collection(package, unpacked_max=MB, max_seconds=10, max_cards=len(NOTES) - 1)
+    assert open_collection(package, unpacked_max=MB, max_seconds=10, max_cards=len(NOTES))
+
+
+def test_an_oversized_description_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
+    """#31: the note types and decks are read with a limited size."""
+    monkeypatch.setattr("learning_app_api.store.anki_package.DESCRIPTION_MAX_CHARS", 10)
+    package = apkg(TYPES, DECKS, NOTES, version="legacy_2")
+    with pytest.raises(AnkiRefused, match="anki_unreadable"):
+        open_collection(package, unpacked_max=MB, max_seconds=10)
