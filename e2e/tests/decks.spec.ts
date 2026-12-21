@@ -10,9 +10,9 @@ test(
     await fillCard(page, "Où se trouve l'ADN ?", "Dans le noyau");
     await page.getByRole("button", { name: "Ajouter et continuer" }).click();
     await expect(page.getByRole("status")).toContainText("1 carte");
-    await expect(page.getByLabel("Recto")).toBeFocused();
-    await expect(page.getByLabel("Recto")).toHaveValue("");
-    await expect(page.getByLabel("Verso")).toHaveValue("");
+    await expect(page.getByRole("textbox", { name: "Recto" })).toBeFocused();
+    await expect(page.getByRole("textbox", { name: "Recto" })).toHaveValue("");
+    await expect(page.getByRole("textbox", { name: "Verso" })).toHaveValue("");
 
     await fillCard(page, "Quel organite produit l'énergie ?", "La mitochondrie");
     await page.getByRole("button", { name: "Ajouter", exact: true }).click();
@@ -69,7 +69,7 @@ test("le texte d'une carte s'affiche, il ne s'exécute pas", async ({ page }) =>
   await page.getByRole("button", { name: "Ajouter", exact: true }).click();
 
   await expect(page.getByRole("heading", { name: trap })).toBeVisible();
-  await expect(page.getByRole("main").getByRole("listitem")).toContainText(trap);
+  await expect(page.getByRole("main").getByRole("listitem").first()).toContainText(trap);
   expect(await page.evaluate(() => "trapped" in window)).toBe(false);
 });
 
@@ -91,10 +91,10 @@ test.describe("une saisie refusée", () => {
 
     await name.fill("Biologie");
     await page.getByRole("button", { name: "Créer" }).click();
-    await page.getByLabel("Recto").fill("ADN ?");
+    await page.getByRole("textbox", { name: "Recto" }).fill("ADN ?");
     await page.getByRole("button", { name: "Ajouter et continuer" }).click();
-    await expect(page.getByLabel("Verso")).toHaveAccessibleDescription(/Écrivez le verso/);
-    await expect(page.getByLabel("Recto")).toHaveValue("ADN ?");
+    await expect(page.getByRole("textbox", { name: "Verso" })).toHaveAccessibleDescription(/Écrivez le verso/);
+    await expect(page.getByRole("textbox", { name: "Recto" })).toHaveValue("ADN ?");
   });
 
   test("garde aussi le texte quand le réseau coupe", async ({ page }) => {
@@ -103,7 +103,7 @@ test.describe("une saisie refusée", () => {
     await page.route("**/api/**", (route) => route.abort());
     await page.getByRole("button", { name: "Ajouter et continuer" }).click();
     await expect(page.getByRole("alert").filter({ hasText: "connexion" })).toBeVisible();
-    await expect(page.getByLabel("Verso")).toHaveValue("Dans le noyau");
+    await expect(page.getByRole("textbox", { name: "Verso" })).toHaveValue("Dans le noyau");
 
     await page.unroute("**/api/**");
     await page.getByRole("button", { name: "Ajouter et continuer" }).click();
@@ -116,14 +116,14 @@ test("tout se fait au clavier", async ({ page }) => {
   await page.getByLabel("Nom").focus();
   await page.keyboard.type("Clavier");
   await page.keyboard.press("Enter");
-  await expect(page.getByLabel("Recto")).toBeFocused();
+  await expect(page.getByRole("textbox", { name: "Recto" })).toBeFocused();
   await page.keyboard.type("Recto au clavier");
   await page.keyboard.press("Tab");
   await page.keyboard.type("Verso au clavier");
   await page.keyboard.press("Tab");
   await page.keyboard.press("Enter");
   await expect(page.getByRole("status")).toContainText("1 carte");
-  await expect(page.getByLabel("Recto")).toBeFocused();
+  await expect(page.getByRole("textbox", { name: "Recto" })).toBeFocused();
 });
 
 for (const [locale, decks, empty] of [

@@ -5,6 +5,201 @@
     "version": "generated"
   },
   "paths": {
+    "/api/cards/preview": {
+      "post": {
+        "summary": "Preview Card",
+        "description": "What the card will ask. Nothing is saved.",
+        "operationId": "preview_card_api_cards_preview_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CardDraft"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/FacesAnswer"
+                  },
+                  "type": "array",
+                  "title": "Response Preview Card Api Cards Preview Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/cards/{card_id}": {
+      "get": {
+        "summary": "Read Card",
+        "operationId": "read_card_api_cards__card_id__get",
+        "parameters": [
+          {
+            "name": "card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Card Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardToEditAnswer"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      },
+      "put": {
+        "summary": "Edit Card",
+        "operationId": "edit_card_api_cards__card_id__put",
+        "parameters": [
+          {
+            "name": "card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Card Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CardChange"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete Card",
+        "operationId": "delete_card_api_cards__card_id__delete",
+        "parameters": [
+          {
+            "name": "card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Card Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
     "/api/decks": {
       "get": {
         "summary": "List Decks",
@@ -99,6 +294,57 @@
                 }
               }
             }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete Deck",
+        "operationId": "delete_deck_api_decks__deck_id__delete",
+        "parameters": [
+          {
+            "name": "deck_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Deck Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Forbidden"
           },
           "404": {
             "content": {
@@ -959,6 +1205,9 @@
             "format": "uuid",
             "title": "Id"
           },
+          "kind": {
+            "$ref": "#/components/schemas/Kind"
+          },
           "front": {
             "type": "string",
             "title": "Front"
@@ -979,12 +1228,101 @@
         "type": "object",
         "required": [
           "id",
+          "kind",
           "front",
           "back",
           "suspended",
           "started"
         ],
         "title": "CardAnswer"
+      },
+      "CardChange": {
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/Kind"
+          },
+          "front": {
+            "type": "string",
+            "title": "Front"
+          },
+          "back": {
+            "type": "string",
+            "title": "Back"
+          },
+          "new_meaning": {
+            "type": "boolean",
+            "title": "New Meaning",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "front",
+          "back"
+        ],
+        "title": "CardChange"
+      },
+      "CardDraft": {
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/Kind"
+          },
+          "front": {
+            "type": "string",
+            "title": "Front"
+          },
+          "back": {
+            "type": "string",
+            "title": "Back"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "front",
+          "back"
+        ],
+        "title": "CardDraft"
+      },
+      "CardToEditAnswer": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "deck_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Deck Id"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/Kind"
+          },
+          "front": {
+            "type": "string",
+            "title": "Front"
+          },
+          "back": {
+            "type": "string",
+            "title": "Back"
+          },
+          "reviewers": {
+            "type": "integer",
+            "title": "Reviewers"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "deck_id",
+          "kind",
+          "front",
+          "back",
+          "reviewers"
+        ],
+        "title": "CardToEditAnswer"
       },
       "Confirmation": {
         "properties": {
@@ -1130,6 +1468,29 @@
         ],
         "title": "ErrorAnswer"
       },
+      "FacesAnswer": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "answer": {
+            "type": "string",
+            "title": "Answer"
+          },
+          "extra": {
+            "type": "string",
+            "title": "Extra"
+          }
+        },
+        "type": "object",
+        "required": [
+          "question",
+          "answer",
+          "extra"
+        ],
+        "title": "FacesAnswer"
+      },
       "GradeName": {
         "type": "string",
         "enum": [
@@ -1198,6 +1559,15 @@
         "title": "Instance",
         "description": "The settings of this instance that the site has to show. Nothing private."
       },
+      "Kind": {
+        "type": "string",
+        "enum": [
+          "one_way",
+          "both_ways",
+          "cloze"
+        ],
+        "title": "Kind"
+      },
       "Mode": {
         "type": "string",
         "enum": [
@@ -1210,6 +1580,10 @@
       },
       "NewCard": {
         "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/Kind",
+            "default": "one_way"
+          },
           "front": {
             "type": "string",
             "title": "Front"
@@ -1250,6 +1624,11 @@
             "type": "string",
             "format": "uuid",
             "title": "Card Id"
+          },
+          "part": {
+            "type": "string",
+            "title": "Part",
+            "default": "front"
           },
           "grade": {
             "$ref": "#/components/schemas/GradeName"
@@ -1516,6 +1895,10 @@
             "format": "uuid",
             "title": "Id"
           },
+          "part": {
+            "type": "string",
+            "title": "Part"
+          },
           "deck_name": {
             "type": "string",
             "title": "Deck Name"
@@ -1527,6 +1910,10 @@
           "back": {
             "type": "string",
             "title": "Back"
+          },
+          "extra": {
+            "type": "string",
+            "title": "Extra"
           },
           "returns": {
             "$ref": "#/components/schemas/Returns"
@@ -1547,13 +1934,16 @@
         "type": "object",
         "required": [
           "id",
+          "part",
           "deck_name",
           "front",
           "back",
+          "extra",
           "returns",
           "again_at"
         ],
-        "title": "ReviewCardAnswer"
+        "title": "ReviewCardAnswer",
+        "description": "`part`: what the card asks this time. A card can ask several things (D-147)."
       },
       "ReviewSettings": {
         "properties": {

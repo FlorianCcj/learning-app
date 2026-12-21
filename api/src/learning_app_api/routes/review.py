@@ -8,6 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from learning_app_api.auth.access import CurrentContext, Visitor
 from learning_app_api.auth.session import now
+from learning_app_api.domain.cards.content import FRONT
 from learning_app_api.domain.review.schedule import Grade
 from learning_app_api.domain.review.session import Mode
 from learning_app_api.routes.errors import errors
@@ -43,10 +44,15 @@ class Returns(BaseModel):
 
 
 class ReviewCardAnswer(BaseModel):
+    """`part`: what the card asks this time. A card can ask several things (D-147)."""
+
     id: UUID
+    part: str
     deck_name: str
     front: str
     back: str
+    # Shown with the answer, never before (D-92).
+    extra: str
     returns: Returns
     again_at: datetime | None
 
@@ -55,9 +61,11 @@ class ReviewCardAnswer(BaseModel):
         waits = {grade.name.lower(): Wait.of(wait) for grade, wait in card.returns.items()}
         return cls(
             id=card.id,
+            part=card.part,
             deck_name=card.deck_name,
-            front=card.front,
-            back=card.back,
+            front=card.faces.question,
+            back=card.faces.answer,
+            extra=card.faces.extra,
             returns=Returns(**waits),
             again_at=card.again_at,
         )
@@ -125,6 +133,7 @@ class NewRating(BaseModel):
     # Chosen by the browser: the same rating sent twice counts once (D-101).
     id: UUID
     card_id: UUID
+    part: str = FRONT
     grade: GradeName
 
 
@@ -200,6 +209,7 @@ def rate_card(context: CurrentContext, person: Visitor, rating: NewRating) -> Re
         person,
         rating.id,
         card_id=rating.card_id,
+        part=rating.part,
         grade=Grade[rating.grade.name],
         now=now(),
     )

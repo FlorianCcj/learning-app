@@ -4,8 +4,10 @@ import { Screen } from "@/components/screen";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Markdown } from "@/components/ui/markdown";
 import { getCards, getDeck, getReview } from "../data";
 import { CardActions } from "./card-actions";
+import { DeckActions } from "./deck-actions";
 
 export async function generateMetadata({ params }: PageProps<"/decks/[id]">): Promise<Metadata> {
   return { title: (await getDeck((await params).id)).name };
@@ -13,9 +15,10 @@ export async function generateMetadata({ params }: PageProps<"/decks/[id]">): Pr
 
 export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
   const { id } = await params;
-  const [t, decks, deck, cards, { counts }] = await Promise.all([
+  const [t, decks, editor, deck, cards, { counts }] = await Promise.all([
     getTranslations("Deck"),
     getTranslations("Decks"),
+    getTranslations("CardEditor"),
     getDeck(id),
     getCards(id),
     getReview(id, { mode: "due", size: 1 }),
@@ -54,7 +57,6 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
           {t("importCards")}
         </ButtonLink>
       </div>
-      {/* Le texte s'affiche tel qu'il est écrit ; sa mise en forme arrive avec l'éditeur (lot 5). */}
       <ul className="flex flex-col gap-3 wrap-anywhere">
         {cards.map((card) => (
           <li key={card.id}>
@@ -64,13 +66,21 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
                   <Badge>{t("suspended")}</Badge>
                 </div>
               )}
-              <p className="font-semibold whitespace-pre-wrap">{card.front}</p>
-              <p className="whitespace-pre-wrap">{card.back}</p>
+              {card.kind !== "one_way" && (
+                <div>
+                  <Badge>{editor(`kinds.${card.kind}`)}</Badge>
+                </div>
+              )}
+              <div className="font-semibold">
+                <Markdown>{card.front}</Markdown>
+              </div>
+              {card.back && <Markdown>{card.back}</Markdown>}
               <CardActions cardId={card.id} suspended={card.suspended} started={card.started} />
             </Card>
           </li>
         ))}
       </ul>
+      <DeckActions deckId={id} cardCount={cards.length} />
     </Screen>
   );
 }

@@ -2,9 +2,10 @@ from datetime import datetime
 from itertools import batched
 from uuid import UUID
 
-from sqlalchemy import func, select
+from sqlalchemy import case, func, select
 from sqlalchemy.orm import Session
 
+from learning_app_api.domain.cards.content import Content, Kind, parts_of
 from learning_app_api.store.tables import Card, Deck
 
 # SQLite limits the number of values in a query.
@@ -40,34 +41,55 @@ def count_cards(session: Session, deck_ids: list[UUID]) -> dict[UUID, int]:
 
 
 def add_card(
-    session: Session, deck: Deck, creator_id: UUID, *, front: str, back: str, now: datetime
+    session: Session, deck: Deck, creator_id: UUID, content: Content, *, now: datetime
 ) -> Card:
-    card = Card(deck_id=deck.id, creator_id=creator_id, front=front, back=back, created_at=now)
+    card = _new_card(deck, creator_id, content, now)
     session.add(card)
     session.flush()
     return card
 
 
 def add_cards(
-    session: Session, deck: Deck, creator_id: UUID, faces: list[tuple[str, str]], *, now: datetime
+    session: Session, deck: Deck, creator_id: UUID, contents: list[Content], *, now: datetime
 ) -> None:
-    session.add_all(
-        Card(deck_id=deck.id, creator_id=creator_id, front=front, back=back, created_at=now)
-        for front, back in faces
+    session.add_all(_new_card(deck, creator_id, content, now) for content in contents)
+
+
+def _new_card(deck: Deck, creator_id: UUID, content: Content, now: datetime) -> Card:
+    return Card(
+        deck_id=deck.id,
+        creator_id=creator_id,
+        kind=content.kind,
+        front=content.front,
+        back=content.back,
+        created_at=now,
     )
 
 
-def faces_of(session: Session, deck: Deck) -> list[tuple[str, str]]:
-    rows = session.execute(select(Card.front, Card.back).where(Card.deck_id == deck.id))
-    return [(front, back) for front, back in rows]
+def content_of(card: Card) -> Content:
+    return Content(Kind(card.kind), card.front, card.back)
 
 
-def decks_of_cards(session: Session, deck_ids: list[UUID]) -> dict[UUID, UUID]:
-    """The deck of each card, in the order in which the cards were created."""
+def contents_of(session: Session, deck: Deck) -> list[Content]:
+    rows = session.execute(select(Card.kind, Card.front, Card.back).where(Card.deck_id == deck.id))
+    return [Content(Kind(kind), front, back) for kind, front, back in rows]
+
+
+def outlines(session: Session, deck_ids: list[UUID]) -> list[tuple[UUID, UUID, list[str]]]:
+    """Each card, its deck and what it asks, in the order in which the cards were created.
+    The text is only read for the kind whose parts depend on it."""
+    text = case((Card.kind == Kind.CLOZE, Card.front))
     rows = session.execute(
-        select(Card.id, Card.deck_id).where(Card.deck_id.in_(deck_ids)).order_by(Card.id)
+        select(Card.id, Card.deck_id, Card.kind, text)
+        .where(Card.deck_id.in_(deck_ids))
+        .order_by(Card.id)
     )
-    return {card_id: deck_id for card_id, deck_id in rows}
+    return [(card, deck, parts_of(Kind(kind), front)) for card, deck, kind, front in rows]
+
+
+def delete(session: Session, found: Deck | Card) -> None:
+    """With everyone's progress, and for a deck its cards: the database cascades."""
+    session.delete(found)
 
 
 def find_cards(session: Session, card_ids: list[UUID]) -> dict[UUID, Card]:

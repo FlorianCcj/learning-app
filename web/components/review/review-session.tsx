@@ -33,7 +33,7 @@ export function ReviewSession({ deckId, review, mode, onBegin }: Props) {
   const [after, setAfter] = useState<Omit<Review, "cards">>(review);
   // Change à chaque carte présentée, même si la même revient aussitôt.
   const [turn, setTurn] = useState(0);
-  const unsent = useRef<{ card: string; grade: Grade; id: string }>(undefined);
+  const unsent = useRef<{ card: Review["cards"][number]; grade: Grade; id: string }>(undefined);
 
   function present(cards: Review["cards"], card: Review["cards"][number] | undefined) {
     setQueue(cards);
@@ -57,18 +57,18 @@ export function ReviewSession({ deckId, review, mode, onBegin }: Props) {
 
     if (!current) return;
     // Après une coupure, la même note repart avec le même identifiant : elle ne compte qu'une fois.
-    if (unsent.current?.card !== current.id || unsent.current.grade !== action) {
-      unsent.current = { card: current.id, grade: action, id: newRatingId() };
+    if (unsent.current?.card !== current || unsent.current.grade !== action) {
+      unsent.current = { card: current, grade: action, id: newRatingId() };
     }
     const { id } = unsent.current;
     const { data, refusal } = await attempt(
-      browserApi.POST("/api/ratings", { body: { id, card_id: current.id, grade: action } }),
+      browserApi.POST("/api/ratings", { body: { id, card_id: current.id, part: current.part, grade: action } }),
     );
     if (refusal) return refusal;
     unsent.current = undefined;
     // En bachotage, une carte hésitante revient aussi, jusqu'à « bien » ou « facile » (D-58).
     const comesBack = data.again_at || (mode === "cram" && action === "hard");
-    const rest = comesBack ? withCard(queue, data) : withoutCard(queue, data.id);
+    const rest = comesBack ? withCard(queue, data) : withoutCard(queue, data);
     if (rest.length === 0) {
       const { data } = await openReview(deckId, { mode: "due", size: SIZES[0] });
       if (data) setAfter(data);

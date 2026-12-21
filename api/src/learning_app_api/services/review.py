@@ -6,10 +6,11 @@ from uuid import UUID
 
 from sqlalchemy.orm import Session
 
+from learning_app_api.domain.cards.content import FRONT, Faces, Kind, faces_of, parts_of
 from learning_app_api.domain.review.schedule import Grade, Progress, Rules, rate, returns
 from learning_app_api.domain.review.session import Counts, Mode, count, next_return, select
 from learning_app_api.services.context import AccountRequired, Context, NotFound, Refused
-from learning_app_api.services.decks import readable_deck, readable_decks
+from learning_app_api.services.decks import readable_card, readable_deck, readable_decks
 from learning_app_api.store import decks as deck_store
 from learning_app_api.store import review as store
 from learning_app_api.store.tables import Card, Deck
@@ -18,9 +19,9 @@ from learning_app_api.store.tables import Card, Deck
 @dataclass(frozen=True)
 class ReviewCard:
     id: UUID
+    part: str
     deck_name: str
-    front: str
-    back: str
+    faces: Faces
     # How long before the card comes back, for each grade.
     returns: dict[Grade, timedelta]
     # Set while a failed card has to come back within the day.
@@ -58,8 +59,8 @@ class _Cards:
 
     decks: dict[UUID, UUID]
     # Without the suspended cards: no mode offers them (D-58).
-    progress: dict[UUID, Progress | None]
-    failed: set[UUID]
+    progress: dict[store.Key, Progress | None]
+    failed: set[store.Key]
     suspended: set[UUID]
 
 
@@ -83,11 +84,12 @@ def open_review(
             return Review([], None, True, Counts(), context.settings.new_cards_per_session)
         cards = _cards_in(session, person, decks)
         offered = select(cards.progress, mode, failed=cards.failed, size=size, now=now, rules=rules)
-        contents = deck_store.find_cards(session, offered)
+        contents = deck_store.find_cards(session, list({card for card, _ in offered}))
         names = {deck.id: deck.name for deck in decks}
         shown = [
-            _shown(contents[key], names[cards.decks[key]], cards.progress[key], now, rules)
-            for key in offered
+            _shown(contents[card], part, names[deck], cards.progress[card, part], now, rules)
+            for card, part in offered
+            for deck in [cards.decks[card]]
         ]
         if mode is Mode.CRAM:
             # Cramming starts over: no card waits for later in the day (D-50).
@@ -114,8 +116,8 @@ def overview(context: Context, person: UUID | None, *, now: datetime) -> Overvie
             own = {key for key, deck_id in cards.decks.items() if deck_id == deck.id}
             part = _Cards(
                 {key: deck.id for key in own},
-                {key: progress for key, progress in cards.progress.items() if key in own},
-                cards.failed & own,
+                {key: progress for key, progress in cards.progress.items() if key[0] in own},
+                cards.failed,
                 cards.suspended & own,
             )
             found.append(DeckProgress(deck.id, deck.name, len(own), _count(part, now, rules)))
@@ -152,21 +154,25 @@ def rate_card(
     rating_id: UUID,
     *,
     card_id: UUID,
+    part: str = FRONT,
     grade: Grade,
     now: datetime,
 ) -> ReviewCard:
     """Being able to read a card is enough to review it: the progress is one's own."""
     rules = _rules(context)
     with context.database.write() as session:
-        card, deck = _readable_card(session, person, card_id)
-        found = store.find_progress(session, person, card_id)
+        card, deck = readable_card(session, person, card_id)
+        if part not in parts_of(Kind(card.kind), card.front):
+            raise NotFound("card_not_found")
+        key = card_id, part
+        found = store.find_progress(session, person, key)
         progress = found[0] if found else None
         if store.find_rating(session, person, rating_id) is None:
             progress = rate(progress, grade, now=now, rules=rules)
             store.add_rating(
-                session, person, rating_id, card_id=card_id, grade=grade, after=progress, now=now
+                session, person, rating_id, key=key, grade=grade, after=progress, now=now
             )
-        return _shown(card, deck.name, progress, now, rules)
+        return _shown(card, part, deck.name, progress, now, rules)
 
 
 def undo_rating(
@@ -178,13 +184,14 @@ def undo_rating(
         rating = store.find_rating(session, person, rating_id) if person else None
         if rating is None:
             raise NotFound("rating_not_found")
-        card, deck = _readable_card(session, person, rating.card_id)
-        found = store.find_progress(session, person, card.id)
+        card, deck = readable_card(session, person, rating.card_id)
+        key = card.id, rating.part
+        found = store.find_progress(session, person, key)
         if found is None or found[1] != rating_id:
             raise Refused("rating_not_last")
         store.take_back(session, rating)
-        back = store.find_progress(session, person, card.id)
-        return _shown(card, deck.name, back[0] if back else None, now, rules)
+        back = store.find_progress(session, person, key)
+        return _shown(card, key[1], deck.name, back[0] if back else None, now, rules)
 
 
 def _rules(context: Context) -> Rules:
@@ -204,12 +211,17 @@ def _new_cards(context: Context, session: Session, person: UUID) -> int:
 
 def _cards_in(session: Session, person: UUID, decks: list[Deck]) -> _Cards:
     deck_ids = [deck.id for deck in decks]
-    cards = deck_store.decks_of_cards(session, deck_ids)
+    cards = deck_store.outlines(session, deck_ids)
     progress, failed = store.progress_in(session, person, deck_ids)
     suspended = store.suspended_in(session, person, deck_ids)
     return _Cards(
-        cards,
-        {key: progress.get(key) for key in cards if key not in suspended},
+        {card: deck for card, deck, _ in cards},
+        {
+            (card, part): progress.get((card, part))
+            for card, _, parts in cards
+            if card not in suspended
+            for part in parts
+        },
         failed,
         suspended,
     )
@@ -226,28 +238,18 @@ def _own_view(
 ) -> Iterator[tuple[Session, UUID]]:
     """To change what only concerns this person, on a card that they can read."""
     with context.database.write() as session:
-        _readable_card(session, person, card_id)
+        readable_card(session, person, card_id)
         yield session, person
 
 
-def _readable_card(session: Session, person: UUID | None, card_id: UUID) -> tuple[Card, Deck]:
-    card = deck_store.find_card(session, card_id)
-    if card is None:
-        raise NotFound("card_not_found")
-    try:
-        return card, readable_deck(session, person, card.deck_id)
-    except NotFound:
-        raise NotFound("card_not_found") from None
-
-
 def _shown(
-    card: Card, deck_name: str, progress: Progress | None, now: datetime, rules: Rules
+    card: Card, part: str, deck_name: str, progress: Progress | None, now: datetime, rules: Rules
 ) -> ReviewCard:
     return ReviewCard(
         card.id,
+        part,
         deck_name,
-        card.front,
-        card.back,
+        faces_of(deck_store.content_of(card), part),
         returns(progress, now=now, rules=rules),
         progress.again_at if progress else None,
     )

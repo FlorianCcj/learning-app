@@ -3,8 +3,10 @@ import { STYLES } from "@/app/appearance";
 import { Badge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { CheckboxField, FileField, SelectField, TextAreaField, TextField } from "@/components/ui/field";
+import { ConfirmButton } from "@/components/ui/confirm";
+import { CheckboxField, ChoiceField, FileField, SelectField, TextAreaField, TextField } from "@/components/ui/field";
 import { Icon, ICON_NAMES } from "@/components/ui/icon";
+import { Markdown } from "@/components/ui/markdown";
 import { Menu } from "@/components/ui/menu";
 import { Message } from "@/components/ui/message";
 
@@ -41,6 +43,19 @@ function Components() {
         <option value="edit">Édition</option>
       </SelectField>
       <FileField label="Fichier" />
+      <ChoiceField
+        label="Type"
+        options={[
+          { value: "one_way", label: "Recto/verso" },
+          { value: "cloze", label: "À trous" },
+        ]}
+        value="cloze"
+        onChange={() => undefined}
+      />
+      <Markdown>{"Le **noyau** contient l'==ADN==."}</Markdown>
+      <ConfirmButton label="Supprimer" onConfirm={async () => undefined}>
+        La carte disparaît.
+      </ConfirmButton>
       <CheckboxField label="Importer aussi les doublons" />
       <Menu title="Actions">
         <Button variant="secondary">Suspendre</Button>

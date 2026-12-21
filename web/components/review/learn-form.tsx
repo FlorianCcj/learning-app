@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { TextField } from "@/components/ui/field";
 import { Message } from "@/components/ui/message";
 import { browserApi } from "@/lib/api/browser";
-import { attempt } from "@/lib/api/refusal";
+import { refused } from "@/lib/api/refusal";
 import { useSend } from "@/lib/use-send";
 import { MAX_SIZE, type Mode, type Review } from "@/lib/review/types";
 
@@ -25,10 +25,8 @@ export function LearnForm({ review, onBegin }: Props) {
   const { onSubmit, refusal } = useSend(async () => {
     const chosen = size.current?.valueAsNumber ?? review.new_cards_per_session;
     if (chosen !== review.new_cards_per_session) {
-      const { refusal } = await attempt(
-        browserApi
-          .PUT("/api/review/settings", { body: { new_cards_per_session: chosen } })
-          .then(({ error }) => (error ? { error } : { data: true })),
+      const refusal = await refused(
+        browserApi.PUT("/api/review/settings", { body: { new_cards_per_session: chosen } }),
       );
       if (refusal) return refusal;
     }

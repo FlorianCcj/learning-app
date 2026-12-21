@@ -1,20 +1,20 @@
 from datetime import date, datetime
 from uuid import UUID
 
-from sqlalchemy import delete, select
+from sqlalchemy import delete, distinct, func, select
 from sqlalchemy.orm import Session
 
 from learning_app_api.domain.review.schedule import Grade, Progress
 from learning_app_api.store.tables import Card, CardProgress, CardSuspension, Rating, User
 
-# What there is to review in a front/back card (D-147).
-FRONT = "front"
+# What a person reviews: a card, and the part of it that is asked (D-147).
+type Key = tuple[UUID, str]
 
 
 def progress_in(
     session: Session, person: UUID, deck_ids: list[UUID]
-) -> tuple[dict[UUID, Progress], set[UUID]]:
-    """The progress on each card that was reviewed, and the cards whose last grade was "again".
+) -> tuple[dict[Key, Progress], set[Key]]:
+    """The progress on each thing that was reviewed, and those whose last grade was "again".
     A grade too old to be kept (D-138) is not there any more: by then the card is fragile anyway,
     because it is probably forgotten."""
     rows = session.execute(
@@ -27,14 +27,14 @@ def progress_in(
         .where(CardProgress.user_id == person, Card.deck_id.in_(deck_ids))
     ).all()
     return (
-        {row.card_id: _progress(row) for row, _ in rows},
-        {row.card_id for row, grade in rows if grade == Grade.AGAIN},
+        {(row.card_id, row.part): _progress(row) for row, _ in rows},
+        {(row.card_id, row.part) for row, grade in rows if grade == Grade.AGAIN},
     )
 
 
-def find_progress(session: Session, person: UUID, card_id: UUID) -> tuple[Progress, UUID] | None:
+def find_progress(session: Session, person: UUID, key: Key) -> tuple[Progress, UUID] | None:
     """The progress, and the rating that led to it."""
-    row = session.get(CardProgress, (person, card_id, FRONT))
+    row = session.get(CardProgress, (person, *key))
     return (_progress(row), row.rating_id) if row else None
 
 
@@ -54,25 +54,26 @@ def add_rating(
     person: UUID,
     rating_id: UUID,
     *,
-    card_id: UUID,
+    key: Key,
     grade: Grade,
     after: Progress,
     now: datetime,
 ) -> None:
     """Keeps the rating and the progress it leads to."""
-    before = session.get(CardProgress, (person, card_id, FRONT))
+    card_id, part = key
+    before = session.get(CardProgress, (person, card_id, part))
     session.add(
         Rating(
             user_id=person,
             id=rating_id,
             card_id=card_id,
-            part=FRONT,
+            part=part,
             grade=int(grade),
             rated_at=now,
             before=_dump(before) if before else None,
         )
     )
-    row = before or CardProgress(user_id=person, card_id=card_id, part=FRONT)
+    row = before or CardProgress(user_id=person, card_id=card_id, part=part)
     row.stability, row.difficulty = after.stability, after.difficulty
     row.reviewed_on, row.due_on = after.reviewed_on, after.due_on
     row.again_at, row.rating_id = after.again_at, rating_id
@@ -94,6 +95,16 @@ def take_back(session: Session, rating: Rating) -> None:
 def delete_progress(session: Session, person: UUID, card_id: UUID) -> None:
     session.execute(
         delete(CardProgress).where(CardProgress.user_id == person, CardProgress.card_id == card_id)
+    )
+
+
+def delete_everyones_progress(session: Session, card_id: UUID) -> None:
+    session.execute(delete(CardProgress).where(CardProgress.card_id == card_id))
+
+
+def count_reviewers(session: Session, card_id: UUID) -> int:
+    return session.scalar(
+        select(func.count(distinct(CardProgress.user_id))).where(CardProgress.card_id == card_id)
     )
 
 

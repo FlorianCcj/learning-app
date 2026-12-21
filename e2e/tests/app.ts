@@ -27,12 +27,12 @@ export async function createDeck(page: Page, name: string) {
   await page.getByRole("link", { name: "Créer un deck" }).click();
   await page.getByLabel("Nom").fill(name);
   await page.getByRole("button", { name: "Créer" }).click();
-  await expect(page.getByLabel("Recto")).toBeFocused();
+  await expect(page.getByRole("textbox", { name: "Recto" })).toBeFocused();
 }
 
 export async function fillCard(page: Page, front: string, back: string) {
-  await page.getByLabel("Recto").fill(front);
-  await page.getByLabel("Verso").fill(back);
+  await page.getByRole("textbox", { name: "Recto" }).fill(front);
+  await page.getByRole("textbox", { name: "Verso" }).fill(back);
 }
 
 /** Écran lisible par tous : sans défaut connu d'accessibilité ni défilement horizontal. */
@@ -52,7 +52,7 @@ export async function createCards(page: Page, name: string, cards: [string, stri
     await fillCard(page, front, back);
     const last = index === cards.length - 1;
     await page.getByRole("button", { name: last ? "Ajouter" : "Ajouter et continuer", exact: true }).click();
-    if (!last) await expect(page.getByLabel("Recto")).toHaveValue("");
+    if (!last) await expect(page.getByRole("textbox", { name: "Recto" })).toHaveValue("");
   }
   await expect(page.getByRole("heading", { name })).toBeVisible();
 }

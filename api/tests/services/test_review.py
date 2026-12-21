@@ -42,7 +42,9 @@ def offered(context: Context, person: UUID, deck: UUID, now: datetime = NOW) -> 
 
 
 def grade(context, person, card, given: Grade, *, now=NOW, rating: UUID | None = None):
-    return rate_card(context, person, rating or uuid7(), card_id=card.id, grade=given, now=now)
+    return rate_card(
+        context, person, rating or uuid7(), card_id=card.id, part=card.part, grade=given, now=now
+    )
 
 
 def rows(context: Context, table: str) -> int:
@@ -54,7 +56,7 @@ def test_a_new_card_is_offered_with_its_four_possible_returns(context: Context) 
     person, deck = person_with_deck(context, cards=1)
     [card] = offered(context, person, deck)
 
-    assert (card.front, card.back) == ("Q0", "R0")
+    assert (card.faces.question, card.faces.answer) == ("Q0", "R0")
     assert card.returns[Grade.AGAIN] == timedelta(minutes=10)
     assert (
         timedelta() < card.returns[Grade.HARD] < card.returns[Grade.GOOD] < card.returns[Grade.EASY]
@@ -320,7 +322,7 @@ def test_all_my_decks_are_reviewed_at_once(context: Context) -> None:
     stranger, _ = person_with_deck(context, cards=4)
 
     everything = open_review(context, person, None, mode=Mode.LEARN, now=NOW)
-    assert [card.front for card in everything.cards] == ["Q0", "Q1", "the cell"]
+    assert [card.faces.question for card in everything.cards] == ["Q0", "Q1", "the cell"]
     assert [card.deck_name for card in everything.cards] == ["Biologie", "Biologie", "Anglais"]
     grade(context, person, everything.cards[0], Grade.GOOD)
 

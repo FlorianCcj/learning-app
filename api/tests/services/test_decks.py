@@ -37,7 +37,7 @@ def test_i_find_my_cards_in_the_order_i_wrote_them(context: Context, lea: UUID) 
     add_card(context, lea, deck, front="ADN ?", back="Dans le noyau", now=NOW)
     add_card(context, lea, deck, front="ATP ?", back="La mitochondrie", now=NOW)
 
-    assert [(card.front, card.back) for card in list_cards(context, lea, deck)] == [
+    assert [(card.content.front, card.content.back) for card in list_cards(context, lea, deck)] == [
         ("ADN ?", "Dans le noyau"),
         ("ATP ?", "La mitochondrie"),
     ]
@@ -125,4 +125,4 @@ def test_everything_is_still_there_after_a_restart(context: Context, lea: UUID) 
 
     restarted = Context.open(context.settings)
     assert read_deck(restarted, lea, deck).name == "Biologie"
-    assert [card.front for card in list_cards(restarted, lea, deck)] == ["ADN ?"]
+    assert [card.content.front for card in list_cards(restarted, lea, deck)] == ["ADN ?"]

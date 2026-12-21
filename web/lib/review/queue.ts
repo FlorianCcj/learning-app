@@ -1,6 +1,7 @@
 // L'ordre des cartes pendant une session. Quand une carte revient : c'est l'API qui le dit.
 
-type Queued = { id: string; again_at: string | null };
+type Asked = { id: string; part: string };
+type Queued = Asked & { again_at: string | null };
 
 const waitsUntil = (card: Queued) => (card.again_at ? Date.parse(card.again_at) : 0);
 
@@ -19,12 +20,12 @@ export function nextCard<Card extends Queued>(queue: readonly Card[], now: numbe
   );
 }
 
-export const withoutCard = <Card extends Queued>(queue: readonly Card[], id: string) =>
-  queue.filter((card) => card.id !== id);
+export const withoutCard = <Card extends Queued>(queue: readonly Card[], done: Asked) =>
+  queue.filter((card) => card.id !== done.id || card.part !== done.part);
 
 /** Remet une carte dans la session, dans son nouvel état. */
 export const withCard = <Card extends Queued>(queue: readonly Card[], card: Card) => [
-  ...withoutCard(queue, card.id),
+  ...withoutCard(queue, card),
   card,
 ];
 

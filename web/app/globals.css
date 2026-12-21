@@ -161,6 +161,55 @@
     box-shadow: var(--ui-shadow-card);
   }
 
+  /* Au-dessus de la page ; elle défile si elle est plus haute que l'écran. */
+  .dialog {
+    width: min(40rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 1.25rem;
+    overflow-y: auto;
+    border: var(--ui-border-width) solid var(--ui-border-strong);
+    border-radius: var(--ui-radius-card);
+    background: var(--ui-surface);
+    color: var(--ui-fg);
+  }
+  .dialog::backdrop {
+    background: var(--ui-fg);
+    opacity: 0.4;
+  }
+
+  /* Le texte d'une carte, mis en forme. */
+  .markdown {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    overflow-wrap: anywhere;
+  }
+  .markdown ul {
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+  .markdown ol {
+    padding-left: 1.5rem;
+    list-style: decimal;
+  }
+  .markdown pre {
+    overflow-x: auto;
+    white-space: pre-wrap;
+  }
+  .markdown :is(pre, code) {
+    font-family: ui-monospace, monospace;
+    font-size: 0.92em;
+  }
+  .markdown mark {
+    padding: 0 0.2em;
+    border-radius: 0.2em;
+    outline: 2px solid var(--ui-primary);
+    background: transparent;
+    color: inherit;
+    font-weight: 700;
+  }
+
   .badge {
     display: inline-flex;
     align-items: center;

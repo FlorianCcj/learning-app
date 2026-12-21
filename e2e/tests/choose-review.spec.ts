@@ -166,7 +166,7 @@ test(
     await choose("Remettre à zéro");
     await expect(card.getByText("pour vous seulement")).toBeVisible();
     await expectReadable(page);
-    await card.getByRole("button", { name: "Remettre à zéro" }).click();
+    await card.getByRole("dialog").getByRole("button", { name: "Remettre à zéro" }).click();
     await expect(page.getByText("1 nouvelle, 1 fragile, 0 acquise")).toBeVisible();
 
     await page.goto("/decks");

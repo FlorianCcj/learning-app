@@ -78,6 +78,8 @@ class Card(Table):
     id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid7)
     deck_id: Mapped[UUID] = mapped_column(ForeignKey("decks.id", ondelete="CASCADE"), index=True)
     creator_id: Mapped[UUID] = mapped_column(ForeignKey("users.id"), index=True)
+    # The default is for cards written by the previous version during a deployment.
+    kind: Mapped[str] = mapped_column(server_default="one_way")
     front: Mapped[str]
     back: Mapped[str]
     created_at: Mapped[datetime]

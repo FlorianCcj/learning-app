@@ -80,3 +80,40 @@ export function CheckboxField({
     </label>
   );
 }
+
+type Choice<Value extends string> = {
+  label: ReactNode;
+  options: readonly { value: Value; label: ReactNode }[];
+  value: Value;
+  onChange: (value: Value) => void;
+};
+
+/** Un choix parmi peu de réponses, toutes visibles. */
+export function ChoiceField<Value extends string>({
+  label,
+  options,
+  value,
+  onChange,
+}: Choice<Value>) {
+  const name = useId();
+  return (
+    <fieldset className="flex flex-col gap-1">
+      <legend className="font-semibold">{label}</legend>
+      <div className="flex flex-wrap gap-x-5">
+        {options.map((option) => (
+          <label key={option.value} className="flex min-h-11 items-center gap-2">
+            <input
+              type="radio"
+              name={name}
+              value={option.value}
+              checked={option.value === value}
+              onChange={() => onChange(option.value)}
+              className="size-5 shrink-0 accent-primary"
+            />
+            {option.label}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}

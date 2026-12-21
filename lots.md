@@ -96,7 +96,7 @@ Parcours : je choisis entre la révision du jour, apprendre et bachoter, et la t
 
 ## Lot 5 · Écrire des cartes à trous et dans les deux sens
 
-- Statut : à faire
+- Statut : livré, en revue
 - Issue : [#13](https://github.com/FlorianCcj/learning-app/issues/13)
 - Dépend de : lot 2
 - Exigences : CA-03, CA-16
@@ -104,12 +104,12 @@ Parcours : je choisis entre la révision du jour, apprendre et bachoter, et la t
 
 Parcours : en créant une carte, je choisis son type : recto/verso, dans les deux sens ou à trous. Je peux changer d'avis plus tard, et l'app me prévient de l'effet sur la progression.
 
-- [ ] Étant donné une carte dans les deux sens, quand je révise, alors elle donne deux cartes à réviser, planifiées séparément. (CA-03)
-- [ ] Étant donné une carte à trois trous, quand je révise, alors elle donne une carte à réviser par trou. (CA-03)
-- [ ] Étant donné une carte à trous qui a un complément, quand je la révise, alors il n'apparaît qu'avec la réponse. (CA-02)
-- [ ] Étant donné une carte déjà créée, quand je change son type, alors un message me prévient pendant l'édition que la progression repartira de zéro, et c'est le cas après l'enregistrement. (CA-16)
-- [ ] Étant donné une carte que j'écris, quand j'utilise la barre d'outils ou le Markdown, alors un aperçu montre les deux faces mises en forme, et aucun script contenu dans le texte ne s'exécute. (D-49)
-- [ ] Étant donné un deck ou une carte que j'ai créés et que je suis seul à utiliser, quand je les supprime et que je confirme, alors ils disparaissent ; pour une autre personne, c'est refusé, API comprise. (D-21)
+- [x] Étant donné une carte dans les deux sens, quand je révise, alors elle donne deux cartes à réviser, planifiées séparément. (CA-03)
+- [x] Étant donné une carte à trois trous, quand je révise, alors elle donne une carte à réviser par trou. (CA-03)
+- [x] Étant donné une carte à trous qui a un complément, quand je la révise, alors il n'apparaît qu'avec la réponse. (CA-02)
+- [x] Étant donné une carte déjà créée, quand je change son type, alors un message me prévient pendant l'édition que la progression repartira de zéro, et c'est le cas après l'enregistrement. (CA-16)
+- [x] Étant donné une carte que j'écris, quand j'utilise la barre d'outils ou le Markdown, alors un aperçu montre les deux faces mises en forme, et aucun script contenu dans le texte ne s'exécute. (D-49)
+- [x] Étant donné un deck ou une carte que j'ai créés et que je suis seul à utiliser, quand je les supprime et que je confirme, alors ils disparaissent ; pour une autre personne, c'est refusé, API comprise. (D-21)
 
 ## Lot 6 · Trier et réviser par étiquette
 

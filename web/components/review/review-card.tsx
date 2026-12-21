@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useId, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Markdown } from "@/components/ui/markdown";
 import { GRADES, type Grade, type ReviewCard as CardToReview } from "@/lib/review/types";
 
 type Props = {
@@ -20,17 +21,22 @@ export function ReviewCard({ card, showDeck, position, answerShown, onShowAnswer
 
   return (
     <>
-      <Card paper className="flex min-h-48 flex-col gap-4 whitespace-pre-wrap wrap-anywhere">
+      <Card paper className="flex min-h-48 flex-col gap-4 wrap-anywhere">
         <div className="flex flex-wrap justify-between gap-x-4 text-sm text-muted">
           {showDeck && <span>{card.deck_name}</span>}
           <span>{position}</span>
         </div>
-        <p id={question} className="text-xl font-semibold">
-          {card.front}
-        </p>
+        <div id={question} className="text-xl font-semibold">
+          <Markdown>{card.front}</Markdown>
+        </div>
         {/* Toujours présent : un lecteur d'écran n'annonce que ce qui change (D-83). */}
         <div aria-live="polite">
-          {answerShown && <p className="border-t border-border pt-4 text-lg">{card.back}</p>}
+          {answerShown && (
+            <div className="flex flex-col gap-4 border-t border-border pt-4 text-lg">
+              <Markdown>{card.back}</Markdown>
+              {card.extra && <Markdown>{card.extra}</Markdown>}
+            </div>
+          )}
         </div>
       </Card>
       {answerShown ? (

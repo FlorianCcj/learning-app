@@ -44,12 +44,52 @@
     "resume": "Réactiver",
     "reset": "Remettre à zéro",
     "resetWarning": "La carte redevient nouvelle, pour vous seulement.",
+    "delete": "Supprimer",
+    "deleteWarning": "La carte disparaît, avec sa progression. C'est définitif."
+  },
+  "DeckActions": {
+    "title": "Gérer le deck",
+    "delete": "Supprimer le deck",
+    "deleteWarning": "{count, plural, =0 {Le deck disparaît.} one {Le deck et sa carte disparaissent, avec leur progression.} other {Le deck et ses # cartes disparaissent, avec leur progression.}} C'est définitif."
+  },
+  "CardEditor": {
+    "kind": "Type de carte",
+    "kinds": {
+      "one_way": "Recto/verso",
+      "both_ways": "Dans les deux sens",
+      "cloze": "À trous"
+    },
+    "front": "Recto",
+    "back": "Verso",
+    "text": "Texte",
+    "howToHide": "Sélectionnez un mot puis « Créer un trou », ou écrivez '{{'c1::mot'}}'.",
+    "extra": "Complément",
+    "aboutExtra": "Facultatif. Affiché avec la réponse.",
+    "format": "Mise en forme",
+    "bold": "Gras",
+    "italic": "Italique",
+    "list": "Liste",
+    "hide": "Créer un trou",
+    "preview": "Aperçu",
+    "toReview": "{count, plural, one {# carte à réviser.} other {# cartes à réviser, planifiées séparément.}}"
+  },
+  "EditCard": {
+    "edit": "Modifier",
+    "title": "Modifier la carte",
+    "newKind": "Vous changez le type de cette carte : la progression de chacun repartira de zéro.",
+    "change": "Ce que vous changez",
+    "meaning": "Changement de sens",
+    "minor": "Correction mineure",
+    "startOver": "{count, plural, =0 {Personne n'a encore révisé cette carte.} one {# personne repartira de zéro.} other {# personnes repartiront de zéro.}}",
+    "keep": "Chacun garde sa progression.",
+    "save": "Enregistrer",
+    "cancel": "Annuler"
+  },
+  "Confirm": {
     "cancel": "Annuler"
   },
   "NewCard": {
     "title": "Nouvelle carte",
-    "front": "Recto",
-    "back": "Verso",
     "addAndContinue": "Ajouter et continuer",
     "add": "Ajouter",
     "added": "Carte ajoutée. Dans ce deck : {total}."
@@ -164,6 +204,7 @@
     "format_not_supported": "Format non pris en charge. Formats acceptés : CSV, TSV et Markdown.",
     "front_empty": "Écrivez le recto de la carte.",
     "front_too_long": "Le recto est trop long : {limit, number} caractères au plus.",
+    "front_without_hole": "Cachez au moins un mot : sélectionnez-le, puis « Créer un trou ».",
     "import_empty": "Il n'y a aucune carte à importer.",
     "import_not_found": "Cet import a expiré. Choisissez de nouveau le fichier.",
     "name_empty": "Donnez un nom à ce deck.",
@@ -171,6 +212,7 @@
     "network": "Rien n'est enregistré : la connexion a échoué. Réessayez.",
     "rating_not_found": "Cette note n'existe plus.",
     "rating_not_last": "Cette carte a été notée de nouveau : seule sa dernière note s'annule.",
+    "right_too_low": "Vous n'avez pas le droit de faire cela ici.",
     "separator_invalid": "Ce séparateur ne convient pas : un seul caractère, ni lettre ni chiffre.",
     "too_many_cards": "Ce fichier a trop de cartes : {limit, number} au plus. Découpez-le et importez-le en plusieurs fois.",
     "unexpected": "Rien n'est enregistré : un problème est survenu. Réessayez."

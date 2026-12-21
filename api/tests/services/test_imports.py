@@ -34,7 +34,7 @@ def confirm(context: Context, person: UUID, draft: UUID, *, deck=None, name=None
 
 
 def faces(context: Context, person: UUID, deck: UUID) -> list[tuple[str, str]]:
-    return [(card.front, card.back) for card in list_cards(context, person, deck)]
+    return [(card.content.front, card.content.back) for card in list_cards(context, person, deck)]
 
 
 def test_valid_lines_become_cards_of_a_new_deck(context: Context, lea: UUID) -> None:
@@ -61,7 +61,7 @@ def test_a_second_file_only_adds(context: Context, lea: UUID) -> None:
 
     assert (report.created, report.card_count) == (1, 2)
     after = list_cards(context, lea, deck)
-    assert (after[0].id, after[0].front, after[0].back, after[0].started) == (
+    assert (after[0].id, after[0].content.front, after[0].content.back, after[0].started) == (
         mine.id,
         "a",
         "b",

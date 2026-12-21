@@ -44,12 +44,52 @@
     "resume": "Resume",
     "reset": "Start over",
     "resetWarning": "The card becomes new again, for you only.",
+    "delete": "Delete",
+    "deleteWarning": "The card disappears, with its progress. This is final."
+  },
+  "DeckActions": {
+    "title": "Manage the deck",
+    "delete": "Delete the deck",
+    "deleteWarning": "{count, plural, =0 {The deck disappears.} one {The deck and its card disappear, with their progress.} other {The deck and its # cards disappear, with their progress.}} This is final."
+  },
+  "CardEditor": {
+    "kind": "Kind of card",
+    "kinds": {
+      "one_way": "Front/back",
+      "both_ways": "Both ways",
+      "cloze": "With holes"
+    },
+    "front": "Front",
+    "back": "Back",
+    "text": "Text",
+    "howToHide": "Select a word then “Make a hole”, or write '{{'c1::word'}}'.",
+    "extra": "Extra",
+    "aboutExtra": "Optional. Shown with the answer.",
+    "format": "Formatting",
+    "bold": "Bold",
+    "italic": "Italic",
+    "list": "List",
+    "hide": "Make a hole",
+    "preview": "Preview",
+    "toReview": "{count, plural, one {# card to review.} other {# cards to review, scheduled separately.}}"
+  },
+  "EditCard": {
+    "edit": "Edit",
+    "title": "Edit the card",
+    "newKind": "You are changing the kind of this card: everyone will start over.",
+    "change": "What you are changing",
+    "meaning": "Change of meaning",
+    "minor": "Minor correction",
+    "startOver": "{count, plural, =0 {Nobody has reviewed this card yet.} one {# person will start over.} other {# people will start over.}}",
+    "keep": "Everyone keeps their progress.",
+    "save": "Save",
+    "cancel": "Cancel"
+  },
+  "Confirm": {
     "cancel": "Cancel"
   },
   "NewCard": {
     "title": "New card",
-    "front": "Front",
-    "back": "Back",
     "addAndContinue": "Add and continue",
     "add": "Add",
     "added": "Card added. In this deck: {total}."
@@ -164,6 +204,7 @@
     "format_not_supported": "Format not supported. Accepted formats: CSV, TSV and Markdown.",
     "front_empty": "Write the front of the card.",
     "front_too_long": "The front is too long: {limit, number} characters at most.",
+    "front_without_hole": "Hide at least one word: select it, then “Make a hole”.",
     "import_empty": "There is no card to import.",
     "import_not_found": "This import has expired. Choose the file again.",
     "name_empty": "Give this deck a name.",
@@ -171,6 +212,7 @@
     "network": "Nothing was saved: the connection failed. Try again.",
     "rating_not_found": "This rating no longer exists.",
     "rating_not_last": "This card was rated again: only its last rating can be undone.",
+    "right_too_low": "You are not allowed to do this here.",
     "separator_invalid": "This separator does not work: a single character, neither a letter nor a digit.",
     "too_many_cards": "This file has too many cards: {limit, number} at most. Split it and import it in several parts.",
     "unexpected": "Nothing was saved: something went wrong. Try again."

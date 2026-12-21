@@ -9,6 +9,7 @@ from uuid import UUID
 
 from sqlalchemy.orm import Session
 
+from learning_app_api.domain.cards.content import Content, Kind
 from learning_app_api.domain.cards.text import clean_line
 from learning_app_api.domain.imports.encoding import UnknownEncoding, decode
 from learning_app_api.domain.imports.markdown import read_markdown
@@ -28,7 +29,7 @@ from learning_app_api.services.decks import accepted, readable_deck
 from learning_app_api.services.sessions import open_guest_session
 from learning_app_api.store import decks as deck_store
 from learning_app_api.store import imports as store
-from learning_app_api.store.tables import ImportDraft
+from learning_app_api.store.tables import Deck, ImportDraft
 
 TABLES = {"csv", "tsv", "txt"}  # Anki exports its text files as .txt
 MARKDOWN = {"md", "markdown"}
@@ -114,14 +115,24 @@ def confirm_import(
             limit = context.settings.deck_name_max_chars
             name = accepted(clean_line, "name", deck_name or "", limit)
             deck = deck_store.add_deck(session, person, name, now=now)
-        existing = deck_store.faces_of(session, deck) if deck_id else []
+        existing = _faces(session, deck) if deck_id else []
         cards, notes = _sorted_out(draft, existing, keep_duplicates, into_existing=bool(deck_id))
         if not cards:
             raise Refused("import_empty")
         deck_store.add_cards(
-            session, deck, person, [(card.front, card.back) for card in cards], now=now
+            session,
+            deck,
+            person,
+            [Content(Kind.ONE_WAY, card.front, card.back) for card in cards],
+            now=now,
         )
-        report = Report(deck.id, deck.name, len(existing) + len(cards), len(cards), notes)
+        report = Report(
+            deck.id,
+            deck.name,
+            deck_store.count_cards(session, [deck.id])[deck.id],
+            len(cards),
+            notes,
+        )
         draft.report = asdict(report) | {"deck_id": str(deck.id)}
         draft.content = {}
         return report
@@ -184,9 +195,7 @@ def _preview(
 ) -> Preview:
     if draft.report is not None:
         raise NotFound("import_not_found")
-    existing = (
-        deck_store.faces_of(session, readable_deck(session, person, deck_id)) if deck_id else []
-    )
+    existing = _faces(session, readable_deck(session, person, deck_id)) if deck_id else []
     cards, notes = _sorted_out(draft, existing, into_existing=bool(deck_id))
     return Preview(
         id=draft.id,
@@ -217,6 +226,12 @@ def _sorted_out(
         notes += more
     # First what is missing from the deck, then what is only good to know.
     return cards, sorted(notes, key=lambda note: (note.reason not in REFUSALS, note.line))
+
+
+def _faces(session: Session, deck: Deck) -> list[tuple[str, str]]:
+    """Only what a file can bring: a card of another kind is never the same (D-76)."""
+    contents = deck_store.contents_of(session, deck)
+    return [(found.front, found.back) for found in contents if found.kind is Kind.ONE_WAY]
 
 
 def _notes(saved: list[dict[str, Any]]) -> list[Note]:

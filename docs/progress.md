@@ -9,13 +9,20 @@ Statuts : `fait` · `partiel` · `à faire` · `sans objet`. Le tableau se met �
 | 3 | CDC / TAD / CDR | fait | 2026-12-20 | TAD 0.8 (`docs/specs/tad.md`). CDC et CDR sans objet (D-124) |
 | 4 | Architecture, design system, règles | fait | 2026-12-20 | Thèmes (D-48, `web/app/themes.css`) et storyboards. API et site : couches en place, un test par couche. Composants dans les six thèmes. Une règle par couche dans `.claude/rules/`, chacune avec ses vérifications essayées |
 | 5 | Découpage en lots | fait | 2026-12-20 | `lots.md` : 29 lots en 4 versions, chacun des 104 critères de la première version dans un lot et un seul. Issues GitHub pour la V1 (lots 1 à 10) |
-| 6 | Lots | partiel | 2026-12-20 | 4 lots sur 29 livrés, en revue (lots 1, 2, 3, 4) |
+| 6 | Lots | partiel | 2026-12-20 | 5 lots sur 29 livrés, en revue (lots 1, 2, 3, 4, 5) |
 | 7 | Revue et sécurité | à faire | | Revue UX des storyboards faite (`docs/revues-ux/`) |
 | 8 | Production | à faire | | |
 
 ## Changelog
 
 Entrée la plus récente en premier. Une entrée passée ne se réécrit pas.
+
+### 2026-12-20 · Lot 5 · Écrire des cartes à trous et dans les deux sens
+
+- Fait : cartes à trous et dans les deux sens, une progression par partie ; barre d'outils et aperçu ; modifier une carte (correction mineure ou changement de sens) ; supprimer une carte ou un deck.
+- Constat corrigé : une carte remplie de trous inachevés bloquait l'API pendant une minute ; la lecture se fait maintenant en une passe, avec un test.
+- S'appuie sur D-147, encore « Proposée ».
+- Commit / PR : `feat(cards): write cloze and two-way cards [#13]`.
 
 ### 2026-12-20 · Lot 3 · Importer un fichier CSV ou Markdown
 

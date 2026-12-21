@@ -5,10 +5,17 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-from learning_app_api.services.context import AccountRequired, NotFound, Refused, UseCaseError
+from learning_app_api.services.context import (
+    AccountRequired,
+    Forbidden,
+    NotFound,
+    Refused,
+    UseCaseError,
+)
 
 STATUS = {
     AccountRequired: status.HTTP_401_UNAUTHORIZED,
+    Forbidden: status.HTTP_403_FORBIDDEN,
     NotFound: status.HTTP_404_NOT_FOUND,
     Refused: status.HTTP_422_UNPROCESSABLE_CONTENT,
 }

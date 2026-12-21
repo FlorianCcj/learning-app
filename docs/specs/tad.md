@@ -4,6 +4,7 @@ Comment l'app est construite. Ce qu'elle doit faire est dans [INTENT.md](../INTE
 
 | Version | Date | Changement |
 |---------|------|------------|
+| 0.13 | 2026-12-20 | Lot 5 : types de cartes (colonne `kind`), parties déduites du texte ; pour une carte à trous, le verso porte le complément ; `react-markdown` et `remark-breaks` affichent les cartes |
 | 0.12 | 2026-12-20 | Lot 3 : import CSV, TSV et Markdown ; table `import_drafts` ; `IMPORT_MAX_MB` de 1 à 10, car le relais du site coupe à 10 Mo ; le HTML d'un fichier est converti par la bibliothèque standard, qui n'en garde que le texte et quelques marques |
 | 0.11 | 2026-12-20 | Lot 4 : révision du jour, apprendre, bachoter ; cartes suspendues ; nombre de cartes nouvelles gardé sur la personne. Une session compte 1 000 cartes au plus quand on en choisit la taille. |
 | 0.10 | 2026-12-20 | Lot 2 : planification des cartes, notes et annulation. Plus de table `review_items` (D-147) ; l'identifiant d'une note est unique par personne. |

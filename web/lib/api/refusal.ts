@@ -12,6 +12,7 @@ export const ERROR_CODES = [
   "format_not_supported",
   "front_empty",
   "front_too_long",
+  "front_without_hole",
   "import_empty",
   "import_not_found",
   "name_empty",
@@ -19,6 +20,7 @@ export const ERROR_CODES = [
   "network",
   "rating_not_found",
   "rating_not_last",
+  "right_too_low",
   "separator_invalid",
   "too_many_cards",
   "unexpected",
@@ -48,6 +50,10 @@ export async function attempt<Data>(
     refusal: { code: isKnown(code) ? code : "unexpected", limit: answer.error?.limit ?? 0 },
   };
 }
+
+/** Pour un appel qui ne renvoie rien quand il réussit. */
+export const refused = async (call: Promise<{ error?: Answer<never>["error"] }>) =>
+  (await attempt(call.then(({ error }) => (error ? { error } : { data: true })))).refusal;
 
 /** Champ à corriger : « front_too_long » concerne `front`. */
 export const fieldOf = <Field extends string>(
