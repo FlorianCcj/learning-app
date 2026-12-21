@@ -85,3 +85,10 @@ def links_of(session: Session, person: UUID, now: datetime) -> list[ReadingLink]
 
 def delete_links_before(session: Session, now: datetime) -> int:
     return session.execute(delete(ReadingLink).where(ReadingLink.expires_at <= now)).rowcount
+
+
+def labels_with_links_before(session: Session, now: datetime) -> list[Label]:
+    old = select(ReadingLink.label_id).where(
+        ReadingLink.label_id.is_not(None), ReadingLink.expires_at <= now
+    )
+    return list(session.scalars(select(Label).where(Label.id.in_(old))))

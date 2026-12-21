@@ -4,7 +4,7 @@ from collections.abc import Iterable
 from datetime import datetime
 from uuid import UUID
 
-from sqlalchemy import CursorResult, delete, or_, select
+from sqlalchemy import CursorResult, Select, delete, or_, select
 from sqlalchemy.orm import Session
 
 from learning_app_api.domain.access.right import Right
@@ -16,6 +16,7 @@ from learning_app_api.store.tables import (
     Label,
     LabelItem,
     Membership,
+    ReadingLink,
     User,
 )
 
@@ -74,8 +75,16 @@ def invitations_to(session: Session, person: UUID, now: datetime) -> list[Invita
     )
 
 
+def _linked(now: datetime) -> Select:
+    """The labels that a reading link shows: whoever has it reads them (D-97)."""
+    return select(ReadingLink.label_id).where(
+        ReadingLink.label_id.is_not(None), ReadingLink.expires_at > now
+    )
+
+
 def shared_labels_of(session: Session, person: UUID, now: datetime) -> set[UUID]:
-    """The labels created by this person that give a right to someone: folders."""
+    """The labels created by this person that give a right to someone, or that a reading link
+    shows: folders."""
     own = select(Label.id).where(Label.creator_id == person)
     granted = select(Grant.label_id).distinct().where(Grant.label_id.in_(own))
     invited = (
@@ -83,7 +92,8 @@ def shared_labels_of(session: Session, person: UUID, now: datetime) -> set[UUID]
         .distinct()
         .where(Invitation.label_id.in_(own), Invitation.expires_at > now)
     )
-    return {*session.scalars(granted), *session.scalars(invited)}
+    linked = select(Label.id).where(Label.id.in_(own), Label.id.in_(_linked(now)))
+    return {*session.scalars(granted), *session.scalars(invited), *session.scalars(linked)}
 
 
 def items_in(session: Session, label_ids: Iterable[UUID]) -> list[LabelItem]:
@@ -191,7 +201,11 @@ def find_labels(session: Session, label_ids: list[UUID]) -> list[Label]:
 
 
 def is_shared(session: Session, label: Label, now: datetime) -> bool:
-    return bool(grants_on(session, label) or invitations_on(session, label, now))
+    return bool(
+        grants_on(session, label)
+        or invitations_on(session, label, now)
+        or session.scalar(_linked(now).where(ReadingLink.label_id == label.id).limit(1))
+    )
 
 
 def remove_all_rights(session: Session, target: Target) -> None:
@@ -222,6 +236,7 @@ def folders_of(session: Session, target: Deck | Card, now: datetime) -> list[Lab
                             Invitation.label_id.is_not(None), Invitation.expires_at > now
                         )
                     ),
+                    Label.id.in_(_linked(now)),
                 ),
             )
             .order_by(Label.id)

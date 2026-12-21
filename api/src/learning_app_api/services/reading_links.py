@@ -7,13 +7,16 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from uuid import UUID
 
+from sqlalchemy.orm import Session
+
 from learning_app_api.domain.access.right import Right
+from learning_app_api.services import clock
 from learning_app_api.services.context import Context, NotFound, Refused
 from learning_app_api.services.sessions import open_guest_session
-from learning_app_api.services.sharing import TargetKind, check_content, reached
+from learning_app_api.services.sharing import TargetKind, check_content, reached, take_out_others
 from learning_app_api.store import access as access_store
 from learning_app_api.store import links as store
-from learning_app_api.store.tables import ReadingLink
+from learning_app_api.store.tables import Deck, Label, ReadingLink
 
 TOKEN_BYTES = 24
 # Bounds of what the author chooses. Kept here: nobody has asked to change them.
@@ -105,8 +108,10 @@ def revoke_link(context: Context, person: UUID | None, link_id: UUID) -> None:
         link = store.find_link(session, link_id)
         if link is None:
             raise NotFound("reading_link_not_found")
-        reached(session, person, *_target_of(link), Right.MANAGE)
+        target, _ = reached(session, person, *_target_of(link), Right.MANAGE)
         session.delete(link)
+        session.flush()
+        _back_to_a_tag(session, target)
 
 
 def open_link(context: Context, person: UUID | None, token: str, *, now: datetime) -> OpenedLink:
@@ -132,7 +137,19 @@ def open_link(context: Context, person: UUID | None, token: str, *, now: datetim
 
 def delete_old_links(context: Context, now: datetime) -> int:
     with context.database.write() as session:
-        return store.delete_links_before(session, now)
+        labels = store.labels_with_links_before(session, now)
+        deleted = store.delete_links_before(session, now)
+        for label in labels:
+            _back_to_a_tag(session, label, now)
+        return deleted
+
+
+def _back_to_a_tag(session: Session, target: Deck | Label, now: datetime | None = None) -> None:
+    """A label that nothing shares any more only holds what its creator put there."""
+    if isinstance(target, Label) and not access_store.is_shared(
+        session, target, now or clock.now()
+    ):
+        take_out_others(session, target)
 
 
 def _target_of(link: ReadingLink) -> tuple[TargetKind, UUID]:

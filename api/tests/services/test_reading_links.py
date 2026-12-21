@@ -6,7 +6,7 @@ from uuid import UUID, uuid7
 import pytest
 from tests.services.conftest import NOW, account
 from tests.services.test_decks import new_deck
-from tests.services.test_folders import folder
+from tests.services.test_folders import folder, tag
 from tests.services.test_selection import cards_in
 
 from learning_app_api.domain.access.right import Right
@@ -17,6 +17,7 @@ from learning_app_api.services.accounts import sign_in
 from learning_app_api.services.context import AccountRequired, Context, Forbidden, NotFound, Refused
 from learning_app_api.services.copies import copy_deck
 from learning_app_api.services.decks import edit_card, read_deck
+from learning_app_api.services.labels import label_deck, list_labels
 from learning_app_api.services.reading_links import (
     create_link,
     delete_old_links,
@@ -30,6 +31,7 @@ from learning_app_api.services.sharing import TargetKind, share
 from learning_app_api.store import review as review_store
 
 DECK = TargetKind.DECK
+LABEL = TargetKind.LABEL
 
 
 def guest(context: Context, token: str) -> UUID:
@@ -173,3 +175,30 @@ def person_of(context: Context, token: str | None) -> UUID:
     found = identify(context, token, now=NOW)
     assert found
     return found
+
+
+def test_a_tag_with_a_link_is_a_folder(context: Context, alice: UUID, sam: UUID) -> None:
+    """D-39, D-97: what a link shows is checked when it is made, and after: putting a deck one
+    only reads into a label that has a link is refused, as for any shared folder (#21)."""
+    mine = new_deck(context, sam, "Vide")
+    label = tag(context, sam, mine, "T")
+    label_deck(context, sam, mine, [], now=NOW)
+    link = create_link(context, sam, LABEL, label, max_uses=None, days=30, now=NOW)
+    deck = new_deck(context, alice, "Privé")
+    share(context, alice, DECK, deck, "sam_k", Right.READ, now=NOW)
+    with pytest.raises(Refused):
+        label_deck(context, sam, deck, ["T"], now=NOW)
+    someone = guest(context, link.token)
+    with pytest.raises(NotFound):
+        read_deck(context, someone, deck, now=NOW)
+
+
+def test_a_folder_shown_by_a_link_only_is_back_to_a_tag_once_revoked(
+    context: Context, sam: UUID
+) -> None:
+    mine = new_deck(context, sam, "Vide")
+    label = tag(context, sam, mine, "T")
+    link = create_link(context, sam, LABEL, label, max_uses=None, days=30, now=NOW)
+    assert "T" not in [found.name for found in list_labels(context, sam)]
+    revoke_link(context, sam, link.id)
+    assert "T" in [found.name for found in list_labels(context, sam)]
