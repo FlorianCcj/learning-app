@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { getExam, getReview } from "@/app/decks/data";
-import { ReviewFlow } from "@/components/review/review-flow";
+import { Review } from "@/components/review/review";
 import { Screen } from "@/components/screen";
 import { SIZES } from "@/lib/review/types";
 
@@ -19,7 +19,7 @@ export default async function ExamReviewPage({ params }: PageProps<"/exams/[id]/
 
   return (
     <Screen title={t("title")} back={{ href: `/exams/${id}`, label: exam.name }}>
-      <ReviewFlow source={{ examId: id }} review={review} mode="due" />
+      <Review source={{ examId: id }} review={review} mode="due" />
     </Screen>
   );
 }

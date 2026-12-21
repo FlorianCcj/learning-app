@@ -2,7 +2,10 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect, useEffectEvent, useState } from "react";
+import { CopyCard } from "@/components/cards/copy-card";
+import { ReportError } from "@/components/cards/report-error";
 import { Button, ButtonLink } from "@/components/ui/button";
+import { Menu } from "@/components/ui/menu";
 import { Message } from "@/components/ui/message";
 import { openReview, sourcePage } from "@/lib/review/open";
 import { newRatingId, nextCard, withCard, withoutCard } from "@/lib/review/queue";
@@ -25,6 +28,7 @@ type Props = {
   source: Source;
   review: Review;
   mode: Mode;
+  hasAccount: boolean;
   onBegin: (mode: Mode, size?: number) => Promise<void>;
 };
 
@@ -35,8 +39,9 @@ function withoutAnswer(card: CardToReview, grade: Grade): CardToReview {
   return { ...card, returns: undefined, again_at };
 }
 
-export function ReviewSession({ source, review, mode, onBegin }: Props) {
+export function ReviewSession({ source, review, mode, hasAccount, onBegin }: Props) {
   const t = useTranslations("Review");
+  const actions = useTranslations("CardActions");
   const errors = useTranslations("Errors");
   const total = review.cards.length;
   const [explained, setExplained] = useState(!review.first_time || total === 0);
@@ -128,6 +133,12 @@ export function ReviewSession({ source, review, mode, onBegin }: Props) {
       )}
       {refusal && (
         <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
+      )}
+      {current && hasAccount && (
+        <Menu key={`menu-${turn}`} title={actions("title")}>
+          <ReportError cardId={current.id} />
+          <CopyCard cardId={current.id} started />
+        </Menu>
       )}
       <div className="flex flex-wrap gap-3">
         {!current && (

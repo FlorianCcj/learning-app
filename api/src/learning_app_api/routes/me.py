@@ -21,6 +21,7 @@ class ProfileAnswer(BaseModel):
     email: str
     first_name: str | None
     last_name: str | None
+    unread_notifications: int
 
 
 class GuestLimitsAnswer(BaseModel):

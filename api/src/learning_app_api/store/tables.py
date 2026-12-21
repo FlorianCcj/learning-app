@@ -399,6 +399,50 @@ class ReviewExclusion(Table):
     )
 
 
+class Notification(Table):
+    """Something a person was told. Names are written as they were; the object may be gone, so
+    nothing here refers to it in the database."""
+
+    __tablename__ = "notifications"
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid7)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    type: Mapped[str]
+    kind: Mapped[str]
+    actor_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), index=True
+    )
+    params: Mapped[dict[str, Any]] = mapped_column(JSON)
+    target_kind: Mapped[str | None]
+    target_id: Mapped[UUID | None]
+    created_at: Mapped[datetime] = mapped_column(index=True)
+    read_at: Mapped[datetime | None]
+
+
+class NotificationSetting(Table):
+    """A type of notification that a person turned off (D-54)."""
+
+    __tablename__ = "notification_settings"
+
+    user_id: Mapped[UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    type: Mapped[str] = mapped_column(primary_key=True)
+
+
+class CardErrorReport(Table):
+    """A mistake that someone found in a card, for those who can correct it (D-106)."""
+
+    __tablename__ = "card_error_reports"
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid7)
+    card_id: Mapped[UUID] = mapped_column(ForeignKey("cards.id", ondelete="CASCADE"), index=True)
+    author_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    message: Mapped[str]
+    created_at: Mapped[datetime]
+    closed_at: Mapped[datetime | None]
+
+
 class RequestCount(Table):
     """How many requests came from one place in one minute. The key says nothing about who."""
 

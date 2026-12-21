@@ -148,6 +148,10 @@ def target_of(session: Session, row: Grant | Invitation) -> Target:
     return session.get_one(Label, row.label_id)
 
 
+def find_labels(session: Session, label_ids: list[UUID]) -> list[Label]:
+    return list(session.scalars(select(Label).where(Label.id.in_(label_ids))))
+
+
 def folders_of(session: Session, target: Deck | Card, now: datetime) -> list[Label]:
     """The shared labels that this object carries."""
     carried = LabelItem.deck_id if isinstance(target, Deck) else LabelItem.card_id

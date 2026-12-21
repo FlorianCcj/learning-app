@@ -8,11 +8,13 @@ from sqlalchemy.orm import Session
 
 from learning_app_api.domain.access.right import Right
 from learning_app_api.domain.cards.content import FRONT, Faces, Kind, faces_of, parts_of
+from learning_app_api.domain.notifications.kinds import NotificationKind
 from learning_app_api.domain.review.schedule import Grade, Progress, Rules, rate, returns
 from learning_app_api.domain.review.session import Counts, Mode, count, next_return, select
 from learning_app_api.services.access import (
     CardAlone,
     cards_alone,
+    persons_on,
     reachable_decks,
     readable_card,
     readable_deck,
@@ -21,6 +23,7 @@ from learning_app_api.services.access import (
 from learning_app_api.services.context import AccountRequired, Context, NotFound, Refused
 from learning_app_api.services.decks import among_reviewed
 from learning_app_api.services.labels import own_label, readable_items
+from learning_app_api.services.notifications import named, notify, opens
 from learning_app_api.store import decks as deck_store
 from learning_app_api.store import review as store
 from learning_app_api.store.tables import Card, Deck
@@ -234,8 +237,24 @@ def resume_card(context: Context, person: UUID | None, card_id: UUID) -> None:
 def suspend_for_all(context: Context, person: UUID | None, card_id: UUID, *, now: datetime) -> None:
     """Nobody is offered the card any more. Everyone keeps their progress (D-59)."""
     with context.database.write() as session:
-        readable_card(session, person, card_id, Right.MANAGE)
+        card, deck = readable_card(session, person, card_id, Right.MANAGE)
         store.suspend_for_all(session, person, card_id, now=now)
+        tell_reviewers(session, store.reviewers_of(session, card_id), card, deck, person, now=now)
+
+
+def tell_reviewers(
+    session: Session, persons: set[UUID], card: Card, deck: Deck, actor: UUID, *, now: datetime
+) -> None:
+    """Those who know the card, if they can still read it."""
+    notify(
+        session,
+        persons & persons_on(session, card, deck).keys(),
+        NotificationKind.CARD_SUSPENDED,
+        actor=actor,
+        target=opens(card),
+        now=now,
+        name=named(card),
+    )
 
 
 def resume_for_all(context: Context, person: UUID | None, card_id: UUID) -> None:

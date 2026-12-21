@@ -5,8 +5,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from uuid import UUID
 
-from learning_app_api.services.access import cards_alone, reach_of
-from learning_app_api.services.accounts import require_account
+from learning_app_api.services.access import cards_alone, reach_of, require_account
 from learning_app_api.services.context import Context
 from learning_app_api.services.decks import CardContent, card_contents
 from learning_app_api.services.labels import card_labels

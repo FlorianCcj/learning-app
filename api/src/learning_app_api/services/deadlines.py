@@ -7,6 +7,7 @@ from learning_app_api.services.accounts import delete_inactive_guests
 from learning_app_api.services.context import Context
 from learning_app_api.services.imports import delete_old_drafts
 from learning_app_api.services.limits import forget_requests
+from learning_app_api.services.notifications import forget_old_notifications
 from learning_app_api.services.review import forget_old_ratings
 from learning_app_api.services.selection import erase_deleted_cards
 from learning_app_api.services.sessions import delete_old_sessions
@@ -20,6 +21,7 @@ STEPS: dict[str, Callable[[Context, datetime], int]] = {
     "sessions": delete_old_sessions,
     "ratings": forget_old_ratings,
     "invitations": delete_old_invitations,
+    "notifications": forget_old_notifications,
     "request_counts": forget_requests,
 }
 

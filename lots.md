@@ -254,7 +254,7 @@ Parcours : je donne une seule carte sans montrer le reste de mon deck. Quand un 
 
 ## Lot 15 · Être prévenu de ce qui change
 
-- Statut : à faire
+- Statut : livré, en revue
 - Issue : aucune
 - Dépend de : lot 11
 - Exigences : CA-23, CA-48, CA-75, CA-84
@@ -262,12 +262,12 @@ Parcours : je donne une seule carte sans montrer le reste de mon deck. Quand un 
 
 Parcours : une cloche me montre ce qui a changé, et un historique garde tout. Je choisis les types que je veux recevoir. Si je vois une erreur dans une carte que je ne peux pas modifier, je la signale.
 
-- [ ] Étant donné une notification, quand je la lis, alors elle quitte la cloche et reste dans l'historique à sa date ; l'historique se filtre par type. (CA-84)
-- [ ] Étant donné une notification sur un objet auquel je n'ai plus accès, quand je la retrouve, alors son texte reste lisible et n'ouvre plus rien. (CA-84)
-- [ ] Étant donné un type de notification, quand je le désactive, alors l'app ne me montre plus celles de ce type. (CA-23)
-- [ ] Étant donné un type qui ne se désactive pas, quand j'ouvre les réglages, alors son interrupteur est activé et bloqué, et un point d'information, accessible au clavier, dit pourquoi. (CA-23)
-- [ ] Étant donné un deck auquel je perds l'accès, quand il m'est rendu, alors j'avais été prévenu de la perte et je retrouve ma progression. (CA-48)
-- [ ] Étant donné la seule lecture d'un deck, quand je signale une erreur dans une carte avec un mot, alors ceux qui peuvent modifier la carte le reçoivent avec mon pseudonyme, et je suis prévenu quand c'est traité. (CA-75)
+- [x] Étant donné une notification, quand je la lis, alors elle quitte la cloche et reste dans l'historique à sa date ; l'historique se filtre par type. (CA-84)
+- [x] Étant donné une notification sur un objet auquel je n'ai plus accès, quand je la retrouve, alors son texte reste lisible et n'ouvre plus rien. (CA-84)
+- [x] Étant donné un type de notification, quand je le désactive, alors l'app ne me montre plus celles de ce type. (CA-23)
+- [x] Étant donné un type qui ne se désactive pas, quand j'ouvre les réglages, alors son interrupteur est activé et bloqué, et un point d'information, accessible au clavier, dit pourquoi. (CA-23)
+- [x] Étant donné un deck auquel je perds l'accès, quand il m'est rendu, alors j'avais été prévenu de la perte et je retrouve ma progression. (CA-48)
+- [x] Étant donné la seule lecture d'un deck, quand je signale une erreur dans une carte avec un mot, alors ceux qui peuvent modifier la carte le reçoivent avec mon pseudonyme, et je suis prévenu quand c'est traité. (CA-75)
 
 ## Lot 16 · Supprimer un deck et le récupérer
 

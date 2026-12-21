@@ -12,6 +12,7 @@ from learning_app_api.routes import (
     instance,
     labels,
     me,
+    notifications,
     review,
     selection,
     shared_cards,
@@ -30,6 +31,7 @@ router.include_router(auth.router)
 router.include_router(labels.router)
 router.include_router(me.router)
 router.include_router(review.router)
+router.include_router(notifications.router)
 router.include_router(selection.router)
 router.include_router(shared_cards.router)
 router.include_router(sharing.router)

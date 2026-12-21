@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { getLabel, getReview, readChoice } from "@/app/decks/data";
-import { ReviewFlow } from "@/components/review/review-flow";
+import { Review } from "@/components/review/review";
 import { Screen } from "@/components/screen";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -22,7 +22,7 @@ export default async function LabelReviewPage({
 
   return (
     <Screen title={t("title")} back={{ href: `/labels/${id}`, label: label.name }}>
-      <ReviewFlow key={mode} source={{ labelId: id }} review={review} mode={mode} />
+      <Review source={{ labelId: id }} review={review} mode={mode} />
     </Screen>
   );
 }

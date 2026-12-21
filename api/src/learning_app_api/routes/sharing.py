@@ -107,7 +107,7 @@ def right_left(context: CurrentContext, person: Visitor, access_id: UUID) -> Rig
     responses=errors(Forbidden, NotFound),
 )
 def revoke(context: CurrentContext, person: Visitor, access_id: UUID) -> None:
-    sharing.revoke(context, person, access_id)
+    sharing.revoke(context, person, access_id, now=now())
 
 
 @router.get("/known-persons")

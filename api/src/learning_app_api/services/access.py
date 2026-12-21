@@ -16,10 +16,11 @@ from learning_app_api.domain.access.right import (
     through_folder,
 )
 from learning_app_api.services import clock
-from learning_app_api.services.context import Forbidden, NotFound
+from learning_app_api.services.context import AccountRequired, Forbidden, NotFound
 from learning_app_api.store import access as store
+from learning_app_api.store import accounts as account_store
 from learning_app_api.store import decks as deck_store
-from learning_app_api.store.tables import Card, Deck, Grant, Invitation
+from learning_app_api.store.tables import Card, Deck, Grant, Invitation, Label, User
 
 # A card, and its deck when the person can read it. Otherwise not even its name is shown.
 type CardAlone = tuple[Card, Deck | None]
@@ -110,6 +111,35 @@ def readable_cards_among(
     ]
 
 
+def readable_labels_among(
+    session: Session, person: UUID, label_ids: Iterable[UUID]
+) -> dict[UUID, Label]:
+    reach = reach_of(session, person)
+    return {
+        label.id: label
+        for label in store.find_labels(session, list(label_ids))
+        if label.creator_id == person or label.id in reach.labels
+    }
+
+
+def persons_on(session: Session, target: Deck | Card, deck: Deck | None = None) -> dict[UUID, Path]:
+    """Everyone who reaches an object, with their highest right. `deck`: the one of a card.
+    An invitation that was not opened does not count."""
+    found: dict[UUID, Path] = {target.creator_id: Path(Right.CREATE, Origin.CREATOR)}
+    for grant in store.grants_on(session, target):
+        _add(found, grant.user_id, Path(Right(grant.right), Origin.DIRECT))
+    for folder in store.folders_of(session, target, clock.now()):
+        held = {folder.creator_id: Path(Right.CREATE, Origin.CREATOR)}
+        for grant in store.grants_on(session, folder):
+            _add(held, grant.user_id, Path(Right(grant.right), Origin.DIRECT))
+        for person, path in held.items():
+            _add(found, person, through_folder(path, folder.id))
+    if deck:
+        for person, path in persons_on(session, deck).items():
+            _add(found, person, through_deck(path, deck.id))
+    return found
+
+
 def cards_alone(session: Session, person: UUID) -> list[Card]:
     """The cards given one by one, whose deck stays out of reach (D-53)."""
     given = readable_cards_among(session, person, reach_of(session, person).cards)
@@ -170,3 +200,11 @@ def _add_given(reach: Reach, given: Grant | Invitation, origin: Origin) -> None:
 
 def _add(paths: dict[UUID, Path], key: UUID, path: Path) -> None:
     paths[key] = best([paths.get(key), path])
+
+
+def require_account(session: Session, person: UUID | None) -> User:
+    """Sharing, publishing and the rest need an account, not only a session (D-45)."""
+    found = account_store.find_person(session, person) if person else None
+    if found is None or found.kind != account_store.ACCOUNT:
+        raise AccountRequired
+    return found

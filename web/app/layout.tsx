@@ -12,6 +12,7 @@ import {
   Nunito,
   Source_Sans_3,
 } from "next/font/google";
+import { Bell } from "@/components/notifications/bell";
 import { RatingsStatus } from "@/components/review/ratings-status";
 import { AppearanceKeeper } from "./appearance-keeper";
 import { appearanceScript } from "./appearance";
@@ -87,9 +88,12 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/" className="font-head text-xl">
               {t("name")}
             </Link>
-            <Link href="/me/settings" className="inline-flex min-h-11 items-center underline">
-              {settings("title")}
-            </Link>
+            <div className="flex flex-wrap items-center gap-x-5">
+              <Bell />
+              <Link href="/me/settings" className="inline-flex min-h-11 items-center underline">
+                {settings("title")}
+              </Link>
+            </div>
           </header>
           <RatingsStatus />
           {children}

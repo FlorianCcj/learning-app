@@ -224,7 +224,7 @@ def test_without_the_right_any_more_the_deck_does_not_exist(
     rate_card(context, sam, uuid7(), card_id=card, grade=Grade.GOOD, now=NOW)
     (_, his) = list_accesses(context, alice, DECK, deck).entries
     assert right_left(context, alice, his.id) is None
-    revoke(context, alice, his.id)
+    revoke(context, alice, his.id, now=NOW)
 
     assert (list_decks(context, sam), names(context, sam)) == ([], [])
     for refused in (

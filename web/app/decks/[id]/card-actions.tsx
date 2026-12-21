@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { LabelEditor } from "@/components/labels/label-editor";
 import { CopyCard } from "@/components/cards/copy-card";
+import { ReportError } from "@/components/cards/report-error";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { ConfirmButton } from "@/components/ui/confirm";
 import { Menu } from "@/components/ui/menu";
@@ -24,6 +25,7 @@ type Props = {
   canEdit: boolean;
   canDelete: boolean;
   canShare: boolean;
+  /** Copier et signaler une erreur demandent un compte. */
   canCopy: boolean;
   /** Absent sans le droit de gestion, ou si personne d'autre n'a accès au deck (D-59). */
   forAll?: { suspended: boolean };
@@ -76,6 +78,8 @@ export function CardActions({
         </ButtonLink>
       )}
       {canCopy && <CopyCard cardId={cardId} started={started} />}
+      {/* Qui peut modifier la carte la corrige. */}
+      {canCopy && !canEdit && <ReportError cardId={cardId} />}
       {/* Suspendre et remettre à zéro ne valent que pour soi (D-50). */}
       <Button variant="secondary" onClick={() => run(suspended ? "resume" : "suspend")}>
         {suspended ? t("resume") : t("suspend")}

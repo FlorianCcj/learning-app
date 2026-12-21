@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { ReviewFlow } from "@/components/review/review-flow";
+import { Review } from "@/components/review/review";
 import { Screen } from "@/components/screen";
 import { getDeck, getReview, readChoice } from "../../data";
 
@@ -22,7 +22,7 @@ export default async function DeckReviewPage({
 
   return (
     <Screen title={t("title")} back={{ href: `/decks/${id}`, label: deck.name }}>
-      <ReviewFlow key={mode} source={{ deckId: id }} review={review} mode={mode} />
+      <Review source={{ deckId: id }} review={review} mode={mode} />
     </Screen>
   );
 }

@@ -56,12 +56,12 @@ def test_managing_gives_at_most_the_management(
     give(context, sam, deck, "nina", Right.MANAGE)
 
     with pytest.raises(Forbidden):
-        revoke(context, sam, access_of(context, sam, deck, "nina"))
+        revoke(context, sam, access_of(context, sam, deck, "nina"), now=NOW)
     with pytest.raises(Forbidden):
         give(context, sam, deck, "nina", Right.READ)
-    revoke(context, alice, access_of(context, alice, deck, "nina"))
+    revoke(context, alice, access_of(context, alice, deck, "nina"), now=NOW)
     give(context, sam, deck, "nina", Right.EDIT)
-    revoke(context, sam, access_of(context, sam, deck, "nina"))
+    revoke(context, sam, access_of(context, sam, deck, "nina"), now=NOW)
     assert list_decks(context, nina) == []
 
 
@@ -75,7 +75,7 @@ def test_an_owner_adds_owners_but_never_touches_the_creator(
     assert (creator.name, creator.id, creator.removable) == ("alice_d", None, False)
     with pytest.raises(Forbidden):
         delete_deck(context, sam, deck)
-    revoke(context, nina, access_of(context, nina, deck, "sam_k"))
+    revoke(context, nina, access_of(context, nina, deck, "sam_k"), now=NOW)
     assert entries(context, alice, deck) == [
         ("alice_d", Right.CREATE, Origin.CREATOR),
         ("nina", Right.OWN, Origin.DIRECT),
@@ -90,10 +90,10 @@ def test_anyone_can_leave_but_nobody_removes_without_managing(
     his = access_of(context, alice, deck, "sam_k")
     hers = access_of(context, alice, deck, "nina")
     with pytest.raises(Forbidden):
-        revoke(context, sam, hers)
+        revoke(context, sam, hers, now=NOW)
     with pytest.raises(NotFound):
-        revoke(context, None, his)
-    revoke(context, sam, his)
+        revoke(context, None, his, now=NOW)
+    revoke(context, sam, his, now=NOW)
     assert list_decks(context, sam) == []
 
 

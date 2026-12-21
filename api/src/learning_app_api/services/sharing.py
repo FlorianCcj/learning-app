@@ -17,6 +17,7 @@ from learning_app_api.domain.access.right import (
     through_folder,
 )
 from learning_app_api.domain.accounts import clean_email, looks_like_email
+from learning_app_api.domain.notifications.kinds import NotificationKind
 from learning_app_api.services import clock
 from learning_app_api.services.access import (
     card_path,
@@ -25,9 +26,10 @@ from learning_app_api.services.access import (
     reached_card,
     reached_deck,
     readable_decks_among,
+    require_account,
 )
-from learning_app_api.services.accounts import require_account
 from learning_app_api.services.context import Context, Forbidden, NotFound, Refused
+from learning_app_api.services.notifications import named, notify, tell_share
 from learning_app_api.store import access as store
 from learning_app_api.store import accounts as account_store
 from learning_app_api.store import decks as deck_store
@@ -108,6 +110,9 @@ def share(
                 raise Refused("share_with_self")
             expires_at = now + timedelta(days=context.settings.invitation_days)
             store.invite(session, target, email, right, by=me.id, now=now, expires_at=expires_at)
+            # Whether there is an account is never told to whoever shares.
+            for known in account_store.find_by_email(session, email):
+                tell_share(session, known, target, right, actor=me.id, now=now)
             return
         found = account_store.find_by_pseudonym(session, to)
         if found is None:
@@ -121,12 +126,26 @@ def share(
             raise Forbidden
         if held is None or held.right != right:
             store.grant(session, target, found.id, right, by=me.id, now=now)
+            if held is None or held.right < right:
+                tell_share(session, found.id, target, right, actor=me.id, now=now)
 
 
-def revoke(context: Context, person: UUID | None, access_id: UUID) -> None:
+def revoke(context: Context, person: UUID | None, access_id: UUID, *, now: datetime) -> None:
     """Takes back a right or an invitation, or leaves what was shared with oneself."""
     with context.database.write() as session:
-        store.delete_row(session, _removable(session, person, access_id))
+        given = _removable(session, person, access_id)
+        target = store.target_of(session, given)
+        store.delete_row(session, given)
+        if isinstance(given, Grant) and not _path_to(session, given.user_id, target):
+            name = named(target)
+            notify(
+                session,
+                [given.user_id],
+                NotificationKind.ACCESS_LOST,
+                actor=person,
+                now=now,
+                name=name,
+            )
 
 
 def right_left(

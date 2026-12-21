@@ -15,10 +15,12 @@ type Props = {
   /** Ce que la page a chargé : la session elle-même, ou de quoi choisir. */
   review: Review;
   mode: Mode;
+  /** Copier une carte et signaler une erreur demandent un compte. */
+  hasAccount: boolean;
 };
 
 /** Enchaîne : choisir sa session, la faire, en choisir une autre. */
-export function ReviewFlow({ source, review, mode }: Props) {
+export function ReviewFlow({ source, review, mode, hasAccount }: Props) {
   const t = useTranslations("Review");
   const errors = useTranslations("Errors");
   const [current, setCurrent] = useState({
@@ -47,6 +49,7 @@ export function ReviewFlow({ source, review, mode }: Props) {
           source={source}
           review={current.review}
           mode={current.mode}
+          hasAccount={hasAccount}
           onBegin={begin}
         />
       ) : current.mode === "learn" ? (

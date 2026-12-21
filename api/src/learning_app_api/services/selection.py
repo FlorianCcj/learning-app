@@ -13,7 +13,7 @@ from learning_app_api.domain.cards.content import Kind
 from learning_app_api.domain.labels.names import key_of
 from learning_app_api.services.access import readable_card, readable_deck
 from learning_app_api.services.context import Context, NotFound, UseCaseError
-from learning_app_api.services.decks import change_card, put_aside
+from learning_app_api.services.decks import Resets, change_card, put_aside
 from learning_app_api.services.labels import add_labels
 from learning_app_api.store import decks as deck_store
 from learning_app_api.store import review as review_store
@@ -48,6 +48,7 @@ def correct(
     context: Context, person: UUID | None, corrections: list[Correction], *, now: datetime
 ) -> Outcome:
     by_id = {correction.id: correction for correction in corrections}
+    resets = Resets()
 
     def change(session: Session, card_id: UUID) -> None:
         new = by_id[card_id]
@@ -61,10 +62,13 @@ def correct(
             back=new.back,
             new_meaning=new.new_meaning,
             version=new.version,
+            resets=resets,
             now=now,
         )
 
-    return _each(context, by_id, change)
+    return _each(
+        context, by_id, change, after=lambda session: resets.tell(session, person, now=now)
+    )
 
 
 def delete(
@@ -142,7 +146,10 @@ UNDO_LEEWAY_SECONDS = 10
 
 
 def _each(
-    context: Context, card_ids: list[UUID] | dict, act: Callable[[Session, UUID], None]
+    context: Context,
+    card_ids: list[UUID] | dict,
+    act: Callable[[Session, UUID], None],
+    after: Callable[[Session], None] = lambda _: None,
 ) -> Outcome:
     done, refused = [], {}
     with context.database.write() as session:
@@ -153,4 +160,5 @@ def _each(
                 refused[card_id] = refusal.code, refusal.limit
             else:
                 done.append(card_id)
+        after(session)
     return Outcome(done, refused)

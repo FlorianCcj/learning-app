@@ -8,7 +8,9 @@ from sqlalchemy.orm import Session
 
 from learning_app_api.domain.accounts import Identity, clean_pseudonym, pseudonym_key
 from learning_app_api.domain.cards.text import clean_line
-from learning_app_api.services.context import AccountRequired, Context, Refused
+from learning_app_api.services.access import require_account
+from learning_app_api.services.context import Context, Refused
+from learning_app_api.services.notifications import count_unread, tell_waiting_shares
 from learning_app_api.services.sessions import open_session
 from learning_app_api.services.text import accepted
 from learning_app_api.store import accounts as store
@@ -46,6 +48,7 @@ class Profile:
     email: str
     first_name: str | None
     last_name: str | None
+    unread_notifications: int
 
 
 def sign_in(
@@ -85,6 +88,7 @@ def create_account(
                 last_name=_optional_name("last_name", last_name),
                 now=now,
             )
+            tell_waiting_shares(session, account.id, now=now)
         return _enter(session, account, visitor, now)
 
 
@@ -113,7 +117,13 @@ def read_profile(
         if found is None:
             return None
         if found.kind == ACCOUNT:
-            return Profile(found.pseudonym, found.email, found.first_name, found.last_name)
+            return Profile(
+                found.pseudonym,
+                found.email,
+                found.first_name,
+                found.last_name,
+                count_unread(session, person),
+            )
         warned = found.nearly_deleted_at
         return GuestLimits(
             store.count_cards_created(session, person),
@@ -148,14 +158,6 @@ def check_room(context: Context, session: Session, person: UUID, adding: int) ->
         return
     if store.count_cards_created(session, person) + adding > limit:
         raise Refused("guest_cards_limit", limit=limit)
-
-
-def require_account(session: Session, person: UUID | None) -> User:
-    """Sharing, publishing and the rest need an account, not only a session (D-45)."""
-    found = store.find_person(session, person) if person else None
-    if found is None or found.kind != ACCOUNT:
-        raise AccountRequired
-    return found
 
 
 def ensure_test_account(context: Context, *, now: datetime) -> UUID:

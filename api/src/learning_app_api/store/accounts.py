@@ -27,6 +27,11 @@ def find_person(session: Session, person: UUID) -> User | None:
     return session.get(User, person)
 
 
+def find_by_email(session: Session, email: str) -> list[UUID]:
+    """Google verified the address; two accounts can share one over time."""
+    return list(session.scalars(select(User.id).where(User.email == email, User.kind == ACCOUNT)))
+
+
 def find_by_google_id(session: Session, google_id: str) -> User | None:
     return session.scalar(select(User).where(User.google_id == google_id))
 

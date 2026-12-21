@@ -1,3 +1,4 @@
+from collections import Counter
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from datetime import datetime
@@ -18,10 +19,12 @@ from learning_app_api.domain.cards.content import (
     parts_of,
 )
 from learning_app_api.domain.cards.text import clean_line
+from learning_app_api.domain.notifications.kinds import NotificationKind
 from learning_app_api.domain.review.day import review_day
 from learning_app_api.services import clock
 from learning_app_api.services.access import (
     card_path,
+    persons_on,
     reach_of,
     reachable_decks,
     reached_deck,
@@ -31,6 +34,7 @@ from learning_app_api.services.access import (
 )
 from learning_app_api.services.accounts import check_room
 from learning_app_api.services.context import Conflict, Context, Forbidden, Refused
+from learning_app_api.services.notifications import Opens, notify
 from learning_app_api.services.sessions import open_guest_session
 from learning_app_api.services.sharing import accept_invitation
 from learning_app_api.services.text import accepted
@@ -267,6 +271,7 @@ def edit_card(
     now: datetime,
 ) -> None:
     with context.database.write() as session:
+        resets = Resets()
         change_card(
             context,
             session,
@@ -277,8 +282,40 @@ def edit_card(
             back=back,
             new_meaning=new_meaning,
             version=version,
+            resets=resets,
             now=now,
         )
+        resets.tell(session, person, now=now)
+
+
+class Resets:
+    """Who starts over on which cards: one message per person and per deck, not one per card."""
+
+    def __init__(self) -> None:
+        self._found: dict[UUID, tuple[Deck, Counter[UUID]]] = {}
+
+    def add(self, session: Session, card: Card, deck: Deck) -> None:
+        known = review_store.reviewers_of(session, card.id)
+        if known:
+            _, counts = self._found.setdefault(deck.id, (deck, Counter()))
+            counts.update(known & persons_on(session, card, deck).keys())
+
+    def tell(self, session: Session, actor: UUID | None, *, now: datetime) -> None:
+        for deck, counts in self._found.values():
+            readable = persons_on(session, deck).keys()
+            for person, count in counts.items():
+                # The name of the deck only for those who can read it.
+                shown = {"name": deck.name} if person in readable else {}
+                notify(
+                    session,
+                    [person],
+                    NotificationKind.CARDS_RESET,
+                    actor=actor,
+                    target=(Opens.DECK, deck.id),
+                    now=now,
+                    count=count,
+                    **shown,
+                )
 
 
 def change_card(
@@ -292,11 +329,12 @@ def change_card(
     back: str,
     new_meaning: bool,
     version: int | None,
+    resets: Resets,
     now: datetime,
 ) -> None:
     """A new meaning makes everyone start over (D-51). A new kind always is one. `version`: the
     one that the person saw; refused if someone changed the card since."""
-    card, _ = readable_card(session, person, card_id, Right.EDIT)
+    card, deck = readable_card(session, person, card_id, Right.EDIT)
     content = accepted_content(context, kind, front, back)
     before = store.content_of(card)
     if content == before:
@@ -304,6 +342,7 @@ def change_card(
     if version is not None and version != card.version:
         raise Conflict("card_changed")
     if new_meaning or content.kind is not before.kind:
+        resets.add(session, card, deck)
         review_store.delete_everyones_progress(session, card.id)
         card.meaning_changed_at = now
     card.kind, card.front, card.back = content.kind, content.front, content.back

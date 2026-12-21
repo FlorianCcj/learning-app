@@ -16,7 +16,7 @@ import { useAction } from "@/lib/use-send";
 type CardToEdit = components["schemas"]["CardToEditAnswer"];
 
 /** Modifier une carte dans une fenêtre, et dire si son sens change (D-51, D-104). */
-export function EditCard({ cardId }: { cardId: string }) {
+export function EditCard({ cardId, onSaved }: { cardId: string; onSaved?: () => void }) {
   const t = useTranslations("EditCard");
   const errors = useTranslations("Errors");
   const [card, setCard] = useState<CardToEdit>();
@@ -36,12 +36,14 @@ export function EditCard({ cardId }: { cardId: string }) {
       {refusal && (
         <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
       )}
-      {card && <EditDialog card={card} onClose={() => setCard(undefined)} />}
+      {card && <EditDialog card={card} onSaved={onSaved} onClose={() => setCard(undefined)} />}
     </>
   );
 }
 
-function EditDialog({ card, onClose }: { card: CardToEdit; onClose: () => void }) {
+type DialogProps = { card: CardToEdit; onSaved?: () => void; onClose: () => void };
+
+function EditDialog({ card, onSaved, onClose }: DialogProps) {
   const t = useTranslations("EditCard");
   const router = useRouter();
   const [change, setChange] = useState<"meaning" | "minor">("meaning");
@@ -63,6 +65,7 @@ function EditDialog({ card, onClose }: { card: CardToEdit; onClose: () => void }
           );
           if (refusal) return refusal;
           onClose();
+          onSaved?.();
           router.refresh();
         }}
       >

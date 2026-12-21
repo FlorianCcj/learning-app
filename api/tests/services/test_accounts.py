@@ -56,7 +56,7 @@ def test_an_account_needs_a_free_pseudonym_but_no_name(context: Context) -> None
     assert rows(context, "users") == 0
     nina = identify(context, join(context).token, now=NOW)
 
-    profile = Profile("nina_bio", "nina@example.com", None, None)
+    profile = Profile("nina_bio", "nina@example.com", None, None, 0)
     assert read_profile(context, nina, now=NOW) == profile
     with pytest.raises(Refused, match="pseudonym_taken"):
         join(context, Identity("google-2", "other@example.com"), pseudonym="@NINA_bio")

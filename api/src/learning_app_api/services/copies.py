@@ -6,8 +6,12 @@ from uuid import UUID
 
 from learning_app_api.domain.access.right import Right
 from learning_app_api.domain.cards.text import clean_line
-from learning_app_api.services.access import readable_card, readable_deck, readable_decks_among
-from learning_app_api.services.accounts import require_account
+from learning_app_api.services.access import (
+    readable_card,
+    readable_deck,
+    readable_decks_among,
+    require_account,
+)
 from learning_app_api.services.context import Context
 from learning_app_api.services.text import accepted
 from learning_app_api.store import decks as store
