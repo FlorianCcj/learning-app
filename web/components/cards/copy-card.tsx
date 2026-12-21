@@ -11,6 +11,7 @@ import { browserApi } from "@/lib/api/browser";
 import { attempt, fieldOf } from "@/lib/api/refusal";
 import type { components } from "@/lib/api/schema";
 import { useAction, useSend } from "@/lib/use-send";
+import { useErrorText } from "@/lib/use-error-text";
 
 type Deck = components["schemas"]["DeckAnswer"];
 type Props = { cardId: string; started: boolean };
@@ -18,7 +19,7 @@ type Props = { cardId: string; started: boolean };
 /** Une copie à soi, dans un de ses decks ou dans un nouveau (D-55). */
 export function CopyCard(props: Props) {
   const t = useTranslations("Copy");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const [decks, setDecks] = useState<Deck[]>();
   const { run: open, refusal } = useAction(async () => {
     const { data, refusal } = await attempt(browserApi.GET("/api/decks"));
@@ -31,9 +32,7 @@ export function CopyCard(props: Props) {
       <Button variant="secondary" onClick={open}>
         {t("card")}
       </Button>
-      {refusal && (
-        <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
-      )}
+      {refusal && <Message kind="error">{errorText(refusal)}</Message>}
       {decks && <CopyDialog {...props} decks={decks} onClose={() => setDecks(undefined)} />}
     </>
   );
@@ -47,7 +46,7 @@ function CopyDialog({
 }: Props & { decks: Deck[]; onClose: () => void }) {
   const t = useTranslations("Copy");
   const common = useTranslations("Confirm");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const router = useRouter();
   // Vide : un nouveau deck.
   const [into, setInto] = useState(decks[0]?.id ?? "");
@@ -69,7 +68,7 @@ function CopyDialog({
     router.refresh();
   });
   const nameError = fieldOf(refusal, ["name"]);
-  const error = refusal && errors(refusal.code, { limit: refusal.limit });
+  const error = refusal && errorText(refusal);
 
   return (
     <Dialog title={t("card")} onClose={onClose}>
@@ -88,7 +87,12 @@ function CopyDialog({
           <option value="">{t("new")}</option>
         </SelectField>
         {!into && (
-          <TextField ref={name} label={t("name")} error={nameError && error} autoComplete="off" />
+          <TextField
+            ref={name}
+            label={t("name")}
+            error={nameError && error}
+            autoComplete="off"
+          />
         )}
         <p>{t("independent")}</p>
         {started && <Message kind="warning">{t("noProgress")}</Message>}

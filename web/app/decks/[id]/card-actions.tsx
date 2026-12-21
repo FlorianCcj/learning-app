@@ -14,6 +14,7 @@ import { browserApi } from "@/lib/api/browser";
 import { refused, type Refusal } from "@/lib/api/refusal";
 import { useAction } from "@/lib/use-send";
 import { EditCard } from "./edit-card";
+import { useErrorText } from "@/lib/use-error-text";
 
 type Props = {
   cardId: string;
@@ -49,7 +50,7 @@ export function CardActions({
   onDelete,
 }: Props) {
   const t = useTranslations("CardActions");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const router = useRouter();
   const params = { path: { card_id: cardId } };
   const ACTIONS = {
@@ -71,9 +72,7 @@ export function CardActions({
   return (
     // Un changement d'état referme le menu.
     <Menu key={`${suspended}-${started}-${forAll?.suspended}`} title={t("title")}>
-      {refusal && (
-        <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
-      )}
+      {refusal && <Message kind="error">{errorText(refusal)}</Message>}
       {canEdit && <EditCard cardId={cardId} />}
       <LabelEditor target={{ cardId }} current={labels} mine={mine} />
       {canShare && (

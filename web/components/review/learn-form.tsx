@@ -9,6 +9,7 @@ import { browserApi } from "@/lib/api/browser";
 import { refused } from "@/lib/api/refusal";
 import { useSend } from "@/lib/use-send";
 import { MAX_SIZE, type Mode, type Review } from "@/lib/review/types";
+import { useErrorText } from "@/lib/use-error-text";
 
 type Props = {
   review: Pick<Review, "counts" | "new_cards_per_session">;
@@ -18,7 +19,7 @@ type Props = {
 /** Propose des cartes nouvelles, puis fragiles. Le nombre choisi est repris ensuite (D-93). */
 export function LearnForm({ review, onBegin }: Props) {
   const t = useTranslations("Review");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const size = useRef<HTMLInputElement>(null);
   const { new: fresh, fragile } = review.counts;
 
@@ -41,9 +42,7 @@ export function LearnForm({ review, onBegin }: Props) {
         <br />
         {t("learnOrder")}
       </p>
-      {refusal && (
-        <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
-      )}
+      {refusal && <Message kind="error">{errorText(refusal)}</Message>}
       <TextField
         ref={size}
         name="size"

@@ -12,16 +12,21 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function SignInPage({ searchParams }: PageProps<"/sign-in">) {
   const { error, next } = await searchParams;
-  const [t, errors, nav] = await Promise.all([
+  const [t, errors, withCode, nav] = await Promise.all([
     getTranslations("Account"),
     getTranslations("Errors"),
+    getTranslations("ErrorCode"),
     getTranslations("Nav"),
   ]);
   const known = ERRORS.find((code) => code === error);
 
   return (
     <Screen title={t("signInTitle")} back={{ href: "/decks", label: nav("decks") }}>
-      {known && <Message kind="error">{errors(known, { limit: 0 })}</Message>}
+      {known && (
+        <Message kind="error">
+          {withCode("text", { text: errors(known, { limit: 0 }), code: known })}
+        </Message>
+      )}
       <p>{t("whySignIn")}</p>
       <p>{t("whatGoogleGives")}</p>
       <div>

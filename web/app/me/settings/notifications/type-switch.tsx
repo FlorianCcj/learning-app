@@ -10,6 +10,7 @@ import { browserApi } from "@/lib/api/browser";
 import { refused } from "@/lib/api/refusal";
 import type { components } from "@/lib/api/schema";
 import { useAction } from "@/lib/use-send";
+import { useErrorText } from "@/lib/use-error-text";
 
 type Setting = components["schemas"]["SettingAnswer"];
 const REASONS = ["transfer", "catalog_removal", "class_tracking"] as const;
@@ -18,7 +19,7 @@ const REASONS = ["transfer", "catalog_removal", "class_tracking"] as const;
  * (D-117). */
 export function TypeSwitch({ type, enabled, imposed }: Setting) {
   const t = useTranslations("Notifications");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const router = useRouter();
   const reason = REASONS.find((name) => name === type);
   const explanation = useId();
@@ -66,9 +67,7 @@ export function TypeSwitch({ type, enabled, imposed }: Setting) {
           </p>
         )}
       </div>
-      {refusal && (
-        <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
-      )}
+      {refusal && <Message kind="error">{errorText(refusal)}</Message>}
     </div>
   );
 }

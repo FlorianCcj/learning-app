@@ -13,6 +13,7 @@ import { attempt, refused } from "@/lib/api/refusal";
 import type { components } from "@/lib/api/schema";
 import { useSend } from "@/lib/use-send";
 import type { Target } from "./types";
+import { useErrorText } from "@/lib/use-error-text";
 
 type Link = components["schemas"]["LinkAnswer"];
 
@@ -21,7 +22,7 @@ type Props = { target: Target; links: Link[]; proposed: { days: number; uses: nu
 
 export function ReadingLinks({ target, links, proposed }: Props) {
   const t = useTranslations("ReadingLinks");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const locale = useLocale();
   const router = useRouter();
   const most = useRef<HTMLInputElement>(null);
@@ -70,11 +71,7 @@ export function ReadingLinks({ target, links, proposed }: Props) {
           inputMode="numeric"
           min={1}
           defaultValue={proposed.uses}
-          error={
-            refusal &&
-            refusal.code !== "reading_link_days" &&
-            errors(refusal.code, { limit: refusal.limit })
-          }
+          error={refusal && refusal.code !== "reading_link_days" && errorText(refusal)}
         />
         <TextField
           ref={days}
@@ -83,10 +80,7 @@ export function ReadingLinks({ target, links, proposed }: Props) {
           inputMode="numeric"
           min={1}
           defaultValue={proposed.days}
-          error={
-            refusal?.code === "reading_link_days" &&
-            errors(refusal.code, { limit: refusal.limit })
-          }
+          error={refusal?.code === "reading_link_days" && errorText(refusal)}
         />
         <Button type="submit" variant="secondary">
           {t("create")}

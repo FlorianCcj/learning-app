@@ -11,6 +11,7 @@ import { browserApi } from "@/lib/api/browser";
 import { refused, type Refusal } from "@/lib/api/refusal";
 import { splitNames } from "@/lib/names";
 import { useSend } from "@/lib/use-send";
+import { useErrorText } from "@/lib/use-error-text";
 
 type Save = (names: string[]) => Promise<Refusal | undefined>;
 type Props = {
@@ -53,7 +54,7 @@ async function save(target: Props["target"], names: string[]) {
 
 function LabelDialog({ target, current, mine, onClose }: Props & { onClose: () => void }) {
   const t = useTranslations("Labels");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const router = useRouter();
   const [kept, setKept] = useState(() => new Set(current));
   const added = useRef<HTMLInputElement>(null);
@@ -70,9 +71,7 @@ function LabelDialog({ target, current, mine, onClose }: Props & { onClose: () =
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
         <p>{t("mineOnly")}</p>
         <p className="text-sm text-muted">{t("folderHint")}</p>
-        {refusal && (
-          <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
-        )}
+        {refusal && <Message kind="error">{errorText(refusal)}</Message>}
         {mine.length > 0 && (
           <ul>
             {mine.map((name) => (

@@ -12,12 +12,13 @@ import { browserApi } from "@/lib/api/browser";
 import { attempt, refused } from "@/lib/api/refusal";
 import type { components } from "@/lib/api/schema";
 import { useAction } from "@/lib/use-send";
+import { useErrorText } from "@/lib/use-error-text";
 
 type Consequences = components["schemas"]["ConsequencesAnswer"];
 
 export function DeckActions({ deckId }: { deckId: string }) {
   const t = useTranslations("DeckActions");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const [known, setKnown] = useState<Consequences>();
   const { run: ask, refusal } = useAction(async () => {
     const { data, refusal } = await attempt(
@@ -34,9 +35,7 @@ export function DeckActions({ deckId }: { deckId: string }) {
       <Button variant="danger" onClick={ask}>
         {t("delete")}
       </Button>
-      {refusal && (
-        <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
-      )}
+      {refusal && <Message kind="error">{errorText(refusal)}</Message>}
       {known && (
         <DeleteDialog deckId={deckId} known={known} onClose={() => setKnown(undefined)} />
       )}
@@ -50,7 +49,7 @@ type DialogProps = { deckId: string; known: Consequences; onClose: () => void };
 function DeleteDialog({ deckId, known, onClose }: DialogProps) {
   const t = useTranslations("DeckActions");
   const common = useTranslations("Confirm");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const router = useRouter();
   const [when, setWhen] = useState<"later" | "now">("later");
   const params = { path: { deck_id: deckId } };
@@ -68,9 +67,7 @@ function DeleteDialog({ deckId, known, onClose }: DialogProps) {
 
   return (
     <Dialog title={t("question")} onClose={onClose}>
-      {refusal && (
-        <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
-      )}
+      {refusal && <Message kind="error">{errorText(refusal)}</Message>}
       <p>
         {[
           t("content", { count: known.card_count }),

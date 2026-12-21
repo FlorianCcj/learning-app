@@ -12,6 +12,7 @@ import { attempt, type Refusal } from "@/lib/api/refusal";
 import type { Correction } from "@/lib/api/selection";
 import { useSend } from "@/lib/use-send";
 import type { CardShown } from "./card-list";
+import { useErrorText } from "@/lib/use-error-text";
 
 /** Au-delà, la fenêtre devient trop longue pour s'y retrouver. */
 const MAX_AT_ONCE = 50;
@@ -45,7 +46,7 @@ function CorrectDialog({ cards, onSave, onClose }: Props & { onClose: () => void
   const t = useTranslations("CorrectCards");
   const edit = useTranslations("EditCard");
   const editor = useTranslations("CardEditor");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const [forAll, setForAll] = useState<Change>("meaning");
   const [drafts, setDrafts] = useState<Record<string, Draft>>(() =>
     Object.fromEntries(cards.map(({ id, front, back }) => [id, { front, back }])),
@@ -128,9 +129,7 @@ function CorrectDialog({ cards, onSave, onClose }: Props & { onClose: () => void
               ? edit("keep")
               : people !== undefined && edit("startOver", { count: people })}
         </p>
-        {refusal && (
-          <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
-        )}
+        {refusal && <Message kind="error">{errorText(refusal)}</Message>}
         <div className="flex flex-wrap gap-3">
           <Button type="submit">{t("save", { count: changed.length })}</Button>
           <Button variant="ghost" onClick={onClose}>

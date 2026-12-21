@@ -7,6 +7,7 @@ import { useAction } from "@/lib/use-send";
 import { Button } from "./button";
 import { Dialog } from "./dialog";
 import { Message } from "./message";
+import { useErrorText } from "@/lib/use-error-text";
 
 type Props = {
   /** Le texte du bouton, repris comme titre de la fenêtre et comme bouton de confirmation. */
@@ -20,7 +21,7 @@ type Props = {
 /** Un bouton dont l'effet se confirme. */
 export function ConfirmButton({ label, children, onConfirm, variant = "danger" }: Props) {
   const t = useTranslations("Confirm");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const [open, setOpen] = useState(false);
   const { run, refusal } = useAction(async () => {
     const refusal = await onConfirm();
@@ -36,9 +37,7 @@ export function ConfirmButton({ label, children, onConfirm, variant = "danger" }
       {open && (
         <Dialog title={label} onClose={() => setOpen(false)}>
           <div>{children}</div>
-          {refusal && (
-            <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
-          )}
+          {refusal && <Message kind="error">{errorText(refusal)}</Message>}
           <div className="flex flex-wrap gap-3">
             <Button variant={variant === "danger" ? "danger" : "primary"} onClick={run}>
               {label}

@@ -13,6 +13,7 @@ import { browserApi } from "@/lib/api/browser";
 import { attempt, refused } from "@/lib/api/refusal";
 import type { components } from "@/lib/api/schema";
 import { useAction, useSend } from "@/lib/use-send";
+import { useErrorText } from "@/lib/use-error-text";
 
 type Links = components["schemas"]["GroupLinksAnswer"];
 
@@ -22,7 +23,7 @@ type Props = { groupId: string; found: Links; proposed: { days: number; uses: nu
  * avec ou sans validation, révocable (D-95, D-112). */
 export function GroupLinks({ groupId, found, proposed }: Props) {
   const t = useTranslations("GroupLinks");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const locale = useLocale();
   const router = useRouter();
   const most = useRef<HTMLInputElement>(null);
@@ -115,11 +116,7 @@ export function GroupLinks({ groupId, found, proposed }: Props) {
               </Button>
             </div>
           )}
-          {answering.refusal && (
-            <Message kind="error">
-              {errors(answering.refusal.code, { limit: answering.refusal.limit })}
-            </Message>
-          )}
+          {answering.refusal && <Message kind="error">{errorText(answering.refusal)}</Message>}
         </div>
       )}
       {found.links.length > 0 && (
@@ -182,11 +179,7 @@ export function GroupLinks({ groupId, found, proposed }: Props) {
           inputMode="numeric"
           min={1}
           defaultValue={proposed.uses}
-          error={
-            refusal &&
-            refusal.code !== "group_link_days" &&
-            errors(refusal.code, { limit: refusal.limit })
-          }
+          error={refusal && refusal.code !== "group_link_days" && errorText(refusal)}
         />
         <TextField
           ref={days}
@@ -196,10 +189,7 @@ export function GroupLinks({ groupId, found, proposed }: Props) {
           inputMode="numeric"
           min={1}
           defaultValue={proposed.days}
-          error={
-            refusal?.code === "group_link_days" &&
-            errors(refusal.code, { limit: refusal.limit })
-          }
+          error={refusal?.code === "group_link_days" && errorText(refusal)}
         />
         <CheckboxField
           label={t("needsApproval")}

@@ -23,6 +23,7 @@ import { useAction } from "@/lib/use-send";
 import { Ended } from "./ended";
 import { GradesExplained } from "./grades-explained";
 import { ReviewCard } from "./review-card";
+import { useErrorText } from "@/lib/use-error-text";
 
 type Props = {
   source: Source;
@@ -35,14 +36,15 @@ type Props = {
 /** La carte telle que l'app la connaît sans réponse de l'API : elle attend, ou elle est finie. */
 function withoutAnswer(card: CardToReview, grade: Grade): CardToReview {
   const wait = card.returns?.again.unit === "minute" ? card.returns.again.count : 0;
-  const again_at = grade === "again" ? new Date(Date.now() + wait * 60_000).toISOString() : null;
+  const again_at =
+    grade === "again" ? new Date(Date.now() + wait * 60_000).toISOString() : null;
   return { ...card, returns: undefined, again_at };
 }
 
 export function ReviewSession({ source, review, mode, hasAccount, onBegin }: Props) {
   const t = useTranslations("Review");
   const actions = useTranslations("CardActions");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const total = review.cards.length;
   const [explained, setExplained] = useState(!review.first_time || total === 0);
   const [queue, setQueue] = useState<CardToReview[]>(review.cards);
@@ -94,7 +96,14 @@ export function ReviewSession({ source, review, mode, hasAccount, onBegin }: Pro
 
   const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
     const target = event.target instanceof Element ? event.target : null;
-    if (!explained || !current || event.repeat || event.ctrlKey || event.metaKey || event.altKey)
+    if (
+      !explained ||
+      !current ||
+      event.repeat ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.altKey
+    )
       return;
     if (target?.closest("input, select, textarea")) return;
     // La touche, pas le caractère : sur un clavier français, « 1 » s'écrit avec Majuscule.
@@ -131,9 +140,7 @@ export function ReviewSession({ source, review, mode, hasAccount, onBegin }: Pro
       ) : (
         <Ended reviewed={total} review={after} onBegin={onBegin} />
       )}
-      {refusal && (
-        <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
-      )}
+      {refusal && <Message kind="error">{errorText(refusal)}</Message>}
       {current && hasAccount && (
         <Menu key={`menu-${turn}`} title={actions("title")}>
           <ReportError cardId={current.id} />

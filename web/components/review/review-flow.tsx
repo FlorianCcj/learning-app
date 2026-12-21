@@ -9,6 +9,7 @@ import { openReview } from "@/lib/review/open";
 import { SIZES, type Mode, type Review, type Source } from "@/lib/review/types";
 import { LearnForm } from "./learn-form";
 import { ReviewSession } from "./review-session";
+import { useErrorText } from "@/lib/use-error-text";
 
 type Props = {
   source: Source;
@@ -22,7 +23,7 @@ type Props = {
 /** Enchaîne : choisir sa session, la faire, en choisir une autre. */
 export function ReviewFlow({ source, review, mode, hasAccount }: Props) {
   const t = useTranslations("Review");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const [current, setCurrent] = useState({
     key: 0,
     review,
@@ -40,9 +41,7 @@ export function ReviewFlow({ source, review, mode, hasAccount }: Props) {
   const { counts } = current.review;
   return (
     <>
-      {refusal && (
-        <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
-      )}
+      {refusal && <Message kind="error">{errorText(refusal)}</Message>}
       {current.chosen ? (
         <ReviewSession
           key={current.key}

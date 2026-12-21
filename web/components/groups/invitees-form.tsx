@@ -11,6 +11,7 @@ import { browserApi } from "@/lib/api/browser";
 import { attempt, fieldOf } from "@/lib/api/refusal";
 import type { components } from "@/lib/api/schema";
 import { useAction, useSend } from "@/lib/use-send";
+import { useErrorText } from "@/lib/use-error-text";
 
 type Preview = components["schemas"]["InviteesPreviewAnswer"];
 
@@ -18,7 +19,7 @@ type Preview = components["schemas"]["InviteesPreviewAnswer"];
  * a un compte (D-62, CA-43). Sans `groupId`, le formulaire crée le groupe. */
 export function InviteesForm({ groupId }: { groupId?: string }) {
   const t = useTranslations("Groups");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const router = useRouter();
   const name = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLTextAreaElement>(null);
@@ -73,7 +74,7 @@ export function InviteesForm({ groupId }: { groupId?: string }) {
           error={
             refusal &&
             (fieldOf(refusal, ["name"]) || refusal.code === "group_name_taken") &&
-            errors(refusal.code, { limit: refusal.limit })
+            errorText(refusal)
           }
         />
       )}
@@ -103,7 +104,7 @@ export function InviteesForm({ groupId }: { groupId?: string }) {
         </section>
       )}
       {problem && !(refusal && fieldOf(refusal, ["name"])) && (
-        <Message kind="error">{errors(problem.code, { limit: problem.limit })}</Message>
+        <Message kind="error">{errorText(problem)}</Message>
       )}
       {sent !== undefined && <Message>{t("sent", { count: sent })}</Message>}
       <Button type="submit">{groupId ? t("invite") : t("create")}</Button>

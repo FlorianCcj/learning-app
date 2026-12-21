@@ -12,6 +12,7 @@ import { useAction } from "@/lib/use-send";
 import { AnkiReport } from "./anki-report";
 import { ImportPreview } from "./import-preview";
 import { ImportReport } from "./import-report";
+import { useErrorText } from "@/lib/use-error-text";
 
 type Props = {
   decks: components["schemas"]["DeckAnswer"][];
@@ -27,7 +28,7 @@ const BYTES_PER_MB = 1_000_000;
 /** Choisir un fichier, vérifier l'aperçu, lire le rapport (D-74). */
 export function ImportFlow({ decks, deckId, maxMb }: Props) {
   const t = useTranslations("Import");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const [destination, setDestination] = useState(deckId);
   const [file, setFile] = useState<File>();
   const [preview, setPreview] = useState<Preview>();
@@ -92,7 +93,7 @@ export function ImportFlow({ decks, deckId, maxMb }: Props) {
 
   return (
     <>
-      {shown && <Message kind="error">{errors(shown.code, { limit: shown.limit })}</Message>}
+      {shown && <Message kind="error">{errorText(shown)}</Message>}
       {preview && file ? (
         <ImportPreview
           key={preview.id}

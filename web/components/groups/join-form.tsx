@@ -12,6 +12,7 @@ import { attempt } from "@/lib/api/refusal";
 import type { components } from "@/lib/api/schema";
 import { useAction, useSend } from "@/lib/use-send";
 import { TrackingNotice } from "./tracking-notice";
+import { useErrorText } from "@/lib/use-error-text";
 
 type Preview = components["schemas"]["CodePreviewAnswer"];
 
@@ -20,7 +21,7 @@ type Preview = components["schemas"]["CodePreviewAnswer"];
 export function JoinForm({ initial }: { initial?: string }) {
   const t = useTranslations("Join");
   const g = useTranslations("Groups");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const router = useRouter();
   const code = useRef<HTMLInputElement>(null);
   const [preview, setPreview] = useState<Preview>();
@@ -80,7 +81,7 @@ export function JoinForm({ initial }: { initial?: string }) {
           autoComplete="off"
           autoCapitalize="characters"
           spellCheck={false}
-          error={refusal && errors(refusal.code, { limit: refusal.limit })}
+          error={refusal && errorText(refusal)}
         />
         <Button type="submit" variant="secondary">
           {t("lookUp")}
@@ -107,11 +108,7 @@ export function JoinForm({ initial }: { initial?: string }) {
               />
               <p className="text-sm text-muted">{g("showNameHint")}</p>
               <TrackingNotice trackedBy={preview.tracked_by} share={share} onShare={setShare} />
-              {joining.refusal && (
-                <Message kind="error">
-                  {errors(joining.refusal.code, { limit: joining.refusal.limit })}
-                </Message>
-              )}
+              {joining.refusal && <Message kind="error">{errorText(joining.refusal)}</Message>}
               <Button onClick={joining.run}>
                 {preview.needs_approval ? t("ask") : t("enter")}
               </Button>

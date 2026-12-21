@@ -11,11 +11,12 @@ import { Message } from "@/components/ui/message";
 import { browserApi } from "@/lib/api/browser";
 import { refused } from "@/lib/api/refusal";
 import { useAction, useSend } from "@/lib/use-send";
+import { useErrorText } from "@/lib/use-error-text";
 
 /** Montrer son nom aux responsables, groupe par groupe, à tout moment (D-96). */
 export function ShowName({ groupId, shown }: { groupId: string; shown: boolean }) {
   const t = useTranslations("Groups");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const router = useRouter();
   const [checked, setChecked] = useOptimistic(shown);
   const [, start] = useTransition();
@@ -41,9 +42,7 @@ export function ShowName({ groupId, shown }: { groupId: string; shown: boolean }
           })
         }
       />
-      {refusal && (
-        <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
-      )}
+      {refusal && <Message kind="error">{errorText(refusal)}</Message>}
     </div>
   );
 }
@@ -64,7 +63,7 @@ export function MemberActions({
   canRemove,
 }: Member) {
   const t = useTranslations("Groups");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const router = useRouter();
   const params = { path: { membership_id: membershipId } };
   const { run: appoint, refusal } = useAction(async () => {
@@ -104,16 +103,14 @@ export function MemberActions({
           {t("removeWarning", { name: `@${pseudonym}` })}
         </ConfirmButton>
       )}
-      {refusal && (
-        <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
-      )}
+      {refusal && <Message kind="error">{errorText(refusal)}</Message>}
     </>
   );
 }
 
 export function CancelInvitation({ invitationId }: { invitationId: string }) {
   const t = useTranslations("Groups");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const router = useRouter();
   const { run, refusal } = useAction(async () => {
     const refusal = await refused(
@@ -129,9 +126,7 @@ export function CancelInvitation({ invitationId }: { invitationId: string }) {
       <Button variant="ghost" onClick={run}>
         {t("cancelInvitation")}
       </Button>
-      {refusal && (
-        <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
-      )}
+      {refusal && <Message kind="error">{errorText(refusal)}</Message>}
     </>
   );
 }
@@ -142,7 +137,7 @@ type Actions = { groupId: string; name: string; isOwner: boolean };
 export function GroupActions({ groupId, name, isOwner }: Actions) {
   const t = useTranslations("Groups");
   const labels = useTranslations("Labels");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const router = useRouter();
   const newName = useRef<HTMLInputElement>(null);
   const params = { path: { group_id: groupId } };
@@ -179,7 +174,7 @@ export function GroupActions({ groupId, name, isOwner }: Actions) {
           ref={newName}
           label={labels("name")}
           defaultValue={name}
-          error={refusal && errors(refusal.code, { limit: refusal.limit })}
+          error={refusal && errorText(refusal)}
           autoComplete="off"
         />
         <Button type="submit" variant="secondary">
@@ -245,7 +240,7 @@ function Toggle({
   send: (value: boolean) => Parameters<typeof refused>[0];
 }) {
   const t = useTranslations("Tracking");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const router = useRouter();
   const [shown, setShown] = useOptimistic(checked);
   const [, start] = useTransition();
@@ -266,9 +261,7 @@ function Toggle({
           })
         }
       />
-      {refusal && (
-        <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
-      )}
+      {refusal && <Message kind="error">{errorText(refusal)}</Message>}
     </div>
   );
 }

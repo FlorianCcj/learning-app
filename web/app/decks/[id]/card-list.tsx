@@ -19,6 +19,7 @@ import { matches } from "@/lib/search";
 import { CardActions } from "./card-actions";
 import { CorrectCards } from "./correct-cards";
 import { MoveCards } from "./move-cards";
+import { useErrorText } from "@/lib/use-error-text";
 
 export type CardShown = components["schemas"]["CardAnswer"];
 
@@ -65,7 +66,7 @@ export function CardList({
   moveTo,
 }: Props) {
   const t = useTranslations("CardList");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
@@ -198,7 +199,7 @@ export function CardList({
             )}
             {last.outcome.kept.map(({ refusal, count }) => (
               <Message key={refusal.code} kind="warning">
-                {t("kept", { count, reason: errors(refusal.code, { limit: refusal.limit }) })}
+                {t("kept", { count, reason: errorText(refusal) })}
               </Message>
             ))}
           </>

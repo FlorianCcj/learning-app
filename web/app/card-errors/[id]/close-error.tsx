@@ -8,11 +8,12 @@ import { Message } from "@/components/ui/message";
 import { browserApi } from "@/lib/api/browser";
 import { refused } from "@/lib/api/refusal";
 import { useAction } from "@/lib/use-send";
+import { useErrorText } from "@/lib/use-error-text";
 
 /** Corriger la carte, ou la laisser telle quelle. Dans les deux cas, l'auteur est prévenu. */
 export function CloseError({ errorId, cardId }: { errorId: string; cardId: string }) {
   const t = useTranslations("CardError");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const router = useRouter();
   const { run: close, refusal } = useAction(async (fixed: boolean) => {
     const refusal = await refused(
@@ -31,9 +32,7 @@ export function CloseError({ errorId, cardId }: { errorId: string; cardId: strin
       <Button variant="ghost" onClick={() => close(false)}>
         {t("close")}
       </Button>
-      {refusal && (
-        <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
-      )}
+      {refusal && <Message kind="error">{errorText(refusal)}</Message>}
     </div>
   );
 }

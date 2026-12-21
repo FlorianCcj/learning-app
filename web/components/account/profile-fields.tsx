@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { TextField } from "@/components/ui/field";
 import { Message } from "@/components/ui/message";
 import { fieldOf, type Refusal } from "@/lib/api/refusal";
+import { useErrorText } from "@/lib/use-error-text";
 
 const NAMES = ["pseudonym", "first_name", "last_name"] as const;
 
@@ -32,9 +33,9 @@ type Props = {
 
 export function ProfileFields({ refusal, maxChars, current }: Props) {
   const t = useTranslations("Account");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const field = fieldOf(refusal, NAMES);
-  const error = refusal && errors(refusal.code, { limit: refusal.limit });
+  const error = refusal && errorText(refusal);
 
   return (
     <>

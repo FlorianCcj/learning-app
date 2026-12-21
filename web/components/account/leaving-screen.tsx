@@ -8,11 +8,12 @@ import { Message } from "@/components/ui/message";
 import { browserApi } from "@/lib/api/browser";
 import { refused } from "@/lib/api/refusal";
 import { useAction } from "@/lib/use-send";
+import { useErrorText } from "@/lib/use-error-text";
 
 /** Le compte est en cours de suppression : rien d'autre n'est ouvert que l'annulation (D-80). */
 export function LeavingScreen({ eraseAt }: { eraseAt: string }) {
   const t = useTranslations("Deletion");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const locale = useLocale();
   const router = useRouter();
   const { run, refusal } = useAction(async () => {
@@ -25,9 +26,7 @@ export function LeavingScreen({ eraseAt }: { eraseAt: string }) {
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6">
       <h1 className="font-head text-3xl">{t("pending")}</h1>
       <p>{t("pendingAbout", { date })}</p>
-      {refusal && (
-        <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
-      )}
+      {refusal && <Message kind="error">{errorText(refusal)}</Message>}
       <div>
         <Button onClick={run}>{t("cancel")}</Button>
       </div>

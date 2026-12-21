@@ -9,6 +9,7 @@ import { Message } from "@/components/ui/message";
 import { browserApi } from "@/lib/api/browser";
 import { fieldOf, refused } from "@/lib/api/refusal";
 import { useSend } from "@/lib/use-send";
+import { useErrorText } from "@/lib/use-error-text";
 
 /** Dire à ceux qui peuvent modifier la carte qu'elle est fausse (D-106). */
 export function ReportError({ cardId }: { cardId: string }) {
@@ -36,7 +37,7 @@ type Props = { cardId: string; onSent: () => void; onClose: () => void };
 function ReportDialog({ cardId, onSent, onClose }: Props) {
   const t = useTranslations("CardError");
   const common = useTranslations("Confirm");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const message = useRef<HTMLTextAreaElement>(null);
   const { onSubmit, refusal } = useSend(async () => {
     const refusal = await refused(
@@ -49,7 +50,7 @@ function ReportDialog({ cardId, onSent, onClose }: Props) {
     else onSent();
     return refusal;
   });
-  const error = refusal && errors(refusal.code, { limit: refusal.limit });
+  const error = refusal && errorText(refusal);
   const inField = fieldOf(refusal, ["message"]);
 
   return (

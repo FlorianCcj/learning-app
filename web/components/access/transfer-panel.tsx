@@ -11,13 +11,14 @@ import { refused } from "@/lib/api/refusal";
 import type { components } from "@/lib/api/schema";
 import { useAction, useSend } from "@/lib/use-send";
 import type { Target } from "./types";
+import { useErrorText } from "@/lib/use-error-text";
 
 type State = components["schemas"]["TransferAnswer"] | null;
 
 /** Pour le créateur seul : proposer le rôle, suivre la réponse, annuler (D-67). */
 export function TransferPanel({ target, state }: { target: Target; state: State }) {
   const t = useTranslations("Transfer");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const locale = useLocale();
   const router = useRouter();
   const date = new Intl.DateTimeFormat(locale, { dateStyle: "long" });
@@ -81,7 +82,7 @@ export function TransferPanel({ target, state }: { target: Target; state: State 
           {t("offer")}
         </Button>
       </form>
-      {shown && <Message kind="error">{errors(shown.code, { limit: shown.limit })}</Message>}
+      {shown && <Message kind="error">{errorText(shown)}</Message>}
       {state && (
         <ConfirmButton label={t("cancel")} variant="secondary" onConfirm={cancel}>
           {t("cancelWarning")}

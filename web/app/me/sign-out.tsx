@@ -8,10 +8,11 @@ import { browserApi } from "@/lib/api/browser";
 import { refused } from "@/lib/api/refusal";
 import { ratings } from "@/lib/review/ratings";
 import { useAction } from "@/lib/use-send";
+import { useErrorText } from "@/lib/use-error-text";
 
 export function SignOut() {
   const t = useTranslations("Account");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const router = useRouter();
   const { run, refusal } = useAction(async () => {
     // Après, ces notes ne pourraient plus partir au nom de cette personne.
@@ -26,9 +27,7 @@ export function SignOut() {
 
   return (
     <>
-      {refusal && (
-        <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
-      )}
+      {refusal && <Message kind="error">{errorText(refusal)}</Message>}
       <div>
         <Button variant="secondary" onClick={run}>
           {t("signOut")}

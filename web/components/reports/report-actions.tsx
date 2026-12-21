@@ -10,6 +10,7 @@ import { browserApi } from "@/lib/api/browser";
 import { refused } from "@/lib/api/refusal";
 import type { components } from "@/lib/api/schema";
 import { useAction, useSend } from "@/lib/use-send";
+import { useErrorText } from "@/lib/use-error-text";
 
 type Category = components["schemas"]["Category"];
 const CATEGORIES: Category[] = ["illegal", "off_topic", "copyright", "other"];
@@ -24,7 +25,7 @@ function TextForm({
   submit: string;
   send: (text: string) => ReturnType<typeof refused>;
 }) {
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const router = useRouter();
   const { onSubmit, refusal } = useSend(async ({ currentTarget: form }) => {
     const text = String(new FormData(form).get("text") ?? "");
@@ -35,12 +36,7 @@ function TextForm({
   });
   return (
     <form onSubmit={onSubmit} noValidate className="flex flex-col items-start gap-3">
-      <TextAreaField
-        name="text"
-        label={label}
-        required
-        error={refusal && errors(refusal.code, { limit: refusal.limit })}
-      />
+      <TextAreaField name="text" label={label} required error={refusal && errorText(refusal)} />
       <Button type="submit" variant="secondary">
         {submit}
       </Button>
@@ -50,7 +46,7 @@ function TextForm({
 
 export function ReportForm({ deckId }: { deckId: string }) {
   const t = useTranslations("Reports");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const router = useRouter();
   const { onSubmit, refusal } = useSend(async ({ currentTarget: form }) => {
     const data = new FormData(form);
@@ -80,7 +76,7 @@ export function ReportForm({ deckId }: { deckId: string }) {
         name="text"
         label={t("text")}
         required
-        error={refusal && errors(refusal.code, { limit: refusal.limit })}
+        error={refusal && errorText(refusal)}
       />
       <Button type="submit">{t("send")}</Button>
     </form>

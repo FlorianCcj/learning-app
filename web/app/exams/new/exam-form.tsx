@@ -10,6 +10,7 @@ import { browserApi } from "@/lib/api/browser";
 import { attempt, fieldOf } from "@/lib/api/refusal";
 import type { components } from "@/lib/api/schema";
 import { useAction, useSend } from "@/lib/use-send";
+import { useErrorText } from "@/lib/use-error-text";
 
 type Named = { id: string; name: string };
 type Draft = { exam_on: string; deck_ids: string[]; label_ids: string[] };
@@ -17,7 +18,7 @@ type Draft = { exam_on: string; deck_ids: string[]; label_ids: string[] };
 /** Un nom, une date, ce qu'il faut savoir ; la charge par jour s'affiche avant de créer. */
 export function ExamForm({ decks, labels }: { decks: Named[]; labels: Named[] }) {
   const t = useTranslations("Exams");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const router = useRouter();
   const name = useRef<HTMLInputElement>(null);
   const [draft, setDraft] = useState<Draft>({ exam_on: "", deck_ids: [], label_ids: [] });
@@ -29,13 +30,15 @@ export function ExamForm({ decks, labels }: { decks: Named[]; labels: Named[] })
 
   const { run: announce, refusal: notAnnounced } = useAction(async () => {
     // Un autre choix a pu être fait pendant l'envoi : seul le dernier compte.
-    for (let sent; sent !== latest.current; ) {
+    for (let sent; sent !== latest.current;) {
       sent = latest.current;
       if (!ready(sent)) {
         setPreview(undefined);
         continue;
       }
-      const { data, refusal } = await attempt(browserApi.POST("/api/exams/preview", { body: sent }));
+      const { data, refusal } = await attempt(
+        browserApi.POST("/api/exams/preview", { body: sent }),
+      );
       if (sent !== latest.current) continue;
       setPreview(data);
       if (refusal) return refusal;
@@ -63,7 +66,7 @@ export function ExamForm({ decks, labels }: { decks: Named[]; labels: Named[] })
 
   const refusal = notCreated ?? notAnnounced;
   const field = fieldOf(refusal, ["name", "exam_date", "exam_too"]);
-  const error = refusal && errors(refusal.code, { limit: refusal.limit });
+  const error = refusal && errorText(refusal);
   const choices = (title: string, key: "deck_ids" | "label_ids", found: Named[]) =>
     found.length > 0 && (
       <fieldset>

@@ -10,6 +10,7 @@ import { browserApi } from "@/lib/api/browser";
 import { refused } from "@/lib/api/refusal";
 import { useSend } from "@/lib/use-send";
 import type { RightName, Target } from "./types";
+import { useErrorText } from "@/lib/use-error-text";
 
 type Props = {
   target: Target;
@@ -22,7 +23,7 @@ type Props = {
 export function GroupShareForm({ target, giveable, groups }: Props) {
   const t = useTranslations("Access");
   const g = useTranslations("Groups");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const router = useRouter();
   const choices = giveable.filter((right) => right !== "create");
   const [group, setGroup] = useState(groups[0]?.id ?? "");
@@ -71,9 +72,7 @@ export function GroupShareForm({ target, giveable, groups }: Props) {
           </option>
         ))}
       </SelectField>
-      {refusal && (
-        <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
-      )}
+      {refusal && <Message kind="error">{errorText(refusal)}</Message>}
       {done && <Message>{t("sharedWithGroup", { name: done })}</Message>}
       <Button type="submit" variant="secondary" icon="group">
         {t("shareWithGroup")}

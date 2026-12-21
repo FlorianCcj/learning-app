@@ -7,6 +7,7 @@ import { Message } from "@/components/ui/message";
 import { browserApi } from "@/lib/api/browser";
 import { refused } from "@/lib/api/refusal";
 import { useAction } from "@/lib/use-send";
+import { useErrorText } from "@/lib/use-error-text";
 
 type Props = { deckId?: string; labelId?: string; inReview: boolean };
 
@@ -16,7 +17,7 @@ export function ReviewChoice({ deckId, labelId, inReview }: Props) {
   const t = useTranslations("Deck");
   const shared = useTranslations("SharedCards");
   const folders = useTranslations("Folders");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const router = useRouter();
   const { run, refusal } = useAction(async () => {
     const refusal = await refused(send(deckId, labelId, inReview ? "DELETE" : "PUT"));
@@ -34,9 +35,7 @@ export function ReviewChoice({ deckId, labelId, inReview }: Props) {
       <Button variant={inReview ? "ghost" : "primary"} onClick={run}>
         {inReview ? t("removeFromReview") : t("addToReview")}
       </Button>
-      {refusal && (
-        <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
-      )}
+      {refusal && <Message kind="error">{errorText(refusal)}</Message>}
     </div>
   );
 }

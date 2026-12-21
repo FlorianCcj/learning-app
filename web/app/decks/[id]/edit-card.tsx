@@ -12,13 +12,14 @@ import { browserApi } from "@/lib/api/browser";
 import { attempt, refused } from "@/lib/api/refusal";
 import type { components } from "@/lib/api/schema";
 import { useAction } from "@/lib/use-send";
+import { useErrorText } from "@/lib/use-error-text";
 
 type CardToEdit = components["schemas"]["CardToEditAnswer"];
 
 /** Modifier une carte dans une fenêtre, et dire si son sens change (D-51, D-104). */
 export function EditCard({ cardId, onSaved }: { cardId: string; onSaved?: () => void }) {
   const t = useTranslations("EditCard");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const [card, setCard] = useState<CardToEdit>();
   const { run: open, refusal } = useAction(async () => {
     const { data, refusal } = await attempt(
@@ -33,9 +34,7 @@ export function EditCard({ cardId, onSaved }: { cardId: string; onSaved?: () => 
       <Button variant="secondary" onClick={open}>
         {t("edit")}
       </Button>
-      {refusal && (
-        <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
-      )}
+      {refusal && <Message kind="error">{errorText(refusal)}</Message>}
       {card && <EditDialog card={card} onSaved={onSaved} onClose={() => setCard(undefined)} />}
     </>
   );

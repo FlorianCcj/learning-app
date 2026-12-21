@@ -11,6 +11,7 @@ import { browserApi } from "@/lib/api/browser";
 import { refused } from "@/lib/api/refusal";
 import { useAction } from "@/lib/use-send";
 import type { RightName, Target } from "./types";
+import { useErrorText } from "@/lib/use-error-text";
 
 /** Au-dessus du mien, un droit se voit sans pouvoir se choisir (D-62). */
 const RIGHTS: RightName[] = ["read", "edit", "manage", "own"];
@@ -26,7 +27,7 @@ type Props = {
 
 export function ShareForm({ target, giveable, known, confirm }: Props) {
   const t = useTranslations("Access");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const router = useRouter();
   const to = useRef<HTMLInputElement>(null);
   const suggestions = useId();
@@ -65,7 +66,7 @@ export function ShareForm({ target, giveable, known, confirm }: Props) {
         ref={to}
         label={t("to")}
         hint={t("aboutTo")}
-        error={refusal && errors(refusal.code, { limit: refusal.limit })}
+        error={refusal && errorText(refusal)}
         list={suggestions}
         autoComplete="off"
         autoCapitalize="none"

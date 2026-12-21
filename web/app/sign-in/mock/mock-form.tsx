@@ -8,10 +8,11 @@ import { Message } from "@/components/ui/message";
 import { browserApi } from "@/lib/api/browser";
 import { attempt } from "@/lib/api/refusal";
 import { useSend } from "@/lib/use-send";
+import { useErrorText } from "@/lib/use-error-text";
 
 export function MockForm() {
   const t = useTranslations("Account");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const email = useRef<HTMLInputElement>(null);
   const { onSubmit, refusal } = useSend(async () => {
     const body = { email: email.current?.value ?? "" };
@@ -24,9 +25,7 @@ export function MockForm() {
   return (
     // Le navigateur refuse lui-même une adresse mal écrite.
     <form onSubmit={onSubmit} className="flex flex-col items-start gap-5">
-      {refusal && (
-        <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
-      )}
+      {refusal && <Message kind="error">{errorText(refusal)}</Message>}
       <TextField
         ref={email}
         type="email"

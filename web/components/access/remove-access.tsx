@@ -11,6 +11,7 @@ import { attempt, refused } from "@/lib/api/refusal";
 import type { components } from "@/lib/api/schema";
 import { useAction } from "@/lib/use-send";
 import type { Access } from "./types";
+import { useErrorText } from "@/lib/use-error-text";
 
 type Left = components["schemas"]["RightLeft"];
 type Props = { access: Access & { id: string }; leaveTo: string };
@@ -19,7 +20,7 @@ type Props = { access: Access & { id: string }; leaveTo: string };
 export function RemoveAccess({ access, leaveTo }: Props) {
   const t = useTranslations("Access");
   const common = useTranslations("Confirm");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const router = useRouter();
   const [left, setLeft] = useState<Left>();
   const params = { path: { access_id: access.id } };
@@ -48,9 +49,7 @@ export function RemoveAccess({ access, leaveTo }: Props) {
       <Button variant="secondary" onClick={asking.run}>
         {label}
       </Button>
-      {refusal && !left && (
-        <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
-      )}
+      {refusal && !left && <Message kind="error">{errorText(refusal)}</Message>}
       {left && (
         <Dialog title={label} onClose={() => setLeft(undefined)}>
           {left.right && left.origin ? (
@@ -70,11 +69,7 @@ export function RemoveAccess({ access, leaveTo }: Props) {
                   : t("removeWarning", { name })}
             </p>
           )}
-          {removing.refusal && (
-            <Message kind="error">
-              {errors(removing.refusal.code, { limit: removing.refusal.limit })}
-            </Message>
-          )}
+          {removing.refusal && <Message kind="error">{errorText(removing.refusal)}</Message>}
           <div className="flex flex-wrap gap-3">
             <Button variant="danger" onClick={removing.run}>
               {label}

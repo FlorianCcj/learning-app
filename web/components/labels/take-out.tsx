@@ -7,6 +7,7 @@ import { Message } from "@/components/ui/message";
 import { browserApi } from "@/lib/api/browser";
 import { refused } from "@/lib/api/refusal";
 import { useAction } from "@/lib/use-send";
+import { useErrorText } from "@/lib/use-error-text";
 
 type Props = {
   labelId: string;
@@ -20,7 +21,7 @@ type Props = {
 /** Sortir un deck ou une carte d'un dossier ou d'une étiquette. */
 export function TakeOut({ labelId, item, name, tag }: Props) {
   const t = useTranslations("Folders");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const router = useRouter();
   const { run, refusal } = useAction(async () => {
     const label_id = labelId;
@@ -45,9 +46,7 @@ export function TakeOut({ labelId, item, name, tag }: Props) {
       >
         {tag ? t("takeOff") : t("takeOut")}
       </Button>
-      {refusal && (
-        <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
-      )}
+      {refusal && <Message kind="error">{errorText(refusal)}</Message>}
     </>
   );
 }

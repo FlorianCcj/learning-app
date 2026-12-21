@@ -101,17 +101,31 @@ export const ERROR_CODES = [
 ] as const;
 export type ErrorCode = (typeof ERROR_CODES)[number];
 
-export type Refusal = { code: ErrorCode; limit: number };
+/** `detail` : ce que l'API a vraiment répondu, quand le site ne le connaît pas (D-150). */
+export type Refusal = { code: ErrorCode; limit: number; detail?: string };
 
-type Answer<Data> = { data?: Data; error?: { detail?: string; limit?: number | null } };
+type Answer<Data> = {
+  data?: Data;
+  error?: { detail?: unknown; limit?: number | null };
+  response?: { status: number };
+};
 
-const isKnown = (code: string | undefined): code is ErrorCode =>
+const isKnown = (code: unknown): code is ErrorCode =>
   ERROR_CODES.some((known) => known === code);
 
-export const toRefusal = (error: Answer<never>["error"]): Refusal => ({
-  code: isKnown(error?.detail) ? error.detail : "unexpected",
-  limit: error?.limit ?? 0,
-});
+export const toRefusal = (error: Answer<never>["error"], status?: number): Refusal => {
+  const limit = error?.limit ?? 0;
+  const detail = typeof error?.detail === "string" ? error.detail : undefined;
+  if (isKnown(detail)) return { code: detail, limit };
+  return {
+    code: "unexpected",
+    limit,
+    detail: detail ?? (status ? `http_${status}` : undefined),
+  };
+};
+
+/** Le code montré avec chaque erreur, pour savoir d'où elle vient (D-150). */
+export const shownCode = (refusal: Refusal): string => refusal.detail ?? refusal.code;
 
 /** Attend la réponse. Une coupure du réseau est un refus comme un autre : rien n'est perdu. */
 export async function attempt<Data>(
@@ -124,12 +138,18 @@ export async function attempt<Data>(
     return { refusal: { code: "network", limit: 0 } };
   }
   if (answer.data !== undefined) return { data: answer.data };
-  return { refusal: toRefusal(answer.error) };
+  return { refusal: toRefusal(answer.error, answer.response?.status) };
 }
 
 /** Pour un appel qui ne renvoie rien quand il réussit. */
-export const refused = async (call: Promise<{ error?: Answer<never>["error"] }>) =>
-  (await attempt(call.then(({ error }) => (error ? { error } : { data: true })))).refusal;
+export const refused = async (
+  call: Promise<{ error?: Answer<never>["error"]; response?: Answer<never>["response"] }>,
+) =>
+  (
+    await attempt(
+      call.then(({ error, response }) => (error ? { error, response } : { data: true })),
+    )
+  ).refusal;
 
 /** Champ à corriger : « front_too_long » concerne `front`. */
 export const fieldOf = <Field extends string>(

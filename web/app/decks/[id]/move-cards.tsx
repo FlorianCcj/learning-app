@@ -8,6 +8,7 @@ import { SelectField } from "@/components/ui/field";
 import { Message } from "@/components/ui/message";
 import type { Refusal } from "@/lib/api/refusal";
 import { useSend } from "@/lib/use-send";
+import { useErrorText } from "@/lib/use-error-text";
 
 type Props = {
   /** Ceux que je gère, sauf celui où sont les cartes. */
@@ -31,7 +32,7 @@ export function MoveCards(props: Props) {
 function MoveDialog({ decks, onMove, onClose }: Props & { onClose: () => void }) {
   const t = useTranslations("MoveCards");
   const common = useTranslations("Confirm");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const deck = useRef<HTMLSelectElement>(null);
   const { onSubmit, refusal } = useSend(async () => {
     const refusal = await onMove(deck.current?.value ?? "");
@@ -42,9 +43,7 @@ function MoveDialog({ decks, onMove, onClose }: Props & { onClose: () => void })
   return (
     <Dialog title={t("title")} onClose={onClose}>
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
-        {refusal && (
-          <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
-        )}
+        {refusal && <Message kind="error">{errorText(refusal)}</Message>}
         {decks.length > 0 ? (
           <SelectField ref={deck} label={t("deck")} hint={t("progress")}>
             {decks.map(({ id, name }) => (

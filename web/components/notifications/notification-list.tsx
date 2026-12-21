@@ -12,6 +12,7 @@ import { browserApi } from "@/lib/api/browser";
 import { refused } from "@/lib/api/refusal";
 import type { components } from "@/lib/api/schema";
 import { useAction } from "@/lib/use-send";
+import { useErrorText } from "@/lib/use-error-text";
 
 export type Notification = components["schemas"]["NotificationAnswer"];
 
@@ -66,7 +67,7 @@ export function NotificationList({ notifications }: { notifications: Notificatio
 
 function Row({ notification, time }: { notification: Notification; time: string }) {
   const t = useTranslations("Notifications");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const router = useRouter();
   const { id, kind, params, target, read } = notification;
   const { run: markRead, refusal } = useAction(async () => {
@@ -115,16 +116,14 @@ function Row({ notification, time }: { notification: Notification; time: string 
           </Button>
         )}
       </div>
-      {refusal && (
-        <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
-      )}
+      {refusal && <Message kind="error">{errorText(refusal)}</Message>}
     </Card>
   );
 }
 
 export function MarkAllRead() {
   const t = useTranslations("Notifications");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const router = useRouter();
   const { run, refusal } = useAction(async () => {
     const refusal = await refused(browserApi.POST("/api/notifications/read"));
@@ -136,9 +135,7 @@ export function MarkAllRead() {
       <Button variant="ghost" onClick={run}>
         {t("allRead")}
       </Button>
-      {refusal && (
-        <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
-      )}
+      {refusal && <Message kind="error">{errorText(refusal)}</Message>}
     </>
   );
 }

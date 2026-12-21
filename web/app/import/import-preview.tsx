@@ -13,6 +13,7 @@ import type { Preview, Report } from "@/lib/imports/notes";
 import { splitNames } from "@/lib/names";
 import { useSend } from "@/lib/use-send";
 import { Notes } from "./notes";
+import { useErrorText } from "@/lib/use-error-text";
 
 type Props = {
   preview: Preview;
@@ -41,7 +42,7 @@ export function ImportPreview({
   onReport,
 }: Props) {
   const t = useTranslations("Import");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const title = useRef<HTMLHeadingElement>(null);
   const name = useRef<HTMLInputElement>(null);
   const [duplicates, setDuplicates] = useState(false);
@@ -74,7 +75,7 @@ export function ImportPreview({
     onReport(data);
   });
   const field = fieldOf(refusal, ["name"]);
-  const error = refusal && errors(refusal.code, { limit: refusal.limit });
+  const error = refusal && errorText(refusal);
   const count = preview.to_create + (duplicates ? preview.duplicates : 0);
   const { separator } = preview;
 

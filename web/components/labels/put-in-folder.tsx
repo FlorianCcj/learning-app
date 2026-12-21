@@ -12,6 +12,7 @@ import { attempt, refused } from "@/lib/api/refusal";
 import type { components } from "@/lib/api/schema";
 import { useAction } from "@/lib/use-send";
 import { folderName } from "./folder-name";
+import { useErrorText } from "@/lib/use-error-text";
 
 type Folder = components["schemas"]["FolderAnswer"];
 type Target = { deckId: string } | { cardId: string };
@@ -20,7 +21,7 @@ type Target = { deckId: string } | { cardId: string };
  * proposés, et l'app dit combien de personnes y auront accès (D-68). */
 export function PutInFolder({ target, already }: { target: Target; already: string[] }) {
   const t = useTranslations("Folders");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const [folders, setFolders] = useState<Folder[]>();
   const { run: open, refusal } = useAction(async () => {
     const { data, refusal } = await attempt(browserApi.GET("/api/folders"));
@@ -33,9 +34,7 @@ export function PutInFolder({ target, already }: { target: Target; already: stri
       <Button variant="secondary" icon="folder" onClick={open}>
         {t("putIn")}
       </Button>
-      {refusal && (
-        <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
-      )}
+      {refusal && <Message kind="error">{errorText(refusal)}</Message>}
       {folders && (
         <FolderDialog target={target} folders={folders} onClose={() => setFolders(undefined)} />
       )}
@@ -48,7 +47,7 @@ type Props = { target: Target; folders: Folder[]; onClose: () => void };
 function FolderDialog({ target, folders, onClose }: Props) {
   const t = useTranslations("Folders");
   const common = useTranslations("Confirm");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const router = useRouter();
   const [chosen, setChosen] = useState(folders[0]?.id ?? "");
   const folder = folders.find(({ id }) => id === chosen);
@@ -88,9 +87,7 @@ function FolderDialog({ target, folders, onClose }: Props) {
           {folder && (
             <Message kind="warning">{t("putInWarning", { count: folder.persons })}</Message>
           )}
-          {refusal && (
-            <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
-          )}
+          {refusal && <Message kind="error">{errorText(refusal)}</Message>}
         </>
       )}
       <div className="flex flex-wrap gap-3">

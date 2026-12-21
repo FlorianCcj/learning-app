@@ -289,6 +289,9 @@
     "ankiDeckCards": "{count, plural, =0 {aucune carte} one {# carte} other {# cartes}}",
     "ankiAgain": "Importer un autre fichier"
   },
+  "ErrorCode": {
+    "text": "{text} (code : {code})"
+  },
   "Errors": {
     "access_not_found": "Cet accès n'existe plus.",
     "account_being_deleted": "Ce compte est en cours de suppression.",
@@ -298,7 +301,7 @@
     "anki_collection_package": "C'est une sauvegarde complète d'Anki (.colpkg). Exportez plutôt un deck, au format .apkg.",
     "anki_file_too_big": "Ce deck Anki est trop gros : {limit, number} Mo au plus. Dans Anki, exportez-le de nouveau sans cocher « Inclure les médias » : l'app ne garde ni les images ni les sons.",
     "anki_too_big": "Ce deck Anki est trop gros une fois décompressé : {limit, number} Mo au plus.",
-    "anki_too_slow": "La lecture de ce deck Anki a dépassé {limit, number} secondes, la limite de l'app. Exportez-le de nouveau depuis Anki, ou découpez-le en plusieurs decks. (code : anki_too_slow)",
+    "anki_too_slow": "La lecture de ce deck Anki a dépassé {limit, number} secondes, la limite de l'app. Exportez-le de nouveau depuis Anki, ou découpez-le en plusieurs decks.",
     "anki_unreadable": "Ce fichier n'est pas un deck Anki lisible.",
     "anki_version_unknown": "Cette version du format d'Anki n'est pas reconnue. Exportez le deck en cochant « Assurer la compatibilité avec les anciennes versions ».",
     "back_empty": "Écrivez le verso de la carte.",

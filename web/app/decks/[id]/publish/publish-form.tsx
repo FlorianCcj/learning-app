@@ -12,6 +12,7 @@ import { browserApi } from "@/lib/api/browser";
 import { refused } from "@/lib/api/refusal";
 import type { components } from "@/lib/api/schema";
 import { useSend } from "@/lib/use-send";
+import { useErrorText } from "@/lib/use-error-text";
 
 type Publication = components["schemas"]["PublicationAnswer"];
 
@@ -19,7 +20,7 @@ type Props = { deckId: string; publication: Publication; graceDays: number; tags
 
 export function PublishForm({ deckId, publication, graceDays, tagsMax }: Props) {
   const t = useTranslations("Publish");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const locale = useLocale();
   const router = useRouter();
   const names = new Intl.DisplayNames([locale], { type: "language" });
@@ -70,7 +71,7 @@ export function PublishForm({ deckId, publication, graceDays, tagsMax }: Props) 
           label={t("publicTags")}
           hint={t("publicTagsHint", { most: tagsMax })}
           defaultValue={publication.public_tags.join(", ")}
-          error={refusal && errors(refusal.code, { limit: refusal.limit })}
+          error={refusal && errorText(refusal)}
         />
         <SelectField name="language" label={t("language")} defaultValue={proposed}>
           <option value="">{t("noLanguage")}</option>

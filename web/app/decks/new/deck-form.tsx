@@ -9,10 +9,11 @@ import { Message } from "@/components/ui/message";
 import { browserApi } from "@/lib/api/browser";
 import { attempt, fieldOf } from "@/lib/api/refusal";
 import { useSend } from "@/lib/use-send";
+import { useErrorText } from "@/lib/use-error-text";
 
 export function DeckForm() {
   const t = useTranslations("NewDeck");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const router = useRouter();
   const name = useRef<HTMLInputElement>(null);
 
@@ -28,7 +29,7 @@ export function DeckForm() {
     router.replace(`/decks/${data.id}/cards/new`);
   });
   const field = fieldOf(refusal, ["name"]);
-  const error = refusal && errors(refusal.code, { limit: refusal.limit });
+  const error = refusal && errorText(refusal);
 
   return (
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">

@@ -11,6 +11,7 @@ import { browserApi } from "@/lib/api/browser";
 import { attempt, fieldOf, type Refusal } from "@/lib/api/refusal";
 import type { components } from "@/lib/api/schema";
 import { useAction, useSend } from "@/lib/use-send";
+import { useErrorText } from "@/lib/use-error-text";
 
 export type Kind = components["schemas"]["Kind"];
 export type CardDraft = components["schemas"]["CardDraft"];
@@ -32,7 +33,7 @@ type Props = {
 /** Écrire ou modifier une carte : la barre d'outils, le Markdown et un aperçu (D-49). */
 export function CardEditor({ initial, onKind, aboutKind, children, onSave }: Props) {
   const t = useTranslations("CardEditor");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const front = useRef<HTMLTextAreaElement>(null);
   const back = useRef<HTMLTextAreaElement>(null);
   const [kind, setKind] = useState<Kind>(initial?.kind ?? "one_way");
@@ -71,7 +72,7 @@ export function CardEditor({ initial, onKind, aboutKind, children, onSave }: Pro
 
   const refusal = notSaved ?? notShown;
   const field = fieldOf(refusal, ["front", "back"]);
-  const error = refusal && errors(refusal.code, { limit: refusal.limit });
+  const error = refusal && errorText(refusal);
 
   return (
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">

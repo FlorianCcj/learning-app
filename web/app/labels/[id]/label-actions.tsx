@@ -10,6 +10,7 @@ import { Menu } from "@/components/ui/menu";
 import { browserApi } from "@/lib/api/browser";
 import { refused } from "@/lib/api/refusal";
 import { useSend } from "@/lib/use-send";
+import { useErrorText } from "@/lib/use-error-text";
 
 type Props = {
   labelId: string;
@@ -24,7 +25,7 @@ type Props = {
 export function LabelActions({ labelId, name, shared, persons, canRename, isCreator }: Props) {
   const t = useTranslations("Labels");
   const folders = useTranslations("Folders");
-  const errors = useTranslations("Errors");
+  const errorText = useErrorText();
   const router = useRouter();
   const newName = useRef<HTMLInputElement>(null);
   const params = { path: { label_id: labelId } };
@@ -44,7 +45,7 @@ export function LabelActions({ labelId, name, shared, persons, canRename, isCrea
             ref={newName}
             label={t("name")}
             defaultValue={name}
-            error={refusal && errors(refusal.code, { limit: refusal.limit })}
+            error={refusal && errorText(refusal)}
             autoComplete="off"
           />
           <Button type="submit" variant="secondary">
