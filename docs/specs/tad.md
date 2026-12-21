@@ -4,7 +4,7 @@ Comment l'app est construite. Ce qu'elle doit faire est dans [INTENT.md](../INTE
 
 | Version | Date | Changement |
 |---------|------|------------|
-| 0.16 | 2026-12-20 | Lot 8 : notes gardées sur l'appareil et envoyées avec leur âge (`age_seconds`) ; colonne `meaning_changed_at` ; `RATING_MAX_AGE_DAYS` ; manifeste et icônes |
+| 0.16 | 2026-12-20 | Lot 8 : notes gardées sur l'appareil et envoyées avec leur âge (`age_seconds`) ; colonne `meaning_changed_at` ; manifeste et icônes |
 | 0.15 | 2026-12-20 | Lot 7 : examens (`exams`, `exam_targets`) : plan calculé par `domain/review/exam.py`, jamais enregistré ; `EXAM_MAX_DAYS` |
 | 0.14 | 2026-12-20 | Lot 6 : étiquettes personnelles (`labels`, `label_items`), étiquettes publiques préparées (`public_tags`), source de révision « étiquette » |
 | 0.13 | 2026-12-20 | Lot 5 : types de cartes (colonne `kind`), parties déduites du texte ; pour une carte à trous, le verso porte le complément ; `react-markdown` et `remark-breaks` affichent les cartes |
@@ -430,7 +430,6 @@ Chacune est une variable d'environnement, documentée dans `.env.example` (D-134
 | `AGAIN_MINUTES` | 10 | Retour d'une carte « à revoir » |
 | `FSRS_RETENTION` | 0.9 | Part de cartes dont on veut se souvenir |
 | `FRAGILE_BELOW` | 0.7 | Seuil de « fragile » |
-| `RATING_MAX_AGE_DAYS` | 30 | Note donnée sans réseau : âge maximal à l'arrivée |
 | `EXAM_FINAL_DAYS` | 3 | Derniers jours d'un examen |
 | `EXAM_MAX_DAYS` | 730 | Date d'examen la plus lointaine |
 | `SESSION_DAYS` | 30 | Session sans visite |
@@ -463,7 +462,7 @@ Trois tests gardent l'ensemble : pas de route sans droit déclaré, pas de donn�
 
 À faire en phase 4, avant le premier lot :
 1. ajouter `migrate` et le volume de la base à `docker-compose.yml` et relayer `/api` (fait) ;
-2. créer les dossiers de la section 2 et le contrôle `import-linter` (fait ; `lib/offline` viendra avec son contenu) ;
+2. créer les dossiers de la section 2 et le contrôle `import-linter` (fait ; les notes hors réseau sont dans `lib/review/outbox.ts`) ;
 3. passer à la CSP à nonce et retirer `cacheComponents` et `partialPrefetching` (fait) ;
 4. mettre en place `next-intl` et les types générés (fait) ;
 5. écrire `config.py` et son refus de démarrer en production (fait) ;

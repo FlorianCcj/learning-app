@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { serverApi } from "@/lib/api/server";
-import { describeVersions, type Version } from "./version";
+import { describeVersions, type Version } from "@/app/version";
 
 const API_TIMEOUT_MS = 2000;
 
@@ -15,7 +15,7 @@ async function fetchApiVersion(): Promise<Version | null> {
   }
 }
 
-// À déplacer dans « Moi > Réglages » quand cet écran existera (D-122, CA-100).
+/** Celle du site, et celle de l'API si elle diffère (D-122, CA-100). */
 export async function AppVersion() {
   const t = await getTranslations("App");
   const web: Version = {

@@ -157,7 +157,7 @@ Parcours : j'installe l'app sur l'écran d'accueil de mon téléphone et je rév
 
 ## Lot 9 · Régler l'app
 
-- Statut : à faire
+- Statut : livré, en revue
 - Issue : [#17](https://github.com/FlorianCcj/learning-app/issues/17)
 - Dépend de : lot 1
 - Exigences : CA-57, CA-62, CA-100
@@ -165,11 +165,11 @@ Parcours : j'installe l'app sur l'écran d'accueil de mon téléphone et je rév
 
 Parcours : dans « Moi > Réglages », je choisis le style, le mode clair ou sombre et la langue. J'y lis aussi la version de l'app.
 
-- [ ] Étant donné un navigateur en français, ou dans une langue autre que le français et l'anglais, quand j'ouvre l'app pour la première fois, alors elle est en français dans le premier cas, en anglais dans le second. (CA-57)
-- [ ] Étant donné l'app en français, quand je choisis l'anglais, alors toute l'interface suit, mes cartes ne changent pas et mon choix est gardé. (CA-57)
-- [ ] Étant donné le style Cahier en mode sombre, quand je recharge la page, alors le tableau noir s'affiche sans flash. (CA-62)
-- [ ] Étant donné le mode Système, quand mon système change de thème, alors l'app suit. (CA-62)
-- [ ] Étant donné une même construction, quand je lis la version dans l'image Docker, dans l'API et dans les réglages, alors les trois sont égales, commit compris ; si le site et l'API diffèrent, les réglages montrent les deux. (CA-100)
+- [x] Étant donné un navigateur en français, ou dans une langue autre que le français et l'anglais, quand j'ouvre l'app pour la première fois, alors elle est en français dans le premier cas, en anglais dans le second. (CA-57)
+- [x] Étant donné l'app en français, quand je choisis l'anglais, alors toute l'interface suit, mes cartes ne changent pas et mon choix est gardé. (CA-57)
+- [x] Étant donné le style Cahier en mode sombre, quand je recharge la page, alors le tableau noir s'affiche sans flash. (CA-62)
+- [x] Étant donné le mode Système, quand mon système change de thème, alors l'app suit. (CA-62)
+- [x] Étant donné une même construction, quand je lis la version dans l'image Docker, dans l'API et dans les réglages, alors les trois sont égales, commit compris ; si le site et l'API diffèrent, les réglages montrent les deux. (CA-100)
 
 ## Lot 10 · Se connecter avec Google
 

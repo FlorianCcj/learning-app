@@ -3,7 +3,6 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { headers } from "next/headers";
 import Link from "next/link";
-import { Suspense } from "react";
 import {
   Atkinson_Hyperlegible,
   Fraunces,
@@ -14,10 +13,8 @@ import {
   Source_Sans_3,
 } from "next/font/google";
 import { RatingsStatus } from "@/components/review/ratings-status";
-import { AppVersion } from "./app-version";
-import { AppearancePicker } from "./appearance-picker";
+import { AppearanceKeeper } from "./appearance-keeper";
 import { appearanceScript } from "./appearance";
-import { LanguagePicker } from "./language-picker";
 import "./globals.css";
 
 // Polices auto-hébergées par next/font : aucun appel à Google à l'exécution (D-48).
@@ -63,7 +60,7 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const t = await getTranslations("App");
+  const [t, settings] = await Promise.all([getTranslations("App"), getTranslations("Settings")]);
   // Posé par proxy.ts. Lire les en-têtes garantit aussi une page calculée à chaque visite.
   const nonce = (await headers()).get("x-nonce") ?? undefined;
 
@@ -84,23 +81,18 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="min-h-full flex flex-col">
+        <AppearanceKeeper />
         <NextIntlClientProvider>
           <header className="flex flex-wrap items-center justify-between gap-4 border-b border-border px-6 py-3">
             <Link href="/" className="font-head text-xl">
               {t("name")}
             </Link>
-            <div className="flex flex-wrap items-center gap-3">
-              <LanguagePicker />
-              <AppearancePicker />
-            </div>
+            <Link href="/me/settings" className="inline-flex min-h-11 items-center underline">
+              {settings("title")}
+            </Link>
           </header>
           <RatingsStatus />
           {children}
-          <footer className="px-6 py-3 text-sm text-muted">
-            <Suspense fallback="…">
-              <AppVersion />
-            </Suspense>
-          </footer>
         </NextIntlClientProvider>
       </body>
     </html>

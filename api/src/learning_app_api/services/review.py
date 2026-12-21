@@ -240,7 +240,7 @@ def rate_card(
         found = store.find_progress(session, person, key)
         progress = found[0] if found else None
         if store.find_rating(session, person, rating_id) is None:
-            max_days = context.settings.rating_max_age_days
+            max_days = context.settings.offline_rating_max_days
             if age > timedelta(days=max_days):
                 raise Refused("rating_too_old", limit=max_days)
             if card.meaning_changed_at and rated_at < card.meaning_changed_at:

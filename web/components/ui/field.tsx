@@ -6,12 +6,10 @@ type Texts = {
   hint?: ReactNode;
   /** Dit quoi corriger. Annoncé avec le champ par les lecteurs d'écran. */
   error?: ReactNode;
-  /** Libellé à gauche du champ, pour une barre de réglages. */
-  inline?: boolean;
 };
 
 /** Ce que tout champ a en commun : un libellé, une aide et une erreur, reliés à lui. */
-function useField({ label, hint, error, inline }: Texts) {
+function useField({ label, hint, error }: Texts) {
   const id = useId();
   const hintId = hint ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
@@ -20,11 +18,11 @@ function useField({ label, hint, error, inline }: Texts) {
       id,
       "aria-invalid": error ? true : undefined,
       "aria-describedby": [hintId, errorId].filter(Boolean).join(" ") || undefined,
-      className: inline ? "field w-auto" : "field",
+      className: "field",
     },
     frame: (control: ReactNode) => (
-      <div className={inline ? "flex items-center gap-2 text-sm" : "flex flex-col gap-1"}>
-        <label htmlFor={id} className={inline ? "text-muted" : "font-semibold"}>
+      <div className="flex flex-col gap-1">
+        <label htmlFor={id} className="font-semibold">
           {label}
         </label>
         {control}
@@ -47,24 +45,24 @@ function useField({ label, hint, error, inline }: Texts) {
 type Control<Tag extends "input" | "textarea" | "select"> = Texts &
   Omit<ComponentProps<Tag>, "id" | "className" | "aria-invalid" | "aria-describedby">;
 
-export function TextField({ label, hint, error, inline, ...input }: Control<"input">) {
-  const field = useField({ label, hint, error, inline });
+export function TextField({ label, hint, error, ...input }: Control<"input">) {
+  const field = useField({ label, hint, error });
   return field.frame(<input {...input} {...field.control} />);
 }
 
-export function TextAreaField({ label, hint, error, inline, ...area }: Control<"textarea">) {
-  const field = useField({ label, hint, error, inline });
+export function TextAreaField({ label, hint, error, ...area }: Control<"textarea">) {
+  const field = useField({ label, hint, error });
   return field.frame(<textarea rows={3} {...area} {...field.control} />);
 }
 
-export function SelectField({ label, hint, error, inline, ...select }: Control<"select">) {
-  const field = useField({ label, hint, error, inline });
+export function SelectField({ label, hint, error, ...select }: Control<"select">) {
+  const field = useField({ label, hint, error });
   return field.frame(<select {...select} {...field.control} />);
 }
 
 /** On peut aussi déposer un fichier dessus. */
-export function FileField({ label, hint, error, inline, ...input }: Control<"input">) {
-  const field = useField({ label, hint, error, inline });
+export function FileField({ label, hint, error, ...input }: Control<"input">) {
+  const field = useField({ label, hint, error });
   return field.frame(<input {...input} type="file" {...field.control} />);
 }
 

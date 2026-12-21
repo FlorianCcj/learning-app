@@ -7,7 +7,8 @@
   "Nav": {
     "title": "Navigation",
     "review": "Review",
-    "decks": "Decks"
+    "decks": "Decks",
+    "me": "Me"
   },
   "Home": {
     "withoutAccount": "Without an account, your decks stay tied to this browser.",
@@ -292,6 +293,14 @@
     "title": "This page does not exist",
     "back": "Back to home"
   },
+  "Settings": {
+    "title": "Settings",
+    "appearance": "Appearance",
+    "onThisDevice": "Kept on this device, with or without an account.",
+    "language": "Language",
+    "aboutLanguage": "Only the interface changes. Your cards stay as they are.",
+    "about": "About"
+  },
   "Appearance": {
     "style": "Style",
     "styles": {
@@ -304,10 +313,11 @@
       "system": "System",
       "light": "Light",
       "dark": "Dark"
-    }
+    },
+    "sample": "ATP?"
   },
   "Language": {
-    "label": "Language",
+    "label": "Language of the interface",
     "names": {
       "fr": "Français",
       "en": "English"

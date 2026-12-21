@@ -173,6 +173,8 @@ def test_image_carries_version_and_commit(service: str) -> None:
     assert labels["org.opencontainers.image.created"]
 
 
-def test_api_and_site_show_the_same_version(home: httpx.Response) -> None:
+def test_api_and_site_show_the_same_version() -> None:
     assert httpx.get(f"{API}/api/version").json() == {"version": VERSION, "commit": COMMIT}
-    assert VERSION in home.text
+    settings = httpx.get(f"{WEB}/me/settings").text
+    assert VERSION in settings
+    assert COMMIT in settings

@@ -7,7 +7,8 @@
   "Nav": {
     "title": "Navigation",
     "review": "Réviser",
-    "decks": "Decks"
+    "decks": "Decks",
+    "me": "Moi"
   },
   "Home": {
     "withoutAccount": "Sans compte, vos decks restent liés à ce navigateur.",
@@ -292,6 +293,14 @@
     "title": "Cette page n'existe pas",
     "back": "Revenir à l'accueil"
   },
+  "Settings": {
+    "title": "Réglages",
+    "appearance": "Apparence",
+    "onThisDevice": "Gardé sur cet appareil, avec ou sans compte.",
+    "language": "Langue",
+    "aboutLanguage": "Seule l'interface change. Vos cartes restent comme elles sont.",
+    "about": "À propos"
+  },
   "Appearance": {
     "style": "Style",
     "styles": {
@@ -304,10 +313,11 @@
       "system": "Système",
       "light": "Clair",
       "dark": "Sombre"
-    }
+    },
+    "sample": "ATP ?"
   },
   "Language": {
-    "label": "Langue",
+    "label": "Langue de l'interface",
     "names": {
       "fr": "Français",
       "en": "English"
