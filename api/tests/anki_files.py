@@ -10,6 +10,9 @@ from dataclasses import dataclass
 from io import BytesIO
 from pathlib import Path
 
+from learning_app_api.domain.imports.anki import AnkiCollection
+from learning_app_api.domain.imports.anki import NoteType as Shape
+
 CLOZE_TEMPLATE = "{{cloze:Text}}"
 
 
@@ -133,6 +136,29 @@ def _notes(connection: sqlite3.Connection, notes: list[Note]) -> None:
             connection.execute(
                 "INSERT INTO cards VALUES (?, ?, ?, ?)", (card, number, note.deck, ordinal)
             )
+
+
+def collection(types: list[NoteType], decks: dict[int, str], notes: list[Note]) -> AnkiCollection:
+    """What `apkg` puts in a package, as the store gives it to the domain once read."""
+    shapes = {
+        kind.id: Shape(
+            cloze=kind.cloze,
+            fields=kind.fields,
+            templates=len(kind.templates),
+            occlusion=any("image-occlusion" in template for template in kind.templates),
+        )
+        for kind in types
+    }
+    cards = [
+        (number, note.deck, ordinal)
+        for number, note in enumerate(notes, start=1)
+        for ordinal in note.cards
+    ]
+    rows = [
+        (number, note.type, "\x1f".join(note.fields), note.tags)
+        for number, note in enumerate(notes, start=1)
+    ]
+    return AnkiCollection(shapes, dict(decks), cards, rows)
 
 
 if __name__ == "__main__":

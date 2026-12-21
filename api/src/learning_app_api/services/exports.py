@@ -3,6 +3,7 @@
 no pseudonym, no name, no address but mine."""
 
 import json
+import secrets
 from collections import defaultdict
 from collections.abc import Iterator
 from dataclasses import dataclass
@@ -11,14 +12,15 @@ from typing import Any
 from uuid import UUID
 
 from learning_app_api.domain.cards.content import Content, Kind
-from learning_app_api.domain.exports.anki import ExportedCard, write_anki
+from learning_app_api.domain.exports.anki import ExportedCard, build_anki
 from learning_app_api.services.access import readable_deck, require_account
-from learning_app_api.services.context import AccountRequired, Context
+from learning_app_api.services.context import Context
 from learning_app_api.store import accounts as account_store
 from learning_app_api.store import decks as deck_store
 from learning_app_api.store import exports as store
 from learning_app_api.store import labels as label_store
 from learning_app_api.store import reports as report_store
+from learning_app_api.store.anki_package import write_package
 
 FORMAT = "learning-app-export"
 VERSION = 1
@@ -33,9 +35,8 @@ class AnkiFile:
 def export_my_data(context: Context, person: UUID | None, *, now: datetime) -> Iterator[str]:
     """In pieces, so that a big file is sent as it is written. Refused before the first one."""
     with context.database.read() as session:
-        if person is None or account_store.find_person(session, person) is None:
-            raise AccountRequired
-    return _pieces(context, person, now)
+        me = require_account(session, person)
+    return _pieces(context, me.id, now)
 
 
 def _pieces(context: Context, person: UUID, now: datetime) -> Iterator[str]:
@@ -142,7 +143,13 @@ def export_deck_to_anki(
             )
             for card in contents
         ]
-        return AnkiFile(deck.name, write_anki(deck.name, cards, now_seconds=int(now.timestamp())))
+        export = build_anki(
+            deck.name,
+            cards,
+            now_seconds=int(now.timestamp()),
+            guid=lambda: secrets.token_urlsafe(8),
+        )
+        return AnkiFile(deck.name, write_package(export))
 
 
 def _card(card: Any, labels: list[str]) -> dict[str, Any]:

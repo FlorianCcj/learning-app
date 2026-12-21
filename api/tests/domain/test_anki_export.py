@@ -1,41 +1,32 @@
-"""CA-53 and CA-02: what we write, our own reader reads back. The real Anki is checked by hand."""
+"""CA-53 and CA-02: what a deck becomes in an Anki collection. The package itself is tested in
+`tests/store/test_anki_package.py`."""
 
-import sqlite3
-import zipfile
-from io import BytesIO
+from itertools import count
 
 from learning_app_api.domain.cards.content import Content, Kind
-from learning_app_api.domain.exports.anki import ExportedCard, to_html, write_anki
-from learning_app_api.domain.imports.anki import read_anki
-from learning_app_api.domain.imports.reading import Limits
+from learning_app_api.domain.exports.anki import ExportedCard, build_anki, to_html
 
 CARDS = [
     ExportedCard(Content(Kind.ONE_WAY, "**Hund**", "chien"), ("animaux", "mot allemand")),
-    ExportedCard(Content(Kind.BOTH_WAYS, "Katze", "chat\nféminin : die")),
+    ExportedCard(Content(Kind.BOTH_WAYS, "Katze", "chat")),
     ExportedCard(Content(Kind.CLOZE, "{{c1::Berlin}} et {{c2::Bonn}}", "Depuis *1990*")),
-    ExportedCard(Content(Kind.ONE_WAY, "a < b & `code`", "vrai")),
 ]
 
 
-def test_read_back_the_same_cards() -> None:
-    package = write_anki("Allemand", CARDS, now_seconds=1_800_000_000)
-    reading = read_anki(package, limits=Limits(100, 10_000), unpacked_max=10_000_000)
-    assert list(reading.decks) == ["Allemand"]
-    assert [card.content for card in reading.decks["Allemand"]] == [c.content for c in CARDS]
-    assert reading.decks["Allemand"][0].labels == ("animaux", "mot_allemand")
-    assert reading.notes == []
-
-
-def test_one_anki_card_per_part_in_the_old_format() -> None:
-    package = write_anki("Allemand", CARDS, now_seconds=1_800_000_000)
-    with zipfile.ZipFile(BytesIO(package)) as archive:
-        assert sorted(archive.namelist()) == ["collection.anki21", "media"]
-        data = archive.read("collection.anki21")
-    connection = sqlite3.connect(":memory:")
-    connection.deserialize(data)
-    ordinals = connection.execute("SELECT nid, ord FROM cards ORDER BY nid, ord").fetchall()
-    assert [ordinal for _, ordinal in ordinals] == [0, 0, 1, 0, 1, 0]
-    assert connection.execute("SELECT ver FROM col").fetchone() == (11,)
+def test_one_note_per_card_and_one_anki_card_per_part() -> None:
+    numbers = count(1)
+    export = build_anki(
+        "Allemand", CARDS, now_seconds=1_800_000_000, guid=lambda: f"g{next(numbers)}"
+    )
+    assert [note[1] for note in export.notes] == ["g1", "g2", "g3"]
+    assert [note[4] for note in export.notes] == [" animaux mot_allemand ", "", ""]
+    assert [(card[1], card[3]) for card in export.cards] == [
+        (export.notes[0][0], 0),
+        (export.notes[1][0], 0),
+        (export.notes[1][0], 1),
+        (export.notes[2][0], 0),
+        (export.notes[2][0], 1),
+    ]
 
 
 def test_markdown_becomes_simple_html() -> None:

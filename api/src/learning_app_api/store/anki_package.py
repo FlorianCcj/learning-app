@@ -1,0 +1,217 @@
+"""Anki packages (.apkg): a zip that holds a SQLite collection (D-91), read and written without
+the `anki` library, under AGPL. Reading knows the three versions of the format:
+`collection.anki2`, `collection.anki21`, and `collection.anki21b` compressed with zstd. The
+collection is copied, with a limited size, into a temporary file and opened read only. Writing
+uses the old format, `collection.anki21` without compression. What becomes a card, and what a
+card becomes, is decided in `domain`."""
+
+import json
+import sqlite3
+import tempfile
+import zipfile
+from collections import defaultdict
+from compression import zstd
+from io import BytesIO
+from pathlib import Path
+
+from learning_app_api.domain.exports.anki import AnkiExport
+from learning_app_api.domain.imports.anki import (
+    AnkiCollection,
+    AnkiRefused,
+    NoteType,
+    varint_field,
+)
+
+LATEST = "collection.anki21b"
+LEGACY_2 = "collection.anki21"
+LEGACY_1 = "collection.anki2"
+# What `meta` says, from `proto/anki/import_export.proto`.
+VERSIONS = {1: LEGACY_1, 2: LEGACY_2, 3: LATEST}
+CHUNK = 1 << 16
+
+SCHEMA_11 = """
+CREATE TABLE col (
+    id integer PRIMARY KEY, crt integer NOT NULL, mod integer NOT NULL, scm integer NOT NULL,
+    ver integer NOT NULL, dty integer NOT NULL, usn integer NOT NULL, ls integer NOT NULL,
+    conf text NOT NULL, models text NOT NULL, decks text NOT NULL, dconf text NOT NULL,
+    tags text NOT NULL
+);
+CREATE TABLE notes (
+    id integer PRIMARY KEY, guid text NOT NULL, mid integer NOT NULL, mod integer NOT NULL,
+    usn integer NOT NULL, tags text NOT NULL, flds text NOT NULL, sfld integer NOT NULL,
+    csum integer NOT NULL, flags integer NOT NULL, data text NOT NULL
+);
+CREATE TABLE cards (
+    id integer PRIMARY KEY, nid integer NOT NULL, did integer NOT NULL, ord integer NOT NULL,
+    mod integer NOT NULL, usn integer NOT NULL, type integer NOT NULL, queue integer NOT NULL,
+    due integer NOT NULL, ivl integer NOT NULL, factor integer NOT NULL, reps integer NOT NULL,
+    lapses integer NOT NULL, left integer NOT NULL, odue integer NOT NULL,
+    odid integer NOT NULL, flags integer NOT NULL, data text NOT NULL
+);
+CREATE TABLE revlog (
+    id integer PRIMARY KEY, cid integer NOT NULL, usn integer NOT NULL, ease integer NOT NULL,
+    ivl integer NOT NULL, lastIvl integer NOT NULL, factor integer NOT NULL,
+    time integer NOT NULL, type integer NOT NULL
+);
+CREATE TABLE graves (usn integer NOT NULL, oid integer NOT NULL, type integer NOT NULL);
+CREATE INDEX ix_notes_usn ON notes (usn);
+CREATE INDEX ix_cards_usn ON cards (usn);
+CREATE INDEX ix_revlog_usn ON revlog (usn);
+CREATE INDEX ix_cards_nid ON cards (nid);
+CREATE INDEX ix_cards_sched ON cards (did, queue, due);
+CREATE INDEX ix_revlog_cid ON revlog (cid);
+CREATE INDEX ix_notes_csum ON notes (csum);
+"""
+
+
+def open_collection(content: bytes, *, unpacked_max: int) -> AnkiCollection:
+    with tempfile.TemporaryDirectory() as folder:
+        database = Path(folder) / "collection"
+        database.write_bytes(_collection(content, unpacked_max))
+        connection = sqlite3.connect(f"file:{database}?mode=ro", uri=True)
+        try:
+            connection.create_collation("unicase", _unicase)
+            return _read(connection)
+        except sqlite3.DatabaseError:
+            raise AnkiRefused("anki_unreadable") from None
+        finally:
+            connection.close()
+
+
+def write_package(export: AnkiExport) -> bytes:
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / LEGACY_2
+        connection = sqlite3.connect(path)
+        try:
+            connection.executescript(SCHEMA_11)
+            connection.execute(
+                "INSERT INTO col VALUES (1, ?, ?, ?, ?, 0, 0, 0, ?, ?, ?, ?, ?)", export.col
+            )
+            connection.executemany(
+                "INSERT INTO notes VALUES (?, ?, ?, ?, 0, ?, ?, ?, ?, 0, '')", export.notes
+            )
+            connection.executemany(
+                "INSERT INTO cards VALUES (?, ?, ?, ?, ?, 0, 0, 0, ?, 0, 0, 0, 0, 0, 0, 0, 0, '')",
+                export.cards,
+            )
+            connection.commit()
+        finally:
+            connection.close()
+        data = path.read_bytes()
+    out = BytesIO()
+    with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED) as package:
+        package.writestr(LEGACY_2, data)
+        package.writestr("media", "{}")
+    return out.getvalue()
+
+
+def _collection(content: bytes, unpacked_max: int) -> bytes:
+    try:
+        package = zipfile.ZipFile(BytesIO(content))
+    except zipfile.BadZipFile:
+        raise AnkiRefused("anki_unreadable") from None
+    with package:
+        names = set(package.namelist())
+        name = _version(package, names)
+        data = _unpacked(package, name, unpacked_max)
+    if name == LATEST:
+        return _unzstd(data, unpacked_max)
+    return data
+
+
+def _version(package: zipfile.ZipFile, names: set[str]) -> str:
+    """By `meta` when there is one; otherwise by the collection present. A recent file also
+    holds an `anki2` that only asks to update Anki: it is read only when alone."""
+    if "meta" in names:
+        version = varint_field(package.read("meta"), 1)
+        if version not in VERSIONS:
+            raise AnkiRefused("anki_version_unknown")
+        name = VERSIONS[version]
+        if name not in names:
+            raise AnkiRefused("anki_unreadable")
+        return name
+    for name in (LATEST, LEGACY_2, LEGACY_1):
+        if name in names:
+            return name
+    raise AnkiRefused("anki_unreadable")
+
+
+def _unpacked(package: zipfile.ZipFile, name: str, most: int) -> bytes:
+    """Never more than `most`, whatever the archive claims."""
+    out = bytearray()
+    with package.open(name) as member:
+        while chunk := member.read(CHUNK):
+            out += chunk
+            if len(out) > most:
+                raise AnkiRefused("anki_too_big")
+    return bytes(out)
+
+
+def _unzstd(data: bytes, most: int) -> bytes:
+    decompressor = zstd.ZstdDecompressor()
+    try:
+        out = decompressor.decompress(data, max_length=most + 1)
+    except zstd.ZstdError:
+        raise AnkiRefused("anki_unreadable") from None
+    if len(out) > most or not decompressor.eof:
+        raise AnkiRefused("anki_too_big")
+    return out
+
+
+def _unicase(a: str, b: str) -> int:
+    a, b = a.casefold(), b.casefold()
+    return (a > b) - (a < b)
+
+
+def _read(connection: sqlite3.Connection) -> AnkiCollection:
+    tables = {
+        name
+        for (name,) in connection.execute("SELECT name FROM sqlite_master WHERE type = 'table'")
+    }
+    if "notetypes" in tables:
+        types, decks = _latest_types(connection), _latest_decks(connection)
+    else:
+        types, decks = _legacy_types_and_decks(connection)
+    cards = list(connection.execute("SELECT nid, did, ord FROM cards ORDER BY id"))
+    notes = list(connection.execute("SELECT id, mid, flds, tags FROM notes ORDER BY id"))
+    return AnkiCollection(types, decks, cards, notes)
+
+
+def _legacy_types_and_decks(
+    connection: sqlite3.Connection,
+) -> tuple[dict[int, NoteType], dict[int, str]]:
+    models, decks = connection.execute("SELECT models, decks FROM col").fetchone()
+    types = {}
+    for model in json.loads(models).values():
+        templates = model.get("tmpls", [])
+        formats = " ".join(t.get("qfmt", "") + t.get("afmt", "") for t in templates)
+        types[int(model["id"])] = NoteType(
+            cloze=model.get("type") == 1,
+            fields=len(model.get("flds", [])),
+            templates=len(templates),
+            occlusion="image-occlusion" in formats,
+        )
+    names = {int(deck["id"]): deck["name"] for deck in json.loads(decks).values()}
+    return types, names
+
+
+def _latest_types(connection: sqlite3.Connection) -> dict[int, NoteType]:
+    """The kind of a note type lies in a protobuf: field 1 of its config, 1 for cloze."""
+    fields = dict(connection.execute("SELECT ntid, count(*) FROM fields GROUP BY ntid"))
+    templates: dict[int, list[bytes]] = defaultdict(list)
+    for type_id, config in connection.execute("SELECT ntid, config FROM templates"):
+        templates[type_id].append(bytes(config or b""))
+    types = {}
+    for type_id, config in connection.execute("SELECT id, config FROM notetypes"):
+        formats = b"".join(templates[type_id])
+        types[type_id] = NoteType(
+            cloze=varint_field(bytes(config or b""), 1) == 1,
+            fields=fields.get(type_id, 0),
+            templates=len(templates[type_id]),
+            occlusion=b"image-occlusion" in formats,
+        )
+    return types
+
+
+def _latest_decks(connection: sqlite3.Connection) -> dict[int, str]:
+    return dict(connection.execute("SELECT id, name FROM decks"))

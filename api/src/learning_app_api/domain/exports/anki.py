@@ -1,18 +1,13 @@
-"""Writes an Anki package (.apkg) in the old format, `collection.anki21` without compression,
-with the standard library only (D-25, D-91). Content only: the progress stays here, since our
-FSRS and Anki's need not share their parameters. To be checked by importing it into Anki."""
+"""What a deck becomes in an Anki collection, schema 11 (D-25, D-91): the rows that the store
+writes into a package (`anki_package`). Content only: the progress stays here, since our FSRS
+and Anki's need not share their parameters. To be checked by importing it into Anki."""
 
 import hashlib
 import html
 import json
 import re
-import secrets
-import sqlite3
-import tempfile
-import zipfile
-from dataclasses import dataclass
-from io import BytesIO
-from pathlib import Path
+from collections.abc import Callable
+from dataclasses import dataclass, field
 
 from learning_app_api.domain.cards.content import Content, Kind, parts_of
 
@@ -27,40 +22,6 @@ ITALIC = re.compile(r"(?<![*\w])\*(?!\s)(.+?)(?<!\s)\*(?![*\w])", re.DOTALL)
 CODE = re.compile(r"`([^`]+)`")
 HIGHLIGHT = re.compile(r"==(.+?)==", re.DOTALL)
 
-SCHEMA_11 = """
-CREATE TABLE col (
-    id integer PRIMARY KEY, crt integer NOT NULL, mod integer NOT NULL, scm integer NOT NULL,
-    ver integer NOT NULL, dty integer NOT NULL, usn integer NOT NULL, ls integer NOT NULL,
-    conf text NOT NULL, models text NOT NULL, decks text NOT NULL, dconf text NOT NULL,
-    tags text NOT NULL
-);
-CREATE TABLE notes (
-    id integer PRIMARY KEY, guid text NOT NULL, mid integer NOT NULL, mod integer NOT NULL,
-    usn integer NOT NULL, tags text NOT NULL, flds text NOT NULL, sfld integer NOT NULL,
-    csum integer NOT NULL, flags integer NOT NULL, data text NOT NULL
-);
-CREATE TABLE cards (
-    id integer PRIMARY KEY, nid integer NOT NULL, did integer NOT NULL, ord integer NOT NULL,
-    mod integer NOT NULL, usn integer NOT NULL, type integer NOT NULL, queue integer NOT NULL,
-    due integer NOT NULL, ivl integer NOT NULL, factor integer NOT NULL, reps integer NOT NULL,
-    lapses integer NOT NULL, left integer NOT NULL, odue integer NOT NULL,
-    odid integer NOT NULL, flags integer NOT NULL, data text NOT NULL
-);
-CREATE TABLE revlog (
-    id integer PRIMARY KEY, cid integer NOT NULL, usn integer NOT NULL, ease integer NOT NULL,
-    ivl integer NOT NULL, lastIvl integer NOT NULL, factor integer NOT NULL,
-    time integer NOT NULL, type integer NOT NULL
-);
-CREATE TABLE graves (usn integer NOT NULL, oid integer NOT NULL, type integer NOT NULL);
-CREATE INDEX ix_notes_usn ON notes (usn);
-CREATE INDEX ix_cards_usn ON cards (usn);
-CREATE INDEX ix_revlog_usn ON revlog (usn);
-CREATE INDEX ix_cards_nid ON cards (nid);
-CREATE INDEX ix_cards_sched ON cards (did, queue, due);
-CREATE INDEX ix_revlog_cid ON revlog (cid);
-CREATE INDEX ix_notes_csum ON notes (csum);
-"""
-
 
 @dataclass(frozen=True)
 class ExportedCard:
@@ -69,41 +30,22 @@ class ExportedCard:
     labels: tuple[str, ...] = ()
 
 
-def write_anki(deck_name: str, cards: list[ExportedCard], *, now_seconds: int) -> bytes:
-    with tempfile.TemporaryDirectory() as folder:
-        path = Path(folder) / "collection.anki21"
-        connection = sqlite3.connect(path)
-        try:
-            connection.executescript(SCHEMA_11)
-            _collection(connection, deck_name, cards, now_seconds)
-            connection.commit()
-        finally:
-            connection.close()
-        data = path.read_bytes()
-    out = BytesIO()
-    with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED) as package:
-        package.writestr("collection.anki21", data)
-        package.writestr("media", "{}")
-    return out.getvalue()
+@dataclass(frozen=True)
+class AnkiExport:
+    """The rows of the tables `col`, `notes` and `cards`, in the order of their columns."""
+
+    col: tuple[object, ...]
+    notes: list[tuple[object, ...]] = field(default_factory=list)
+    cards: list[tuple[object, ...]] = field(default_factory=list)
 
 
-def to_html(markdown: str) -> str:
-    """The few marks a card uses; everything else stays text."""
-    text = html.escape(markdown, quote=False)
-    text = CODE.sub(r"<code>\1</code>", text)
-    text = BOLD.sub(r"<b>\1</b>", text)
-    text = ITALIC.sub(r"<i>\1</i>", text)
-    text = HIGHLIGHT.sub(r"<mark>\1</mark>", text)
-    return text.replace("\n", "<br>")
-
-
-def _collection(
-    connection: sqlite3.Connection, deck_name: str, cards: list[ExportedCard], now: int
-) -> None:
-    millis = now * 1000
+def build_anki(
+    deck_name: str, cards: list[ExportedCard], *, now_seconds: int, guid: Callable[[], str]
+) -> AnkiExport:
+    """`guid`: a new random identifier for each note, given by the caller."""
+    now, millis = now_seconds, now_seconds * 1000
     tags = sorted({_tag(label) for card in cards for label in card.labels})
-    connection.execute(
-        "INSERT INTO col VALUES (1, ?, ?, ?, ?, 0, 0, 0, ?, ?, ?, ?, ?)",
+    export = AnkiExport(
         (
             now,
             millis,
@@ -114,33 +56,40 @@ def _collection(
             json.dumps(_decks(deck_name, now)),
             json.dumps({"1": _deck_options(now)}),
             json.dumps({tag: 0 for tag in tags}),
-        ),
+        )
     )
     card_id = millis + 10_000_000
+    model = {Kind.ONE_WAY: BASIC_ID, Kind.BOTH_WAYS: REVERSED_ID, Kind.CLOZE: CLOZE_ID}
     for position, card in enumerate(cards, start=1):
         note_id = millis + position
         content = card.content
-        model = {Kind.ONE_WAY: BASIC_ID, Kind.BOTH_WAYS: REVERSED_ID, Kind.CLOZE: CLOZE_ID}
         fields = [to_html(content.front), to_html(content.back)]
-        connection.execute(
-            "INSERT INTO notes VALUES (?, ?, ?, ?, 0, ?, ?, ?, ?, 0, '')",
+        export.notes.append(
             (
                 note_id,
-                secrets.token_urlsafe(8),
+                guid(),
                 model[content.kind],
                 now,
                 f" {' '.join(_tag(label) for label in card.labels)} " if card.labels else "",
                 "\x1f".join(fields),
                 fields[0],
                 _checksum(fields[0]),
-            ),
+            )
         )
         for ordinal in _ordinals(content):
             card_id += 1
-            connection.execute(
-                "INSERT INTO cards VALUES (?, ?, ?, ?, ?, 0, 0, 0, ?, 0, 0, 0, 0, 0, 0, 0, 0, '')",
-                (card_id, note_id, DECK_ID, ordinal, now, position),
-            )
+            export.cards.append((card_id, note_id, DECK_ID, ordinal, now, position))
+    return export
+
+
+def to_html(markdown: str) -> str:
+    """The few marks a card uses; everything else stays text."""
+    text = html.escape(markdown, quote=False)
+    text = CODE.sub(r"<code>\1</code>", text)
+    text = BOLD.sub(r"<b>\1</b>", text)
+    text = ITALIC.sub(r"<i>\1</i>", text)
+    text = HIGHLIGHT.sub(r"<mark>\1</mark>", text)
+    return text.replace("\n", "<br>")
 
 
 def _ordinals(content: Content) -> list[int]:

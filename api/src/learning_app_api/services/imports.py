@@ -41,6 +41,7 @@ from learning_app_api.services.text import accepted
 from learning_app_api.store import decks as deck_store
 from learning_app_api.store import imports as store
 from learning_app_api.store import labels as label_store
+from learning_app_api.store.anki_package import open_collection
 from learning_app_api.store.tables import Deck, ImportDraft
 
 TABLES = {"csv", "tsv", "txt"}  # Anki exports its text files as .txt
@@ -201,11 +202,10 @@ def import_anki(
         raise Refused("anki_collection_package")
     settings = context.settings
     try:
-        reading = read_anki(
-            content,
-            limits=_limits(context),
-            unpacked_max=settings.import_max_unpacked_mb * BYTES_PER_MB,
+        package = open_collection(
+            content, unpacked_max=settings.import_max_unpacked_mb * BYTES_PER_MB
         )
+        reading = read_anki(package, limits=_limits(context))
     except AnkiRefused as refused:
         raise Refused(refused.code, limit=settings.import_max_unpacked_mb) from None
     total = sum(len(cards) for cards in reading.decks.values())

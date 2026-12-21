@@ -1,6 +1,7 @@
 """Entering a group by a link or a code (D-95, D-112, D-121). The person asks; with approval,
 someone responsible lets them in. Nobody enters without their own request (D-116)."""
 
+import secrets
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from enum import StrEnum
@@ -92,9 +93,9 @@ def create_link(
     with context.database.write() as session:
         me = require_account(session, person)
         group, _ = responsible(session, me.id, group_id)
-        code = new_code()
+        code = new_code(secrets.choice)
         while store.code_taken(session, code):
-            code = new_code()
+            code = new_code(secrets.choice)
         link = store.add_link(
             session,
             group.id,

@@ -1,8 +1,10 @@
+import secrets
+
 from learning_app_api.domain.groups.codes import ALPHABET, LENGTH, new_code, read_code, shown
 
 
 def test_a_code_is_short_and_hard_to_guess() -> None:
-    codes = {new_code() for _ in range(200)}
+    codes = {new_code(secrets.choice) for _ in range(200)}
     assert len(codes) == 200
     assert all(len(code) == LENGTH and set(code) <= set(ALPHABET) for code in codes)
     assert len(ALPHABET) ** LENGTH > 800_000_000_000
