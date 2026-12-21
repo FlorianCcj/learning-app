@@ -1,27 +1,16 @@
-import type { Page } from "@playwright/test";
-import { createCards, expect, expectReadable, test } from "./app.ts";
+import { createCards, expect, expectReadable, grade, showAnswer, startLearning, test } from "./app.ts";
 
 const CARDS: [string, string][] = [
   ["Où se trouve l'ADN ?", "Dans le noyau"],
   ["Quel organite produit l'énergie ?", "La mitochondrie"],
 ];
 
-/** Lance la révision du deck ouvert. La première fois, l'app explique les notes (D-105). */
-async function startReview(page: Page) {
-  await page.getByRole("link", { name: "Réviser" }).click();
-  await expect(page.getByText("je ne savais pas")).toBeVisible();
-  await page.getByRole("button", { name: "Compris" }).click();
-}
-
-const showAnswer = (page: Page) => page.getByRole("button", { name: "Voir la réponse" });
-const grade = (page: Page, name: string) => page.getByRole("button", { name: new RegExp(`^${name}`) });
-
 test(
   "je vois le recto, puis le verso et les quatre notes",
   { tag: ["@CA-04", "@SB-faire-sa-revision-du-jour"] },
   async ({ page }) => {
     await createCards(page, "Biologie", CARDS);
-    await startReview(page);
+    await startLearning(page);
 
     await expect(page.getByText(CARDS[0][0])).toBeVisible();
     await expect(page.getByText(CARDS[0][1])).toHaveCount(0);
@@ -56,7 +45,7 @@ test(
   { tag: "@CA-05" },
   async ({ page }) => {
     await createCards(page, "Biologie", CARDS);
-    await startReview(page);
+    await startLearning(page);
     await showAnswer(page).click();
     const days = [];
     for (const name of ["Difficile", "Bien", "Facile"])
@@ -80,7 +69,7 @@ test(
 
 test("j'annule ma dernière note", { tag: "@CA-08" }, async ({ page }) => {
   await createCards(page, "Biologie", CARDS.slice(0, 1));
-  await startReview(page);
+  await startLearning(page);
   const undo = page.getByRole("button", { name: "Annuler la dernière note" });
   await expect(undo).toBeDisabled();
   await showAnswer(page).click();
@@ -95,8 +84,9 @@ test("j'annule ma dernière note", { tag: "@CA-08" }, async ({ page }) => {
   await showAnswer(page).click();
   expect(await page.getByRole("group", { name: "Votre note" }).innerText()).toBe(before);
 
-  // Plus aucune note : l'app les explique de nouveau.
+  // Plus aucune note : la carte est nouvelle, et l'app explique de nouveau les notes.
   await page.reload();
+  await page.getByRole("button", { name: "Apprendre" }).click();
   await page.getByRole("button", { name: "Compris" }).click();
   await expect(page.getByText(CARDS[0][0])).toBeVisible();
 });
@@ -107,6 +97,10 @@ test(
   async ({ page }) => {
     await createCards(page, "Biologie", CARDS);
     await page.getByRole("link", { name: "Réviser" }).focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("heading", { name: "Rien à réviser" })).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(page.getByLabel("Nombre de cartes")).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(page.getByRole("button", { name: "Compris" })).toBeFocused();
     await page.keyboard.press("Enter");
@@ -144,7 +138,7 @@ test.describe("sans réseau", () => {
 
   test("la carte reste là et la note peut être redonnée", async ({ page }) => {
     await createCards(page, "Biologie", CARDS.slice(0, 1));
-    await startReview(page);
+    await startLearning(page);
     await showAnswer(page).click();
     await page.route("**/api/ratings", (route) => route.abort());
     await grade(page, "Bien").click();

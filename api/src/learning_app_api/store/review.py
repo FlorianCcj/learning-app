@@ -1,24 +1,35 @@
 from datetime import date, datetime
 from uuid import UUID
 
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from learning_app_api.domain.review.schedule import Grade, Progress
-from learning_app_api.store.tables import Card, CardProgress, Deck, Rating
+from learning_app_api.store.tables import Card, CardProgress, CardSuspension, Rating, User
 
 # What there is to review in a front/back card (D-147).
 FRONT = "front"
 
 
-def progress_in(session: Session, person: UUID, deck: Deck) -> dict[UUID, Progress]:
-    """Only holds the cards that were reviewed."""
-    rows = session.scalars(
-        select(CardProgress)
+def progress_in(
+    session: Session, person: UUID, deck_ids: list[UUID]
+) -> tuple[dict[UUID, Progress], set[UUID]]:
+    """The progress on each card that was reviewed, and the cards whose last grade was "again".
+    A grade too old to be kept (D-138) is not there any more: by then the card is fragile anyway,
+    because it is probably forgotten."""
+    rows = session.execute(
+        select(CardProgress, Rating.grade)
         .join(Card, Card.id == CardProgress.card_id)
-        .where(CardProgress.user_id == person, Card.deck_id == deck.id)
+        .outerjoin(
+            Rating,
+            (Rating.user_id == CardProgress.user_id) & (Rating.id == CardProgress.rating_id),
+        )
+        .where(CardProgress.user_id == person, Card.deck_id.in_(deck_ids))
+    ).all()
+    return (
+        {row.card_id: _progress(row) for row, _ in rows},
+        {row.card_id for row, grade in rows if grade == Grade.AGAIN},
     )
-    return {row.card_id: _progress(row) for row in rows}
 
 
 def find_progress(session: Session, person: UUID, card_id: UUID) -> tuple[Progress, UUID] | None:
@@ -78,6 +89,43 @@ def take_back(session: Session, rating: Rating) -> None:
         _load(row, rating.before)
     session.delete(rating)
     session.flush()
+
+
+def delete_progress(session: Session, person: UUID, card_id: UUID) -> None:
+    session.execute(
+        delete(CardProgress).where(CardProgress.user_id == person, CardProgress.card_id == card_id)
+    )
+
+
+def suspended_in(session: Session, person: UUID, deck_ids: list[UUID]) -> set[UUID]:
+    return set(
+        session.scalars(
+            select(CardSuspension.card_id)
+            .join(Card, Card.id == CardSuspension.card_id)
+            .where(CardSuspension.user_id == person, Card.deck_id.in_(deck_ids))
+        )
+    )
+
+
+def suspend(session: Session, person: UUID, card_id: UUID, *, now: datetime) -> None:
+    if session.get(CardSuspension, (person, card_id)) is None:
+        session.add(CardSuspension(user_id=person, card_id=card_id, created_at=now))
+
+
+def resume(session: Session, person: UUID, card_id: UUID) -> None:
+    session.execute(
+        delete(CardSuspension).where(
+            CardSuspension.user_id == person, CardSuspension.card_id == card_id
+        )
+    )
+
+
+def find_new_cards_per_session(session: Session, person: UUID) -> int | None:
+    return session.scalar(select(User.new_cards_per_session).where(User.id == person))
+
+
+def save_new_cards_per_session(session: Session, person: UUID, count: int) -> None:
+    session.get_one(User, person).new_cards_per_session = count
 
 
 def _progress(row: CardProgress) -> Progress:

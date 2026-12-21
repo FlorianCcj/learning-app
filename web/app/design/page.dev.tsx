@@ -5,6 +5,7 @@ import { Button, ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { SelectField, TextAreaField, TextField } from "@/components/ui/field";
 import { Icon, ICON_NAMES } from "@/components/ui/icon";
+import { Menu } from "@/components/ui/menu";
 import { Message } from "@/components/ui/message";
 
 // Les composants dans les six thèmes, sur /design. En développement seulement : l'extension
@@ -39,6 +40,9 @@ function Components() {
         <option value="read">Lecture</option>
         <option value="edit">Édition</option>
       </SelectField>
+      <Menu title="Actions">
+        <Button variant="secondary">Suspendre</Button>
+      </Menu>
       <Message>Sans compte, vos decks restent liés à ce navigateur.</Message>
       <Message kind="error">Rien n&apos;est enregistré : la connexion a échoué.</Message>
       <Card paper>

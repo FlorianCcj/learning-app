@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { GRADES } from "./review-card";
+import { GRADES } from "@/lib/review/types";
 
 /** Une seule fois, avant la toute première révision (D-105). */
 export function GradesExplained({ onUnderstood }: { onUnderstood: () => void }) {

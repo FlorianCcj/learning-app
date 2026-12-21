@@ -78,7 +78,7 @@ Parcours : je choisis un fichier, l'app m'en montre un aperçu, je confirme, et 
 
 ## Lot 4 · Choisir sa session de révision
 
-- Statut : à faire
+- Statut : livré, en revue
 - Issue : [#12](https://github.com/FlorianCcj/learning-app/issues/12)
 - Dépend de : lot 2
 - Exigences : CA-09, CA-10, CA-11, CA-63, CA-64, CA-72
@@ -86,13 +86,13 @@ Parcours : je choisis un fichier, l'app m'en montre un aperçu, je confirme, et 
 
 Parcours : je choisis entre la révision du jour, apprendre et bachoter, et la taille de ma session. Je vois où j'en suis dans chaque deck, et je mets de côté une carte qui me gêne.
 
-- [ ] Étant donné 300 cartes à échéance, quand je choisis une session de 20, alors les plus près d'être oubliées me sont proposées et les 280 autres restent à échéance. (CA-64)
-- [ ] Étant donné une révision du jour finie, ou un deck qui n'a que des cartes nouvelles, quand l'app me propose d'apprendre 20 cartes nouvelles et que je change ce nombre, alors il est repris la fois suivante. (CA-63)
-- [ ] Étant donné des cartes nouvelles et des cartes fragiles, quand je choisis « Apprendre », alors les nouvelles passent d'abord, puis les fragiles, dans la limite de la taille choisie. (CA-10)
-- [ ] Étant donné un deck que je bachote, quand je note une carte « à revoir » ou « difficile », alors elle revient dans la session jusqu'à « bien » ou « facile », et l'intervalle global d'une carte qui n'était pas à échéance ne change pas. (CA-11)
-- [ ] Étant donné un deck qui présente 0 carte, quand je demande à le réviser, alors ses cartes me sont proposées, sauf les suspendues. (CA-09)
-- [ ] Étant donné une carte, quand je la suspends pour moi, alors elle ne m'est plus proposée ; quand je la réactive, alors elle reprend sa progression ; quand je la remets à zéro, alors elle redevient nouvelle. (CA-06)
-- [ ] Étant donné mes decks, quand j'ouvre la liste, alors chacun affiche son nombre de cartes ; sa page dit combien sont nouvelles, fragiles et acquises pour moi. (CA-72)
+- [x] Étant donné 300 cartes à échéance, quand je choisis une session de 20, alors les plus près d'être oubliées me sont proposées et les 280 autres restent à échéance. (CA-64)
+- [x] Étant donné une révision du jour finie, ou un deck qui n'a que des cartes nouvelles, quand l'app me propose d'apprendre 20 cartes nouvelles et que je change ce nombre, alors il est repris la fois suivante. (CA-63)
+- [x] Étant donné des cartes nouvelles et des cartes fragiles, quand je choisis « Apprendre », alors les nouvelles passent d'abord, puis les fragiles, dans la limite de la taille choisie. (CA-10)
+- [x] Étant donné un deck que je bachote, quand je note une carte « à revoir » ou « difficile », alors elle revient dans la session jusqu'à « bien » ou « facile », et l'intervalle global d'une carte qui n'était pas à échéance ne change pas. (CA-11)
+- [x] Étant donné un deck qui présente 0 carte, quand je demande à le réviser, alors ses cartes me sont proposées, sauf les suspendues. (CA-09)
+- [x] Étant donné une carte, quand je la suspends pour moi, alors elle ne m'est plus proposée ; quand je la réactive, alors elle reprend sa progression ; quand je la remets à zéro, alors elle redevient nouvelle. (CA-06)
+- [x] Étant donné mes decks, quand j'ouvre la liste, alors chacun affiche son nombre de cartes ; sa page dit combien sont nouvelles, fragiles et acquises pour moi. (CA-72)
 
 ## Lot 5 · Écrire des cartes à trous et dans les deux sens
 
@@ -514,3 +514,5 @@ Signalées pendant le travail, jamais codées sans décision.
 
 - Horloge de test de l'API, refusée en production : elle permettrait de prouver dans le navigateur les critères qui dépendent du temps (CA-101, puis examens, délais et péremptions). D'ici là, ils sont prouvés par les tests de l'API. (lot 2)
 - Effacement des notes de plus de 365 jours (D-138) : aucun lot ne le prévoit. À ranger avec l'effacement des sessions inactives, au lot 10. (lot 2)
+- Choisir quels decks entrent dans « Tout réviser » (maquette « Choisir ce que je révise ») : aucun critère de la V1 ne le demande. Tous mes decks y entrent ; le choix devient utile avec les decks partagés, au lot 11 (CA-13). (lot 4)
+- Suspendre une carte pendant la session, sans passer par la page du deck. (lot 4)

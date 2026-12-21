@@ -1,17 +1,18 @@
 from datetime import datetime, timedelta
 from enum import StrEnum
-from typing import Literal, Self
+from typing import Annotated, Literal, Self
 from uuid import UUID
 
-from fastapi import APIRouter
-from pydantic import BaseModel
+from fastapi import APIRouter, Query, status
+from pydantic import BaseModel, ConfigDict, Field
 
 from learning_app_api.auth.access import CurrentContext, Visitor
 from learning_app_api.auth.session import now
 from learning_app_api.domain.review.schedule import Grade
+from learning_app_api.domain.review.session import Mode
 from learning_app_api.routes.errors import errors
 from learning_app_api.services import review
-from learning_app_api.services.context import NotFound
+from learning_app_api.services.context import AccountRequired, NotFound
 
 router = APIRouter()
 
@@ -43,6 +44,7 @@ class Returns(BaseModel):
 
 class ReviewCardAnswer(BaseModel):
     id: UUID
+    deck_name: str
     front: str
     back: str
     returns: Returns
@@ -53,6 +55,7 @@ class ReviewCardAnswer(BaseModel):
         waits = {grade.name.lower(): Wait.of(wait) for grade, wait in card.returns.items()}
         return cls(
             id=card.id,
+            deck_name=card.deck_name,
             front=card.front,
             back=card.back,
             returns=Returns(**waits),
@@ -65,10 +68,57 @@ class NextReturn(BaseModel):
     count: int
 
 
+class CountsAnswer(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    due: int
+    new: int
+    fragile: int
+    known: int
+    suspended: int
+
+
 class ReviewAnswer(BaseModel):
     cards: list[ReviewCardAnswer]
     next_return: NextReturn | None
     first_time: bool
+    counts: CountsAnswer
+    new_cards_per_session: int
+
+    @classmethod
+    def of(cls, opened: review.Review) -> Self:
+        following = opened.next_return
+        return cls(
+            cards=[ReviewCardAnswer.of(card) for card in opened.cards],
+            next_return=NextReturn(days=following[0], count=following[1]) if following else None,
+            first_time=opened.first_time,
+            counts=CountsAnswer.model_validate(opened.counts),
+            new_cards_per_session=opened.new_cards_per_session,
+        )
+
+
+class DeckProgressAnswer(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
+    name: str
+    card_count: int
+    counts: CountsAnswer
+
+
+class OverviewAnswer(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    decks: list[DeckProgressAnswer]
+    new_cards_per_session: int
+
+
+SESSION_MAX_CARDS = 1000
+Size = Annotated[int | None, Query(ge=1, le=SESSION_MAX_CARDS)]
+
+
+class ReviewSettings(BaseModel):
+    new_cards_per_session: int = Field(ge=1, le=SESSION_MAX_CARDS)
 
 
 class NewRating(BaseModel):
@@ -78,15 +128,69 @@ class NewRating(BaseModel):
     grade: GradeName
 
 
-@router.get("/decks/{deck_id}/review", responses=errors(NotFound))
-def open_review(context: CurrentContext, person: Visitor, deck_id: UUID) -> ReviewAnswer:
-    opened = review.open_review(context, person, deck_id, now=now())
-    following = opened.next_return
-    return ReviewAnswer(
-        cards=[ReviewCardAnswer.of(card) for card in opened.cards],
-        next_return=NextReturn(days=following[0], count=following[1]) if following else None,
-        first_time=opened.first_time,
+@router.get("/review", responses=errors())
+def open_review(
+    context: CurrentContext, person: Visitor, mode: Mode = Mode.DUE, size: Size = None
+) -> ReviewAnswer:
+    """All my decks at once. Without `size`, every card."""
+    return ReviewAnswer.of(
+        review.open_review(context, person, None, mode=mode, size=size, now=now())
     )
+
+
+@router.get("/decks/{deck_id}/review", responses=errors(NotFound))
+def open_deck_review(
+    context: CurrentContext,
+    person: Visitor,
+    deck_id: UUID,
+    mode: Mode = Mode.DUE,
+    size: Size = None,
+) -> ReviewAnswer:
+    return ReviewAnswer.of(
+        review.open_review(context, person, deck_id, mode=mode, size=size, now=now())
+    )
+
+
+@router.get("/review/decks")
+def overview(context: CurrentContext, person: Visitor) -> OverviewAnswer:
+    """Where I am in each deck."""
+    return OverviewAnswer.model_validate(review.overview(context, person, now=now()))
+
+
+@router.put(
+    "/review/settings",
+    status_code=status.HTTP_204_NO_CONTENT,
+    responses=errors(AccountRequired),
+)
+def change_settings(context: CurrentContext, person: Visitor, settings: ReviewSettings) -> None:
+    review.set_new_cards_per_session(context, person, settings.new_cards_per_session)
+
+
+@router.put(
+    "/cards/{card_id}/suspension",
+    status_code=status.HTTP_204_NO_CONTENT,
+    responses=errors(NotFound),
+)
+def suspend_card(context: CurrentContext, person: Visitor, card_id: UUID) -> None:
+    review.suspend_card(context, person, card_id, now=now())
+
+
+@router.delete(
+    "/cards/{card_id}/suspension",
+    status_code=status.HTTP_204_NO_CONTENT,
+    responses=errors(NotFound),
+)
+def resume_card(context: CurrentContext, person: Visitor, card_id: UUID) -> None:
+    review.resume_card(context, person, card_id)
+
+
+@router.delete(
+    "/cards/{card_id}/progress",
+    status_code=status.HTTP_204_NO_CONTENT,
+    responses=errors(NotFound),
+)
+def reset_card(context: CurrentContext, person: Visitor, card_id: UUID) -> None:
+    review.reset_card(context, person, card_id)
 
 
 @router.post("/ratings", responses=errors(NotFound))

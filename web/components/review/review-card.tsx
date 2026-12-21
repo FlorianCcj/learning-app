@@ -2,30 +2,29 @@ import { useTranslations } from "next-intl";
 import { useEffect, useId, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import type { components } from "@/lib/api/schema";
-
-type CardToReview = components["schemas"]["ReviewCardAnswer"];
-export type Grade = components["schemas"]["GradeName"];
-
-/** Dans l'ordre des touches 1 à 4 (D-57). */
-export const GRADES = ["again", "hard", "good", "easy"] as const satisfies readonly Grade[];
+import { GRADES, type Grade, type ReviewCard as CardToReview } from "@/lib/review/types";
 
 type Props = {
   card: CardToReview;
+  /** Quand la session mêle plusieurs decks. */
+  showDeck: boolean;
   position: string;
   answerShown: boolean;
   onShowAnswer: () => void;
   onGrade: (grade: Grade) => void;
 };
 
-export function ReviewCard({ card, position, answerShown, onShowAnswer, onGrade }: Props) {
+export function ReviewCard({ card, showDeck, position, answerShown, onShowAnswer, onGrade }: Props) {
   const t = useTranslations("Review");
   const question = useId();
 
   return (
     <>
       <Card paper className="flex min-h-48 flex-col gap-4 whitespace-pre-wrap wrap-anywhere">
-        <span className="text-sm text-muted">{position}</span>
+        <div className="flex flex-wrap justify-between gap-x-4 text-sm text-muted">
+          {showDeck && <span>{card.deck_name}</span>}
+          <span>{position}</span>
+        </div>
         <p id={question} className="text-xl font-semibold">
           {card.front}
         </p>

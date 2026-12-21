@@ -43,6 +43,8 @@ class Settings(BaseSettings):
     again_minutes: int = Field(default=10, ge=1, lt=24 * 60)
     # The bounds advised by FSRS: beyond, cards come back every day or almost never.
     fsrs_retention: float = Field(default=0.9, ge=0.7, le=0.97)
+    fragile_below: float = Field(default=0.7, gt=0, lt=1)
+    new_cards_per_session: int = Field(default=20, ge=1, le=1000)
     account_deletion_days: int = Field(default=30, ge=0)
     backup_days: int = Field(default=1, ge=0)
     review_log_days: int = Field(default=365, ge=1)

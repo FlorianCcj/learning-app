@@ -7,12 +7,18 @@ import pytest
 from sqlalchemy import text
 
 from learning_app_api.domain.review.schedule import Grade
-from learning_app_api.services.context import Context, NotFound, Refused
-from learning_app_api.services.decks import add_card, create_deck
+from learning_app_api.domain.review.session import Counts, Mode
+from learning_app_api.services.context import AccountRequired, Context, NotFound, Refused
+from learning_app_api.services.decks import add_card, create_deck, list_cards
 from learning_app_api.services.review import (
     ReviewCard,
     open_review,
+    overview,
     rate_card,
+    reset_card,
+    resume_card,
+    set_new_cards_per_session,
+    suspend_card,
     undo_rating,
 )
 from learning_app_api.services.sessions import identify
@@ -30,7 +36,9 @@ def person_with_deck(context: Context, cards: int = 0) -> tuple[UUID, UUID]:
 
 
 def offered(context: Context, person: UUID, deck: UUID, now: datetime = NOW) -> list[ReviewCard]:
-    return open_review(context, person, deck, now=now).cards
+    """What the app proposes: the cards due, otherwise the ones to learn (D-93)."""
+    due = open_review(context, person, deck, now=now).cards
+    return due or open_review(context, person, deck, mode=Mode.LEARN, now=now).cards
 
 
 def grade(context, person, card, given: Grade, *, now=NOW, rating: UUID | None = None):
@@ -70,9 +78,10 @@ def test_a_failed_card_comes_back_in_the_day(context: Context) -> None:
     answer = grade(context, person, failed, Grade.AGAIN)
 
     assert answer.again_at == NOW + timedelta(minutes=10)
-    assert [card.id for card in offered(context, person, deck)] == [other.id]
+    learning = open_review(context, person, deck, mode=Mode.LEARN, now=NOW).cards
+    assert [card.id for card in learning] == [other.id, failed.id]
     later = NOW + timedelta(minutes=10)
-    assert {card.id for card in offered(context, person, deck, later)} == {failed.id, other.id}
+    assert [card.id for card in offered(context, person, deck, later)] == [failed.id]
 
 
 def test_undoing_gives_the_card_back_as_it_was(context: Context) -> None:
@@ -172,7 +181,7 @@ def test_the_end_of_a_session_says_when_cards_come_back(context: Context) -> Non
 
 def test_grades_are_explained_until_the_first_rating(context: Context) -> None:
     person, deck = person_with_deck(context, cards=2)
-    review = open_review(context, person, deck, now=NOW)
+    review = open_review(context, person, deck, mode=Mode.LEARN, now=NOW)
     assert review.first_time
     grade(context, person, review.cards[0], Grade.GOOD)
 
@@ -190,3 +199,135 @@ def test_progress_survives_a_restart(context: Context) -> None:
     restarted = Context.open(context.settings)
     assert [card.id for card in offered(restarted, person, deck)] == [other.id]
     assert offered(restarted, person, deck, due) == before
+
+
+def test_a_chosen_size_leaves_the_other_cards_due(context: Context) -> None:
+    """CA-64."""
+    person, deck = person_with_deck(context, cards=30)
+    for card in offered(context, person, deck):
+        grade(context, person, card, Grade.HARD)
+    tomorrow = NOW + timedelta(days=1)
+    session = open_review(context, person, deck, size=20, now=tomorrow)
+    assert (len(session.cards), session.counts.due) == (20, 30)
+    for card in session.cards:
+        grade(context, person, card, Grade.GOOD, now=tomorrow)
+
+    left = open_review(context, person, deck, now=tomorrow)
+    assert len(left.cards) == left.counts.due == 10
+    assert not {card.id for card in left.cards} & {card.id for card in session.cards}
+
+
+def test_the_number_of_new_cards_is_remembered(context: Context) -> None:
+    """CA-63."""
+    person, deck = person_with_deck(context, cards=1)
+    other, _ = person_with_deck(context)
+    assert open_review(context, person, deck, now=NOW).new_cards_per_session == 20
+    set_new_cards_per_session(context, person, 7)
+
+    assert open_review(context, person, deck, now=NOW).new_cards_per_session == 7
+    assert overview(context, person, now=NOW).new_cards_per_session == 7
+    assert overview(context, other, now=NOW).new_cards_per_session == 20
+    with pytest.raises(AccountRequired):
+        set_new_cards_per_session(context, None, 7)
+
+
+def test_cramming_does_not_change_the_rhythm_of_a_card_that_is_not_due(context: Context) -> None:
+    """CA-11, and CA-09: a deck with nothing due can be reviewed anyway."""
+    person, deck = person_with_deck(context, cards=1)
+    [card] = offered(context, person, deck)
+    grade(context, person, card, Grade.GOOD)
+    tomorrow = NOW + timedelta(days=1)
+    assert offered(context, person, deck, tomorrow) == []
+
+    [crammed] = open_review(context, person, deck, mode=Mode.CRAM, now=tomorrow).cards
+    for given in (Grade.AGAIN, Grade.HARD, Grade.EASY):
+        grade(context, person, crammed, given, now=tomorrow)
+    assert offered(context, person, deck, tomorrow) == []
+    due = NOW + card.returns[Grade.GOOD]
+    assert [found.id for found in offered(context, person, deck, due)] == [card.id]
+
+
+def test_cramming_forgets_the_waits_of_the_day(context: Context) -> None:
+    person, deck = person_with_deck(context, cards=2)
+    failed, _ = offered(context, person, deck)
+    grade(context, person, failed, Grade.AGAIN)
+
+    cards = open_review(context, person, deck, mode=Mode.CRAM, now=NOW).cards
+    assert [card.again_at for card in cards] == [None, None]
+    assert cards[0].id == failed.id
+
+
+def test_a_suspended_card_is_not_offered_until_i_resume_it(context: Context) -> None:
+    """CA-06."""
+    person, deck = person_with_deck(context, cards=2)
+    card, other = offered(context, person, deck)
+    grade(context, person, card, Grade.GOOD)
+    due = NOW + card.returns[Grade.GOOD]
+    before = open_review(context, person, deck, now=due).cards
+    for _ in range(2):  # twice does no harm
+        suspend_card(context, person, card.id, now=NOW)
+
+    for mode in Mode:
+        found = open_review(context, person, deck, mode=mode, now=due)
+        assert card.id not in {shown.id for shown in found.cards}
+        assert found.next_return is None
+    assert found.counts == Counts(due=0, new=1, fragile=0, known=0, suspended=1)
+    assert [shown.suspended for shown in list_cards(context, person, deck)] == [True, False]
+
+    for _ in range(2):
+        resume_card(context, person, card.id)
+    assert open_review(context, person, deck, now=due).cards == before
+
+
+def test_a_card_set_back_to_zero_is_new_again(context: Context) -> None:
+    """CA-06."""
+    person, deck = person_with_deck(context, cards=1)
+    [new] = offered(context, person, deck)
+    rating = uuid7()
+    grade(context, person, new, Grade.EASY, rating=rating)
+    assert [shown.started for shown in list_cards(context, person, deck)] == [True]
+    for _ in range(2):
+        reset_card(context, person, new.id)
+
+    assert offered(context, person, deck) == [new]
+    assert [shown.started for shown in list_cards(context, person, deck)] == [False]
+    with pytest.raises(Refused, match="rating_not_last"):
+        undo_rating(context, person, rating, now=NOW)
+
+
+def test_only_someone_who_reads_a_card_can_set_it_aside(context: Context) -> None:
+    lea, deck = person_with_deck(context, cards=1)
+    hugo, _ = person_with_deck(context)
+    [card] = offered(context, lea, deck)
+    grade(context, lea, card, Grade.GOOD)
+
+    for who in (hugo, None):
+        for action in (
+            lambda who=who: suspend_card(context, who, card.id, now=NOW),
+            lambda who=who: resume_card(context, who, card.id),
+            lambda who=who: reset_card(context, who, card.id),
+        ):
+            with pytest.raises(NotFound, match="card_not_found"):
+                action()
+    assert rows(context, "progress") == 1
+    assert rows(context, "card_suspensions") == 0
+
+
+def test_all_my_decks_are_reviewed_at_once(context: Context) -> None:
+    person, biology = person_with_deck(context, cards=2)
+    english = create_deck(context, person, "Anglais", now=NOW).deck.id
+    add_card(context, person, english, front="the cell", back="la cellule", now=NOW)
+    stranger, _ = person_with_deck(context, cards=4)
+
+    everything = open_review(context, person, None, mode=Mode.LEARN, now=NOW)
+    assert [card.front for card in everything.cards] == ["Q0", "Q1", "the cell"]
+    assert [card.deck_name for card in everything.cards] == ["Biologie", "Biologie", "Anglais"]
+    grade(context, person, everything.cards[0], Grade.GOOD)
+
+    decks = {deck.id: deck for deck in overview(context, person, now=NOW).decks}
+    assert decks[biology].counts == Counts(due=0, new=1, fragile=0, known=1)
+    assert decks[english].counts == Counts(due=0, new=1, fragile=0, known=0)
+    assert (decks[biology].name, decks[biology].card_count) == ("Biologie", 2)
+    assert len(decks) == len(overview(context, stranger, now=NOW).decks) + 1
+    assert overview(context, None, now=NOW).decks == []
+    assert open_review(context, None, None, now=NOW).cards == []

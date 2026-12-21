@@ -5,6 +5,7 @@ under a grade is the one that applies (D-128)."""
 from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime, time, timedelta
 from enum import IntEnum
+from functools import cache
 
 import fsrs
 
@@ -23,6 +24,8 @@ class Rules:
     day_start_hour_utc: int
     again_minutes: int
     retention: float
+    # Below this probability of remembering it, a card is fragile.
+    fragile_below: float = 0.7
 
 
 @dataclass(frozen=True)
@@ -76,28 +79,45 @@ def _spread(before: Progress | None, days: dict[Grade, int]) -> dict[Grade, int]
     return {Grade.AGAIN: days[Grade.AGAIN], Grade.HARD: hard, Grade.GOOD: good, Grade.EASY: easy}
 
 
+def recall(progress: Progress, *, now: datetime, rules: Rules) -> float:
+    """The probability of remembering the card today, according to FSRS."""
+    today = review_day(now, rules.day_start_hour_utc)
+    return _scheduler(rules).get_card_retrievability(_card(progress), _midnight(today))
+
+
 def _remember(
     before: Progress | None, grade: Grade, today: date, rules: Rules
 ) -> tuple[float, float, int]:
-    """Stability, difficulty and days to wait, according to FSRS. It counts blocks of 24 hours:
-    it is only given the start of days, so that an evening then a morning make one day."""
-    scheduler = fsrs.Scheduler(
-        desired_retention=rules.retention,
-        learning_steps=(),
-        relearning_steps=(),
-        enable_fuzzing=False,
-    )
-    card = fsrs.Card(card_id=0)
-    if before:
-        card.state, card.step = fsrs.State.Review, None
-        card.stability, card.difficulty = before.stability, before.difficulty
-        card.last_review = _midnight(before.reviewed_on)
+    """Stability, difficulty and days to wait, according to FSRS."""
+    card = _card(before) if before else fsrs.Card(card_id=0)
     moment = _midnight(today)
-    after, _ = scheduler.review_card(card, fsrs.Rating(grade), moment)
+    after, _ = _scheduler(rules).review_card(card, fsrs.Rating(grade), moment)
     if after.stability is None or after.difficulty is None:
         raise RuntimeError("FSRS gave no memory state")
     return after.stability, after.difficulty, (after.due - moment).days
 
 
+@cache
+def _scheduler(rules: Rules) -> fsrs.Scheduler:
+    return fsrs.Scheduler(
+        desired_retention=rules.retention,
+        learning_steps=(),
+        relearning_steps=(),
+        enable_fuzzing=False,
+    )
+
+
+def _card(progress: Progress) -> fsrs.Card:
+    return fsrs.Card(
+        card_id=0,
+        state=fsrs.State.Review,
+        stability=progress.stability,
+        difficulty=progress.difficulty,
+        last_review=_midnight(progress.reviewed_on),
+    )
+
+
 def _midnight(day: date) -> datetime:
+    """FSRS counts blocks of 24 hours: it is only given the start of days, so that an evening
+    then a morning make one day."""
     return datetime.combine(day, time(), tzinfo=UTC)

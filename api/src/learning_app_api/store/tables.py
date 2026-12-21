@@ -46,6 +46,8 @@ class User(Table):
     id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid7)
     kind: Mapped[str]
     created_at: Mapped[datetime]
+    # None: the number of the instance, NEW_CARDS_PER_SESSION (D-93).
+    new_cards_per_session: Mapped[int | None]
 
 
 class LoginSession(Table):
@@ -119,3 +121,17 @@ class Rating(Table):
     rated_at: Mapped[datetime]
     # The progress to go back to when the rating is undone. None: the card was new.
     before: Mapped[dict[str, str | float | None] | None] = mapped_column(JSON(none_as_null=True))
+
+
+class CardSuspension(Table):
+    """A card that a person set aside. Their progress stays for when they resume it (D-50)."""
+
+    __tablename__ = "card_suspensions"
+
+    user_id: Mapped[UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    card_id: Mapped[UUID] = mapped_column(
+        ForeignKey("cards.id", ondelete="CASCADE"), primary_key=True, index=True
+    )
+    created_at: Mapped[datetime]

@@ -4,6 +4,11 @@
     "description": "Des cartes à réviser au bon moment, seul ou à plusieurs.",
     "version": "Version {version}"
   },
+  "Nav": {
+    "title": "Navigation",
+    "review": "Réviser",
+    "decks": "Decks"
+  },
   "Home": {
     "withoutAccount": "Sans compte, vos decks restent liés à ce navigateur.",
     "create": "Créer un deck",
@@ -25,7 +30,19 @@
   "Deck": {
     "private": "Privé",
     "addCards": "Ajouter des cartes",
-    "review": "Réviser"
+    "review": "Réviser",
+    "cram": "Bachoter",
+    "progress": "{fresh, plural, one {# nouvelle} other {# nouvelles}}, {fragile, plural, one {# fragile} other {# fragiles}}, {known, plural, one {# acquise} other {# acquises}}",
+    "suspended": "Suspendue",
+    "suspendedCount": "{count, plural, one {# suspendue} other {# suspendues}}"
+  },
+  "CardActions": {
+    "title": "Actions",
+    "suspend": "Suspendre",
+    "resume": "Réactiver",
+    "reset": "Remettre à zéro",
+    "resetWarning": "La carte redevient nouvelle, pour vous seulement.",
+    "cancel": "Annuler"
   },
   "NewCard": {
     "title": "Nouvelle carte",
@@ -64,7 +81,23 @@
     "reviewed": "{count, plural, one {# carte révisée} other {# cartes révisées}}",
     "nextTomorrow": "Prochaines cartes : {count, plural, one {# carte} other {# cartes}} demain.",
     "nextInDays": "Prochaines cartes : {count, plural, one {# carte} other {# cartes}} dans {days, number} jours.",
-    "backToDeck": "Revenir au deck"
+    "backToDeck": "Revenir au deck",
+    "review": "Réviser",
+    "today": "Révision du jour",
+    "byDeck": "Deck par deck",
+    "due": "{count, plural, one {# carte à réviser} other {# cartes à réviser}}",
+    "chooseSize": "Les plus près d'être oubliées d'abord. Les autres attendront.",
+    "size": "{count, plural, one {# carte} other {# cartes}}",
+    "all": "Tout",
+    "learn": "Apprendre",
+    "learnCounts": "{fresh, plural, one {# nouvelle} other {# nouvelles}}, {fragile, plural, one {# fragile} other {# fragiles}}",
+    "learnOrder": "D'abord les nouvelles, puis celles que vous oubliez.",
+    "howMany": "Nombre de cartes",
+    "stillDue": "{count, plural, one {Encore # carte à réviser.} other {Encore # cartes à réviser.}}",
+    "continue": "Continuer",
+    "reviewAnyway": "Réviser quand même",
+    "cramNote": "Toutes les cartes, jusqu'à « bien » ou « facile ». Le rythme de celles qui n'étaient pas à réviser aujourd'hui ne change pas.",
+    "finish": "Terminer"
   },
   "Errors": {
     "account_required": "Il faut un compte pour créer un deck ici.",

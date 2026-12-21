@@ -263,19 +263,37 @@
         }
       }
     },
-    "/api/decks/{deck_id}/review": {
+    "/api/review": {
       "get": {
         "summary": "Open Review",
-        "operationId": "open_review_api_decks__deck_id__review_get",
+        "description": "All my decks at once. Without `size`, every card.",
+        "operationId": "open_review_api_review_get",
         "parameters": [
           {
-            "name": "deck_id",
-            "in": "path",
-            "required": true,
+            "name": "mode",
+            "in": "query",
+            "required": false,
             "schema": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Deck Id"
+              "$ref": "#/components/schemas/Mode",
+              "default": "due"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 1000,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Size"
             }
           }
         ],
@@ -289,6 +307,260 @@
                 }
               }
             }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/decks/{deck_id}/review": {
+      "get": {
+        "summary": "Open Deck Review",
+        "operationId": "open_deck_review_api_decks__deck_id__review_get",
+        "parameters": [
+          {
+            "name": "deck_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Deck Id"
+            }
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/Mode",
+              "default": "due"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 1000,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewAnswer"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/review/decks": {
+      "get": {
+        "summary": "Overview",
+        "description": "Where I am in each deck.",
+        "operationId": "overview_api_review_decks_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OverviewAnswer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/review/settings": {
+      "put": {
+        "summary": "Change Settings",
+        "operationId": "change_settings_api_review_settings_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewSettings"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/cards/{card_id}/suspension": {
+      "put": {
+        "summary": "Suspend Card",
+        "operationId": "suspend_card_api_cards__card_id__suspension_put",
+        "parameters": [
+          {
+            "name": "card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Card Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Resume Card",
+        "operationId": "resume_card_api_cards__card_id__suspension_delete",
+        "parameters": [
+          {
+            "name": "card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Card Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/cards/{card_id}/progress": {
+      "delete": {
+        "summary": "Reset Card",
+        "operationId": "reset_card_api_cards__card_id__progress_delete",
+        "parameters": [
+          {
+            "name": "card_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Card Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
           },
           "404": {
             "content": {
@@ -446,15 +718,58 @@
           "back": {
             "type": "string",
             "title": "Back"
+          },
+          "suspended": {
+            "type": "boolean",
+            "title": "Suspended"
+          },
+          "started": {
+            "type": "boolean",
+            "title": "Started"
           }
         },
         "type": "object",
         "required": [
           "id",
           "front",
-          "back"
+          "back",
+          "suspended",
+          "started"
         ],
         "title": "CardAnswer"
+      },
+      "CountsAnswer": {
+        "properties": {
+          "due": {
+            "type": "integer",
+            "title": "Due"
+          },
+          "new": {
+            "type": "integer",
+            "title": "New"
+          },
+          "fragile": {
+            "type": "integer",
+            "title": "Fragile"
+          },
+          "known": {
+            "type": "integer",
+            "title": "Known"
+          },
+          "suspended": {
+            "type": "integer",
+            "title": "Suspended"
+          }
+        },
+        "type": "object",
+        "required": [
+          "due",
+          "new",
+          "fragile",
+          "known",
+          "suspended"
+        ],
+        "title": "CountsAnswer"
       },
       "DeckAnswer": {
         "properties": {
@@ -479,6 +794,34 @@
           "card_count"
         ],
         "title": "DeckAnswer"
+      },
+      "DeckProgressAnswer": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "card_count": {
+            "type": "integer",
+            "title": "Card Count"
+          },
+          "counts": {
+            "$ref": "#/components/schemas/CountsAnswer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "card_count",
+          "counts"
+        ],
+        "title": "DeckProgressAnswer"
       },
       "ErrorAnswer": {
         "properties": {
@@ -534,6 +877,16 @@
           "status"
         ],
         "title": "HealthAnswer"
+      },
+      "Mode": {
+        "type": "string",
+        "enum": [
+          "due",
+          "learn",
+          "cram"
+        ],
+        "title": "Mode",
+        "description": "Three of the four modes of D-58. Exams come with their own feature."
       },
       "NewCard": {
         "properties": {
@@ -608,6 +961,27 @@
         ],
         "title": "NextReturn"
       },
+      "OverviewAnswer": {
+        "properties": {
+          "decks": {
+            "items": {
+              "$ref": "#/components/schemas/DeckProgressAnswer"
+            },
+            "type": "array",
+            "title": "Decks"
+          },
+          "new_cards_per_session": {
+            "type": "integer",
+            "title": "New Cards Per Session"
+          }
+        },
+        "type": "object",
+        "required": [
+          "decks",
+          "new_cards_per_session"
+        ],
+        "title": "OverviewAnswer"
+      },
       "Returns": {
         "properties": {
           "again": {
@@ -654,13 +1028,22 @@
           "first_time": {
             "type": "boolean",
             "title": "First Time"
+          },
+          "counts": {
+            "$ref": "#/components/schemas/CountsAnswer"
+          },
+          "new_cards_per_session": {
+            "type": "integer",
+            "title": "New Cards Per Session"
           }
         },
         "type": "object",
         "required": [
           "cards",
           "next_return",
-          "first_time"
+          "first_time",
+          "counts",
+          "new_cards_per_session"
         ],
         "title": "ReviewAnswer"
       },
@@ -670,6 +1053,10 @@
             "type": "string",
             "format": "uuid",
             "title": "Id"
+          },
+          "deck_name": {
+            "type": "string",
+            "title": "Deck Name"
           },
           "front": {
             "type": "string",
@@ -698,12 +1085,28 @@
         "type": "object",
         "required": [
           "id",
+          "deck_name",
           "front",
           "back",
           "returns",
           "again_at"
         ],
         "title": "ReviewCardAnswer"
+      },
+      "ReviewSettings": {
+        "properties": {
+          "new_cards_per_session": {
+            "type": "integer",
+            "maximum": 1000.0,
+            "minimum": 1.0,
+            "title": "New Cards Per Session"
+          }
+        },
+        "type": "object",
+        "required": [
+          "new_cards_per_session"
+        ],
+        "title": "ReviewSettings"
       },
       "Version": {
         "properties": {

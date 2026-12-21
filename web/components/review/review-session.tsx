@@ -6,16 +6,22 @@ import { Button, ButtonLink } from "@/components/ui/button";
 import { Message } from "@/components/ui/message";
 import { browserApi } from "@/lib/api/browser";
 import { attempt } from "@/lib/api/refusal";
-import type { components } from "@/lib/api/schema";
+import { openReview } from "@/lib/review/open";
 import { newRatingId, nextCard, withCard, withoutCard } from "@/lib/review/queue";
+import { GRADES, SIZES, type Grade, type Mode, type Review } from "@/lib/review/types";
 import { useAction } from "@/lib/use-send";
 import { Ended } from "./ended";
 import { GradesExplained } from "./grades-explained";
-import { GRADES, ReviewCard, type Grade } from "./review-card";
+import { ReviewCard } from "./review-card";
 
-type Review = components["schemas"]["ReviewAnswer"];
+type Props = {
+  deckId: string | null;
+  review: Review;
+  mode: Mode;
+  onBegin: (mode: Mode, size?: number) => Promise<void>;
+};
 
-export function ReviewSession({ deckId, review }: { deckId: string; review: Review }) {
+export function ReviewSession({ deckId, review, mode, onBegin }: Props) {
   const t = useTranslations("Review");
   const errors = useTranslations("Errors");
   const total = review.cards.length;
@@ -24,7 +30,7 @@ export function ReviewSession({ deckId, review }: { deckId: string; review: Revi
   const [current, setCurrent] = useState(review.cards.at(0));
   const [answerShown, setAnswerShown] = useState(false);
   const [ratings, setRatings] = useState<string[]>([]);
-  const [nextReturn, setNextReturn] = useState(review.next_return);
+  const [after, setAfter] = useState<Omit<Review, "cards">>(review);
   // Change à chaque carte présentée, même si la même revient aussitôt.
   const [turn, setTurn] = useState(0);
   const unsent = useRef<{ card: string; grade: Grade; id: string }>(undefined);
@@ -60,12 +66,12 @@ export function ReviewSession({ deckId, review }: { deckId: string; review: Revi
     );
     if (refusal) return refusal;
     unsent.current = undefined;
-    const rest = data.again_at ? withCard(queue, data) : withoutCard(queue, data.id);
+    // En bachotage, une carte hésitante revient aussi, jusqu'à « bien » ou « facile » (D-58).
+    const comesBack = data.again_at || (mode === "cram" && action === "hard");
+    const rest = comesBack ? withCard(queue, data) : withoutCard(queue, data.id);
     if (rest.length === 0) {
-      const after = await attempt(
-        browserApi.GET("/api/decks/{deck_id}/review", { params: { path: { deck_id: deckId } } }),
-      );
-      setNextReturn(after.data?.next_return ?? null);
+      const { data } = await openReview(deckId, { mode: "due", size: SIZES[0] });
+      if (data) setAfter(data);
     }
     setRatings([...ratings, id]);
     present(rest, nextCard(rest, Date.now()));
@@ -95,23 +101,29 @@ export function ReviewSession({ deckId, review }: { deckId: string; review: Revi
 
   return (
     <>
+      {mode === "cram" && current && <Message>{t("cramNote")}</Message>}
       {current ? (
         <ReviewCard
           key={turn}
           card={current}
+          showDeck={deckId === null}
           position={t("position", { position: total - queue.length + 1, total })}
           answerShown={answerShown}
           onShowAnswer={() => setAnswerShown(true)}
           onGrade={run}
         />
       ) : (
-        <Ended reviewed={total} nextReturn={nextReturn} />
+        <Ended reviewed={total} review={after} onBegin={onBegin} />
       )}
       {refusal && (
         <Message kind="error">{errors(refusal.code, { limit: refusal.limit })}</Message>
       )}
       <div className="flex flex-wrap gap-3">
-        {!current && <ButtonLink href={`/decks/${deckId}`}>{t("backToDeck")}</ButtonLink>}
+        {!current && (
+          <ButtonLink href={deckId ? `/decks/${deckId}` : "/review"} variant="secondary">
+            {deckId ? t("backToDeck") : t("finish")}
+          </ButtonLink>
+        )}
         {total > 0 && (
           <Button variant="ghost" disabled={ratings.length === 0} onClick={() => run("undo")}>
             {t("undo")}

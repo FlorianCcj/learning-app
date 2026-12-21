@@ -35,6 +35,8 @@ class CardAnswer(BaseModel):
     id: UUID
     front: str
     back: str
+    suspended: bool
+    started: bool
 
 
 @router.get("")

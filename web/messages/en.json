@@ -4,6 +4,11 @@
     "description": "Cards to review at the right time, alone or together.",
     "version": "Version {version}"
   },
+  "Nav": {
+    "title": "Navigation",
+    "review": "Review",
+    "decks": "Decks"
+  },
   "Home": {
     "withoutAccount": "Without an account, your decks stay tied to this browser.",
     "create": "Create a deck",
@@ -25,7 +30,19 @@
   "Deck": {
     "private": "Private",
     "addCards": "Add cards",
-    "review": "Review"
+    "review": "Review",
+    "cram": "Cram",
+    "progress": "{fresh, plural, one {# new} other {# new}}, {fragile, plural, one {# fragile} other {# fragile}}, {known, plural, one {# known} other {# known}}",
+    "suspended": "Suspended",
+    "suspendedCount": "{count, plural, one {# suspended} other {# suspended}}"
+  },
+  "CardActions": {
+    "title": "Actions",
+    "suspend": "Suspend",
+    "resume": "Resume",
+    "reset": "Start over",
+    "resetWarning": "The card becomes new again, for you only.",
+    "cancel": "Cancel"
   },
   "NewCard": {
     "title": "New card",
@@ -64,7 +81,23 @@
     "reviewed": "{count, plural, one {# card reviewed} other {# cards reviewed}}",
     "nextTomorrow": "Next cards: {count, plural, one {# card} other {# cards}} tomorrow.",
     "nextInDays": "Next cards: {count, plural, one {# card} other {# cards}} in {days, number} days.",
-    "backToDeck": "Back to the deck"
+    "backToDeck": "Back to the deck",
+    "review": "Review",
+    "today": "Today's review",
+    "byDeck": "Deck by deck",
+    "due": "{count, plural, one {# card to review} other {# cards to review}}",
+    "chooseSize": "The ones closest to being forgotten first. The others will wait.",
+    "size": "{count, plural, one {# card} other {# cards}}",
+    "all": "All",
+    "learn": "Learn",
+    "learnCounts": "{fresh, plural, one {# new} other {# new}}, {fragile, plural, one {# fragile} other {# fragile}}",
+    "learnOrder": "New ones first, then the ones you are forgetting.",
+    "howMany": "Number of cards",
+    "stillDue": "{count, plural, one {# card still to review.} other {# cards still to review.}}",
+    "continue": "Continue",
+    "reviewAnyway": "Review anyway",
+    "cramNote": "Every card, until \"good\" or \"easy\". The rhythm of those that were not due today does not change.",
+    "finish": "Finish"
   },
   "Errors": {
     "account_required": "You need an account to create a deck here.",

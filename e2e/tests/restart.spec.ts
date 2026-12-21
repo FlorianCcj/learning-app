@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { createCards, createDeck, expect, fillCard, test } from "./app.ts";
+import { createCards, createDeck, expect, fillCard, grade, showAnswer, startLearning, test } from "./app.ts";
 
 // Le projet, les ports et les réglages de la stack viennent de `make test-e2e`.
 // Ces tests arrêtent la stack : jamais deux à la fois.
@@ -34,16 +34,18 @@ test("ma progression est intacte après un redémarrage", { tag: "@CA-29" }, asy
     ["Déjà notée", "Réponse"],
     ["Pas encore notée", "Réponse"],
   ]);
-  await page.getByRole("link", { name: "Réviser" }).click();
-  await page.getByRole("button", { name: "Compris" }).click();
-  await page.getByRole("button", { name: "Voir la réponse" }).click();
-  await page.getByRole("button", { name: /^Bien/ }).click();
+  await startLearning(page);
+  await showAnswer(page).click();
+  await grade(page, "Bien").click();
   await expect(page.getByText("Pas encore notée")).toBeVisible();
 
   compose("down");
   compose("up", "--wait");
 
-  await page.reload();
+  await page.goto("/review");
+  await expect(page.getByText("1 nouvelle, 0 fragile")).toBeVisible();
+  await page.getByRole("link", { name: "Apprendre" }).click();
+  await page.getByRole("button", { name: "Apprendre" }).click();
   await expect(page.getByText("Pas encore notée")).toBeVisible();
   await expect(page.getByText("1 sur 1")).toBeVisible();
 });

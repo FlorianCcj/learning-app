@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { AxeBuilder } from "@axe-core/playwright";
 import { expect, test as base, type Page } from "@playwright/test";
 
@@ -55,3 +56,39 @@ export async function createCards(page: Page, name: string, cards: [string, stri
   }
   await expect(page.getByRole("heading", { name })).toBeVisible();
 }
+
+export const showAnswer = (page: Page) => page.getByRole("button", { name: "Voir la réponse" });
+export const grade = (page: Page, name: string) =>
+  page.getByRole("button", { name: new RegExp(`^${name}`) });
+
+/** Depuis la page d'un deck dont toutes les cartes sont nouvelles : l'app propose de les
+ * apprendre (D-93), puis explique les notes, la première fois (D-105). */
+export async function startLearning(page: Page) {
+  await page.getByRole("link", { name: "Réviser" }).click();
+  await expect(page.getByText("Rien à réviser pour l'instant")).toBeVisible();
+  await page.getByRole("button", { name: "Apprendre" }).click();
+  await expect(page.getByText("je ne savais pas")).toBeVisible();
+  await page.getByRole("button", { name: "Compris" }).click();
+  await expect(showAnswer(page)).toBeVisible();
+}
+
+const SHIFT = `
+import os, sqlite3, sys
+base = sqlite3.connect(os.environ["DATABASE_URL"].removeprefix("sqlite:///"), timeout=20)
+deck, days = sys.argv[1], "-" + sys.argv[2] + " days"
+base.execute("""UPDATE progress SET due_on = date(due_on, ?), reviewed_on = date(reviewed_on, ?),
+  again_at = strftime('%Y-%m-%d %H:%M:%f', again_at, ?)
+  WHERE card_id IN (SELECT id FROM cards WHERE deck_id = ?)""", (days, days, days, deck))
+base.commit()
+`;
+
+/** Des jours passent pour ce deck : ses dates reculent dans la base, l'app ne change pas. */
+export function daysPass(deckId: string, days: number) {
+  execFileSync(
+    "docker",
+    ["compose", "exec", "-T", "api", "python", "-c", SHIFT, deckId.replaceAll("-", ""), String(days)],
+    { cwd: "..", stdio: "pipe" },
+  );
+}
+
+export const deckIdOf = (page: Page) => /decks\/([0-9a-f-]{36})/.exec(page.url())![1];

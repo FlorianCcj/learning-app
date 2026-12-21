@@ -74,6 +74,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Open Review
+         * @description All my decks at once. Without `size`, every card.
+         */
+        get: operations["open_review_api_review_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/decks/{deck_id}/review": {
         parameters: {
             query?: never;
@@ -81,11 +101,83 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Open Review */
-        get: operations["open_review_api_decks__deck_id__review_get"];
+        /** Open Deck Review */
+        get: operations["open_deck_review_api_decks__deck_id__review_get"];
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/review/decks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Overview
+         * @description Where I am in each deck.
+         */
+        get: operations["overview_api_review_decks_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/review/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Change Settings */
+        put: operations["change_settings_api_review_settings_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cards/{card_id}/suspension": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Suspend Card */
+        put: operations["suspend_card_api_cards__card_id__suspension_put"];
+        post?: never;
+        /** Resume Card */
+        delete: operations["resume_card_api_cards__card_id__suspension_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cards/{card_id}/progress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Reset Card */
+        delete: operations["reset_card_api_cards__card_id__progress_delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -157,6 +249,23 @@ export interface components {
             front: string;
             /** Back */
             back: string;
+            /** Suspended */
+            suspended: boolean;
+            /** Started */
+            started: boolean;
+        };
+        /** CountsAnswer */
+        CountsAnswer: {
+            /** Due */
+            due: number;
+            /** New */
+            new: number;
+            /** Fragile */
+            fragile: number;
+            /** Known */
+            known: number;
+            /** Suspended */
+            suspended: number;
         };
         /** DeckAnswer */
         DeckAnswer: {
@@ -169,6 +278,19 @@ export interface components {
             name: string;
             /** Card Count */
             card_count: number;
+        };
+        /** DeckProgressAnswer */
+        DeckProgressAnswer: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Card Count */
+            card_count: number;
+            counts: components["schemas"]["CountsAnswer"];
         };
         /** ErrorAnswer */
         ErrorAnswer: {
@@ -191,6 +313,12 @@ export interface components {
         HealthAnswer: {
             status: components["schemas"]["Health"];
         };
+        /**
+         * Mode
+         * @description Three of the four modes of D-58. Exams come with their own feature.
+         * @enum {string}
+         */
+        Mode: "due" | "learn" | "cram";
         /** NewCard */
         NewCard: {
             /** Front */
@@ -224,6 +352,13 @@ export interface components {
             /** Count */
             count: number;
         };
+        /** OverviewAnswer */
+        OverviewAnswer: {
+            /** Decks */
+            decks: components["schemas"]["DeckProgressAnswer"][];
+            /** New Cards Per Session */
+            new_cards_per_session: number;
+        };
         /** Returns */
         Returns: {
             again: components["schemas"]["Wait"];
@@ -238,6 +373,9 @@ export interface components {
             next_return: components["schemas"]["NextReturn"] | null;
             /** First Time */
             first_time: boolean;
+            counts: components["schemas"]["CountsAnswer"];
+            /** New Cards Per Session */
+            new_cards_per_session: number;
         };
         /** ReviewCardAnswer */
         ReviewCardAnswer: {
@@ -246,6 +384,8 @@ export interface components {
              * Format: uuid
              */
             id: string;
+            /** Deck Name */
+            deck_name: string;
             /** Front */
             front: string;
             /** Back */
@@ -253,6 +393,11 @@ export interface components {
             returns: components["schemas"]["Returns"];
             /** Again At */
             again_at: string | null;
+        };
+        /** ReviewSettings */
+        ReviewSettings: {
+            /** New Cards Per Session */
+            new_cards_per_session: number;
         };
         /**
          * Version
@@ -498,9 +643,44 @@ export interface operations {
             };
         };
     };
-    open_review_api_decks__deck_id__review_get: {
+    open_review_api_review_get: {
         parameters: {
-            query?: never;
+            query?: {
+                mode?: components["schemas"]["Mode"];
+                size?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    open_deck_review_api_decks__deck_id__review_get: {
+        parameters: {
+            query?: {
+                mode?: components["schemas"]["Mode"];
+                size?: number | null;
+            };
             header?: never;
             path: {
                 deck_id: string;
@@ -517,6 +697,180 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["ReviewAnswer"];
                 };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    overview_api_review_decks_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OverviewAnswer"];
+                };
+            };
+        };
+    };
+    change_settings_api_review_settings_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviewSettings"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    suspend_card_api_cards__card_id__suspension_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                card_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    resume_card_api_cards__card_id__suspension_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                card_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorAnswer"];
+                };
+            };
+        };
+    };
+    reset_card_api_cards__card_id__progress_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                card_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Not Found */
             404: {

@@ -9,6 +9,7 @@ from learning_app_api.domain.cards.text import TextRefused, clean_line, clean_te
 from learning_app_api.services.context import Context, NotFound, Refused
 from learning_app_api.services.sessions import open_guest_session
 from learning_app_api.store import decks as store
+from learning_app_api.store import review as review_store
 from learning_app_api.store.tables import Card, Deck
 
 
@@ -24,6 +25,9 @@ class CardContent:
     id: UUID
     front: str
     back: str
+    # For the person who asks: they set it aside; they already reviewed it.
+    suspended: bool = False
+    started: bool = False
 
 
 @dataclass(frozen=True)
@@ -48,7 +52,7 @@ def list_decks(context: Context, person: UUID | None) -> list[DeckSummary]:
     if person is None:
         return []
     with context.database.read() as session:
-        decks = [deck for deck in store.decks_within_reach(session, person) if _right(person, deck)]
+        decks = readable_decks(session, person)
         counts = store.count_cards(session, [deck.id for deck in decks])
         return [DeckSummary(deck.id, deck.name, counts.get(deck.id, 0)) for deck in decks]
 
@@ -62,9 +66,12 @@ def read_deck(context: Context, person: UUID | None, deck_id: UUID) -> DeckSumma
 
 def list_cards(context: Context, person: UUID | None, deck_id: UUID) -> list[CardContent]:
     with context.database.read() as session:
+        deck = readable_deck(session, person, deck_id)
+        started, _ = review_store.progress_in(session, person, [deck.id])
+        suspended = review_store.suspended_in(session, person, [deck.id])
         return [
-            _content(card)
-            for card in store.cards_of(session, readable_deck(session, person, deck_id))
+            CardContent(card.id, card.front, card.back, card.id in suspended, card.id in started)
+            for card in store.cards_of(session, deck)
         ]
 
 
@@ -77,6 +84,10 @@ def add_card(
         front = _accepted(clean_text, "front", front, limit)
         back = _accepted(clean_text, "back", back, limit)
         return _content(store.add_card(session, deck, person, front=front, back=back, now=now))
+
+
+def readable_decks(session: Session, person: UUID) -> list[Deck]:
+    return [deck for deck in store.decks_within_reach(session, person) if _right(person, deck)]
 
 
 def readable_deck(session: Session, person: UUID | None, deck_id: UUID) -> Deck:
