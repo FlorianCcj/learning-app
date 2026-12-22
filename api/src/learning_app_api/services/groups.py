@@ -186,7 +186,9 @@ def my_invitations(context: Context, person: UUID | None, *, now: datetime):
         me = require_account(session, person)
         waiting = [
             invitation
-            for invitation in store.waiting_for(session, me.id, me.email, now)
+            for invitation in store.waiting_for(
+                session, me.id, account_store.verified_email(me), now
+            )
             if store.find_membership(session, invitation.group_id, me.id) is None
         ]
         groups = {
@@ -230,7 +232,8 @@ def answer_invitation(
         if store.find_membership(session, invitation.group_id, me.id) is None:
             store.add_member(session, invitation.group_id, me.id, show_name=show_name, now=now)
             tracking_store.set_sharing(session, invitation.group_id, me.id, share_progress, now)
-        store.delete_answered(session, invitation.group_id, me.id, me.email)
+        email = account_store.verified_email(me)
+        store.delete_answered(session, invitation.group_id, me.id, email)
 
 
 def cancel_invitation(context: Context, person: UUID | None, invitation_id: UUID) -> None:
@@ -370,8 +373,8 @@ def _seen_by(
     if group and role:
         return group, role, None
     if group and person:
-        me = account_store.find_person(session, person)
-        for invitation in store.waiting_for(session, person, me and me.email, now):
+        email = account_store.verified_email(account_store.find_person(session, person))
+        for invitation in store.waiting_for(session, person, email, now):
             if invitation.group_id == group.id:
                 return group, Role.INVITED, invitation
     raise NotFound("group_not_found")
@@ -408,7 +411,8 @@ def _membership(session: Session, person: UUID | None, membership_id: UUID):
 def _invitation_to(
     session: Session, me: User, invitation_id: UUID, now: datetime
 ) -> GroupInvitation:
-    for invitation in store.waiting_for(session, me.id, me.email, now):
+    email = account_store.verified_email(me)
+    for invitation in store.waiting_for(session, me.id, email, now):
         if invitation.id == invitation_id:
             return invitation
     raise NotFound("invitation_not_found")

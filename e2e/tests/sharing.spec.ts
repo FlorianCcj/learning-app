@@ -102,6 +102,6 @@ test("je change de pseudonyme : les autres voient le nouveau @CA-44", async ({ p
 test("sans compte, l'app propose de se connecter pour partager", async ({ page }) => {
   await createCards(page, "Biologie", [["ADN", "noyau"]]);
   await page.getByRole("link", { name: "Partager" }).click();
-  await expect(page.getByRole("link", { name: "Se connecter avec Google" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Se connecter", exact: true })).toBeVisible();
   await expectReadable(page);
 });

@@ -1,6 +1,7 @@
 """What identifies a person to the others: a pseudonym, never a name nor an address (D-60)."""
 
 import re
+import unicodedata
 from dataclasses import dataclass
 
 from learning_app_api.domain.labels.names import key_of
@@ -36,7 +37,7 @@ EMAIL_MAX_CHARS = 254
 
 
 def looks_like_email(text: str) -> bool:
-    """Google checks the addresses of those who sign in; this only tells an address from a
+    """Not a proof that it exists: only Google gives one (D-163). This tells an address from a
     pseudonym. No regex, whose time could grow with the square of the text (#46)."""
     text = text.strip()
     name, _, host = text.partition("@")
@@ -51,3 +52,38 @@ def looks_like_email(text: str) -> bool:
 
 def clean_email(address: str) -> str:
     return address.strip().casefold()
+
+
+def sign_in_key(typed: str) -> str:
+    """What names an account at the door: the key of a pseudonym, or an address. The attempts are
+    counted under it and the account is looked for with it, as it is: cleaning it again could open
+    an account whose attempts are counted elsewhere."""
+    return clean_email(typed) if looks_like_email(typed) else pseudonym_key(typed)
+
+
+# Enough for a sentence, and bounds the computation: a setting would help nobody.
+PASSWORD_MAX_CHARS = 128
+
+
+class PasswordRefused(ValueError):
+    """The code is for the site; the limit is the one that was passed."""
+
+    def __init__(self, code: str, limit: int) -> None:
+        super().__init__(code)
+        self.code = code
+        self.limit = limit
+
+
+def normal_password(typed: str) -> str:
+    """An `é` typed on two devices can be written in two ways: it stays the same password. Nothing
+    else changes, neither capitals nor spaces."""
+    return unicodedata.normalize("NFC", typed)
+
+
+def clean_password(typed: str, *, min_chars: int) -> str:
+    password = normal_password(typed)
+    if len(password) < min_chars:
+        raise PasswordRefused("password_too_short", min_chars)
+    if len(password) > PASSWORD_MAX_CHARS:
+        raise PasswordRefused("password_too_long", PASSWORD_MAX_CHARS)
+    return password

@@ -43,6 +43,7 @@ Ce périmètre est livré dans `dev` (stories s01 à s29), sauf des règles pas 
 | Finir le partage : délai de transmission, suppression de compte vue par les autres, avant de supprimer un deck, renommer un deck | s32 à s35, s42, s45 |
 | Finir l'import Anki : aperçu, destination, liste à télécharger | s39 à s41 |
 | Finir le catalogue : date de mise à jour, signaler pendant la révision | s43, s44 |
+| Se connecter sans Google : mot de passe, codes de secours, premier administrateur, partage sans adresse | s46 à s53 |
 
 ### Out of scope
 
@@ -62,10 +63,10 @@ Back-end en Python avec FastAPI, contrat OpenAPI.
 Client web en Next.js.
 Docker d'abord : toute la stack démarre avec une commande, en local comme en CI.
 Configuration par variables d'environnement, dont la taille maximale d'un fichier importé, les formats d'image et de son acceptés et la taille maximale d'un média.
-Connexion uniquement par Google, en production, pour tout ce qui dépasse l'usage anonyme.
+Connexion par un mot de passe, en production, pour tout ce qui dépasse l'usage anonyme ; Google viendra s'y ajouter plus tard (D-159).
 L'usage anonyme s'active et se désactive par la configuration, et les liens de lecture avec lui ; les objets créés sans compte sont rattachés à la session, et effacés après une durée d'inactivité de la session paramétrable.
 Les administrateurs de l'instance sont désignés par la configuration.
-Un mock remplace Google et permet de tester hors ligne, en local et en CI. On peut activer et désactiver le mock ou l'authentification, hors production seulement : l'app refuse de démarrer en production sans l'authentification Google. Sans authentification, un seul utilisateur de test est connecté d'office.
+Un mock remplace Google et permet de tester hors ligne, en local et en CI. On peut activer et désactiver le mock ou l'authentification, hors production seulement : l'app refuse de démarrer en production autrement qu'avec la connexion par mot de passe. Sans authentification, un seul utilisateur de test est connecté d'office.
 Hébergement dans l'Union européenne, conforme au RGPD.
 
 ### Architecture attendue
@@ -298,7 +299,7 @@ Chaque critère garde son numéro : un nouveau critère prend le suivant, un cri
 - **CA-39** · Aucun écran ne me montre le nom ni l'adresse e-mail d'un autre utilisateur : je vois son pseudonyme. Deux exceptions : une adresse que j'ai saisie moi-même, et le nom d'un membre d'un groupe dont je suis propriétaire ou modérateur, s'il a choisi de le montrer.
 - **CA-40** · Je partage un deck avec une adresse sans compte : l'app affiche le même message qu'avec un compte. À la première connexion avec cette adresse, la personne a accès au deck. Si l'invitation est périmée, elle n'y a pas accès et l'adresse est effacée.
 - **CA-41** · Je me connecte pour la première fois : sans pseudonyme, ou avec un pseudonyme déjà pris, je ne peux pas continuer ; sans nom ni prénom, je peux.
-- **CA-42** · Je ne déclare pas avoir l'âge minimum : aucun compte n'est créé, et l'app ne garde rien de mon compte Google.
+- **CA-42** · Je ne déclare pas avoir l'âge minimum : aucun compte n'est créé, et l'app ne garde rien de ce que j'ai saisi.
 - **CA-43** · Je colle une liste de 28 pseudonymes et adresses dans un groupe : l'aperçu montre les personnes à inviter, les doublons et les lignes non reconnues, sans dire si une adresse a un compte. Je confirme : seules les lignes valides reçoivent une invitation.
 - **CA-44** · Je change de pseudonyme : mes droits, mes decks et ma progression ne changent pas, et les autres voient le nouveau.
 - **CA-45** · Je partage un deck en saisissant un pseudonyme exact : la personne y a accès, sans que je connaisse son e-mail.
@@ -317,7 +318,7 @@ Chaque critère garde son numéro : un nouveau critère prend le suivant, un cri
 - **CA-58** · Je révise une session entière au clavier ; un lecteur d'écran annonce la réponse quand je la demande.
 - **CA-59** · Une enseignante importe ses decks, les range dans le dossier « 2nde », crée le groupe « élève-2nde » et lui partage le dossier en lecture : chaque élève qui a accepté l'invitation retrouve les decks dans « Decks » et les ajoute à ses révisions.
 - **CA-60** · J'annule une suppression différée avant la date : le deck revient avec ses droits et la progression de chacun.
-- **CA-61** · Je démarre l'app en production sans authentification, ou avec le mock Google : elle refuse de démarrer et dit pourquoi.
+- **CA-61** · Je démarre l'app en production sans authentification, avec le mock Google ou avec Google : elle refuse de démarrer et dit pourquoi. Sans aucun réglage Google, elle démarre et propose de se connecter avec un mot de passe (D-159).
 - **CA-62** · Je choisis le style Cahier et le mode sombre : l'app passe au tableau noir, sans flash au rechargement, et garde ce choix. En mode Système, elle suit le changement de thème de mon système.
 - **CA-63** · Je finis ma révision du jour : l'app me propose d'apprendre 20 cartes nouvelles. Si je n'ai que des cartes nouvelles, elle me le propose tout de suite. Je change ce nombre : il est repris la fois suivante.
 - **CA-64** · J'ai 300 cartes à échéance et je choisis une session de 20 : les plus près d'être oubliées me sont proposées, les 280 autres restent à échéance.

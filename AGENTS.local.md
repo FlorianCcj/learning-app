@@ -242,7 +242,7 @@ Le détail est dans `docs/architecture.md` : services, dossiers et ce que chacun
 - **Stockage** : tout va en base : SQLite, un fichier en local et Turso sur Vercel (D-141). Rien ne tourne en arrière-plan (D-142). Pas de stockage d'objets en première version : un fichier importé est lu puis supprimé (D-125). Les images et les sons arriveront avec l'API S3 (D-27).
 - **Config** : uniquement par variables d'environnement, avec des valeurs par défaut dans `docker-compose.yml` (`${VAR:-default}`) et documentées dans `.env.example`.
 - **Client** : web responsive, installable en PWA ; pas d'app native (D-34).
-- **Auth** : Google uniquement, en prod, pour tout ce qui dépasse l'usage anonyme (activable, ses propres decks seulement, base seule, fichier importé supprimé après import, D-45) ; un mock Google doit permettre de tester hors ligne (local et CI). Le mock comme l'authentification doivent pouvoir s'activer et se désactiver.
+- **Auth** : un mot de passe, seul mode accepté en prod (D-159), pour tout ce qui dépasse l'usage anonyme (activable, ses propres decks seulement, base seule, fichier importé supprimé après import, D-45). Une adresse tapée n'est pas vérifiée : elle n'ouvre aucun accès (D-163). Google viendra s'y ajouter ; un mock Google doit permettre de tester hors ligne (local et CI). Le mock comme l'authentification doivent pouvoir s'activer et se désactiver.
 - **Isolation** : un deck est privé par défaut ; on n'y accède que par un droit (direct, via un label que l'on porte, via un label que porte l'objet, ou lecture si public, pour les utilisateurs connectés, D-46), ou par un lien de lecture sans compte, limité et révocable (D-97).
 
 Règles métier qui ne s'inventent pas (voir `docs/prd.md` et les décisions D-xx pour le détail) :

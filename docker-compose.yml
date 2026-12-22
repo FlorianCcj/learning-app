@@ -9,7 +9,7 @@ x-hardening: &hardening
   security_opt: ["no-new-privileges:true"]
 
 # Defaults for local use. The API itself defaults to production, where it refuses the
-# "local-only" secrets below and any login other than Google (D-85).
+# "local-only" secrets below and any login other than a password (D-85, D-159).
 x-api: &api
   <<: *hardening
   image: learning-app-api:${APP_VERSION:-dev}
@@ -52,6 +52,10 @@ x-api: &api
     PSEUDONYM_MAX_CHARS: ${PSEUDONYM_MAX_CHARS:-30}
     RATE_LIMIT_SESSION: ${RATE_LIMIT_SESSION:-300}
     RATE_LIMIT_ADDRESS: ${RATE_LIMIT_ADDRESS:-3000}
+    PASSWORD_MIN_CHARS: ${PASSWORD_MIN_CHARS:-16}
+    SIGN_IN_ATTEMPTS: ${SIGN_IN_ATTEMPTS:-5}
+    SIGN_IN_WAIT_MINUTES: ${SIGN_IN_WAIT_MINUTES:-15}
+    SIGN_IN_RATE_LIMIT_ADDRESS: ${SIGN_IN_RATE_LIMIT_ADDRESS:-300}
     CLIENT_IP_HEADER: ${CLIENT_IP_HEADER:-}
     INVITATION_DAYS: ${INVITATION_DAYS:-30}
     CARD_UNDO_SECONDS: ${CARD_UNDO_SECONDS:-10}

@@ -32,7 +32,7 @@ What a rollback does NOT undo :
 ## Open points
 
 Bloquent la première mise en ligne :
-- [ ] Comptes Vercel, Turso et client Google à créer, variables à saisir (guide, étapes 2 à 4).
+- [ ] Comptes Vercel et Turso à créer, variables à saisir (guide, étapes 2 à 4).
 
 Bloquent l'ouverture à de vraies personnes, pas les comptes de test :
 - [ ] Avis juridique sur le lien de lecture sans compte (D-97).
@@ -44,7 +44,8 @@ Bloquent l'ouverture à de vraies personnes, pas les comptes de test :
 - [ ] Installer l'app sur un vrai iPhone et un vrai Android (CA-99).
 - [ ] `CLIENT_IP_HEADER` : un visiteur ne peut pas le forger (guide, étape 4).
 - [ ] `VERCEL=1` présent à l'exécution : le refus du mode développement en dépend, avec `PUBLIC_URL` (D-152).
-- [ ] Deux administrateurs nommés (guide, étape 6).
+- [ ] Deux administrateurs nommés (guide, étape 6). Pas possible avant s49.
+- [ ] S'inscrire, puis se connecter ailleurs : le calcul de l'empreinte du mot de passe (D-164) est essayé dans Docker, pas chez Vercel.
 - [ ] Version affichée : le site montre « dev » tant que `VERCEL_GIT_COMMIT_SHA` n'est pas lu (guide, étape 6).
 
 ## Guide pas à pas
@@ -74,13 +75,13 @@ Le 2026-12-20, sans compte Vercel ni Turso, avec Vercel CLI 69.6.0 :
 | Migrations | Vercel, à la construction de l'API | `api/` | — |
 | Passage quotidien | Tâche planifiée de Vercel | `vercel.json` | — |
 | Base | Turso, moteur libSQL | — | Irlande, `aws-eu-west-1` |
-| Connexion | Google | — | — |
+| Connexion | L'app elle-même, avec un mot de passe (D-159) | — | — |
 
 Le site et l'API forment **un seul projet** Vercel, avec une seule adresse (D-143). Ils se déploient et reviennent en arrière ensemble. Cette fonction de Vercel, *Services*, est encore en bêta.
 
 ### Avant de commencer
 
-- Un compte [Vercel](https://vercel.com) (Hobby), un compte [Turso](https://turso.tech) (Free) et un compte Google. Le projet Google Cloud se crée à l'étape 3.
+- Un compte [Vercel](https://vercel.com) (Hobby) et un compte [Turso](https://turso.tech) (Free).
 - Docker, `make`, `curl`, `openssl`, Node (version de `web/.nvmrc`) et `pnpm`.
 - Les outils en ligne de commande de Vercel et de Turso. Cette commande les installe dans le dossier `tools/` du projet, sans rien installer en global :
 
@@ -165,11 +166,7 @@ L'adresse de la base, qui commence par `libsql://`, sert à l'étape 4 :
 turso db show learning-app --url
 ```
 
-### 3. Créer le projet Vercel et le client Google
-
-Google demande l'adresse du site. Le projet Vercel se crée donc d'abord : c'est lui qui donne cette adresse.
-
-#### Le projet Vercel
+### 3. Créer le projet Vercel
 
 À la racine du dépôt, sur une branche qui contient `vercel.json` :
 
@@ -183,36 +180,7 @@ vercel link
 
 Créer **un seul** projet, à la racine, et refuser la création de projets séparés pour `web` et `api`. Le dossier `.vercel/` créé reste local : vérifier avec `git status` qu'il est ignoré.
 
-Ouvrir ensuite le projet sur [vercel.com](https://vercel.com), « Settings », « Domains ». L'adresse du site y est, par exemple `mon-projet.vercel.app`. Si la liste est encore vide, ajouter une adresse libre qui finit par `.vercel.app` (à vérifier au premier déploiement). Noter l'adresse : elle sert juste après, et à l'étape 4.
-
-#### Le client Google
-
-L'app laisse Google vérifier qui se connecte. Pour cela, Google doit connaître l'app : c'est le « client ». Il donne deux valeurs, un identifiant et un secret. Les pages de Google peuvent s'afficher en français ; les noms ci-dessous sont en anglais.
-
-1. **Créer un projet.** Ouvrir [la page de création](https://console.cloud.google.com/projectcreate), se connecter, donner un nom, par exemple `learning-app`, puis « Create ». Ce projet est une simple boîte de rangement chez Google.
-2. **Présenter l'app.** Ouvrir [la page « Branding »](https://console.developers.google.com/auth/branding). Vérifier en haut que le bon projet est choisi, puis cliquer sur « Get Started ». Donner le nom de l'app et une adresse e-mail de contact. Pour l'audience, choisir **« External »** : toute personne qui a un compte Google pourra se connecter.
-3. **Créer le client.** Ouvrir [la page « Clients »](https://console.developers.google.com/auth/clients), puis « Create client ». Pour le type, choisir **« Web application »**. Remplir les deux adresses, sans espace ni `/` à la fin :
-
-   | Champ | Valeur |
-   |-------|--------|
-   | « Authorized JavaScript origins » | L'adresse du site : `https://mon-projet.vercel.app` |
-   | « Authorized redirect URIs » | La même, suivie de `/api/auth/callback` : `https://mon-projet.vercel.app/api/auth/callback` |
-
-4. **Enregistrer les deux valeurs tout de suite.** Google n'affiche le secret **qu'une fois** : ne pas fermer la page avant la fin. Chaque commande demande la valeur, à coller dans le terminal. D'abord l'identifiant (« Client ID ») :
-
-   ```bash
-   vercel env add GOOGLE_CLIENT_ID --environment production --type config
-   ```
-
-   Puis le secret (« Client secret ») :
-
-   ```bash
-   vercel env add GOOGLE_CLIENT_SECRET --environment production --type secret
-   ```
-
-Si le secret est perdu, en créer un nouveau dans la page du client, puis relancer la dernière commande avec `--force`.
-
-Il n'y a rien d'autre à régler chez Google. L'app demande seulement `openid` et `email`. Le projet peut donc rester en mode « Testing », sans liste de testeurs.
+Ouvrir ensuite le projet sur [vercel.com](https://vercel.com), « Settings », « Domains ». L'adresse du site y est, par exemple `mon-projet.vercel.app`. Si la liste est encore vide, ajouter une adresse libre qui finit par `.vercel.app` (à vérifier au premier déploiement). Noter l'adresse : elle sert à l'étape 4.
 
 ### 4. Enregistrer les variables
 
@@ -225,8 +193,6 @@ Variables de l'environnement **Production** :
 | `DATABASE_AUTH_TOKEN` | Jeton de la base | Secret |
 | `SESSION_SECRET` | Aléatoire, 32 caractères au moins | Secret |
 | `CRON_SECRET` | Aléatoire, 32 caractères au moins, différent du précédent | Secret |
-| `GOOGLE_CLIENT_ID` | Déjà enregistré à l'étape 3 | Config |
-| `GOOGLE_CLIENT_SECRET` | Déjà enregistré à l'étape 3 | Secret |
 | `CLIENT_IP_HEADER` | `x-vercel-forwarded-for` | Config |
 | `ADMIN_GOOGLE_IDS` | Pas maintenant : à ajouter à l'étape 6, « Nommer les administrateurs ». Identifiants Google, séparés par des virgules | Config |
 
@@ -234,7 +200,7 @@ Variables de l'environnement **Production** :
 
 En-têtes de sécurité (#29) : sur Vercel, `/api` va droit à l'API, qui envoie elle-même `Content-Security-Policy`, `X-Content-Type-Options`, `Referrer-Policy` et, en production, `Strict-Transport-Security`. Le site envoie aussi `Strict-Transport-Security`. À vérifier une fois en ligne : `curl -sI https://<adresse>/api/version` et `curl -sI https://<adresse>/` montrent ces en-têtes.
 
-Ne pas définir `APP_ENV` ni `AUTH_MODE` : leurs valeurs par défaut, `production` et `google`, sont les seules acceptées en ligne (D-85). Sur Vercel, ou avec une `PUBLIC_URL` qui n'est pas sur la machine, l'app refuse de démarrer en développement (#34). Les autres réglages de [`.env.example`](../.env.example) sont facultatifs ; les ports n'y servent pas.
+Ne pas définir `APP_ENV` ni `AUTH_MODE` : leurs valeurs par défaut, `production` et `password`, sont les seules acceptées en ligne (D-85, D-159). Rien n'est à régler chez Google. Sur Vercel, ou avec une `PUBLIC_URL` qui n'est pas sur la machine, l'app refuse de démarrer en développement (#34). Les autres réglages de [`.env.example`](../.env.example) sont facultatifs ; les ports n'y servent pas.
 
 Ces trois commandes créent un secret et l'enregistrent sans l'afficher :
 
@@ -290,6 +256,8 @@ curl -i https://mon-projet.vercel.app/api/health
 | `vercel crons run /api/internal/deadlines`, puis les journaux de l'API | Un appel, réponse `200` |
 
 #### Nommer les administrateurs
+
+**Pas possible pour l'instant.** Un administrateur se nomme par son identifiant Google, et un compte à mot de passe n'en a pas. La story s49 remplace cette étape par un code d'installation (D-161). Ce qui suit vaudra pour des comptes Google.
 
 Sans `ADMIN_GOOGLE_IDS`, personne ne traite les signalements des decks publics (D-14, D-73). Il en faut **deux** : un administrateur ne voit pas les signalements des decks qu'il a créés, l'autre s'en charge (D-151). L'identifiant est celui que Google donne à un compte (`sub`), pas l'adresse e-mail. L'app ne le montre pas ; il se lit dans la base une fois la personne inscrite, en remplaçant le pseudonyme :
 
@@ -374,8 +342,7 @@ Pas prévu au départ. Il faut pour cela une seconde base Turso, jamais celle de
 
 ### Sources
 
-Consultées le 2026-12-20, et le 2026-12-22 pour Google.
+Consultées le 2026-12-20.
 
 - Vercel : [services](https://vercel.com/docs/services), [Python](https://vercel.com/docs/functions/runtimes/python), [limites](https://vercel.com/docs/functions/limitations), [régions](https://vercel.com/docs/functions/configuring-functions/region), [tâches planifiées](https://vercel.com/docs/cron-jobs/manage-cron-jobs), [variables](https://vercel.com/docs/environment-variables), [contrôles avant mise en ligne](https://vercel.com/docs/deployment-checks), [retour en arrière](https://vercel.com/docs/instant-rollback), [branches déployées](https://vercel.com/docs/project-configuration/git-configuration)
 - Turso : [outil en ligne de commande](https://docs.turso.tech/cli/introduction), [créer une base](https://docs.turso.tech/cli/db/create), [jetons](https://docs.turso.tech/cli/db/tokens/create), [restauration](https://docs.turso.tech/features/point-in-time-recovery), [moteurs](https://docs.turso.tech/turso-cloud)
-- Google : [créer le client](https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid), [audience et mode « Testing »](https://support.google.com/cloud/answer/15549945), [secret du client](https://support.google.com/cloud/answer/15549257)

@@ -1,10 +1,10 @@
 from datetime import datetime
 from uuid import UUID
 
-from sqlalchemy import CursorResult, and_, delete, exists, func, select, update
+from sqlalchemy import CursorResult, and_, delete, exists, func, or_, select, update
 from sqlalchemy.orm import Session, aliased
 
-from learning_app_api.domain.accounts import Identity, pseudonym_key
+from learning_app_api.domain.accounts import pseudonym_key
 from learning_app_api.store.tables import (
     Card,
     CardProgress,
@@ -29,8 +29,25 @@ def find_person(session: Session, person: UUID) -> User | None:
 
 
 def find_by_email(session: Session, email: str) -> list[UUID]:
-    """Google verified the address; two accounts can share one over time."""
-    return list(session.scalars(select(User.id).where(User.email == email, User.kind == ACCOUNT)))
+    """The accounts that Google gave this address to: two can share one over time. Someone who
+    typed it proved nothing, and is told nothing (D-163)."""
+    query = select(User.id).where(
+        User.email == email, User.kind == ACCOUNT, User.google_id.is_not(None)
+    )
+    return list(session.scalars(query))
+
+
+def verified_email(user: User | None) -> str | None:
+    """The only address that gives access to something (D-163)."""
+    return user.email if user and user.google_id else None
+
+
+def is_email_taken(session: Session, email: str, *, holder: UUID | None = None) -> bool:
+    """By any account, verified or not: an address serves one account (D-159)."""
+    found = select(User.id).where(User.email == email)
+    return (
+        session.scalar((found.where(User.id != holder) if holder else found).limit(1)) is not None
+    )
 
 
 def find_by_google_id(session: Session, google_id: str) -> User | None:
@@ -41,20 +58,33 @@ def find_by_pseudonym(session: Session, pseudonym: str) -> User | None:
     return session.scalar(select(User).where(User.pseudonym_key == pseudonym_key(pseudonym)))
 
 
+def find_by_sign_in_key(session: Session, key: str) -> User | None:
+    """Among the accounts that open with a password. A pseudonym has no `@`, an address always has
+    one: a key names one or the other."""
+    named = or_(User.pseudonym_key == key, User.email == key)
+    return session.scalar(
+        select(User).where(named, User.kind == ACCOUNT, User.password_hash.is_not(None))
+    )
+
+
 def add_account(
     session: Session,
-    identity: Identity,
     pseudonym: str,
+    email: str,
     *,
-    first_name: str | None,
-    last_name: str | None,
+    google_id: str | None = None,
+    password_hash: str | None = None,
+    first_name: str | None = None,
+    last_name: str | None = None,
     now: datetime,
 ) -> User:
+    """Opens with Google, or with a password."""
     account = User(
         kind=ACCOUNT,
         created_at=now,
-        google_id=identity.google_id,
-        email=identity.email,
+        google_id=google_id,
+        password_hash=password_hash,
+        email=email,
         pseudonym=pseudonym,
         pseudonym_key=pseudonym_key(pseudonym),
         first_name=first_name,

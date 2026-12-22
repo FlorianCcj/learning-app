@@ -2,7 +2,9 @@ import { execFileSync } from "node:child_process";
 import type { Page } from "@playwright/test";
 import { createCards, expect, expectReadable, grade, showAnswer, signIn, startLearning, test } from "./app.ts";
 
-const signInLink = (page: Page) => page.getByRole("main").getByRole("link", { name: "Se connecter avec Google" });
+const signInLink = (page: Page) =>
+  page.getByRole("main").getByRole("link", { name: "Se connecter", exact: true });
+const fakeGoogle = (page: Page) => page.getByRole("link", { name: "Utiliser le faux Google" });
 
 /** Le navigateur n'est pas revenu depuis tant de jours. */
 async function awayFor(page: Page, days: number) {
@@ -35,6 +37,7 @@ test("je me connecte et retrouve mes decks et ma progression @CA-54 @SB-essayer-
 
   await page.goto("/");
   await signInLink(page).click();
+  await fakeGoogle(page).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Faux Google");
   await expectReadable(page);
   await page.getByLabel("Adresse e-mail").fill(`nina-${crypto.randomUUID()}@example.com`);
@@ -105,6 +108,7 @@ test("je me déconnecte, puis je reviens sur le même compte @CA-54", async ({ p
 
   await page.goto("/me");
   await signInLink(page).click();
+  await fakeGoogle(page).click();
   await page.getByLabel("Adresse e-mail").fill(email);
   await page.getByRole("button", { name: "Continuer" }).click();
   await expect(page).toHaveURL(/\/me$/);

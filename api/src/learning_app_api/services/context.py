@@ -66,5 +66,7 @@ class Conflict(UseCaseError):
 
 
 class TooManyRequests(UseCaseError):
-    def __init__(self) -> None:
-        super().__init__("too_many_requests")
+    """`limit`: the minutes to wait, when they are known."""
+
+    def __init__(self, code: str = "too_many_requests", *, limit: int | None = None) -> None:
+        super().__init__(code, limit=limit)

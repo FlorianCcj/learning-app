@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
 import { TextField } from "@/components/ui/field";
 import { Message } from "@/components/ui/message";
 import { fieldOf, type Refusal } from "@/lib/api/refusal";
@@ -25,6 +26,24 @@ export function focusProfile(form: HTMLFormElement, refusal: Refusal) {
   if (found instanceof HTMLInputElement) found.focus();
 }
 
+type PseudonymProps = { error?: ReactNode; maxChars: number; current?: string };
+
+export function PseudonymField({ error, maxChars, current }: PseudonymProps) {
+  const t = useTranslations("Account");
+  return (
+    <TextField
+      name="pseudonym"
+      label={t("pseudonym")}
+      hint={t("aboutPseudonym", { limit: maxChars })}
+      error={error}
+      defaultValue={current}
+      autoComplete="username"
+      autoCapitalize="none"
+      spellCheck={false}
+    />
+  );
+}
+
 type Props = {
   refusal: Refusal | undefined;
   maxChars: number;
@@ -40,15 +59,10 @@ export function ProfileFields({ refusal, maxChars, current }: Props) {
   return (
     <>
       {error && !field && <Message kind="error">{error}</Message>}
-      <TextField
-        name="pseudonym"
-        label={t("pseudonym")}
-        hint={t("aboutPseudonym", { limit: maxChars })}
+      <PseudonymField
         error={field === "pseudonym" && error}
-        defaultValue={current?.pseudonym}
-        autoComplete="username"
-        autoCapitalize="none"
-        spellCheck={false}
+        maxChars={maxChars}
+        current={current?.pseudonym}
       />
       <TextField
         name="first_name"

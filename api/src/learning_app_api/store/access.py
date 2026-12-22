@@ -65,12 +65,13 @@ def find_group_grant(session: Session, target: Target, group_id: UUID) -> Grant 
 
 
 def invitations_to(session: Session, person: UUID, now: datetime) -> list[Invitation]:
-    """Those sent to the address of this person, as Google verified it."""
+    """Those sent to the address of this person, if Google gave it: a typed address opens nothing
+    (D-163)."""
     return list(
         session.scalars(
             select(Invitation)
             .join(User, User.email == Invitation.email)
-            .where(User.id == person, Invitation.expires_at > now)
+            .where(User.id == person, User.google_id.is_not(None), Invitation.expires_at > now)
         )
     )
 

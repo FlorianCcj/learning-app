@@ -13,14 +13,12 @@ PRIVATE = "x" * 40
 OTHER = "y" * 40
 PRODUCTION = {
     "app_env": "production",
-    "auth_mode": "google",
+    "auth_mode": "password",
     "public_url": "https://example.org",
     "database_url": "libsql://example.org",
     "session_secret": PRIVATE,
     "cron_secret": OTHER,
     "admin_google_ids": "104857600123456789012, 104857600123456789013",
-    "google_client_id": "id",
-    "google_client_secret": "secret",
     "client_ip_header": "x-vercel-forwarded-for",
 }
 
@@ -29,9 +27,9 @@ def test_starts_in_production_with_safe_settings(make_settings) -> None:
     assert make_settings(**PRODUCTION).app_env == "production"
 
 
-def test_is_in_production_with_google_unless_told_otherwise(make_settings) -> None:
+def test_is_in_production_with_a_password_unless_told_otherwise(make_settings) -> None:
     assert Settings.model_fields["app_env"].default == "production"
-    assert Settings.model_fields["auth_mode"].default == "google"
+    assert Settings.model_fields["auth_mode"].default == "password"
 
 
 @pytest.mark.parametrize(
@@ -39,7 +37,8 @@ def test_is_in_production_with_google_unless_told_otherwise(make_settings) -> No
     [
         ({"auth_mode": "mock"}, "AUTH_MODE"),
         ({"auth_mode": "off"}, "AUTH_MODE"),
-        ({"google_client_secret": None}, "GOOGLE_CLIENT_SECRET"),
+        # Without its secret: the message names it, whatever else is refused.
+        ({"auth_mode": "google", "google_client_id": "id"}, "GOOGLE_CLIENT_SECRET"),
         ({"public_url": "http://example.org"}, "PUBLIC_URL"),
         ({"database_url": "http://example.org"}, "DATABASE_URL"),
         ({"session_secret": None}, "SESSION_SECRET"),
