@@ -19,7 +19,7 @@ from learning_app_api.services.text import accepted
 from learning_app_api.store import catalog as catalog_store
 from learning_app_api.store import decks as deck_store
 from learning_app_api.store import reports as store
-from learning_app_api.store.tables import Report, User
+from learning_app_api.store.tables import Deck, Report, User
 
 # Long enough for a reason, short enough to read.
 TEXT_MAX_CHARS = 2000
@@ -167,6 +167,7 @@ def remove_deck(
         deck = deck_store.find_deck(session, deck_id)
         if deck is None or catalog_store.find_publication(session, deck.id) is None:
             raise NotFound("deck_not_found")
+        _not_mine(admin, deck)
         catalog_store.unpublish(session, deck.id, None)
         notify(
             session,
@@ -225,10 +226,12 @@ def list_removals(context: Context, person: UUID | None) -> list[Removal]:
 
 def allow_republish(context: Context, person: UUID | None, deck_id: UUID, *, now: datetime) -> None:
     with context.database.write() as session:
-        _admin(context, session, person)
+        admin = _admin(context, session, person)
         removal = store.find_removal(session, deck_id)
-        if removal is None:
+        deck = deck_store.find_deck(session, deck_id)
+        if removal is None or deck is None:
             raise NotFound("removal_not_found")
+        _not_mine(admin, deck)
         removal.republish_allowed = True
 
 
@@ -291,3 +294,10 @@ def _removal(session: Session, found) -> Removal:
         found.contested_at,
         found.republish_allowed,
     )
+
+
+def _not_mine(admin: User, deck: Deck) -> None:
+    """Whoever has, or had, the role of creator leaves its moderation to another administrator:
+    removing it would close its reports (D-151)."""
+    if deck.creator_id == admin.id or str(admin.id) in deck.former_creator_ids:
+        raise Forbidden
