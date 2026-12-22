@@ -1185,7 +1185,8 @@ s10-google-sign-in et s29-delete-account
 - L'empreinte se fait avec une fonction lente faite pour les mots de passe. `cryptography` est déjà une dépendance et la bibliothèque standard a `scrypt` : pas de nouveau paquet, à vérifier au plan.
 - L'unicité de l'adresse ne doit pas faire échouer la migration : aujourd'hui, deux comptes peuvent avoir la même.
 - **Piège, faux Google :** il crée un compte ou change une adresse sans regarder si un autre compte l'a déjà. Choix proposé : la règle vaut pour tous les comptes, et une adresse déjà prise est refusée. Relier deux comptes viendra avec Google.
-- **À confirmer au plan**, tout étant réglable : 12 caractères au moins pour le mot de passe ; 5 essais ratés, puis 15 minutes d'attente.
+- Le mot de passe a au moins 16 caractères, réglable (D-159).
+- **À confirmer au plan**, réglable aussi : 5 essais ratés, puis 15 minutes d'attente.
 - Le guide de mise en ligne perd son étape « Le client Google » et les variables `GOOGLE_*`.
 - Dans `docs/prd.md` : ajouter la ligne « Se connecter sans Google » (s46 à s53) au tableau du périmètre, et reprendre CA-42, qui parle du compte Google.
 - Le texte `aboutEmail` (« Celle de votre compte Google »), sur la page « Moi » et à l'inscription, devient faux : le changer ici.
