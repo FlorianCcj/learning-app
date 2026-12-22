@@ -5,6 +5,7 @@ in production (D-85), or with two settings that contradict each other (TAD, sect
 """
 
 from typing import Literal, Self
+from urllib.parse import urlsplit
 
 from pydantic import Field, HttpUrl, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -13,26 +14,32 @@ SECRET_MIN_CHARS = 32
 # Where development may run: this machine only (#34).
 LOCAL_HOSTS = {"localhost", "127.0.0.1", "[::1]", "::1"}
 LOCAL_SUFFIXES = (".localhost", ".test")
+# This machine, seen from a container.
+DOCKER_HOST = "host.docker.internal"
 # docker-compose.yml gives secrets that start with this: they are public, like the repository.
 LOCAL_SECRET_PREFIX = "local-only"  # noqa: S105 - a marker, not a secret
 
 
-class Settings(BaseSettings):
+class DatabaseSettings(BaseSettings):
+    """Enough to change an online database by hand, from this machine (docs/deployment.md)."""
+
     # hide_input_in_errors: a refused start must not print the secrets in the logs.
     # env_ignore_empty: docker compose passes "" when nothing is set.
     model_config = SettingsConfigDict(
         frozen=True, env_ignore_empty=True, hide_input_in_errors=True, extra="ignore"
     )
 
+    database_url: str = Field(pattern=r"^(sqlite:///|libsql://|https?://)")
+    database_auth_token: SecretStr | None = None
+
+
+class Settings(DatabaseSettings):
     # Strict unless told otherwise: forgetting the variable must not weaken a real instance.
     app_env: Literal["production", "development"] = "production"
     auth_mode: Literal["google", "mock", "off"] = "google"
     public_url: HttpUrl
     # Set to 1 by Vercel itself, never by hand: the app runs online (#34).
     vercel: bool = False
-
-    database_url: str = Field(pattern=r"^(sqlite:///|libsql://|https?://)")
-    database_auth_token: SecretStr | None = None
 
     session_secret: SecretStr | None = None
     cron_secret: SecretStr | None = None
@@ -127,11 +134,15 @@ class Settings(BaseSettings):
         problems = [*self._contradictions()]
         if self.app_env == "production":
             problems += self._holes_in_production()
-        elif self.vercel or not _is_local(self.public_url):
-            # Development lifts every check below, the fake Google login included (#34).
+        elif (
+            self.vercel
+            or not _is_local(self.public_url.host or "")
+            or not _is_local_database(self.database_url)
+        ):
+            # Development lifts every check below, the fake Google login included (#34, #55).
             problems.append(
                 "APP_ENV must be production once online: on Vercel, or with a PUBLIC_URL"
-                " that is not on this machine"
+                " or a DATABASE_URL that is not on this machine"
             )
         if problems:
             raise ValueError("; ".join(problems))
@@ -167,9 +178,19 @@ class Settings(BaseSettings):
         return problems
 
 
-def _is_local(url: HttpUrl) -> bool:
-    host = url.host or ""
+def _is_local(host: str) -> bool:
     return host in LOCAL_HOSTS or host.endswith(LOCAL_SUFFIXES)
+
+
+def _is_local_database(url: str) -> bool:
+    """A file, or a test server: on this machine, or in the same Docker network, where a name has
+    no dot. Turso's own addresses are always encrypted."""
+    if url.startswith("sqlite:"):
+        return True
+    parts = urlsplit(url)
+    host = parts.hostname or ""
+    in_docker = host == DOCKER_HOST or not {".", ":"} & set(host)
+    return parts.scheme == "http" and (_is_local(host) or in_docker)
 
 
 def _is_weak(secret: SecretStr | None) -> bool:

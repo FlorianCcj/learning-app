@@ -139,3 +139,23 @@ def test_undoing_erases_what_depends_on_the_rows_it_deletes(context, database_ur
     with open_engine(database_url).connect() as connection:
         count = lambda table: connection.exec_driver_sql(f"SELECT count(*) FROM {table}").scalar()  # noqa: E731, S608
         assert (count("decks"), count("cards"), count("progress")) == (2, 1, 1)
+
+
+@pytest.mark.parametrize("by_hand", [["--undo-to", "0001"], ["--online"]])
+def test_an_online_database_is_only_changed_when_told_so(
+    monkeypatch: pytest.MonkeyPatch, by_hand: list[str]
+) -> None:
+    """#55: with the address and the token alone, as in docs/deployment.md. Without the option,
+    starting the app on this machine must not touch it."""
+    for name, value in {
+        "APP_ENV": "development",
+        "PUBLIC_URL": "http://localhost:3000",
+        "DATABASE_URL": "libsql://example.turso.io",
+        "DATABASE_AUTH_TOKEN": "token",
+    }.items():
+        monkeypatch.setenv(name, value)
+    (url, token), target = module.read_arguments(by_hand)
+    assert (url, token) == ("libsql://example.turso.io", "token")
+    assert target == (by_hand[1] if len(by_hand) > 1 else None)
+    with pytest.raises(ValueError, match="DATABASE_URL"):
+        module.read_arguments([])
