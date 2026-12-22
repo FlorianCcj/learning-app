@@ -203,6 +203,12 @@ def test_a_note_goes_to_the_deck_of_its_first_card() -> None:
 
 def _damaged(kind: str) -> bytes:
     """A package whose archive cannot be read as it says."""
+    if kind == "impossible place":
+        out = BytesIO()
+        with zipfile.ZipFile(out, "w") as archive:
+            archive.writestr("collection.anki21", b"")
+            archive.getinfo("collection.anki21").header_offset = 2**64 - 1
+        return out.getvalue()
     package = bytearray(apkg(TYPES, DECKS, NOTES, version="legacy_2"))
     directory = package.find(b"PK\x01\x02")
     if kind == "wrong sum":
@@ -218,7 +224,9 @@ def _damaged(kind: str) -> bytes:
     return bytes(package)
 
 
-@pytest.mark.parametrize("kind", ["wrong sum", "encrypted", "unknown compression", "cut"])
+@pytest.mark.parametrize(
+    "kind", ["wrong sum", "encrypted", "unknown compression", "cut", "impossible place"]
+)
 def test_a_damaged_archive_is_refused_with_a_code(kind: str) -> None:
     """#47: never an answer without code."""
     with pytest.raises(AnkiRefused, match="anki_unreadable"):
