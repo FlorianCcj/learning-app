@@ -284,7 +284,8 @@ def check_content(session: Session, person: UUID, label: Label) -> None:
         if path is None:
             # Out of reach, so not even shown: it leaves the tag rather than being shared.
             label_store.remove_items(session, [label.id], found)
-        elif path.right < Right.MANAGE:
+        elif path.right < Right.MANAGE and found.creator_id != person:
+            # A deck being deleted can only be read, but it is still its creator's (#43).
             raise Refused("label_holds_others")
 
 

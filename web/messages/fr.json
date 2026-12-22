@@ -386,6 +386,7 @@
     "too_many_cards": "Ce fichier a trop de cartes : {limit, number} au plus. Découpez-le et importez-le en plusieurs fois.",
     "too_many_public_tags": "Trop d'étiquettes publiques : {limit, number} au plus.",
     "too_many_requests": "Trop de demandes en peu de temps. Réessayez dans une minute.",
+    "transfer_label_holds_others": "Cette étiquette contient un deck ou une carte que son créateur ne gère pas : il doit d'abord l'en retirer.",
     "transfer_not_found": "Cette proposition n'existe plus.",
     "transfer_to_self": "Vous avez déjà ce rôle.",
     "unexpected": "Rien n'est enregistré : un problème est survenu. Réessayez."

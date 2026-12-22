@@ -15,7 +15,7 @@ from learning_app_api.domain.notifications.kinds import NotificationKind
 from learning_app_api.services.access import persons_on, require_account
 from learning_app_api.services.context import Context, Forbidden, NotFound, Refused
 from learning_app_api.services.notifications import Opens, named, notify, opens
-from learning_app_api.services.sharing import TargetKind, reached
+from learning_app_api.services.sharing import TargetKind, check_content, reached
 from learning_app_api.store import access as access_store
 from learning_app_api.store import accounts as account_store
 from learning_app_api.store import reports as report_store
@@ -65,6 +65,8 @@ def offer(
             raise NotFound("person_not_found")
         if heir.id == me.id:
             raise Refused("transfer_to_self")
+        if _is_tag(session, target, now):
+            check_content(session, me.id, target)
         transfer = store.find(session, kind, target.id) or store.start(
             session, kind, target.id, now=now
         )
@@ -161,6 +163,8 @@ def answer(
                 _tell(session, [before], NotificationKind.TRANSFER_DECLINED, target, me.id, now)
             _next(context, session, transfer, target, now)
             return
+        if not transfer.succession and _is_tag(session, target, now):
+            _check_tag(session, before, target)
         target.creator_id = me.id
         if isinstance(target, Deck):
             report_store.follow_creator(session, target.id, me.id)
@@ -311,6 +315,20 @@ def _mine(session: Session, me: User, kind: TargetKind, target_id: UUID) -> Targ
     if target.creator_id != me.id:
         raise Forbidden
     return target
+
+
+def _is_tag(session: Session, target: Target, now: datetime) -> bool:
+    return isinstance(target, Label) and not access_store.is_shared(session, target, now)
+
+
+def _check_tag(session: Session, creator: UUID, tag: Label) -> None:
+    """The creator before keeps a right on it, so the tag becomes a folder: same rule as sharing
+    it (D-39). Checked now, as the creator can put things in it after the offer (#43)."""
+    try:
+        check_content(session, creator, tag)
+    except Refused:
+        # To the one who accepts: they cannot see what the tag holds.
+        raise Refused("transfer_label_holds_others") from None
 
 
 def _target(session: Session, transfer: Transfer) -> Target | None:
