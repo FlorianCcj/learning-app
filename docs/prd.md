@@ -31,7 +31,7 @@ Anki, pour le format des cartes à trous et des fichiers `.apkg` seulement. Hors
 
 ### In scope (core loop)
 
-Ce périmètre est livré dans `dev` (stories s01 à s29), sauf trois règles pas encore codées : voir « Reste à faire » dans `docs/stories.md`. La complexité n'a pas été notée à l'époque.
+Ce périmètre est livré dans `dev` (stories s01 à s29), sauf des règles pas encore codées, découpées en s31 à s45, et des défauts suivis dans les issues : voir « Reste à faire » dans `docs/stories.md`. La complexité de s01 à s29 n'a pas été notée à l'époque.
 
 | Feature | Stories |
 |---|---|
@@ -39,6 +39,10 @@ Ce périmètre est livré dans `dev` (stories s01 à s29), sauf trois règles pa
 | Partager : decks, cartes, dossiers, droits, notifications, corbeille, lien de lecture | s11 à s19 |
 | La classe : groupes, invitations, codes, suivi | s20 à s23 |
 | Ouvrir au public : catalogue, signalements, Anki, export, transmission, suppression de compte | s24 à s29 |
+| Finir la classe : filtres du suivi, plusieurs propriétaires, modération, transmission d'un groupe | s31, s36 à s38 |
+| Finir le partage : délai de transmission, suppression de compte vue par les autres, avant de supprimer un deck, renommer un deck | s32 à s35, s42, s45 |
+| Finir l'import Anki : aperçu, destination, liste à télécharger | s39 à s41 |
+| Finir le catalogue : date de mise à jour, signaler pendant la révision | s43, s44 |
 
 ### Out of scope
 
@@ -150,7 +154,7 @@ La liste des accès d'un deck, d'une carte ou d'un label montre tous les droits 
 Un deck public est visible en lecture par tout utilisateur connecté, depuis un catalogue avec recherche par nom et filtres par étiquettes publiques et par langue.
 Une personne qui gère un deck ou un dossier peut créer un lien de lecture : qui a le lien lit et révise sans compte. Le lien est limité en nombre d'utilisations (une par navigateur) ou en date, et peut être révoqué ; ensuite, plus personne ne lit par ce lien. Copier le deck demande un compte.
 Avant de publier, je peux écrire des étiquettes publiques (« Maths », « 2nde »…), l'app me proposant celles qui existent déjà, et indiquer la langue du deck, sans y être obligé. Tout le monde voit ces étiquettes ; elles servent à trouver le deck et ne donnent aucun droit ; l'app me prévient que le pseudonyme du créateur sera visible de tous. Si quelqu'un d'autre publie mon deck, j'en suis prévenu.
-La fiche d'un deck public montre le nombre de cartes, la date de mise à jour et quelques cartes d'exemple.
+La fiche d'un deck public, qui est la page du deck, montre le nombre de cartes, la date de mise à jour et ses cartes. La liste du catalogue ne montre pas de cartes.
 Quand je repasse un deck en privé, je choisis : en différé, ceux qui l'avaient ajouté ont un délai paramétrable pour le copier ; en immédiat, ils perdent l'accès tout de suite. Ils sont prévenus, et leur progression est gardée.
 Je peux copier un deck ou une carte que je peux lire : la copie m'appartient, ne suit plus l'original et n'emporte pas les labels personnels de son auteur. Une carte copiée va dans un de mes decks, que je choisis, depuis le menu de la carte. Elle garde la mention de son origine et démarre sans progression.
 
@@ -189,7 +193,7 @@ Le droit de modération d'un label permet de gérer ses membres : inviter des pe
 Seuls les propriétaires et les modérateurs d'un groupe peuvent partager un deck, une carte ou un label avec lui ; en être membre ne suffit pas.
 On invite une personne par son pseudonyme exact ou son adresse e-mail exacte, ou plusieurs à la fois en collant une liste, avec un aperçu avant l'envoi. Chacun accepte ou refuse : tant qu'une personne n'a pas accepté, elle n'est pas membre, ne reçoit aucun droit du groupe et rien n'est montré d'elle. Je retrouve mes invitations en attente dans « Moi > Groupes ». Un membre peut quitter le groupe à tout moment.
 À la création d'un groupe, l'app demande son nom et la liste des personnes à inviter. Depuis la page du groupe, on peut ensuite créer un lien ou un code d'invitation, limité en nombre d'utilisations, en date, ou les deux, et révocable. On choisit, en créant le lien, si les entrées demandent une validation ; si oui, un propriétaire ou un modérateur valide les demandes, une par une ou en bloc ; une demande refusée rend sa place.
-On entre dans un groupe sur une seule page, par une invitation ou un code : le nom du groupe, le choix de montrer son nom, et le partage de sa progression.
+On entre dans un groupe sur une seule page, par une invitation ou un code : le nom du groupe, le choix de montrer son nom, et le partage de sa progression. On y entre aussi en acceptant d'en devenir le créateur.
 Un propriétaire d'un groupe qui déclare explicitement y enseigner peut suivre la progression de la classe, globalement et élève par élève. Les membres voient qui a fait cette déclaration. Les modérateurs n'ont pas accès au suivi.
 Le suivi ne porte que sur les decks partagés avec ce groupe : ajouté ou non, cartes nouvelles, fragiles et acquises, date de la dernière révision. Il montre aussi l'évolution de chaque élève, semaine par semaine, depuis son entrée dans le groupe. Il ne montre jamais les notes données.
 Le suivi se filtre par nom ou pseudonyme, deck ou dossier, ajout, part acquise et dernière révision ; la progression d'ensemble se recalcule sur les élèves filtrés.

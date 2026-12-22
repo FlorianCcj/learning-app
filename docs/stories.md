@@ -2,13 +2,20 @@
 
 > One story = one shippable slice, written to be executed by an agent.
 > Id format: `s<number>-<short-slug>` — reused in every pipeline file and in the branch name.
-> **Next unused number: s31.** `s30` est pris par une correction (`docs/tickets/`).
+> **Next unused number: s46.** `s30` est pris par une correction (`docs/tickets/`).
 
 ## Lire l'état des stories
 
 - **s01 à s29 sont livrées** : fusionnées dans `dev` par la PR 20, pas encore en production. État : « merged — production not evidenced ». Elles ont été faites avant ces fichiers : pas de recherche, de plan ni de revue à leur nom, et il n'en manque pas. Aucune commande du cycle n'est à lancer dessus.
+- **s31 à s45 restent à faire** : voir « Reste à faire ». L'état de la relecture est dans `docs/reviews/stories.md`.
 - Une story peut commencer dès que ses dépendances sont fusionnées dans `dev`.
-- Un seul critère reste ouvert : AC2 de `s08-phone-offline`, installer l'app sur de vrais téléphones (CA-99). Il se vérifie en ligne : voir « Open points » de `docs/deployment.md`.
+- Six critères de stories livrées restent ouverts :
+  - AC5 de `s04-choose-session` (CA-09) : « Réviser quand même » n'est pas proposé partout ([issue 64](https://github.com/FlorianCcj/learning-app/issues/64)) ;
+  - AC2 de `s08-phone-offline`, installer l'app sur de vrais téléphones (CA-99) : il se vérifie en ligne, voir « Open points » de `docs/deployment.md` ;
+  - AC5 de `s15-notifications` (CA-48) : la perte d'un accès par un groupe ou un dossier n'est pas annoncée ([issue 59](https://github.com/FlorianCcj/learning-app/issues/59)) ;
+  - AC1 de `s27-export-data` (CA-52) : l'export oublie les decks dont je suis propriétaire ([issue 61](https://github.com/FlorianCcj/learning-app/issues/61)) ;
+  - AC3 de `s29-delete-account` (CA-85) : l'ancienneté d'un accès reçu par un dossier ou un groupe n'est pas comptée ([issue 63](https://github.com/FlorianCcj/learning-app/issues/63)) ;
+  - AC4 de `s29-delete-account` (CA-87) : un groupe est effacé au lieu d'être proposé ([issue 58](https://github.com/FlorianCcj/learning-app/issues/58)).
 - Chaque CA-xx est dans la ligne `Source` d'une seule story, son texte complet est dans `docs/prd.md`. Un CA est terminé quand tous les critères qui le citent sont cochés. CA-89 et CA-90 (images et sons) sont pour plus tard.
 
 ## V1 · Réviser seul
@@ -102,7 +109,7 @@ Delivered: [PR 20](https://github.com/FlorianCcj/learning-app/pull/20), dans `de
 - [x] AC2 — Étant donné une révision du jour finie, ou un deck qui n'a que des cartes nouvelles, quand l'app me propose d'apprendre 20 cartes nouvelles et que je change ce nombre, alors il est repris la fois suivante. (CA-63)
 - [x] AC3 — Étant donné des cartes nouvelles et des cartes fragiles, quand je choisis « Apprendre », alors les nouvelles passent d'abord, puis les fragiles, dans la limite de la taille choisie. (CA-10)
 - [x] AC4 — Étant donné un deck que je bachote, quand je note une carte « à revoir » ou « difficile », alors elle revient dans la session jusqu'à « bien » ou « facile », et l'intervalle global d'une carte qui n'était pas à échéance ne change pas. (CA-11)
-- [x] AC5 — Étant donné un deck qui présente 0 carte, quand je demande à le réviser, alors ses cartes me sont proposées, sauf les suspendues. (CA-09)
+- [ ] AC5 — Étant donné un deck qui présente 0 carte, quand je demande à le réviser, alors ses cartes me sont proposées, sauf les suspendues. (CA-09)
 - [x] AC6 — Étant donné une carte, quand je la suspends pour moi, alors elle ne m'est plus proposée ; quand je la réactive, alors elle reprend sa progression ; quand je la remets à zéro, alors elle redevient nouvelle. (CA-06)
 - [x] AC7 — Étant donné mes decks, quand j'ouvre la liste, alors chacun affiche son nombre de cartes ; sa page dit combien sont nouvelles, fragiles et acquises pour moi. (CA-72)
 
@@ -362,7 +369,7 @@ Delivered: [PR 20](https://github.com/FlorianCcj/learning-app/pull/20), dans `de
 - [x] AC2 — Étant donné une notification sur un objet auquel je n'ai plus accès, quand je la retrouve, alors son texte reste lisible et n'ouvre plus rien. (CA-84)
 - [x] AC3 — Étant donné un type de notification, quand je le désactive, alors l'app ne me montre plus celles de ce type. (CA-23)
 - [x] AC4 — Étant donné un type qui ne se désactive pas, quand j'ouvre les réglages, alors son interrupteur est activé et bloqué, et un point d'information, accessible au clavier, dit pourquoi. (CA-23)
-- [x] AC5 — Étant donné un deck auquel je perds l'accès, quand il m'est rendu, alors j'avais été prévenu de la perte et je retrouve ma progression. (CA-48)
+- [ ] AC5 — Étant donné un deck auquel je perds l'accès, quand il m'est rendu, alors j'avais été prévenu de la perte et je retrouve ma progression. (CA-48)
 - [x] AC6 — Étant donné la seule lecture d'un deck, quand je signale une erreur dans une carte avec un mot, alors ceux qui peuvent modifier la carte le reçoivent avec mon pseudonyme, et je suis prévenu quand c'est traité. (CA-75)
 
 #### Dependencies
@@ -642,7 +649,7 @@ Delivered: [PR 20](https://github.com/FlorianCcj/learning-app/pull/20), dans `de
 — (non notée à l'époque)
 
 #### Acceptance criteria
-- [x] AC1 — Étant donné mon compte, quand j'exporte mes données, alors le fichier contient mes decks, mes cartes, mes étiquettes et ma progression. (CA-52)
+- [ ] AC1 — Étant donné mon compte, quand j'exporte mes données, alors le fichier contient mes decks, mes cartes, mes étiquettes et ma progression. (CA-52)
 - [x] AC2 — Étant donné ce fichier, quand je le lis, alors je n'y trouve aucune donnée personnelle d'une autre personne. (CA-39, CA-52)
 - [x] AC3 — Étant donné un deck exporté en `.apkg`, quand je l'ouvre dans Anki, alors toutes ses cartes y sont. À essayer dans le vrai Anki. (CA-53)
 - [x] AC4 — Étant donné une carte à trous avec un complément, quand je l'exporte vers Anki, alors le complément est conservé. (CA-02)
@@ -688,8 +695,8 @@ Delivered: [PR 20](https://github.com/FlorianCcj/learning-app/pull/20), dans `de
 #### Acceptance criteria
 - [x] AC1 — Étant donné un compte supprimé, quand je me reconnecte avant la fin du délai et que j'annule, alors mes decks, mes droits et ma progression sont intacts. (CA-55)
 - [x] AC2 — Étant donné un compte supprimé, quand le délai passe, alors ma progression et mes données personnelles sont effacées, et les copies de mes decks faites par d'autres restent. (CA-56)
-- [x] AC3 — Étant donné un deck dont j'étais le créateur, quand mon compte est effacé, alors le rôle est proposé au propriétaire que j'ai désigné, sinon au plus ancien propriétaire, sinon à l'utilisateur qui y a accès depuis le plus longtemps, hors lecture publique. (CA-85)
-- [x] AC4 — Étant donné un label dont j'étais le créateur, quand mon compte est effacé, alors il est proposé au propriétaire que j'ai désigné, sinon au plus ancien propriétaire, puis modérateur, gestionnaire, éditeur, lecteur. (CA-87)
+- [ ] AC3 — Étant donné un deck dont j'étais le créateur, quand mon compte est effacé, alors le rôle est proposé au propriétaire que j'ai désigné, sinon au plus ancien propriétaire, sinon à l'utilisateur qui y a accès depuis le plus longtemps, hors lecture publique. (CA-85)
+- [ ] AC4 — Étant donné un label dont j'étais le créateur, quand mon compte est effacé, alors il est proposé au propriétaire que j'ai désigné, sinon au plus ancien propriétaire, puis modérateur, gestionnaire, éditeur, lecteur. (CA-87)
 - [x] AC5 — Étant donné une succession en cours, quand la personne refuse ou ne répond pas à temps, alors le rôle est proposé à la suivante ; en attendant, l'objet garde ses propriétaires et ses droits, et personne ne peut le supprimer. (CA-86)
 - [x] AC6 — Étant donné un deck ou un label auquel personne d'autre n'a accès, quand mon compte est effacé, alors il est effacé ; les cartes que j'ai créées dans un deck passent au créateur de ce deck, ou sont effacées avec lui. (CA-88)
 
@@ -701,16 +708,439 @@ s20-create-group et s28-transfer-deck
 
 ## Reste à faire
 
-Trois règles de `docs/prd.md`, décidées, mais pas codées. Pas encore découpées en stories : `/ztp-stories` leur donnera un numéro, des critères et une complexité.
+Règles de `docs/prd.md` déjà décidées, mais pas encore codées. La liste vient d'une relecture du PRD contre le code, règle par règle (`docs/reviews/stories.md`). Chaque critère cite son CA-xx, ou sa décision quand aucun CA ne le couvre.
 
-| Règle | Ce qui existe | Ce qui manque |
+Les stories sont dans l'ordre où elles peuvent se faire. Les défauts de stories livrées se corrigent à part, par `/ztp-flow ticket:<n°>` :
+
+| Issue | Défaut | Bloque |
 |---|---|---|
-| Suppression de compte, vue par les autres (D-80) | Le délai d'annulation et la succession marchent ; la personne concernée voit « Suppression en cours » | Les autres ne voient ni le pseudonyme barré avec « suppression en cours », ni « compte supprimé », ni « succession en cours » sur l'objet |
-| Délai pour accepter le rôle de créateur (D-67) | Un délai pour toute l'instance (`TRANSFER_ACCEPT_DAYS`) | Le réglage dans chaque deck et chaque label |
-| Filtres du suivi de classe | Nom ou pseudonyme, deck, ajout, part acquise | Le filtre par dernière révision |
+| [58](https://github.com/FlorianCcj/learning-app/issues/58) | Un groupe est effacé avec le compte de son créateur, au lieu d'être proposé à la personne suivante | s34, s38 |
+| [59](https://github.com/FlorianCcj/learning-app/issues/59) | Perdre un accès par un groupe ou un dossier n'est pas annoncé | — |
+| [60](https://github.com/FlorianCcj/learning-app/issues/60) | L'export Anki oublie des étiquettes et des dossiers que je vois | — |
+| [61](https://github.com/FlorianCcj/learning-app/issues/61) | L'export de mes données oublie les decks dont je suis propriétaire, et ne dit pas ce qui manque | — |
+| [62](https://github.com/FlorianCcj/learning-app/issues/62) | Partager un dossier avec un groupe ne demande pas de confirmer | — |
+| [63](https://github.com/FlorianCcj/learning-app/issues/63) | La succession ne compte pas l'ancienneté d'un accès reçu par un dossier ou un groupe | — |
+| [64](https://github.com/FlorianCcj/learning-app/issues/64) | « Bachoter » et « Réviser quand même » ne sont pas proposés partout | — |
+
+### Story s31-tracking-filters — Filtrer le suivi par dernière révision et par dossier
+
+Source: `docs/prd.md`, « Labels : tri personnel, dossiers et groupes » (filtres du suivi) ; D-108, D-153
+
+**Parcours.** J'enseigne à un groupe. Je cherche les élèves qui ne révisent plus, ou je ne regarde que les decks d'un dossier. Les lignes et l'ensemble se recalculent.
+
+#### Complexity
+3
+
+#### Acceptance criteria
+- [ ] AC1 — Étant donné un élève qui a révisé il y a 10 jours et un autre hier, quand je filtre sur « pas révisé depuis 7 jours », alors seul le premier reste, et la progression d'ensemble ne porte que sur lui. (CA-78, D-153)
+- [ ] AC2 — Étant donné un élève qui a révisé il y a 20 jours, quand je filtre sur 14 jours, alors il reste affiché ; quand je filtre sur 30 jours, alors il ne l'est plus. (D-153)
+- [ ] AC3 — Étant donné un élève qui n'a jamais révisé les decks du groupe, quand je filtre sur « pas révisé depuis 30 jours », alors il reste affiché. (D-153)
+- [ ] AC4 — Étant donné un dossier partagé avec le groupe, quand je le choisis seul, alors chaque ligne et la progression d'ensemble ne comptent que ses decks. (D-153)
+- [ ] AC5 — Étant donné un deck partagé avec le groupe, quand je le choisis seul, alors chaque ligne et la progression d'ensemble ne comptent que lui. (D-153)
+- [ ] AC6 — Étant donné un dossier choisi, quand j'ajoute « moins de 50 % acquis » ou « pas révisé depuis 7 jours », alors la part acquise et la date ne portent que sur ses decks. (CA-78, D-153)
+- [ ] AC7 — Étant donné un deck ou un dossier qui n'est pas partagé avec le groupe, quand je demande le suivi dessus, alors c'est refusé, API comprise, et la liste proposée ne le montre pas. (CA-79)
+- [ ] AC8 — Étant donné un élève qui a arrêté le partage, quand j'utilise un de ces filtres, alors il n'apparaît pas, et rien ne dit quand il a révisé, API comprise. (CA-77)
+- [ ] AC9 — Étant donné un deck et un dossier demandés ensemble, quand l'API reçoit la demande, alors elle la refuse ; l'écran n'a qu'un seul champ pour les deux. (D-153)
+
+#### Dependencies
+s23-class-tracking
+
+#### Agentic notes
+- Écrans, dans `docs/storyboards.html` : « Suivre sa classe » (filtre « Dernière révision ▾ », dossier « 2nde ▾ »)
+- Code : `api/src/learning_app_api/services/class_tracking.py` (`Filters`, `_kept`, `_line`, `_sum`), `routes/class_tracking.py`, `store/class_tracking.py` (`group_decks` connaît déjà les dossiers donnés au groupe), `web/app/groups/[id]/tracking/tracking-filters.tsx` et `page.tsx`. Pas de migration.
+- La dernière révision est déjà calculée et affichée, par deck et par élève (`last_review`).
+- **Piège :** le filtre par deck livré ne fait que cacher des élèves ; seul, il ne change ni les lignes ni le total. AC5 change donc un comportement existant, et ses tests.
+- Les filtres ne touchent pas l'évolution semaine par semaine d'un élève, qui porte toujours sur tous les decks du groupe (D-139).
+- Un deck peut être dans un dossier **et** donné directement au groupe : il ne compte qu'une fois.
+- Contrat d'API : parcours complet.
+
+### Story s32-transfer-deadline — Régler le délai pour accepter le rôle de créateur
+
+Source: `docs/prd.md`, « Partage et droits » (transmission du rôle) ; D-67, D-154
+
+**Parcours.** Dans les réglages de mon deck, de mon étiquette ou de mon dossier, je choisis combien de jours une personne a pour accepter le rôle de créateur. Sans réglage, le délai de l'instance s'applique.
+
+#### Complexity
+3
+
+#### Acceptance criteria
+- [ ] AC1 — Étant donné un deck réglé à 10 jours par son créateur ou un propriétaire, quand le créateur propose le rôle, alors la demande affiche une date limite dans 10 jours. (CA-38)
+- [ ] AC2 — Étant donné une étiquette ou un dossier réglé à 10 jours, quand le créateur propose le rôle, alors la date limite est dans 10 jours. (CA-38)
+- [ ] AC3 — Étant donné un deck sans délai réglé, quand le rôle est proposé, alors le délai de l'instance s'applique, et les réglages l'affichent. (D-67)
+- [ ] AC4 — Étant donné une carte d'un deck réglé à 10 jours, quand son créateur en propose le rôle, alors la date limite est dans 10 jours. (D-67)
+- [ ] AC5 — Étant donné un droit de gestion, d'édition ou de lecture, quand je veux changer le délai, alors c'est refusé, API comprise. (D-67)
+- [ ] AC6 — Étant donné un dossier réglé à 10 jours, quand le compte de son créateur est effacé et que la succession commence, alors chaque personne a 10 jours pour répondre. (D-67, D-80)
+- [ ] AC7 — Étant donné une demande déjà envoyée, quand le délai change, alors sa date limite ne change pas ; la demande suivante prend le nouveau délai. (D-154)
+- [ ] AC8 — Étant donné un délai de 0 jour, ou au-delà du maximum de l'instance, quand je l'enregistre, alors il est refusé avec la limite. (D-154)
+
+#### Dependencies
+s28-transfer-deck et s29-delete-account
+
+#### Agentic notes
+- Écrans, dans `docs/storyboards.html` : « Transmettre le rôle de créateur ». Le panneau actuel (`web/components/access/transfer-panel.tsx`) n'est montré qu'au créateur : un propriétaire doit pouvoir atteindre le réglage.
+- Code : `services/transfers.py` lit `transfer_accept_days` à deux endroits, `_ask` et `offer_in_succession` ; les deux doivent suivre le réglage de l'objet. Aussi `store/tables.py` (`Deck`, `Label`), les routes et le contrat.
+- Migration : une colonne par table, vide par défaut, compatible avec la version précédente (D-145).
+- Le maximum est une variable d'environnement, 365 jours par défaut, dans `config.py`, `.env.example` et `docker-compose.yml`.
+- Les groupes sont dans s38 : leur rôle de créateur ne se transmet pas encore.
+- `TRANSFER_CREATOR_REPLY_DAYS`, le délai de réponse du créateur, reste un réglage de l'instance (D-67).
+- Migration et contrat d'API : parcours complet.
+
+### Story s33-show-account-being-deleted — Voir sur un deck ou un dossier qu'un compte est en cours de suppression
+
+Source: `docs/prd.md`, « Suppression de compte » ; D-80
+
+**Parcours.** Une personne avec qui je partage des decks a supprimé son compte et peut encore changer d'avis. Sur nos decks et nos dossiers, je vois son pseudonyme barré, avec « suppression en cours ». Rien d'autre ne change pour moi.
+
+#### Complexity
+3
+
+#### Acceptance criteria
+- [ ] AC1 — Étant donné un deck, une carte ou un dossier partagé, quand j'ouvre ses accès pendant le délai d'annulation, alors le pseudonyme de cette personne est barré, avec « suppression en cours », et mes droits n'ont pas changé. (D-80)
+- [ ] AC2 — Étant donné un deck créé par cette personne, quand j'ouvre mes decks, la page du deck ou le catalogue, alors son pseudonyme est montré de la même façon. (D-80)
+- [ ] AC3 — Étant donné un dossier créé par cette personne, ou un deck qu'elle a rangé dans un dossier, quand j'ouvre mes dossiers ou ce dossier, alors son pseudonyme est montré de la même façon. (D-80)
+- [ ] AC4 — Étant donné un lecteur d'écran, quand il lit ce pseudonyme, alors il lit aussi « suppression en cours », en français comme en anglais. (D-80)
+- [ ] AC5 — Étant donné cette personne, quand elle annule la suppression, alors son pseudonyme redevient normal sur tous ces écrans. (CA-55)
+- [ ] AC6 — Étant donné une réponse de l'API qui la nomme, quand je la lis, alors je n'y trouve que son pseudonyme et cet état : ni date d'effacement, ni nom, ni e-mail. (CA-39, D-80)
+- [ ] AC7 — Étant donné une personne sans compte qui lit le deck par un lien de lecture, quand elle l'ouvre, alors rien ne lui dit que ce compte est en cours de suppression, API comprise. (D-97)
+
+#### Dependencies
+s24-public-catalog et s29-delete-account
+
+#### Agentic notes
+- Écrans, dans `docs/storyboards.html` : « Supprimer son compte » (écran « Accès », pseudonyme barré)
+- **À poser ici, réutilisé par s35 et s34 :** une seule source pour l'état dans l'API, et un seul composant du site pour afficher une personne.
+- Code : `pseudonyms()` dans `store/access.py`, puis `services/sharing.py` (`_entries`), `services/decks.py` (`summaries`), `services/folders.py`, `services/labels.py`. `store/catalog.py` lit `User.pseudonym` directement, sans passer par `pseudonyms()`.
+- L'état est la ligne `AccountDeletion` de la personne. Pas de migration attendue.
+- Contrat d'API : parcours complet.
+
+### Story s35-show-deletion-elsewhere — Voir la même chose dans les groupes, les notifications et le reste
+
+Source: `docs/prd.md`, « Suppression de compte » ; D-80, D-157
+
+**Parcours.** La personne dont le compte est en cours de suppression apparaît aussi dans mes groupes, mes notifications et mes demandes. Je la vois partout de la même façon.
+
+#### Complexity
+4
+
+#### Acceptance criteria
+- [ ] AC1 — Étant donné un groupe dont cette personne est créateur, modérateur ou membre, quand j'ouvre le groupe, alors son pseudonyme est barré, avec « suppression en cours ». (D-80)
+- [ ] AC2 — Étant donné une invitation reçue d'elle, ou sa demande d'entrer dans mon groupe, quand je l'ouvre, alors elle est montrée de la même façon. (D-80)
+- [ ] AC3 — Étant donné le suivi de classe, quand j'ouvre la liste des élèves, ou quand je lis qui voit ma progression, alors elle est montrée de la même façon. (D-80)
+- [ ] AC4 — Étant donné une notification ou un signalement d'erreur dans une carte qui vient d'elle, quand je l'ouvre, alors elle est montrée de la même façon. (D-80)
+- [ ] AC5 — Étant donné un deck en suppression où elle a ajouté des cartes, une carte qu'elle a suspendue pour tous, ou une carte partagée seule qu'elle a créée, quand je les ouvre, alors elle est montrée de la même façon. (D-80)
+- [ ] AC6 — Étant donné une demande de transmission envoyée par elle avant de supprimer son compte, quand je l'ouvre, alors elle est montrée de la même façon ; quand je veux accepter pendant le délai, alors c'est refusé, API comprise, car la demande est gelée. (D-80, D-157)
+- [ ] AC7 — Étant donné une demande à qui il restait 5 jours, quand la suppression est annulée 10 jours plus tard, alors personne d'autre n'a été sollicité, et il reste 5 jours pour accepter. (D-157)
+- [ ] AC8 — Étant donné cette personne, quand elle annule la suppression, alors son pseudonyme redevient normal sur tous ces écrans. (CA-55)
+- [ ] AC9 — Étant donné une de ces réponses de l'API, quand je la lis, alors je n'y trouve que son pseudonyme et cet état. (CA-39, D-80)
+
+#### Dependencies
+s15-notifications, s20-create-group, s22-join-group-by-code, s23-class-tracking, s28-transfer-deck et s33-show-account-being-deleted
+
+#### Agentic notes
+- Écrans, dans `docs/storyboards.html` : « Supprimer son compte », « Gérer un groupe », « Suivre sa classe »
+- **Second risque :** le gel d'une demande (AC6, AC7) est une règle, pas un affichage. Elle manque dans le code livré. Le plan la traite en premier, avec ses propres tests ; si le plan dépasse une dizaine de tâches, elle devient une story à part.
+- **À confirmer au plan :** refuser une demande gelée, et le délai de réponse du créateur quand une personne préconisée lui est déjà indiquée. Choix proposé : on peut refuser, et tous les délais s'arrêtent.
+- **Risque :** en oublier un. La liste, dans `api/src/learning_app_api/services/` : `groups.py` (créateur, membres, invitations), `group_links.py` (demandes d'entrée), `class_tracking.py` (lignes, enseignants), `notifications.py`, `card_errors.py`, `transfers.py` (demandes, personne proposée), `trash.py`, `shared_cards.py`, `decks.py` (« suspendue par »), `reports.py` (auteurs de signalements, pour l'administration seule). La refaire au plan avec `grep -rn "pseudonym"`.
+- `groups.py`, `group_links.py`, `class_tracking.py`, `transfers.py` et `reports.py` lisent `User.pseudonym` directement.
+- AC6 et AC7 : dans `services/transfers.py`, ni `answer` ni `advance_transfers` ne regardent si le créateur est en cours de suppression. L'heure du gel est celle de la suppression (`AccountDeletion.asked_at`).
+- Le créateur d'un deck ne doit rien apprendre sur qui l'a signalé (D-73).
+- Réutiliser la source et le composant de s33. Pas de migration attendue.
+- Contrat d'API : parcours complet.
+
+### Story s34-show-succession — Voir qu'un objet attend un nouveau créateur
+
+Source: `docs/prd.md`, « Suppression de compte » ; D-80
+
+**Parcours.** Le créateur d'un deck partagé est parti pour de bon. Je vois « compte supprimé » à sa place et « succession en cours » sur le deck, jusqu'à ce que quelqu'un reprenne le rôle.
+
+#### Complexity
+3
+
+#### Acceptance criteria
+- [ ] AC1 — Étant donné un deck dont le compte du créateur est effacé, quand j'ouvre ses accès, alors je vois « compte supprimé » à la place du pseudonyme, avec « succession en cours ». (D-80)
+- [ ] AC2 — Étant donné ce même deck, quand j'ouvre mes decks ou sa page, alors il reste parmi les decks des autres, avec les deux mentions, et aucune action réservée au créateur ne m'est proposée. (D-80)
+- [ ] AC3 — Étant donné ce même deck s'il est public, ou une de ses cartes partagée seule, quand j'ouvre le catalogue ou « Cartes partagées avec moi », alors je vois les deux mentions. (D-80)
+- [ ] AC4 — Étant donné un dossier ou un groupe dont le compte du créateur est effacé, quand je l'ouvre, alors je vois les deux mentions. (D-80)
+- [ ] AC5 — Étant donné une succession en cours, quand quelqu'un accepte le rôle, alors les deux mentions disparaissent et son pseudonyme est affiché. (D-80)
+- [ ] AC6 — Étant donné une notification, ou une carte suspendue pour tous, qui vient d'un compte effacé, quand je la lis, alors je vois « compte supprimé », sans « succession en cours ». (D-80)
+- [ ] AC7 — Étant donné une réponse de l'API sur cet objet, quand je la lis, alors je n'y trouve ni l'ancien pseudonyme, ni le nom, ni l'e-mail, ni à qui le rôle est proposé. (CA-39, D-80)
+
+#### Dependencies
+s33-show-account-being-deleted, s35-show-deletion-elsewhere et l'issue 58 (pour les groupes, AC4)
+
+#### Agentic notes
+- Écrans, dans `docs/storyboards.html` : « Supprimer son compte » (écran « Accès », « Compte supprimé »)
+- **Piège vérifié :** dans les réponses des decks, `creator: null` veut dire « c'est moi ». Un compte effacé n'a plus de pseudonyme : son deck arrive aussi avec `creator: null`, et l'écran le range dans mes decks (`services/decks.py`, `summaries` ; `web/app/decks/page.tsx` ; `web/app/decks/[id]/page.tsx`). Même code pour les dossiers et les étiquettes (`services/folders.py`, `services/labels.py`). L'API refuse bien ce qui est réservé au créateur ; seul l'affichage se trompe.
+- L'état « succession en cours » est la ligne `Transfer` de l'objet avec `succession`. Un compte effacé est un `User` de type supprimé, sans pseudonyme (`make_tombstone`). Pas de migration attendue.
+- Après l'effacement, une notification perd son auteur (`actor_id` vidé) : distinguer « compte supprimé » d'une notification qui n'a jamais eu d'auteur.
+- Contrat d'API : parcours complet.
+
+### Story s36-group-owners — Avoir plusieurs propriétaires dans un groupe
+
+Source: `docs/prd.md`, « Labels : tri personnel, dossiers et groupes » (propriétaires d'un groupe) ; D-21, D-39, D-108, D-156
+
+**Parcours.** Nous sommes deux à enseigner à la même classe. Je nomme ma collègue propriétaire du groupe : elle le gère et suit la classe comme moi.
+
+#### Complexity
+4
+
+#### Acceptance criteria
+- [ ] AC1 — Étant donné un membre de mon groupe, quand je le nomme propriétaire, alors il renomme le groupe, invite et retire des membres, et nomme des modérateurs et des propriétaires. (D-21, D-39)
+- [ ] AC2 — Étant donné un propriétaire, quand il partage un deck qu'il gère avec le groupe, ou retire son rôle à un autre propriétaire, alors c'est accepté. (D-21, D-68)
+- [ ] AC3 — Étant donné deux propriétaires, quand un seul déclare enseigner au groupe, alors lui seul voit le suivi, API comprise. (CA-76)
+- [ ] AC4 — Étant donné un propriétaire qui n'est pas le créateur, quand il veut supprimer le groupe ou retirer son rôle au créateur, alors c'est refusé, API comprise. (CA-38)
+- [ ] AC5 — Étant donné un modérateur ou un membre, quand il veut nommer ou retirer un propriétaire, alors c'est refusé, API comprise. (CA-47, D-39)
+- [ ] AC6 — Étant donné un propriétaire à qui on retire ce rôle, quand il rouvre le groupe, alors il en est simple membre, il ne voit plus le suivi, et sa déclaration d'enseignement est effacée. (D-108)
+- [ ] AC7 — Étant donné un membre qui a choisi de montrer son nom aux responsables, quand un nouveau propriétaire ouvre le groupe, alors il le voit ; il ne voit pas celui des autres. (D-66, D-96)
+- [ ] AC8 — Étant donné un propriétaire qui enseigne au groupe, quand il le quitte ou en est retiré, puis y revient, alors il est simple membre et ne voit pas le suivi, API comprise. (CA-76, D-108)
+- [ ] AC9 — Étant donné une personne qui n'est pas membre du groupe, quand je veux la nommer propriétaire, alors c'est refusé, API comprise ; un membre, lui, le devient sans nouvel accord. (D-156)
+
+#### Dependencies
+s20-create-group, s22-join-group-by-code et s23-class-tracking
+
+#### Agentic notes
+- Écrans, dans `docs/storyboards.html` : « Gérer un groupe », « Nommer un modérateur » (même geste, un choix de plus)
+- **Risque :** le code confond « propriétaire » et « créateur » : `role_of` et `_owned` (`services/groups.py`), `_taught` et les enseignants (`services/class_tracking.py`), `share_with_group` (`services/sharing.py`), `services/group_links.py`. Un endroit oublié donne trop de droits ou pas assez : un test de refus par droit.
+- Aujourd'hui le créateur n'est pas membre (`Membership`). Un propriétaire nommé l'est. Ce qu'il voit de sa propre progression ne change pas.
+- La déclaration d'enseignement est gardée à part de l'appartenance : `leave_group` et `remove_member` n'y touchent pas aujourd'hui (AC8).
+- Migration : un rôle sur `Membership` et la date où il est obtenu, compatible avec la version précédente (D-145). Cette date donne l'ancienneté (D-38), dont s38 a besoin.
+- Un propriétaire nommé peut quitter le groupe, comme tout membre. **À confirmer au plan :** il n'apparaît plus comme élève dans le suivi, comme le créateur aujourd'hui.
+- Droits, migration et contrat d'API : parcours complet.
+
+### Story s37-name-moderators — Laisser un modérateur en nommer d'autres
+
+Source: `docs/prd.md`, « Labels : tri personnel, dossiers et groupes » (modération) ; D-44
+
+**Parcours.** Je modère un groupe. Je nomme un autre modérateur pour m'aider, et je peux lui retirer ce rôle.
+
+#### Complexity
+2
+
+#### Acceptance criteria
+- [ ] AC1 — Étant donné un modérateur, quand il nomme un membre modérateur, alors ce membre invite et retire des membres. (CA-46, D-44)
+- [ ] AC2 — Étant donné un modérateur, quand il retire la modération à une personne qu'il a nommée, alors elle redevient simple membre. (D-44)
+- [ ] AC3 — Étant donné un modérateur, quand il veut la retirer à une personne nommée par quelqu'un d'autre, ou la retirer du groupe, alors c'est refusé, API comprise. (D-44)
+- [ ] AC4 — Étant donné un propriétaire, quand il retire la modération à n'importe qui, alors c'est accepté. (D-44)
+- [ ] AC5 — Étant donné un simple membre, quand il veut nommer un modérateur, alors c'est refusé, API comprise. (CA-47)
+
+#### Dependencies
+s36-group-owners
+
+#### Agentic notes
+- Écrans, dans `docs/storyboards.html` : « Nommer un modérateur »
+- Code : `set_moderator` et `remove_member` (`services/groups.py`), réservé aujourd'hui au propriétaire.
+- Migration : garder qui a nommé chaque modérateur, et quand. Pour ceux qui existent déjà, l'auteur reste vide (seul un propriétaire peut alors les retirer) et la date est celle de leur entrée dans le groupe.
+- Si le modérateur qui a nommé part ou perd son rôle, ceux qu'il a nommés restent ; un propriétaire s'en charge.
+- Droits, migration et contrat d'API : parcours complet, malgré la complexité (`AGENTS.md`).
+
+### Story s38-transfer-group — Transmettre un groupe
+
+Source: `docs/prd.md`, « Partage et droits » et « Labels » (créateur d'un groupe) ; D-21, D-38, D-67, D-155
+
+**Parcours.** Je change d'école et je confie mon groupe pour de bon. Je propose le rôle de créateur, et je le garde tant que personne n'a accepté.
+
+#### Complexity
+3
+
+#### Acceptance criteria
+- [ ] AC1 — Étant donné un groupe dont je suis le créateur, quand la personne à qui je propose le rôle accepte, qu'elle soit membre du groupe ou non, alors elle en devient créateur et j'en reste propriétaire. (CA-38, D-155)
+- [ ] AC2 — Étant donné une proposition en attente, quand j'annule ou que la personne refuse, alors je garde le rôle. (CA-38)
+- [ ] AC3 — Étant donné un refus ou un délai dépassé, quand l'app m'indique la personne préconisée, alors c'est le plus ancien propriétaire, sinon le plus ancien modérateur, sinon le plus ancien membre. (CA-38, D-155)
+- [ ] AC4 — Étant donné un groupe réglé à 10 jours par son créateur ou un propriétaire, quand le rôle est proposé, par transmission ou par succession, alors la date limite est dans 10 jours. (CA-38, D-67)
+- [ ] AC5 — Étant donné un propriétaire, un modérateur ou un membre, quand il veut proposer le rôle de créateur, alors c'est refusé, API comprise. (CA-38)
+- [ ] AC6 — Étant donné un modérateur ou un membre, quand il veut changer le délai, alors c'est refusé, API comprise. (D-67)
+- [ ] AC7 — Étant donné une personne qui a déjà créé un groupe du même nom, quand elle accepte, alors elle doit d'abord choisir un autre nom pour l'un des deux ; rien n'est transmis avant. (D-155)
+- [ ] AC8 — Étant donné une personne extérieure au groupe, quand elle n'a pas encore accepté, alors elle n'en voit que le nom et qui le propose, API comprise. (D-116, D-155)
+- [ ] AC9 — Étant donné une transmission acceptée, quand le nouveau créateur ouvre le groupe, alors il ne voit pas le suivi tant qu'il n'a pas déclaré enseigner. (CA-76, D-155)
+- [ ] AC10 — Étant donné l'ancien créateur, devenu membre et propriétaire, quand un responsable ouvre le groupe, alors seul son pseudonyme est montré tant qu'il n'a pas choisi de montrer son nom. (CA-67)
+
+#### Dependencies
+s28-transfer-deck, s32-transfer-deadline, s36-group-owners et l'issue 58
+
+#### Agentic notes
+- Écrans, dans `docs/storyboards.html` : « Transmettre le rôle de créateur », « Gérer un groupe »
+- Code : `services/transfers.py`. `_mine` passe par `reached`, qui ne connaît que les étiquettes et les dossiers (`reached_label`) : un groupe y est introuvable. `web/components/access/transfer-panel.tsx` est à placer dans la page du groupe.
+- La personne qui accepte n'est plus membre ; l'ancien créateur devient membre et propriétaire. Les accès donnés au groupe ne changent pas.
+- L'ordre de succession d'un groupe vient de l'issue 58 ; ne pas en écrire un second.
+- Le nom d'un groupe est unique par créateur (`group_name_taken`). AC7 vaut aussi pour une succession.
+- Droits et contrat d'API : parcours complet.
+
+### Story s39-anki-preview — Voir un deck Anki avant de l'importer
+
+Source: `docs/prd.md`, « Import » ; D-74
+
+**Parcours.** Je choisis un fichier `.apkg`. Je vois les decks qu'il contient, leurs premières cartes et ce qui ne sera pas repris. Je change un nom si je veux, puis je confirme.
+
+#### Complexity
+4
+
+#### Acceptance criteria
+- [ ] AC1 — Étant donné un fichier `.apkg` avec deux sous-decks, quand je l'envoie, alors je vois pour chacun son nom, son nombre de cartes et ses premières cartes, et rien n'est encore créé. (D-74)
+- [ ] AC2 — Étant donné cet aperçu, quand le fichier contient des images, des sons ou des notes non reprises, alors je les vois avec la raison avant de confirmer. (D-74)
+- [ ] AC3 — Étant donné cet aperçu, quand je change le nom proposé d'un deck et que je confirme, alors le deck est créé sous ce nom. (D-74)
+- [ ] AC4 — Étant donné cet aperçu, quand je renonce ou que je ne confirme pas à temps, alors aucun deck n'est créé et le contenu lu est effacé. (D-74, D-125)
+- [ ] AC5 — Étant donné un import confirmé deux fois, quand j'ouvre mes decks, alors il n'a été fait qu'une fois. (D-74)
+- [ ] AC6 — Étant donné l'aperçu d'une autre personne, quand je veux l'ouvrir ou le confirmer, alors il est introuvable, API comprise. (D-125)
+- [ ] AC7 — Étant donné une session sans compte, quand j'importe un deck Anki, alors j'ai le même aperçu et le fichier n'est pas gardé. (CA-54)
+
+#### Dependencies
+s26-import-anki
+
+#### Agentic notes
+- Écrans, dans `docs/storyboards.html` : « Importer un deck Anki », et l'aperçu de « Importer un fichier CSV »
+- Le chemin existe pour CSV et Markdown : `ImportDraft`, `preview_import`, `confirm_import`, `delete_old_drafts` (`services/imports.py`), `web/app/import/import-preview.tsx`. À étendre, pas à doubler.
+- **Risque :** la taille. Un paquet Anki peut contenir bien plus de cartes qu'un CSV, et son contenu lu attend la confirmation en base (Turso). Mesurer au plan avec `import_max_cards` cartes ; sinon, renvoyer le fichier à la confirmation.
+- Les limites de temps, de mémoire et de nombre de cartes de `import_anki` valent dès l'aperçu ; la place restante se vérifie à la confirmation.
+- Contrat d'API : parcours complet.
+
+### Story s40-anki-destination — Choisir où va chaque sous-deck Anki
+
+Source: `docs/prd.md`, « Import » ; D-74, D-76
+
+**Parcours.** J'ai déjà un deck « Japonais ». Pour chaque sous-deck du fichier, je choisis un nouveau deck ou un deck que je peux modifier. Les cartes déjà là ne sont pas ajoutées en double.
+
+#### Complexity
+3
+
+#### Acceptance criteria
+- [ ] AC1 — Étant donné un fichier avec deux sous-decks, quand j'en envoie un dans un nouveau deck et l'autre dans « Japonais », alors les cartes arrivent là où je l'ai choisi. (D-74)
+- [ ] AC2 — Étant donné un deck que je peux seulement lire, quand je veux y importer, alors c'est refusé, API comprise, et rien n'est créé, dans aucun deck. (D-74)
+- [ ] AC3 — Étant donné une carte du même type et de même contenu déjà dans le deck choisi, quand j'importe, alors elle n'est pas ajoutée, et l'aperçu et le rapport le disent. (D-76)
+- [ ] AC4 — Étant donné ces cartes identiques, quand je demande dans l'aperçu à les importer quand même, alors elles sont ajoutées. (D-76)
+- [ ] AC5 — Étant donné une carte de même recto mais de verso différent, quand j'importe, alors elle est ajoutée et signalée. (D-76)
+- [ ] AC6 — Étant donné un import dans un deck existant, quand il est fini, alors aucune carte déjà là n'a changé, ni la progression de personne. (D-74)
+- [ ] AC7 — Étant donné le rapport d'un import Anki, quand je demande à importer un autre fichier dans un des decks remplis, alors ce deck est déjà choisi comme destination. (D-74)
+
+#### Dependencies
+s39-anki-preview
+
+#### Agentic notes
+- Écrans, dans `docs/storyboards.html` : « Importer un deck Anki » (« Où importer ? »)
+- Code : `import_anki` et `_sorted_out` (`services/imports.py`). AC7 existe pour CSV et Markdown (`web/app/import/import-report.tsx`), pas dans `anki-report.tsx`. Le tri des doublons du CSV ne connaît que recto/verso : un doublon Anki se juge aussi sur le type (à trous, deux sens).
+- Tout ou rien : un seul refus annule l'import entier, dans une seule transaction.
+- Contrat d'API : parcours complet.
+
+### Story s41-anki-left-out-list — Télécharger ce qu'un import Anki n'a pas repris
+
+Source: `docs/prd.md`, « Import » (rapport) ; D-74
+
+**Parcours.** Mon import Anki est fini. Je télécharge la liste de ce qui n'a pas été repris, pour le compléter à la main.
+
+#### Complexity
+1
+
+#### Acceptance criteria
+- [ ] AC1 — Étant donné un import Anki qui n'a pas tout repris, quand j'ouvre le rapport et que je télécharge la liste, alors le fichier contient chaque élément du rapport avec sa raison, dans ma langue. (D-74, CA-57)
+- [ ] AC2 — Étant donné un import Anki où tout a été repris, quand j'ouvre le rapport, alors le téléchargement n'est pas proposé. (D-74)
+
+#### Dependencies
+s26-import-anki
+
+#### Agentic notes
+- Écrans, dans `docs/storyboards.html` : « Importer un deck Anki » (« Télécharger la liste »)
+- Code : `web/app/import/anki-report.tsx`. Le bouton existe pour CSV et Markdown dans `import-report.tsx` (`saveFile`) : le mettre en commun. Rien à changer dans l'API.
+
+### Story s42-before-deck-deletion — Exporter ou transmettre plutôt que supprimer
+
+Source: `docs/prd.md`, « Partage et droits » (suppression d'un deck) ; D-56
+
+**Parcours.** Je veux supprimer un deck. Avant que je confirme, l'app me rappelle que je peux l'exporter ou le confier à quelqu'un.
+
+#### Complexity
+2
+
+#### Acceptance criteria
+- [ ] AC1 — Étant donné un deck dont je suis le créateur, quand je demande à le supprimer, alors l'app me propose, avant la confirmation, de l'exporter pour Anki ou de transmettre le rôle de créateur. (D-56)
+- [ ] AC2 — Étant donné cette proposition, quand je choisis d'exporter, alors le fichier est téléchargé, le deck n'est pas supprimé, et je peux encore confirmer ou renoncer. (D-56)
+- [ ] AC3 — Étant donné cette proposition, quand je choisis de transmettre, alors j'arrive à l'écran où je propose le rôle, et le deck n'est pas supprimé. (D-56)
+- [ ] AC4 — Étant donné un deck sans carte, quand je demande à le supprimer, alors l'export n'est pas proposé. (D-56)
+- [ ] AC5 — Étant donné une session sans compte, quand je demande à supprimer un deck, alors ni l'export ni la transmission ne sont proposés, car les deux demandent un compte. (CA-54)
+
+#### Dependencies
+s16-delete-restore-deck, s27-export-data et s28-transfer-deck
+
+#### Agentic notes
+- Écrans, dans `docs/storyboards.html` : « Supprimer un deck » (« Plutôt : exporter, transmettre »)
+- Code : `DeleteDialog` dans `web/app/decks/[id]/deck-actions.tsx`. L'export est `/api/decks/{id}/anki`, la transmission est dans `/decks/{id}/access`. Rien à changer dans l'API.
+
+### Story s45-rename-deck — Renommer un deck
+
+Source: `docs/prd.md`, « Partage et droits » (droit d'édition) ; D-42
+
+**Parcours.** Le nom de mon deck ne convient plus. Je le change depuis sa page, et tous ceux qui y ont accès voient le nouveau nom.
+
+#### Complexity
+2
+
+#### Acceptance criteria
+- [ ] AC1 — Étant donné un deck que je peux modifier, quand je le renomme, alors son nouveau nom apparaît dans mes decks, sur sa page, dans ses dossiers et au catalogue, chez tous ceux qui y ont accès. (D-42)
+- [ ] AC2 — Étant donné un deck que je peux seulement lire, public compris, quand je veux le renommer, alors c'est refusé, API comprise, et l'écran ne le propose pas. (D-42)
+- [ ] AC3 — Étant donné un nom vide ou trop long, quand je l'enregistre, alors il est refusé avec la limite, et l'ancien nom reste. (D-42)
+- [ ] AC4 — Étant donné un deck en cours de suppression, quand je veux le renommer, alors c'est refusé, API comprise. (D-56)
+- [ ] AC5 — Étant donné une session sans compte, quand je renomme un de mes decks, alors c'est accepté. (CA-54)
+- [ ] AC6 — Étant donné un deck renommé, quand je le révise, alors ma progression, les droits de chacun et les copies n'ont pas changé. (D-42)
+
+#### Dependencies
+s02-review-cards et s12-delegate-rights
+
+#### Agentic notes
+- Écrans : aucune maquette. Reprendre le geste de « Renommer » une étiquette (`web/app/labels/[id]/label-actions.tsx`), dans le menu de la page du deck (`web/app/decks/[id]/deck-actions.tsx`, montré aujourd'hui au créateur seul).
+- Code : `routes/decks.py`, `services/decks.py`. Le nom se vérifie comme à la création (`create_deck`, `deck_name_max_chars`). Pas de migration.
+- Les noms déjà écrits ailleurs ne changent pas : une notification passée, un signalement et la mention « copié de » gardent l'ancien nom.
+- Contrat d'API : parcours complet, malgré la complexité (`AGENTS.md`).
+
+### Story s43-public-deck-date — Voir quand un deck public a été mis à jour
+
+Source: `docs/prd.md`, « Partage et droits » (fiche d'un deck public) ; D-71, D-158
+
+**Parcours.** Je cherche un deck au catalogue. Avant de l'ajouter ou de le copier, je vois s'il est à jour.
+
+#### Complexity
+2
+
+#### Acceptance criteria
+- [ ] AC1 — Étant donné un deck public, quand j'ouvre le catalogue ou la fiche du deck, alors je vois son nombre de cartes et la date de sa dernière mise à jour. (D-71)
+- [ ] AC2 — Étant donné un deck public, quand une carte est ajoutée, modifiée, déplacée ou supprimée, ou que le deck est renommé, alors sa date de mise à jour change. (D-71)
+- [ ] AC3 — Étant donné un deck public, quand quelqu'un le révise, l'ajoute à ses révisions, le copie ou lui met une étiquette personnelle, alors sa date de mise à jour ne change pas. (D-71)
+
+#### Dependencies
+s24-public-catalog et s45-rename-deck
+
+#### Agentic notes
+- Écrans, dans `docs/storyboards.html` : « Publier, trouver, copier » (« à jour le 12/12/2026 »)
+- Code : `CatalogDeck` (`services/catalog.py`), `store/catalog.py`, `web/app/catalog/page.tsx`, `web/app/decks/[id]/page.tsx`.
+- **À confirmer au plan :** changer les étiquettes publiques ou la langue. Choix proposé : la date ne change pas, car les cartes n'ont pas changé.
+- Un deck n'a aucune date de mise à jour en base : migration, remplie pour les decks existants avec la date de leur carte la plus récente.
+- Les cartes d'exemple de la maquette ne sont pas à faire : la page du deck montre déjà ses cartes (D-158).
+- Migration et contrat d'API : parcours complet, malgré la complexité (`AGENTS.md`).
+
+### Story s44-report-while-reviewing — Signaler un deck public pendant la révision
+
+Source: `docs/prd.md`, « Modération et administration » ; D-71
+
+**Parcours.** En révisant un deck du catalogue, je tombe sur un contenu illicite. Je signale le deck depuis le menu de la carte, puis je reprends ma session.
+
+#### Complexity
+2
+
+#### Acceptance criteria
+- [ ] AC1 — Étant donné une carte d'un deck public créé par quelqu'un d'autre, quand j'ouvre le menu pendant la révision, alors je peux signaler le deck avec une catégorie et un texte. (D-71)
+- [ ] AC2 — Étant donné ce signalement envoyé, quand je reviens à ma session, alors je suis à la même carte et mes notes sont gardées ; le signalement est dans « Mes signalements ». (CA-51, D-71)
+- [ ] AC3 — Étant donné une session qui mélange plusieurs decks, quand je signale depuis une carte, alors c'est bien le deck de cette carte qui est signalé. (D-71)
+- [ ] AC4 — Étant donné une carte d'un deck privé ou d'un deck que j'ai créé, quand j'ouvre le menu, alors signaler le deck n'est pas proposé. (D-71)
+- [ ] AC5 — Étant donné une session sans compte, quand j'ouvre le menu, alors signaler le deck n'est pas proposé, et l'API le refuse. (CA-54)
+
+#### Dependencies
+s25-report-moderate
+
+#### Agentic notes
+- Écrans, dans `docs/storyboards.html` : « Signaler un deck et suivre son signalement »
+- Code : le menu est dans `web/components/review/review-session.tsx`, à côté de « Signaler une erreur » (`ReportError`) : les deux textes doivent bien se distinguer. Le formulaire existe dans `web/app/decks/[id]/report`.
+- La session ne sait pas aujourd'hui si le deck d'une carte est public et créé par un autre : à ajouter à la réponse.
+- Contrat d'API : parcours complet, malgré la complexité (`AGENTS.md`).
 
 ## À venir
 
-Aucune story pour l'instant. Une nouveauté commence par `/ztp-intent`, puis `/ztp-stories <id>` l'ajoute ici. Un bug reste dans les issues GitHub : `/ztp-flow ticket:<n°>`.
+Une nouveauté commence par `/ztp-intent`, puis `/ztp-stories <id>` l'ajoute ici. Un bug reste dans les issues GitHub : `/ztp-flow ticket:<n°>`.
 
-Idées déjà notées, sans décision : « Idées hors lot » de `assets/archives/lots.md`, sauf les trois règles ci-dessus, et « Pour plus tard » (P-1 à P-6) de `assets/archives/docs/DECISIONS.md`.
+Idées déjà notées, sans décision : « Idées hors lot » de `assets/archives/lots.md`, sauf les règles ci-dessus, et « Pour plus tard » (P-1 à P-6) de `assets/archives/docs/DECISIONS.md`.
