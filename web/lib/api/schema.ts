@@ -2083,6 +2083,8 @@ export interface components {
             expires_at: string | null;
             /** Group */
             group: string | null;
+            /** Folder Id */
+            folder_id: string | null;
         };
         /** AccessesAnswer */
         AccessesAnswer: {

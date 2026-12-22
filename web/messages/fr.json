@@ -491,6 +491,8 @@
       "group": "via le groupe « {via} »",
       "public": "deck public"
     },
+    "folders": "Dossiers où il est rangé",
+    "foldersAbout": "Le retirer d'un dossier retire l'accès que ce dossier donne.",
     "byMe": "ajouté par vous",
     "expires": "périme le {date}",
     "hiddenInvitation": "Invitation en attente",

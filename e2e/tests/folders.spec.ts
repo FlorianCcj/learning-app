@@ -158,3 +158,38 @@ test("je suis un dossier : un deck qu'on y range entre dans mes révisions @CA-6
   ).toBeVisible();
   await sam.leave();
 });
+
+test("je sors mon deck du dossier d'une autre personne, sans avoir accès à ce dossier @CA-33", async ({
+  page,
+  browser,
+}) => {
+  await signIn(page);
+  await createCards(page, "Secret", [["ADN", "noyau"]]);
+  const url = page.url();
+  const sam = await someoneElse(browser);
+  const nina = await someoneElse(browser);
+  await page.getByRole("link", { name: "Partager" }).click();
+  await share(page, sam.pseudonym, "Gestion");
+
+  await sam.page.goto(url);
+  await tag(sam.page, "Labo");
+  await sam.page.getByRole("link", { name: "Labo" }).click();
+  await sam.page.getByRole("link", { name: "Partager l'étiquette" }).click();
+  await sam.page.getByLabel("Pseudonyme ou e-mail").fill(nina.pseudonym);
+  await sam.page.getByRole("button", { name: "Partager" }).click();
+  await sam.page.getByRole("dialog").getByRole("button", { name: "Partager" }).click();
+  await expect(access(sam.page, nina.pseudonym)).toBeVisible();
+
+  await page.goto(`${url}/access`);
+  await expect(page.getByRole("heading", { name: "Dossiers où il est rangé" })).toBeVisible();
+  await expectReadable(page);
+  await page.getByRole("button", { name: "Retirer du dossier : Labo" }).click();
+  await expect(page.getByRole("heading", { name: "Dossiers où il est rangé" })).toHaveCount(0);
+
+  await nina.page.goto(url);
+  await expect(
+    nina.page.getByRole("heading", { name: "Cette page n'existe pas" }),
+  ).toBeVisible();
+  await sam.leave();
+  await nina.leave();
+});

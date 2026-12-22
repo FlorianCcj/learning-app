@@ -68,6 +68,9 @@ class Access:
     expires_at: datetime | None = None
     # The name of the group whose members it reaches, instead of a person.
     group: str | None = None
+    # The folder that holds the object and gives this access: who manages the object can take it
+    # out, even without reaching the folder (#44).
+    folder_id: UUID | None = None
 
 
 @dataclass(frozen=True)
@@ -403,13 +406,17 @@ def _entries(session: Session, person: UUID | None, target: Target, mine: Right)
         for grant in given:
             if grant.group_id:
                 path = through_folder(Path(Right(grant.right), Origin.DIRECT), folder.id)
-                found.append(of_group(grant, path, folder.name, None))
+                access = of_group(grant, path, folder.name, None)
+                found.append(replace(access, folder_id=folder.id))
+        # Open to a link or an invitation only: it is shown all the same, to be taken out of (#44).
+        alone = not given
         given = [grant for grant in given if grant.user_id]
         held = [(folder.creator_id, Right.CREATE), *((g.user_id, Right(g.right)) for g in given)]
         for user, right in held:
-            if user != target.creator_id:
+            if user != target.creator_id or alone:
                 path = through_folder(Path(right, Origin.DIRECT), folder.id)
-                found.append(entry(user, path.right, path.origin, via=folder.name))
+                access = entry(user, path.right, path.origin, via=folder.name)
+                found.append(replace(access, folder_id=folder.id))
     return found
 
 
@@ -423,6 +430,7 @@ def _through_deck(entry: Access, deck: Deck) -> Access:
         via=entry.via or deck.name,
         removable=False,
         expires_at=None,
+        folder_id=None,
     )
 
 

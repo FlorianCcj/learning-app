@@ -111,13 +111,16 @@ def take_out(
     deck_id: UUID | None = None,
     card_id: UUID | None = None,
 ) -> None:
-    """By whoever edits the folder, or manages the object."""
+    """By whoever edits the folder, or manages the object, even without reaching the folder: its
+    creator must be able to take back what someone else shared there (D-39, #44)."""
     with context.database.write() as session:
-        label, path = reached_label(session, person, label_id)
         found, right = _object(session, person, deck_id, card_id, Right.READ)
-        if path.right < Right.EDIT and right < Right.MANAGE:
-            raise Forbidden
-        store.remove_items(session, [label.id], found)
+        folders = {folder.id for folder in access_store.folders_of(session, found, clock.now())}
+        if right < Right.MANAGE or label_id not in folders:
+            _, path = reached_label(session, person, label_id)
+            if path.right < Right.EDIT and right < Right.MANAGE:
+                raise Forbidden
+        store.remove_items(session, [label_id], found)
 
 
 def stop_sharing(context: Context, person: UUID | None, label_id: UUID, *, now: datetime) -> None:
