@@ -17,6 +17,10 @@ ASIDE = ("deck column", "notetype column", "guid column")
 IGNORED = {"columns", "notetype"}
 LABELS = {"tags", "public tags", "deck labels"}
 LABELS_COLUMN = "tags column"
+# Python's reader refuses a cell of more than 131,072 characters by default. Without a limit, how a
+# row ends depends only on whether a quote is open, which `_cut` relies on (#45). The size of the
+# file is limited, and a card too long is refused later.
+csv.field_size_limit(1_000_000_000)
 
 
 @dataclass(frozen=True)
@@ -122,19 +126,27 @@ def _cut(lines: list[str], start: int, separator: str) -> Iterator[tuple[int, li
     """Each row and the index of its first line; None for a row whose quotes are wrong.
 
     Reading starts again on the line after a wrong one: a forgotten quote must not swallow
-    the rest of the file.
+    the rest of the file. A quote still open at the start of a line up to `doomed` is known to
+    end badly, so no line is read again for each quote before it (#45).
     """
-    index = start
+    index, doomed = start, -1
+
+    def rest(place: int) -> Iterator[str]:
+        for at in range(place, len(lines)):
+            if index < at <= doomed:
+                raise csv.Error
+            yield lines[at] + "\n"
+
     while index < len(lines):
-        rest = (lines[place] + "\n" for place in range(index, len(lines)))
-        reader = csv.reader(rest, delimiter=separator, strict=True)
         first = index
+        reader = csv.reader(rest(first), delimiter=separator, strict=True)
         try:
             for cells in reader:
                 yield index, cells
                 index = first + reader.line_num
             return
         except csv.Error:
+            doomed = max(doomed, first + reader.line_num - 1)
             yield index, None
             index += 1
 
