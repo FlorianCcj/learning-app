@@ -48,6 +48,8 @@ class AccessAnswer(BaseModel):
     expires_at: datetime | None
     # Instead of a person, the members of this group.
     group: str | None
+    # The folder that gives this access, from which the object can be taken out.
+    folder_id: UUID | None
 
 
 class AccessesAnswer(BaseModel):

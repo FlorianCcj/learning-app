@@ -7,6 +7,7 @@ import {
   getReadingLinks,
   getTransfer,
 } from "@/app/decks/data";
+import { TakeOut } from "@/components/labels/take-out";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { GroupShareForm } from "./group-share-form";
@@ -36,6 +37,11 @@ export async function AccessPanel({ target, confirm }: Props) {
   // Un lien ouvre un deck ou un dossier, jamais une carte seule (D-97).
   const links = target.kind !== "card" && days !== null && uses !== null;
   const date = new Intl.DateTimeFormat(locale, { dateStyle: "long" });
+  // Qui gère l'objet peut l'en sortir, même sans avoir accès au dossier (D-39).
+  const folders = new Map(
+    entries.flatMap(({ folder_id: id, via }) => (id ? [[id, via ?? ""] as const] : [])),
+  );
+  const item = target.kind === "card" ? { cardId: target.id } : { deckId: target.id };
 
   function nameOf({ name, origin, group }: Access) {
     if (group !== null) return t("groupName", { name: group });
@@ -82,6 +88,22 @@ export async function AccessPanel({ target, confirm }: Props) {
           ))}
         </ul>
       </section>
+      {folders.size > 0 && (
+        <section className="flex flex-col gap-3">
+          <h2 className="text-xl">{t("folders")}</h2>
+          <p>{t("foldersAbout")}</p>
+          <ul className="flex flex-col gap-3">
+            {[...folders].map(([id, name]) => (
+              <li key={id}>
+                <Card className="flex flex-wrap items-center justify-between gap-3">
+                  <span className="min-w-0 font-semibold wrap-anywhere">{name}</span>
+                  <TakeOut labelId={id} item={item} name={name} tag={false} />
+                </Card>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {links && (
         <ReadingLinks
           target={target}

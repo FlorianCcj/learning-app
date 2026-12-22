@@ -329,3 +329,70 @@ def test_who_reaches_a_card_and_how(context: Context, alice: UUID, sam: UUID) ->
         ("nina", Origin.DECK, "Analyse"),
         ("sam_k", Origin.FOLDER, "Maths"),
     } <= found
+
+
+@pytest.mark.parametrize("alone", [False, True])
+def test_who_manages_an_object_takes_it_out_of_a_folder_out_of_reach(
+    context: Context, alice: UUID, sam: UUID, alone: bool
+) -> None:
+    """#44, D-39: managing the object is enough, without seeing the rest of the folder."""
+    account(context, "nina_p")
+    deck = new_deck(context, alice, "Secret")
+    (card,) = cards_in(context, alice, deck, 1)
+    kind, target = (TargetKind.CARD, card) if alone else (TargetKind.DECK, deck)
+    item = {"card_id": card} if alone else {"deck_id": deck}
+    share(context, alice, kind, target, "sam_k", Right.MANAGE, now=NOW)
+    label, _ = folder(context, sam, "nina_p")
+    put_in(context, sam, label, **item, now=NOW)
+    given = list_accesses(context, alice, kind, target).entries
+    revoke(context, alice, next(e.id for e in given if e.name == "sam_k" and e.id), now=NOW)
+
+    through = {
+        (entry.via, entry.folder_id)
+        for entry in list_accesses(context, alice, kind, target).entries
+        if entry.origin is Origin.FOLDER
+    }
+    assert through == {("Maths", label)}
+    with pytest.raises(NotFound):
+        read_label(context, alice, label, now=NOW)
+    take_out(context, alice, label, **item)
+    assert [e.name for e in list_accesses(context, alice, kind, target).entries] == ["alice_d"]
+
+
+def test_a_folder_that_only_a_link_opens_is_shown_to_who_manages_the_deck(
+    context: Context, alice: UUID, sam: UUID
+) -> None:
+    """#44: nobody has a right on it yet, but the link already shows the deck."""
+    deck = new_deck(context, alice, "Analyse")
+    share(context, alice, TargetKind.DECK, deck, "sam_k", Right.OWN, now=NOW)
+    label = tag(context, alice, deck)
+    create_link(context, alice, LABEL, label, max_uses=5, days=3, now=NOW)
+    entries = list_accesses(context, sam, TargetKind.DECK, deck).entries
+    assert [entry.folder_id for entry in entries if entry.folder_id] == [label]
+    take_out(context, sam, label, deck_id=deck)
+    entries = list_accesses(context, sam, TargetKind.DECK, deck).entries
+    assert not [entry for entry in entries if entry.folder_id]
+
+
+def test_nobody_takes_an_object_out_of_the_tag_of_someone_else(
+    context: Context, alice: UUID, sam: UUID
+) -> None:
+    """#44: a tag is seen by nobody else, not even by who manages what it holds."""
+    deck = new_deck(context, alice, "Analyse")
+    share(context, alice, TargetKind.DECK, deck, "sam_k", Right.READ, now=NOW)
+    label = tag(context, sam, deck)
+    with pytest.raises(NotFound, match="label_not_found"):
+        take_out(context, alice, label, deck_id=deck)
+    assert decks_in(context, sam, label) == ["Analyse"]
+
+
+def test_a_folder_out_of_reach_keeps_what_i_do_not_manage(
+    context: Context, alice: UUID, sam: UUID
+) -> None:
+    """#44: reading or editing a deck does not take it out of a folder."""
+    nina = account(context, "nina_p")
+    label, deck = folder(context, alice, "sam_k")
+    share(context, alice, TargetKind.DECK, deck, "nina_p", Right.EDIT, now=NOW)
+    with pytest.raises(NotFound, match="label_not_found"):
+        take_out(context, nina, label, deck_id=deck)
+    assert decks_in(context, sam, label) == ["Analyse"]

@@ -8244,6 +8244,18 @@
               }
             ],
             "title": "Group"
+          },
+          "folder_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Folder Id"
           }
         },
         "type": "object",
@@ -8257,7 +8269,8 @@
           "given_by_me",
           "removable",
           "expires_at",
-          "group"
+          "group",
+          "folder_id"
         ],
         "title": "AccessAnswer",
         "description": "`name`: a pseudonym, or the address that the person who asks typed themselves; null for an\ninvitation sent by someone else."

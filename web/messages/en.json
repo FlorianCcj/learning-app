@@ -491,6 +491,8 @@
       "group": "through the group “{via}”",
       "public": "public deck"
     },
+    "folders": "Folders that hold it",
+    "foldersAbout": "Taking it out of a folder removes the access that this folder gives.",
     "byMe": "added by you",
     "expires": "expires on {date}",
     "hiddenInvitation": "Pending invitation",
