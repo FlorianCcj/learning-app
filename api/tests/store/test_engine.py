@@ -5,7 +5,7 @@ from datetime import UTC, datetime, timedelta, timezone
 
 import pytest
 from sqlalchemy import ForeignKey, MetaData, func, select, text, update
-from sqlalchemy.exc import IntegrityError, StatementError
+from sqlalchemy.exc import DBAPIError, IntegrityError, StatementError
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 from learning_app_api.store.engine import Database, writer
@@ -144,3 +144,11 @@ def test_search_ignores_accents_and_case(sample: Database) -> None:
         found = session.execute(text("SELECT * FROM sample_search WHERE front MATCH 'eleve'"))
 
         assert found.scalars().all() == ["Élève"]
+
+
+def test_an_error_never_shows_what_was_sent(database: Database) -> None:
+    """#52, D-60: these messages end up in the logs."""
+    with pytest.raises(DBAPIError) as failure, database.read() as session:
+        session.execute(text("SELECT :email FROM nowhere"), {"email": "nina@example.com"})
+    assert "nowhere" in str(failure.value)
+    assert "nina@example.com" not in str(failure.value)
