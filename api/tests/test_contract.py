@@ -91,7 +91,8 @@ def test_interactive_documentation_is_only_for_development(
         "google_client_id": "id",
         "google_client_secret": "secret",
         "session_secret": "x" * 40,
-        "cron_secret": "x" * 40,
+        "cron_secret": "y" * 40,
+        "admin_google_ids": "",
         "client_ip_header": "x-vercel-forwarded-for",
     }
     assert make_client(**settings).get(f"{PREFIX}/docs").status_code == expected

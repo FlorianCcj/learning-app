@@ -24,8 +24,8 @@ x-api: &api
     CRON_SECRET: ${CRON_SECRET:-local-only-cron-secret}
     GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
     GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
-    # With the Google mock: whoever signs in with admin@example.com.
-    ADMIN_GOOGLE_IDS: ${ADMIN_GOOGLE_IDS:-mock:admin@example.com}
+    # With the Google mock: whoever signs in with admin@example.com. Empty: nobody.
+    ADMIN_GOOGLE_IDS: ${ADMIN_GOOGLE_IDS-mock:admin@example.com}
     ANONYMOUS_ENABLED: ${ANONYMOUS_ENABLED:-true}
     SESSION_DAYS: ${SESSION_DAYS:-30}
     DECK_NAME_MAX_CHARS: ${DECK_NAME_MAX_CHARS:-100}
