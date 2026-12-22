@@ -258,7 +258,7 @@ stateDiagram-v2
   proposée --> épuisée : plus personne
 ```
 
-À la suppression d'un compte, l'étape « à confirmer » disparaît. L'ordre de succession (D-38) est une fonction pure de `domain/succession`.
+Tant que le créateur peut annuler la suppression de son compte, sa demande est gelée : ni acceptation, ni passage à la personne suivante, et le temps restant est gardé (D-157, pas encore codé : s35). Une fois le compte effacé, l'étape « à confirmer » disparaît. L'ordre de succession (D-38) est une fonction pure de `domain/succession`.
 
 Effacer un compte vide la ligne `users` (identifiant Google, e-mail, pseudonyme, nom). Une ligne sans donnée personnelle reste tant qu'un objet attend un nouveau créateur, puis disparaît.
 
@@ -431,7 +431,6 @@ Chacune est une variable d'environnement, documentée dans `.env.example` (D-134
 | `CARD_UNDO_SECONDS` | 10 | Annuler la suppression d'une carte (D-100) |
 | `CARD_FIELD_MAX_CHARS` | 10000 | Longueur d'une face |
 | `DECK_NAME_MAX_CHARS` | 100 | Longueur du nom d'un deck |
-| `CATALOG_SAMPLE_CARDS` | 5 | Cartes d'exemple (D-71) |
 | `PUBLIC_TAGS_MAX`, `PUBLIC_TAG_MAX_CHARS` | 5, 30 | Étiquettes publiques (D-111) |
 | `NEW_CARDS_PER_SESSION` | 20 | Proposition de départ, réglable par chacun (D-93) |
 | `DAY_START_HOUR_UTC` | 2 | Début du jour, en UTC (D-136) |
