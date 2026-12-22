@@ -293,7 +293,7 @@ docker compose build api
 make rollback TO=0001
 ```
 
-La première ligne est nécessaire sur un Mac : le pilote de Turso n'existe que pour Linux sur processeur Intel ou AMD (D-144). Elle donne aussi un nom à part, pour ne pas toucher à l'app locale. Sans `make rollback`, `docker compose run --rm migrate` applique à la main les migrations manquantes. Fermer le terminal à la fin, pour ne pas rester branché sur la base en ligne.
+La première ligne est nécessaire sur un Mac : le pilote de Turso n'existe que pour Linux sur processeur Intel ou AMD (D-144). Elle donne aussi un nom à part, pour ne pas toucher à l'app locale. Sans `make rollback`, `docker compose run --rm migrate python -m learning_app_api.store.migrate --online` applique à la main les migrations manquantes. Fermer le terminal à la fin, pour ne pas rester branché sur la base en ligne.
 
 **Les données.** Turso garde 24 heures d'historique avec l'offre gratuite. La restauration crée une autre base (heure en UTC) :
 

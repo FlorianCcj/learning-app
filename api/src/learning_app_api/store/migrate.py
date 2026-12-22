@@ -2,11 +2,12 @@
 
 `python -m learning_app_api.store.migrate` runs before the API starts; running it again
 changes nothing. With `--undo-to 0004`, it goes back to that version instead, and what the
-later migrations added is lost.
+later migrations added is lost. `--online` applies the missing migrations to an online database
+from this machine. These two read the address of the database and its token only.
 """
 
 from argparse import ArgumentParser
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from functools import cache
 
 from alembic import command
@@ -16,7 +17,7 @@ from alembic.script import ScriptDirectory
 from sqlalchemy import Connection
 from sqlalchemy.orm import Session
 
-from learning_app_api.config import Settings
+from learning_app_api.config import DatabaseSettings, Settings
 from learning_app_api.store.engine import Database, open_engine, writer
 
 
@@ -84,13 +85,23 @@ def refuse_broken_links(connection: Connection) -> None:
         raise RuntimeError(f"a migration leaves rows of {broken[0]} that point to nothing")
 
 
-if __name__ == "__main__":
-    settings = Settings()
-    token = settings.database_auth_token
-    database = (settings.database_url, token.get_secret_value() if token else None)
+def read_arguments(
+    arguments: Sequence[str] | None = None,
+) -> tuple[tuple[str, str | None], str | None]:
+    """The database, and the version to go back to. Changing an online database from this machine
+    is only done when asked for: otherwise `Settings` refuses it, as when the app starts (#55)."""
     parser = ArgumentParser()
     parser.add_argument("--undo-to", metavar="REVISION", choices=revisions())
-    if target := parser.parse_args().undo_to:
+    parser.add_argument("--online", action="store_true")
+    asked = parser.parse_args(arguments)
+    settings = DatabaseSettings() if asked.undo_to or asked.online else Settings()
+    token = settings.database_auth_token
+    return (settings.database_url, token.get_secret_value() if token else None), asked.undo_to
+
+
+if __name__ == "__main__":
+    database, target = read_arguments()
+    if target:
         undo(*database, target=target)
     else:
         migrate(*database)

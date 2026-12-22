@@ -93,7 +93,15 @@ def test_every_setting_is_documented_and_passed_to_the_container(name: str) -> N
 
 @pytest.mark.parametrize(
     "online",
-    [{"public_url": "https://example.org"}, {"vercel": True}],
+    [
+        {"public_url": "https://example.org"},
+        {"vercel": True},
+        # #55: the database of the real users, from this machine.
+        {"database_url": "libsql://example.turso.io"},
+        {"database_url": "https://example.turso.io"},
+        {"database_url": "http://example.org"},
+        {"database_url": "http://[2001:db8::1]:8080"},
+    ],
 )
 def test_development_is_refused_once_online(make_settings, online) -> None:
     """#34: a development mode online would open the fake Google login to anyone (D-85)."""
@@ -107,3 +115,18 @@ def test_development_is_refused_once_online(make_settings, online) -> None:
 )
 def test_development_stays_on_this_machine(make_settings, url: str) -> None:
     assert make_settings(app_env="development", auth_mode="mock", public_url=url).app_env
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "sqlite:///dev.db",
+        "http://localhost:8080",
+        "http://127.0.0.1:8080",
+        "http://database:8080",
+        "http://host.docker.internal:8080",
+    ],
+)
+def test_development_uses_a_database_of_this_machine(make_settings, url: str) -> None:
+    """#55: a file, or the test server of `make test-turso`."""
+    assert make_settings(app_env="development", database_url=url).database_url == url
