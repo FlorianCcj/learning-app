@@ -33,7 +33,7 @@ TRIVY ?= trivy
 TRIVY_FLAGS ?= --quiet --exit-code 1 --severity HIGH,CRITICAL
 TRIVY_SKIP = --skip-dirs '**/node_modules' --skip-dirs '**/.venv' --skip-dirs '**/.next' --skip-files '**/.env'
 
-.PHONY: help install up down check check-api check-web test-stack test-e2e test-turso dev-api contract migration rollback deadlines security audit security-images version
+.PHONY: help install up down check check-api check-web test-stack test-e2e test-turso dev-api contract migration rollback deadlines security audit security-images version deploy-tools
 
 help: ## List the commands
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
@@ -104,6 +104,10 @@ security-images: ## Vulnerabilities in the two Docker images
 	docker compose build
 	$(TRIVY) image $(TRIVY_FLAGS) --ignore-unfixed --scanners vuln learning-app-api:$(APP_VERSION)
 	$(TRIVY) image $(TRIVY_FLAGS) --ignore-unfixed --scanners vuln learning-app-web:$(APP_VERSION)
+
+deploy-tools: ## Vercel and Turso command-line tools, in tools/ only
+	cd tools && pnpm install --frozen-lockfile
+	./tools/install-turso.sh
 
 version: ## Print the version that a build would carry
 	@echo "$(APP_VERSION) ($(APP_COMMIT))"

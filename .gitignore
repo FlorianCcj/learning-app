@@ -24,6 +24,10 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 
+# command-line tools installed by `make deploy-tools`
+/tools/node_modules/
+/tools/bin/
+
 # decks from protected works: only the empty folder is committed
 /decks/private-not-commit/*
 !/decks/private-not-commit/.gitkeep

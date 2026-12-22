@@ -1,0 +1,9 @@
+{
+  "name": "tools",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "vercel": "69.6.0"
+  },
+  "packageManager": "pnpm@12.29.0"
+}
