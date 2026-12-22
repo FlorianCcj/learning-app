@@ -9444,6 +9444,7 @@
               "format": "uuid"
             },
             "type": "array",
+            "maxItems": 500,
             "title": "Deck Ids",
             "default": []
           },
@@ -9453,6 +9454,7 @@
               "format": "uuid"
             },
             "type": "array",
+            "maxItems": 500,
             "title": "Label Ids",
             "default": []
           }
@@ -10031,6 +10033,7 @@
               "type": "string"
             },
             "type": "array",
+            "maxItems": 100,
             "title": "Deck",
             "default": []
           },
@@ -10039,6 +10042,7 @@
               "type": "string"
             },
             "type": "array",
+            "maxItems": 100,
             "title": "Public Tags",
             "default": []
           },
@@ -10047,6 +10051,7 @@
               "type": "string"
             },
             "type": "array",
+            "maxItems": 100,
             "title": "All Cards",
             "default": []
           },
@@ -10413,6 +10418,7 @@
               "type": "string"
             },
             "type": "array",
+            "maxItems": 100,
             "title": "Names"
           }
         },
@@ -10821,6 +10827,7 @@
               "format": "uuid"
             },
             "type": "array",
+            "maxItems": 500,
             "title": "Deck Ids",
             "default": []
           },
@@ -10830,6 +10837,7 @@
               "format": "uuid"
             },
             "type": "array",
+            "maxItems": 500,
             "title": "Label Ids",
             "default": []
           },
@@ -11660,6 +11668,7 @@
           "header_not_applied",
           "column_not_imported",
           "label_too_long",
+          "label_limit",
           "label_is_folder",
           "public_tag_limit",
           "text_outside_cards",
@@ -12213,6 +12222,7 @@
               "type": "string"
             },
             "type": "array",
+            "maxItems": 100,
             "title": "Names"
           }
         },

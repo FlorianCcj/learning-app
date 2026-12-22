@@ -93,6 +93,7 @@ export const ERROR_CODES = [
   "sign_in_expired",
   "sign_in_failed",
   "too_many_cards",
+  "too_many_labels",
   "too_many_public_tags",
   "too_many_requests",
   "transfer_label_holds_others",

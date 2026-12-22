@@ -10,7 +10,13 @@ from dataclasses import dataclass, field
 
 from learning_app_api.domain.cards.content import Content, Kind, NoHole, clean_back, clean_front
 from learning_app_api.domain.cards.text import TextRefused, clean_line
-from learning_app_api.domain.imports.reading import QUOTE_MAX_CHARS, Limits, Note, Reason
+from learning_app_api.domain.imports.reading import (
+    QUOTE_MAX_CHARS,
+    Limits,
+    Note,
+    Reason,
+    first_labels,
+)
 from learning_app_api.domain.imports.rich_text import to_markdown
 from learning_app_api.domain.labels.names import clean_names
 
@@ -151,6 +157,7 @@ def _add(
     labels, too_long = clean_names(tags.split(), max_chars=limits.label_chars)
     for name in too_long:
         reading.note(Reason.LABEL_TOO_LONG, line, name)
+    labels = first_labels(labels, line, limits, reading.note)
     reading.decks[_deck_name(deck, limits)].append(AnkiCard(line, content, tuple(labels)))
 
 

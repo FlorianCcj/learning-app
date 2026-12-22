@@ -3482,7 +3482,7 @@ export interface components {
          * Reason
          * @enum {string}
          */
-        Reason: "front_empty" | "front_too_long" | "back_empty" | "back_too_long" | "line_unreadable" | "comment_line" | "duplicate" | "same_front" | "header_unknown" | "header_invalid" | "header_not_applied" | "column_not_imported" | "label_too_long" | "label_is_folder" | "public_tag_limit" | "text_outside_cards" | "image_occlusion" | "no_hole" | "media_left_out" | "custom_note_type";
+        Reason: "front_empty" | "front_too_long" | "back_empty" | "back_too_long" | "line_unreadable" | "comment_line" | "duplicate" | "same_front" | "header_unknown" | "header_invalid" | "header_not_applied" | "column_not_imported" | "label_too_long" | "label_limit" | "label_is_folder" | "public_tag_limit" | "text_outside_cards" | "image_occlusion" | "no_hole" | "media_left_out" | "custom_note_type";
         /** ReceivedInvitationAnswer */
         ReceivedInvitationAnswer: {
             /**

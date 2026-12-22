@@ -8,6 +8,7 @@ from learning_app_api.auth.access import CurrentContext, Visitor
 from learning_app_api.auth.session import now
 from learning_app_api.domain.cards.content import Kind
 from learning_app_api.routes.errors import errors
+from learning_app_api.routes.labels import Names
 from learning_app_api.services import selection
 from learning_app_api.services.context import Forbidden, NotFound
 
@@ -27,7 +28,7 @@ class SelectedToMove(Selected):
 
 
 class SelectedToLabel(Selected):
-    names: list[str]
+    names: Names
 
 
 class CardCorrection(BaseModel):

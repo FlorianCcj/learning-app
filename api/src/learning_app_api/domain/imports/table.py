@@ -6,7 +6,7 @@ from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 
 from learning_app_api.domain.cards.text import TextRefused, clean_line
-from learning_app_api.domain.imports.reading import Limits, Reading, Reason
+from learning_app_api.domain.imports.reading import Limits, Reading, Reason, first_labels
 from learning_app_api.domain.imports.rich_text import to_markdown
 from learning_app_api.domain.labels.names import clean_names, split_names
 
@@ -59,6 +59,7 @@ def read_table(text: str, *, limits: Limits, separator: str | None = None) -> Re
         own, too_long = clean_names(_cell(cells, labels).split(), max_chars=limits.label_chars)
         for name in too_long:
             reading.note(Reason.LABEL_TOO_LONG, line, name)
+        own = first_labels(own, line, limits, reading.note)
         faces = convert(_cell(cells, front)), convert(_cell(cells, back))
         reading.add(line, *faces, limits, tuple(own))
     reading.notes.sort(key=lambda note: note.line)
@@ -191,7 +192,7 @@ def _names(
     names, too_long = clean_names(split(header.value), max_chars=limits.label_chars)
     for name in too_long:
         reading.note(Reason.LABEL_TOO_LONG, header.line, name)
-    return names
+    return first_labels(names, header.line, limits, reading.note)
 
 
 def _aside(headers: dict[str, Header], width: int, reading: Reading) -> set[int]:

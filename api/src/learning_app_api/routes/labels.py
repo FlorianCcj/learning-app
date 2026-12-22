@@ -1,7 +1,8 @@
+from typing import Annotated
 from uuid import UUID
 
 from fastapi import APIRouter, status
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from learning_app_api.auth.access import CurrentContext, Visitor
 from learning_app_api.auth.session import now
@@ -13,11 +14,15 @@ from learning_app_api.services.context import Forbidden, NotFound
 
 router = APIRouter()
 
+# Each name is a line to write, for each card: one request must stay short (#50).
+MAX_NAMES = 100
+Names = Annotated[list[str], Field(max_length=MAX_NAMES)]
+
 
 class LabelNames(BaseModel):
     """These names and no others. The ones that do not exist yet are created."""
 
-    names: list[str]
+    names: Names
 
 
 class LabelName(BaseModel):

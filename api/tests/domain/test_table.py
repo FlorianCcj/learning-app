@@ -1,4 +1,5 @@
 import time
+from dataclasses import replace
 
 import pytest
 
@@ -194,3 +195,13 @@ def test_a_very_long_cell_is_said_too_long() -> None:
 
     assert faces(reading) == [("c", "d")]
     assert notes(reading) == [(Reason.BACK_TOO_LONG, 1)]
+
+
+def test_a_card_keeps_its_first_labels() -> None:
+    """#50: the report says which cards had more."""
+    limits = replace(LIMITS, labels=2)
+    reading = read_table("#tags:x y z\n#tags column:3\na;b;un deux trois\nc;d;un\n", limits=limits)
+
+    assert [card.labels for card in reading.cards] == [("un", "deux"), ("un",)]
+    assert reading.labels == ["x", "y"]
+    assert notes(reading) == [(Reason.LABEL_LIMIT, 1), (Reason.LABEL_LIMIT, 3)]

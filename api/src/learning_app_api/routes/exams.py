@@ -1,10 +1,10 @@
 from dataclasses import asdict
 from datetime import date
-from typing import Self
+from typing import Annotated, Self
 from uuid import UUID
 
 from fastapi import APIRouter, status
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from learning_app_api.auth.access import CurrentContext, Visitor
 from learning_app_api.auth.session import now
@@ -15,13 +15,17 @@ from learning_app_api.services.context import AccountRequired, NotFound
 
 router = APIRouter(prefix="/exams")
 
+# One request must stay short (#50).
+MAX_CHOSEN = 500
+Chosen = Annotated[list[UUID], Field(max_length=MAX_CHOSEN)]
+
 
 class ExamDraft(BaseModel):
     """A date, and the decks and labels to know on that day."""
 
     exam_on: date
-    deck_ids: list[UUID] = []
-    label_ids: list[UUID] = []
+    deck_ids: Chosen = []
+    label_ids: Chosen = []
 
 
 class NewExam(ExamDraft):
