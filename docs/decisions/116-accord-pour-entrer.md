@@ -4,6 +4,7 @@
 - Date: 2026-12-20
 - Scope: framing
 - Number in the code and the docs: D-116
+- Completed or changed by: ADR 120
 
 ## Context
 Question ouverte Q-43 : Une personne ajoutée par une liste (D-88) n'a rien fait pour entrer dans le groupe, et l'app ne vérifie pas qui se déclare enseignant (D-108). Sa progression est-elle partagée tout de suite ?

@@ -4,6 +4,7 @@
 - Date: 2026-12-19
 - Scope: framing
 - Number in the code and the docs: D-66
+- Completed or changed by: ADR 096
 
 ## Context
 Question ouverte Q-19 : À quoi servent le nom et le prénom facultatifs (D-63), et qui les voit ?

@@ -4,6 +4,7 @@
 - Date: 2026-12-20
 - Scope: framing
 - Number in the code and the docs: D-108
+- Completed or changed by: ADR 115, 139
 
 ## Context
 Question ouverte Q-41 : Suivi par élève (D-98) : que voit l'enseignante, et l'élève le sait-il ?

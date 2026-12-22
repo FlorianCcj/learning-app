@@ -4,6 +4,7 @@
 - Date: 2026-12-19
 - Scope: framing
 - Number in the code and the docs: D-69
+- Completed or changed by: ADR 110
 
 ## Context
 Question ouverte Q-9 : Un même label peut-il être posé sur des decks et sur des utilisateurs ? L'un est personnel par défaut, l'autre jamais.

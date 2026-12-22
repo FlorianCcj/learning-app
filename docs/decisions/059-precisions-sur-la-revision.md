@@ -4,6 +4,7 @@
 - Date: 2026-12-19
 - Scope: framing
 - Number in the code and the docs: D-59
+- Completed or changed by: ADR 083, 105
 
 ## Context
 Question ouverte Q-13 : Quel droit faut-il pour suspendre une carte pour tous (D-50), et peut-on la garder active pour soi ?

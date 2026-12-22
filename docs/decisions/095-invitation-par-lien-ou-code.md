@@ -4,6 +4,7 @@
 - Date: 2026-12-20
 - Scope: framing
 - Number in the code and the docs: D-95
+- Completed or changed by: ADR 112, 114, 121
 
 ## Context
 Question ouverte Q-29 : Faire entrer une classe : la liste (D-88) suppose de connaître les pseudonymes ou les adresses. Ajouter un lien d'invitation dès la première version ?

@@ -4,6 +4,7 @@
 - Date: 2026-12-19
 - Scope: framing
 - Number in the code and the docs: D-68
+- Completed or changed by: ADR 069, 070, 088, 095, 116
 
 ## Context
 Question ouverte Q-11 : INTENT.md dit que les labels que d'autres posent sur un deck « ne changent rien pour moi », ce qui est faux pour un label partagé avec moi, qui me donne un accès.
