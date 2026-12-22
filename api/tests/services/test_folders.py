@@ -36,6 +36,7 @@ from learning_app_api.services.labels import (
     read_label,
     rename_label,
 )
+from learning_app_api.services.reading_links import create_link, open_link
 from learning_app_api.services.review import open_review, overview, suspend_for_all
 from learning_app_api.services.sharing import (
     TargetKind,
@@ -396,3 +397,22 @@ def test_a_folder_out_of_reach_keeps_what_i_do_not_manage(
     with pytest.raises(NotFound, match="label_not_found"):
         take_out(context, nina, label, deck_id=deck)
     assert decks_in(context, sam, label) == ["Analyse"]
+
+
+def test_when_the_sharing_stops_the_reading_links_stop_too(
+    context: Context, alice: UUID, sam: UUID
+) -> None:
+    """#48, D-97: neither who had opened one nor who comes later reads the folder."""
+    label, deck = folder(context, alice, "sam_k")
+    nina = account(context, "nina_p")
+    link = create_link(context, alice, LABEL, label, max_uses=None, days=30, now=NOW)
+    open_link(context, nina, link.token, now=NOW)
+    assert read_deck(context, nina, deck, now=NOW).right is Right.READ
+    stop_sharing(context, alice, label, now=NOW)
+
+    with pytest.raises(NotFound):
+        read_deck(context, nina, deck, now=NOW)
+    with pytest.raises(NotFound, match="reading_link_not_found"):
+        open_link(context, None, link.token, now=NOW)
+    assert list_folders(context, alice) == []
+    assert [found.id for found in list_labels(context, alice)] == [label]
