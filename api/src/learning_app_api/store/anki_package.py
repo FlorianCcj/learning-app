@@ -43,6 +43,7 @@ DAMAGED = (
     RuntimeError,
     OSError,
     ValueError,
+    OverflowError,
 )
 # The only ones that Anki uses. Python unpacks the others without a limit (#47).
 COMPRESSIONS = {zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED}
