@@ -31,12 +31,22 @@ def pseudonym_key(name: str) -> str:
     return key_of(name.strip().removeprefix("@"))
 
 
-# Google checks the addresses of those who sign in; this only tells an address from a pseudonym.
-EMAIL = re.compile(r"[^\s@]+@[^\s@]+\.[^\s@]+")
+# The longest address that mail accepts (RFC 5321).
+EMAIL_MAX_CHARS = 254
 
 
 def looks_like_email(text: str) -> bool:
-    return EMAIL.fullmatch(text.strip()) is not None
+    """Google checks the addresses of those who sign in; this only tells an address from a
+    pseudonym. No regex, whose time could grow with the square of the text (#46)."""
+    text = text.strip()
+    name, _, host = text.partition("@")
+    return (
+        len(text) <= EMAIL_MAX_CHARS
+        and text.split() == [text]
+        and bool(name)
+        and "@" not in host
+        and "." in host[1:-1]
+    )
 
 
 def clean_email(address: str) -> str:

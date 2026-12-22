@@ -40,3 +40,12 @@ def test_changing_ones_pseudonym(join) -> None:
     alice = join("alice")
     assert alice.put("/api/me/profile", json={"pseudonym": "alix"}).status_code == 204
     assert alice.get("/api/me").json()["profile"]["pseudonym"] == "alix"
+
+
+def test_a_recipient_too_long_is_refused(join) -> None:
+    """#46: before anything is done with it."""
+    alice = join("alice")
+    deck = alice.post("/api/decks", json={"name": "Bio"}).json()["id"]
+    for to, status in (("a@" + "b" * 248 + ".com", 204), ("a@" + "b" * 249 + ".com", 422)):
+        answer = alice.post(f"/api/accesses/deck/{deck}", json={"to": to, "right": "read"})
+        assert answer.status_code == status
