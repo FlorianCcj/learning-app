@@ -53,9 +53,12 @@ def writer(engine: Engine) -> Engine:
 
 def open_engine(url: str, auth_token: str | None = None, *, foreign_keys: bool = True) -> Engine:
     # isolation_level None: the driver opens no transaction by itself, `begin` below does it.
+    # hide_parameters: an error, which ends up in the logs, never shows an address or a card (#52).
     if url.startswith("sqlite:"):
         engine = create_engine(
-            url, connect_args={"timeout": LOCK_WAIT_SECONDS, "isolation_level": None}
+            url,
+            connect_args={"timeout": LOCK_WAIT_SECONDS, "isolation_level": None},
+            hide_parameters=True,
         )
     else:
         engine = create_engine(
@@ -63,6 +66,7 @@ def open_engine(url: str, auth_token: str | None = None, *, foreign_keys: bool =
             connect_args={"auth_token": auth_token or "", "isolation_level": None},
             # No pool: Turso closes an idle connection within seconds, and opening one is cheap.
             poolclass=NullPool,
+            hide_parameters=True,
         )
 
     @event.listens_for(engine, "connect")
