@@ -33,6 +33,7 @@ from learning_app_api.services.accounts import check_room
 from learning_app_api.services.context import AccountRequired, Context, NotFound, Refused
 from learning_app_api.services.labels import (
     accepted_public_tags,
+    check_put,
     folder_names,
     label_cards,
     set_labels,
@@ -239,16 +240,18 @@ def import_anki(
         notes = list(reading.notes) + [
             Note(Reason.LABEL_IS_FOLDER, 1, name) for name in names if key_of(name) in taken
         ]
+        labels = {
+            name: [tuple(n for n in card.labels if key_of(n) not in taken) for card in cards]
+            for name, cards in reading.decks.items()
+        }
+        check_put(sum(len(own) for of_deck in labels.values() for own in of_deck))
         decks = []
         for name, cards in reading.decks.items():
             deck = deck_store.add_deck(session, person, name, now=now)
             added = deck_store.add_cards(
                 session, deck, person, [card.content for card in cards], now=now
             )
-            by_card = [
-                (found, tuple(n for n in card.labels if key_of(n) not in taken))
-                for found, card in zip(added, cards, strict=True)
-            ]
+            by_card = list(zip(added, labels[name], strict=True))
             label_cards(context, session, person, by_card, [], now=now)
             decks.append(AnkiDeck(deck.id, deck.name, len(cards)))
         return AnkiReport(decks, notes, token)

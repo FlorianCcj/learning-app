@@ -7,6 +7,7 @@ import pytest
 from sqlalchemy import func, select
 from tests.anki_files import BASIC, CLOZE, OCCLUSION, Note, apkg
 from tests.services.conftest import NOW
+from tests.services.test_folders import folder
 
 from learning_app_api.domain.imports.anki import AnkiRefused
 from learning_app_api.services.context import Context, Refused
@@ -104,3 +105,22 @@ def test_the_time_given_covers_the_conversion_of_the_notes(
     monkeypatch.setattr("learning_app_api.services.imports.time", clock)
     with pytest.raises(Refused, match="anki_too_slow"):
         import_anki(context, alice, PACKAGE, file_name="lent.apkg", now=NOW)
+
+
+def test_the_labels_of_all_the_decks_count_together(
+    context: Context, alice: UUID, sam: UUID, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """#50: one import is one write, however many decks its cards go to."""
+    monkeypatch.setattr("learning_app_api.services.labels.MAX_PUT", 5)
+    names = {1: "Un", 2: "Deux"}
+    notes = [Note(BASIC.id, [f"recto {deck}", "verso"], deck, tags="Maths b c") for deck in names]
+    package = apkg([BASIC], names, notes)
+    with pytest.raises(Refused) as refused:
+        import_anki(context, alice, package, file_name="a.apkg", now=NOW)
+    assert (refused.value.code, refused.value.limit) == ("too_many_labels", 5)
+    assert list_decks(context, alice) == []
+
+    # The name of one of my folders is left out, so it does not count: 4 are left.
+    folder(context, alice, "sam_k")
+    report = import_anki(context, alice, package, file_name="a.apkg", now=NOW)
+    assert [deck.name for deck in report.decks] == ["Un", "Deux"]
