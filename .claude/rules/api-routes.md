@@ -1,10 +1,10 @@
 ---
 paths:
-  - "api/src/learning_app_api/routes/**"
-  - "api/src/learning_app_api/auth/**"
-  - "api/src/learning_app_api/deadlines/**"
-  - "api/tests/routes/**"
-  - "api/tests/deadlines/**"
+  - "**/api/src/learning_app_api/routes/**"
+  - "**/api/src/learning_app_api/auth/**"
+  - "**/api/src/learning_app_api/deadlines/**"
+  - "**/api/tests/routes/**"
+  - "**/api/tests/deadlines/**"
 ---
 
 # API, couches `routes`, `auth` et `deadlines` : l'entrée

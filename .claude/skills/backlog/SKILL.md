@@ -1,11 +1,11 @@
 ---
 name: backlog
-description: Gérer le backlog dans GitHub Issues avec gh. Utiliser quand l'utilisateur dit « crée une issue », « ajoute au backlog », « envoie les lots sur GitHub », ou quand un bug ou une correction apparaît pendant le travail.
+description: Gérer le backlog dans GitHub Issues avec gh. Utiliser quand l'utilisateur dit « crée une issue », « ajoute au backlog », « envoie les stories sur GitHub », ou quand un bug ou une correction apparaît pendant le travail.
 ---
 
 # backlog · un sujet, une issue
 
-Le fichier des lots fait foi : paramètre `lots` de la section « Project cycle » de `CLAUDE.md`, sinon `lots.md`. Les issues en sont le reflet. Sans lots, une issue vit seule.
+`docs/stories.md` fait foi pour les stories ; une issue peut en être le reflet. Un bug ne va jamais dans `docs/stories.md` : son issue fait foi, et `/ztp-flow ticket:<n°>` la traite.
 
 ## 1. Préparer
 
@@ -19,22 +19,22 @@ Montre titre, label et corps de chaque issue. Rien n'est créé sans accord, et 
 
 | Label | Usage |
 |---|---|
-| `lot` | Un lot : une chose que l'utilisateur fait de bout en bout |
+| `lot` | Une story : une chose que l'utilisateur fait de bout en bout (le label garde son ancien nom) |
 | `bug` | Un comportement incorrect, avec les étapes pour le reproduire |
 | `enhancement` | Une idée ou une demande, pas encore décidée |
 | `relecture` | Un constat de relecture à corriger |
 
 N'en invente pas d'autres. `gh label list` montre ceux qui existent ; s'il en manque un, ajoute `gh label create <nom>` à ce que tu montres.
 
-- **Titre d'un lot** : « Lot N · <titre avec un verbe> ». **Les autres** : le problème, factuel, pas la solution.
-- **Corps d'un lot** : le parcours, puis les critères d'acceptation en cases `- [ ]`, avec leur numéro s'ils en ont un.
+- **Titre d'une story** : « <id> · <titre avec un verbe> ». **Les autres** : le problème, factuel, pas la solution.
+- **Corps d'une story** : le parcours, puis les critères d'acceptation en cases `- [ ]`, avec leur numéro s'ils en ont un.
 - **Corps d'un bug** : ce qui est observé, ce qui était attendu, comment le reproduire, sur quelle version.
 - **Liens** : `Bloqué par #3`, `Découvert pendant #5`.
 
 ## 3. Créer
 
 - `gh issue create`, puis donne le numéro et le lien de chaque issue.
-- Reporte le numéro dans le fichier des lots, s'il existe.
+- Pour une story, reporte le numéro dans `docs/stories.md`.
 
 ## Règles
 

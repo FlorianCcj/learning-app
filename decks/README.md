@@ -18,7 +18,7 @@ L'en-tête `#deck labels` de chaque fichier dit où en est le deck :
 - `couverture à vérifier` : pas encore mesurée ;
 - aucune : 60 % ou plus.
 
-La mesure compare les mots de la source et des cartes : elle est indicative. `manifeste.csv`, dans chaque dossier, donne le chiffre, le nombre de cartes et la source. La suite du travail est notée en P-6 dans [docs/DECISIONS.md](../docs/DECISIONS.md).
+La mesure compare les mots de la source et des cartes : elle est indicative. `manifeste.csv`, dans chaque dossier, donne le chiffre, le nombre de cartes et la source. La suite du travail est notée en P-6 dans [D-xx](../assets/archives/docs/DECISIONS.md).
 
 Pour créer un deck à partir d'un PDF avec Claude Code : skill [questionnaire-pdf](../.claude/skills/questionnaire-pdf/SKILL.md).
 

@@ -11,7 +11,7 @@ Une revue lit et mesure ; elle ne modifie ni l'app, ni les storyboards. Les corr
 
 ## 1. Lire
 
-- `docs/INTENT.md`, puis `docs/DECISIONS.md` : une décision « Validée » n'est pas un défaut. On peut la contester, en citant son numéro et le problème concret qu'elle crée.
+- `docs/prd.md`, puis les décisions (`docs/decisions/`, et D-xx dans `assets/archives/docs/DECISIONS.md`) : une décision « Validée » ou « accepted » n'est pas un défaut. On peut la contester, en citant son numéro et le problème concret qu'elle crée.
 - La dernière revue de `docs/revues-ux/` : dire ce qui est corrigé, ce qui reste, sans répéter le reste.
 - La cible : `docs/storyboards.html` tant que l'écran n'existe pas dans `web/`, l'app réelle ensuite. Si l'app et le storyboard diffèrent, c'est un constat.
 
@@ -59,7 +59,7 @@ Une étape absente des écrans est un constat : chercher ce qui manque, pas seul
 
 Chaque constat a un endroit précis, l'effet pour la personne, une seule recommandation et une suite :
 - « Correction » s'il contredit déjà une décision ou n'en demande aucune ;
-- « Q-xx » s'il demande un choix : l'ajouter aux points ouverts de `docs/DECISIONS.md` avec la recommandation, et une ligne d'historique.
+- « Q-xx » s'il demande un choix : le poser dans la revue avec la recommandation ; une fois tranché, il devient un fichier de `docs/decisions/`.
 
 Verdict : **Validé** (aucun bloquant ni important), **À corriger** (aucun bloquant), **Pas encore** (au moins un bloquant).
 

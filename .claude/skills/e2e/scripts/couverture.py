@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Vérifie que chaque critère (INTENT.md) et chaque cas d'usage (storyboards) a un test de bout en bout qui passe.
+"""Vérifie que chaque critère (prd.md) et chaque cas d'usage (storyboards) a un test de bout en bout qui passe.
 
 Usage : couverture.py [--resultats e2e/resultats.json] [--manquants]
 Sans --resultats, dit seulement quels tests sont écrits. Code 0 si tout est couvert et passé, sinon 1.
@@ -29,7 +29,7 @@ def slug(texte):
 attendus = {}  # étiquette -> (famille, texte)
 
 # 1. Critères d'acceptation, tous numérotés
-criteres = (args.racine / "docs/INTENT.md").read_text(encoding="utf-8").split("## Critères d'acceptation", 1)[1]
+criteres = (args.racine / "docs/prd.md").read_text(encoding="utf-8").split("## Critères d'acceptation", 1)[1]
 for ligne in re.findall(r"^- (.*)$", criteres, flags=re.M):
     m = re.match(r"\*\*(CA-\d+)\*\* · (.*)", ligne)
     if not m:

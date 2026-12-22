@@ -1,7 +1,7 @@
 ---
 paths:
-  - "api/src/learning_app_api/store/**"
-  - "api/tests/store/**"
+  - "**/api/src/learning_app_api/store/**"
+  - "**/api/tests/store/**"
 ---
 
 # API, couche `store` : les données

@@ -4,19 +4,19 @@ Ce guide vaut pour tout le monde, avec ou sans assistant IA. Les consignes desti
 
 ## Avant d'écrire du code
 
-- Lis [docs/INTENT.md](docs/INTENT.md) : périmètre, contraintes, hors-périmètre et critères d'acceptation.
-- Lis [docs/DECISIONS.md](docs/DECISIONS.md) : décisions (D-xx), points ouverts (Q-x) et sujets pour plus tard (P-x).
-- Spec d'abord : un changement de comportement commence par une mise à jour de l'intention ou une décision, pas par le code.
+- Lis [docs/prd.md](docs/prd.md) : périmètre, règles, contraintes, hors-périmètre et critères d'acceptation.
+- Lis les décisions : [docs/decisions/](docs/decisions/), et D-01 à D-152 dans [les archives](assets/archives/docs/DECISIONS.md).
+- Spec d'abord : une nouveauté commence par `/ztp-intent`, un bug par une issue, pas par le code. Avec ou sans agent, le parcours est celui de zero-to-prod ([AGENTS.md](AGENTS.md)).
 
 ## Décisions
 
-- Toute nouvelle décision s'ajoute à `docs/DECISIONS.md` avec le prochain numéro D-xx et le statut « Proposée ».
-- Une décision ne s'efface jamais : une nouvelle la remplace, et l'ancienne passe au statut « Remplacée par D-yy ».
-- Chaque changement de `docs/DECISIONS.md` ajoute une ligne à son historique de versions.
+- Une nouvelle décision est un fichier `docs/decisions/NNN-<sujet>.md`, sur le modèle `templates/adr.md`.
+- Une décision ne s'efface jamais : une nouvelle la remplace, en citant son numéro (ADR ou D-xx).
+- Le registre D-01 à D-152 est figé.
 
 ## Branches et pull requests
 
-- Crée une branche fonctionnelle depuis `dev` : `git switch dev && git pull && git switch -c <type>/<sujet>`.
+- Pars de `dev` à jour. Une branche par story, `feature/<id>`, ou par travail sans effet sur le produit, `chore/<id>`. `<id>` vient de `docs/stories.md` ou du bug traité.
 - Ouvre une PR de ta branche vers `dev`. `dev` et `main` sont protégées : on n'y pousse jamais directement.
 - La mise en production passe par une PR de `dev` vers `main`.
 - On ne fusionne pas en local : la fusion se fait sur GitHub, après relecture.
@@ -26,7 +26,7 @@ Ce guide vaut pour tout le monde, avec ou sans assistant IA. Les consignes desti
 - En anglais, au format `type(scope): description [#ticket]`, par exemple `feat(decks): create a deck [#12]`.
 - `[#ticket]` est le numéro de l'issue GitHub que le commit traite. Sans issue, on l'omet : on n'invente pas de numéro.
 - Types : `feat`, `fix`, `docs`, `chore`, `refactor`, `test`.
-- Un commit par lot logique.
+- Un commit par story, précédé de celui de ses tests d'acceptation.
 
 ## Tests
 
