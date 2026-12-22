@@ -1,5 +1,6 @@
 """CA-28 and CA-54, with the database."""
 
+from types import SimpleNamespace
 from uuid import UUID
 
 import pytest
@@ -91,3 +92,15 @@ def test_too_many_notes_say_how_many_cards_are_allowed(
     with pytest.raises(Refused) as refused:
         import_anki(context, alice, package, file_name="masques.apkg", now=NOW)
     assert (refused.value.code, refused.value.limit) == ("too_many_cards", 1)
+
+
+def test_the_time_given_covers_the_conversion_of_the_notes(
+    make_settings, database_url: str, alice: UUID, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """#47: one deadline for the whole reading, not only for the queries."""
+    context = Context.open(make_settings(database_url=database_url, import_max_seconds=7))
+    ticks = iter([0, 8])
+    clock = SimpleNamespace(monotonic=lambda: next(ticks))
+    monkeypatch.setattr("learning_app_api.services.imports.time", clock)
+    with pytest.raises(Refused, match="anki_too_slow"):
+        import_anki(context, alice, PACKAGE, file_name="lent.apkg", now=NOW)

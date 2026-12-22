@@ -5,6 +5,7 @@ name, which changes with the language of Anki."""
 
 import re
 from collections import defaultdict
+from collections.abc import Callable
 from dataclasses import dataclass, field
 
 from learning_app_api.domain.cards.content import Content, Kind, NoHole, clean_back, clean_front
@@ -18,6 +19,11 @@ FIELD_SEPARATOR = "\x1f"
 LEVEL_SEPARATOR = "\x1f"
 # A tag stops at the next one: the time grows with the length of the field, not its square (#26).
 MEDIA = re.compile(r"<img\b[^<>]*>|\[sound:[^\[\]]*\]", re.IGNORECASE)
+# How much longer than the text of a card its HTML can be. Past that, the face is too long whatever
+# its text, and is not converted: that alone would take long (#47).
+MARKUP_RATIO = 20
+# How much HTML is read to quote the start of a note in the report.
+QUOTE_SOURCE_CHARS = 2_000
 
 
 class AnkiRefused(ValueError):
@@ -72,7 +78,13 @@ class AnkiCollection:
     notes: list[tuple[int, int, str, str]]
 
 
-def read_anki(collection: AnkiCollection, *, limits: Limits) -> AnkiReading:
+def read_anki(
+    collection: AnkiCollection,
+    *,
+    limits: Limits,
+    out_of_time: Callable[[], bool] = lambda: False,
+) -> AnkiReading:
+    """`out_of_time`: asked before each note, the reading is refused once it says yes (#47)."""
     types, decks = collection.types, collection.decks
     by_note: dict[int, tuple[int, set[int]]] = {}
     for note_id, deck_id, ordinal in collection.cards:
@@ -81,17 +93,19 @@ def read_anki(collection: AnkiCollection, *, limits: Limits) -> AnkiReading:
     reading = AnkiReading()
     told: set[int] = set()
     for line, (note_id, type_id, fields, tags) in enumerate(collection.notes, start=1):
+        if out_of_time():
+            raise AnkiRefused("anki_too_slow")
         note_type = types.get(type_id)
         if note_id not in by_note or note_type is None:
             continue
         deck_id, ordinals = by_note[note_id]
         values = fields.split(FIELD_SEPARATOR)
         if note_type.occlusion:
-            reading.note(Reason.IMAGE_OCCLUSION, line, _text(values[0]))
+            reading.note(Reason.IMAGE_OCCLUSION, line, _quote(values[0]))
             continue
         if not note_type.standard and type_id not in told:
             told.add(type_id)
-            reading.note(Reason.CUSTOM_NOTE_TYPE, line, _text(values[0]))
+            reading.note(Reason.CUSTOM_NOTE_TYPE, line, _quote(values[0]))
         kind = (
             Kind.CLOZE
             if note_type.cloze
@@ -114,8 +128,13 @@ def _add(
 ) -> None:
     raw = [*values, "", ""][:2]
     if any(MEDIA.search(value) for value in raw):
-        reading.note(Reason.MEDIA_LEFT_OUT, line, _text(raw[0]))
-    front, back = (_text(MEDIA.sub("", value)) for value in raw)
+        reading.note(Reason.MEDIA_LEFT_OUT, line, _quote(raw[0]))
+    faces = [MEDIA.sub("", value) for value in raw]
+    for value, reason in zip(faces, (Reason.FRONT_TOO_LONG, Reason.BACK_TOO_LONG), strict=True):
+        if len(value) > limits.card_chars * MARKUP_RATIO:
+            reading.note(reason, line, _quote(faces[0]))
+            return
+    front, back = (_text(value) for value in faces)
     try:
         content = Content(
             kind,
@@ -137,6 +156,13 @@ def _add(
 
 def _text(html: str) -> str:
     return to_markdown(html).strip()
+
+
+def _quote(html: str) -> str:
+    """The start of a note, for the report."""
+    if len(html) > QUOTE_SOURCE_CHARS:
+        html = MEDIA.sub("", html)[:QUOTE_SOURCE_CHARS]
+    return _text(html)
 
 
 def _deck_name(name: str, limits: Limits) -> str:

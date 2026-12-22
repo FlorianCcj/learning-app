@@ -2,10 +2,11 @@
 
 import time
 
+import pytest
 from tests.anki_files import BASIC, CLOZE, CUSTOM, OCCLUSION, REVERSED, Note, collection
 
 from learning_app_api.domain.cards.content import Content, Kind
-from learning_app_api.domain.imports.anki import read_anki
+from learning_app_api.domain.imports.anki import AnkiRefused, read_anki
 from learning_app_api.domain.imports.reading import Limits, Reason
 
 LIMITS = Limits(name_chars=100, card_chars=10_000)
@@ -66,3 +67,26 @@ def test_a_field_full_of_unclosed_tags_takes_little_time() -> None:
     start = time.perf_counter()
     read_anki(collection(TYPES, DECKS, notes), limits=LIMITS)
     assert time.perf_counter() - start < 1.0
+
+
+def test_a_field_far_too_long_is_refused_without_being_converted() -> None:
+    """#47: its markup alone would take long to read."""
+    notes = [
+        Note(BASIC.id, ["<b></b>" * 1_000_000, "chien"], 11),
+        Note(BASIC.id, ["Katze", "<b></b>" * 1_000_000], 11),
+        Note(BASIC.id, ['Hund <img src="' + "a" * 1_000_000 + '">', "chien"], 11),
+    ]
+    start = time.perf_counter()
+    reading = read_anki(collection(TYPES, DECKS, notes), limits=LIMITS)
+    assert time.perf_counter() - start < 1
+    assert [(note.reason, note.line) for note in reading.notes] == [
+        (Reason.FRONT_TOO_LONG, 1),
+        (Reason.BACK_TOO_LONG, 2),
+        (Reason.MEDIA_LEFT_OUT, 3),
+    ]
+
+
+def test_reading_the_notes_stops_when_time_is_up() -> None:
+    """#47: turning them into cards counts in the time given."""
+    with pytest.raises(AnkiRefused, match="anki_too_slow"):
+        read_anki(collection(TYPES, DECKS, NOTES), limits=LIMITS, out_of_time=lambda: True)
