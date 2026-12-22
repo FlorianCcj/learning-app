@@ -287,6 +287,12 @@ def add_labels(
     store.add_items(session, new, person, now=now)
 
 
+def check_put(count: int) -> None:
+    """For all that one transaction puts, whatever the number of decks (#50)."""
+    if count > MAX_PUT:
+        raise Refused("too_many_labels", limit=MAX_PUT)
+
+
 def label_cards(
     context: Context,
     session: Session,
@@ -299,8 +305,7 @@ def label_cards(
     """For cards just created, so without any label yet: each one's own, and those for all."""
     for_all = _accepted_names(context, for_all)
     by_card = [(card, {key_of(name): name for name in [*own, *for_all]}) for card, own in cards]
-    if sum(len(own) for _, own in by_card) > MAX_PUT:
-        raise Refused("too_many_labels", limit=MAX_PUT)
+    check_put(sum(len(own) for _, own in by_card))
     names = {key: name for _, own in by_card for key, name in own.items()}
     labels = _tags_named(session, person, list(names.values()), now=now)
     items = ((labels[key], card) for card, own in by_card for key in own)
