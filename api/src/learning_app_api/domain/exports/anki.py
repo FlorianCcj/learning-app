@@ -18,7 +18,8 @@ DEFAULT_DECK = 1
 SCHEMA = 11
 CSS = ".card { font-family: arial; font-size: 20px; text-align: center; }"
 BOLD = re.compile(r"\*\*(.+?)\*\*", re.DOTALL)
-ITALIC = re.compile(r"(?<![*\w])\*(?!\s)(.+?)(?<!\s)\*(?![*\w])", re.DOTALL)
+ITALIC_START = re.compile(r"(?<![*\w])\*(?=\S)")
+ITALIC_END = re.compile(r"(?<!\s)\*(?![*\w])")
 CODE = re.compile(r"`([^`]+)`")
 HIGHLIGHT = re.compile(r"==(.+?)==", re.DOTALL)
 
@@ -87,9 +88,22 @@ def to_html(markdown: str) -> str:
     text = html.escape(markdown, quote=False)
     text = CODE.sub(r"<code>\1</code>", text)
     text = BOLD.sub(r"<b>\1</b>", text)
-    text = ITALIC.sub(r"<i>\1</i>", text)
+    text = _italic(text)
     text = HIGHLIGHT.sub(r"<mark>\1</mark>", text)
     return text.replace("\n", "<br>")
+
+
+def _italic(text: str) -> str:
+    """When nothing closes a mark, nothing closes the next ones either: the search stops there,
+    so that its time grows with the length of the text, not its square (#51)."""
+    parts, at = [], 0
+    while start := ITALIC_START.search(text, at):
+        end = ITALIC_END.search(text, start.end() + 1)
+        if end is None:
+            break
+        parts += [text[at : start.start()], "<i>", text[start.end() : end.start()], "</i>"]
+        at = end.end()
+    return "".join([*parts, text[at:]])
 
 
 def _ordinals(content: Content) -> list[int]:
