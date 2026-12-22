@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 
 from learning_app_api.domain.access.right import Right
 from learning_app_api.services import clock
+from learning_app_api.services.access import require_account
 from learning_app_api.services.context import Context, NotFound, Refused
 from learning_app_api.services.sessions import open_guest_session
 from learning_app_api.services.sharing import TargetKind, check_content, reached, take_out_others
@@ -58,7 +59,8 @@ def create_link(
     days: int,
     now: datetime,
 ) -> CreatedLink:
-    """By whoever manages the deck or the folder. Without the use without an account, no link.
+    """By whoever manages the deck or the folder, with an account: a guest shares nothing (D-45,
+    #49). Without the use without an account, no link.
     `max_uses`: None for as many browsers as want."""
     settings = context.settings
     if not settings.anonymous_enabled:
@@ -71,14 +73,15 @@ def create_link(
         raise Refused("reading_link_days", limit=MAX_DAYS)
     token = secrets.token_urlsafe(TOKEN_BYTES)
     with context.database.write() as session:
-        target, path = reached(session, person, kind, target_id, Right.MANAGE)
+        me = require_account(session, person)
+        target, _ = reached(session, me.id, kind, target_id, Right.MANAGE)
         if kind is TargetKind.LABEL and not access_store.is_shared(session, target, now):
-            check_content(session, person, target)
+            check_content(session, me.id, target)
         expires_at = now + timedelta(days=days)
         link = store.add_link(
             session,
             target,
-            person,
+            me.id,
             _fingerprint(token),
             expires_at=expires_at,
             max_uses=max_uses,
