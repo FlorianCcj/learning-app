@@ -1,0 +1,4 @@
+# The JavaScript fallback of the Vercel CLI, not needed and full of known vulnerabilities.
+# The native binary is enough.
+overrides:
+  "@vercel/cli-support": "-"
