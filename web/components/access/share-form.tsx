@@ -68,6 +68,7 @@ export function ShareForm({ target, giveable, known, confirm }: Props) {
         hint={t("aboutTo")}
         error={refusal && errorText(refusal)}
         list={suggestions}
+        maxLength={254}
         autoComplete="off"
         autoCapitalize="none"
         spellCheck={false}

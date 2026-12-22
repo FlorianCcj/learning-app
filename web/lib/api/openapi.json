@@ -10702,6 +10702,7 @@
         "properties": {
           "to": {
             "type": "string",
+            "maxLength": 254,
             "title": "To"
           },
           "right": {

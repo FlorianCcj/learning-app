@@ -4,11 +4,12 @@ from typing import Self
 from uuid import UUID
 
 from fastapi import APIRouter, status
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from learning_app_api.auth.access import CurrentContext, Visitor
 from learning_app_api.auth.session import now
 from learning_app_api.domain.access.right import Origin, Right
+from learning_app_api.domain.accounts import EMAIL_MAX_CHARS
 from learning_app_api.routes.errors import errors
 from learning_app_api.services import sharing
 from learning_app_api.services.context import AccountRequired, Forbidden, NotFound, Refused
@@ -60,7 +61,7 @@ class AccessesAnswer(BaseModel):
 class NewAccess(BaseModel):
     """`to`: an exact pseudonym or an exact address."""
 
-    to: str
+    to: str = Field(max_length=EMAIL_MAX_CHARS)
     right: RightName
 
 
