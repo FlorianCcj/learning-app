@@ -6,14 +6,19 @@ from uuid import UUID
 import pytest
 from tests.services.conftest import NOW, account
 from tests.services.test_decks import new_deck
+from tests.services.test_folders import decks_in, tag
 from tests.services.test_notifications import kinds
+from tests.services.test_selection import cards_in
 from tests.services.test_sharing import give
 
 from learning_app_api.domain.access.right import Right
 from learning_app_api.domain.notifications.kinds import NotificationKind
+from learning_app_api.services.access import readable_card
+from learning_app_api.services.catalog import publish
 from learning_app_api.services.context import Context, Forbidden, NotFound, Refused
 from learning_app_api.services.decks import read_deck
-from learning_app_api.services.sharing import TargetKind, list_accesses
+from learning_app_api.services.labels import label_card, label_deck
+from learning_app_api.services.sharing import TargetKind, list_accesses, share
 from learning_app_api.services.transfers import (
     advance_transfers,
     answer,
@@ -22,7 +27,7 @@ from learning_app_api.services.transfers import (
     offer,
     read_transfer,
 )
-from learning_app_api.services.trash import delete_now
+from learning_app_api.services.trash import delete_later, delete_now
 
 DECK = TargetKind.DECK
 LATER = NOW + timedelta(days=31)
@@ -109,3 +114,67 @@ def test_a_refusal_suggests_the_next_one_then_offers_it_on_its_own(
     assert read_transfer(context, alice, DECK, deck) is None
     assert NotificationKind.TRANSFER_ENDED in kinds(context, alice)
     assert read_deck(context, alice, deck, now=LATER).creator is None
+
+
+@pytest.mark.parametrize("held", ["public deck", "deck read only", "card alone"])
+def test_handing_over_a_tag_gives_nothing_on_what_its_creator_does_not_manage(
+    context: Context, alice: UUID, sam: UUID, held: str
+) -> None:
+    """#43, D-39: the same rule as sharing it, checked when the role changes hands."""
+    nina = account(context, "nina_p")
+    deck = new_deck(context, alice, "Analyse")
+    (card,) = cards_in(context, alice, deck, 1)
+    if held == "public deck":
+        publish(context, alice, deck, public_tags=[], language=None, now=NOW)
+    elif held == "deck read only":
+        give(context, alice, deck, "sam_k", Right.READ)
+    else:
+        share(context, alice, TargetKind.CARD, card, "sam_k", Right.READ, now=NOW)
+    mine = new_deck(context, sam, "Probas")
+    label = tag(context, sam, mine)
+    offer(context, sam, TargetKind.LABEL, label, "nina_p", now=NOW)
+    # Once the offer is made: checking only then would miss it.
+    if held == "card alone":
+        label_card(context, sam, card, ["Maths"], now=NOW)
+    else:
+        label_deck(context, sam, deck, ["Maths"], now=NOW)
+
+    (offered,) = my_offers(context, nina, now=NOW)
+    with pytest.raises(Refused, match="transfer_label_holds_others"):
+        answer(context, nina, offered.id, accept=True, now=NOW)
+    if held == "card alone":
+        with pytest.raises(Forbidden):
+            readable(context, sam, card, Right.EDIT)
+        with pytest.raises(NotFound):
+            readable(context, nina, card, Right.READ)
+    else:
+        assert read_deck(context, sam, deck, now=NOW).right is Right.READ
+    with pytest.raises(NotFound):
+        read_deck(context, nina, mine, now=NOW)
+    with pytest.raises(Refused, match="label_holds_others"):
+        offer(context, sam, TargetKind.LABEL, label, "nina_p", now=NOW)
+
+
+def test_handing_over_a_tag_on_my_own_decks(context: Context, alice: UUID, sam: UUID) -> None:
+    label = tag(context, alice, new_deck(context, alice, "Analyse"))
+    offer(context, alice, TargetKind.LABEL, label, "sam_k", now=NOW)
+    (offered,) = my_offers(context, sam, now=NOW)
+    answer(context, sam, offered.id, accept=True, now=NOW)
+    assert decks_in(context, sam, label) == decks_in(context, alice, label) == ["Analyse"]
+
+
+def test_handing_over_a_tag_on_a_deck_of_mine_about_to_be_deleted(
+    context: Context, alice: UUID, sam: UUID
+) -> None:
+    """#43: it can only be read any more, but it is still its creator's."""
+    deck = new_deck(context, alice, "Analyse")
+    label = tag(context, alice, deck)
+    delete_later(context, alice, deck, now=NOW)
+    offer(context, alice, TargetKind.LABEL, label, "sam_k", now=NOW)
+    (offered,) = my_offers(context, sam, now=NOW)
+    answer(context, sam, offered.id, accept=True, now=NOW)
+
+
+def readable(context: Context, person: UUID, card: UUID, right: Right) -> None:
+    with context.database.read() as session:
+        readable_card(session, person, card, right)
