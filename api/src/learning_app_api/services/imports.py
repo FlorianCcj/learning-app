@@ -1,6 +1,7 @@
 """Brings the cards of a file into a deck. The file is read at once and never kept (D-125):
 what was read waits as a draft until the person confirms."""
 
+import time
 from collections.abc import Iterable
 from dataclasses import asdict, dataclass, field, replace
 from datetime import datetime, timedelta
@@ -203,6 +204,7 @@ def import_anki(
     if file_name.lower().endswith(".colpkg"):
         raise Refused("anki_collection_package")
     settings = context.settings
+    deadline = time.monotonic() + settings.import_max_seconds
     try:
         package = open_collection(
             content,
@@ -210,7 +212,9 @@ def import_anki(
             max_seconds=settings.import_max_seconds,
             max_cards=settings.import_max_cards,
         )
-        reading = read_anki(package, limits=_limits(context))
+        reading = read_anki(
+            package, limits=_limits(context), out_of_time=lambda: time.monotonic() > deadline
+        )
     except AnkiRefused as refused:
         limit = {
             "anki_too_slow": settings.import_max_seconds,

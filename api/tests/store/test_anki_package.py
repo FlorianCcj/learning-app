@@ -4,7 +4,9 @@ import secrets
 import sqlite3
 import tempfile
 import time
+import tracemalloc
 import zipfile
+from compression import zstd
 from io import BytesIO
 from pathlib import Path
 
@@ -15,7 +17,7 @@ from learning_app_api.domain.cards.content import Content, Kind
 from learning_app_api.domain.exports.anki import ExportedCard, build_anki
 from learning_app_api.domain.imports.anki import AnkiRefused, read_anki
 from learning_app_api.domain.imports.reading import Limits
-from learning_app_api.store.anki_package import open_collection, write_package
+from learning_app_api.store.anki_package import LATEST, open_collection, write_package
 
 LIMITS = Limits(name_chars=100, card_chars=10_000)
 MB = 1_000_000
@@ -98,7 +100,9 @@ def test_one_anki_card_per_part_in_the_old_format() -> None:
 def _changed(package: bytes, sql: str) -> bytes:
     """The same package, its collection changed by `sql`."""
     with zipfile.ZipFile(BytesIO(package)) as source:
-        data = source.read("collection.anki21")
+        latest = LATEST in source.namelist()
+        data = source.read(LATEST if latest else "collection.anki21")
+        data = zstd.decompress(data) if latest else data
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "collection"
         path.write_bytes(data)
@@ -108,7 +112,9 @@ def _changed(package: bytes, sql: str) -> bytes:
         data = path.read_bytes()
     out = BytesIO()
     with zipfile.ZipFile(out, "w") as changed:
-        changed.writestr("collection.anki21", data)
+        changed.writestr(
+            LATEST if latest else "collection.anki21", zstd.compress(data) if latest else data
+        )
         changed.writestr("media", b"{}")
     return out.getvalue()
 
@@ -193,3 +199,149 @@ def test_a_note_goes_to_the_deck_of_its_first_card() -> None:
     collection = open_collection(package, unpacked_max=MB, max_seconds=10)
     assert {deck for _, deck, _ in collection.cards} == {11}
     assert read_anki(collection, limits=LIMITS).decks.keys() == {"Langues::Allemand"}
+
+
+def _damaged(kind: str) -> bytes:
+    """A package whose archive cannot be read as it says."""
+    package = bytearray(apkg(TYPES, DECKS, NOTES, version="legacy_2"))
+    directory = package.find(b"PK\x01\x02")
+    if kind == "wrong sum":
+        package[14] ^= 0xFF
+        package[directory + 16] ^= 0xFF
+    elif kind == "encrypted":
+        package[6] |= 1
+        package[directory + 8] |= 1
+    elif kind == "unknown compression":
+        package[8] = package[directory + 10] = 99
+    else:
+        package = package[: len(package) // 3] + package[directory:]
+    return bytes(package)
+
+
+@pytest.mark.parametrize("kind", ["wrong sum", "encrypted", "unknown compression", "cut"])
+def test_a_damaged_archive_is_refused_with_a_code(kind: str) -> None:
+    """#47: never an answer without code."""
+    with pytest.raises(AnkiRefused, match="anki_unreadable"):
+        open_collection(_damaged(kind), unpacked_max=MB, max_seconds=10)
+
+
+@pytest.mark.parametrize(
+    ("name", "compression"),
+    [
+        ("meta", zipfile.ZIP_DEFLATED),
+        ("collection.anki2", zipfile.ZIP_BZIP2),
+        ("collection.anki2", zipfile.ZIP_LZMA),
+        ("collection.anki2", zipfile.ZIP_ZSTANDARD),
+    ],
+)
+def test_every_member_of_the_archive_is_read_with_a_limit(name: str, compression: int) -> None:
+    """#47: `meta` included. Anki only uses the plain compression of zip archives: with the others,
+    Python unpacks without a limit."""
+    out = BytesIO()
+    with zipfile.ZipFile(out, "w", compression) as archive:
+        archive.writestr(name, bytes(60 * MB))
+    tracemalloc.start()
+    try:
+        with pytest.raises(AnkiRefused, match="anki_unreadable"):
+            open_collection(out.getvalue(), unpacked_max=50 * MB, max_seconds=10)
+        assert tracemalloc.get_traced_memory()[1] < 5 * MB
+    finally:
+        tracemalloc.stop()
+
+
+ENDLESS_NOTES = """
+DROP TABLE notes;
+CREATE TABLE notes (id INTEGER PRIMARY KEY, mid INTEGER, tags TEXT);
+WITH RECURSIVE r(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM r WHERE n < 100)
+INSERT INTO notes (id, mid) SELECT n, 1 FROM r;
+ALTER TABLE notes ADD COLUMN flds TEXT """
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "AS (printf('%.*c', 1000000, 'x'));",
+        "AS (printf('%.*c', 20000, 'x'));",
+        "AS (printf('%.*c', 300000000, 'x'));",
+        "DEFAULT '" + "x" * 1_000_000 + "';",
+    ],
+)
+def test_what_is_read_never_takes_more_than_the_collection(value: str) -> None:
+    """#47: a column can give, for each note, more than what the file holds. Too long for one
+    value, SQLite itself gives nothing."""
+    package = _changed(apkg(TYPES, DECKS, NOTES, version="legacy_2"), ENDLESS_NOTES + value)
+    tracemalloc.start()
+    try:
+        notes = open_collection(package, unpacked_max=50 * MB, max_seconds=10).notes
+        assert {text for *_, text, _ in notes} == {""}
+    except AnkiRefused as refused:
+        assert refused.code == "anki_too_big"
+    finally:
+        most = tracemalloc.get_traced_memory()[1]
+        tracemalloc.stop()
+    assert most < 10 * MB
+
+
+def test_a_number_in_place_of_a_config_takes_no_memory() -> None:
+    """#47: read as text or bytes only, never as a size."""
+    sql = "UPDATE notetypes SET config = 100000000; UPDATE templates SET config = 100000000;"
+    package = _changed(apkg(TYPES, DECKS, NOTES), sql)
+    tracemalloc.start()
+    try:
+        types = open_collection(package, unpacked_max=MB, max_seconds=10).types
+        assert tracemalloc.get_traced_memory()[1] < 5 * MB
+    finally:
+        tracemalloc.stop()
+    assert not any(kind.cloze for kind in types.values())
+
+
+@pytest.mark.parametrize("name", ["null", "5", "{}"])
+def test_a_deck_without_a_usable_name_is_named_anki(name: str) -> None:
+    """#47: never an answer without code."""
+    note = Note(BASIC.id, ["Hund", "chien"], 1)
+    sql = """UPDATE col SET decks = '{"1": {"id": 1, "name": NAME}}';""".replace("NAME", name)
+    package = _changed(apkg(TYPES, DECKS, [note], version="legacy_2"), sql)
+    read = read_anki(open_collection(package, unpacked_max=MB, max_seconds=10), limits=LIMITS)
+    assert list(read.decks) == ["Anki"]
+
+
+@pytest.mark.parametrize("table", ["decks", "notetypes", "templates", "fields"])
+def test_a_table_of_descriptions_has_a_number_of_rows(
+    monkeypatch: pytest.MonkeyPatch, table: str
+) -> None:
+    """#47: a row of a few bytes takes far more once read."""
+    monkeypatch.setattr("learning_app_api.store.anki_package.DESCRIPTION_MAX_ROWS", 50)
+    key = "id" if table in {"decks", "notetypes"} else "ntid"
+    sql = """
+    DROP TABLE TARGET;
+    CREATE TABLE TARGET (KEY INTEGER, name TEXT, config BLOB);
+    WITH RECURSIVE r(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM r WHERE n < ROWS)
+    INSERT INTO TARGET (KEY) SELECT n FROM r;
+    """.replace("TARGET", table).replace("KEY", key)
+    source = apkg(TYPES, DECKS, NOTES)
+    open_collection(_changed(source, sql.replace("ROWS", "50")), unpacked_max=MB, max_seconds=10)
+    with pytest.raises(AnkiRefused, match="anki_too_big"):
+        open_collection(
+            _changed(source, sql.replace("ROWS", "51")), unpacked_max=MB, max_seconds=10
+        )
+
+
+def test_the_cards_are_counted_before_they_are_sorted(monkeypatch: pytest.MonkeyPatch) -> None:
+    """#47: sorting them takes room on the disk."""
+    monkeypatch.setattr("learning_app_api.store.anki_package.CARDS_PER_NOTE", 1)
+    package = apkg([REVERSED], DECKS, [Note(REVERSED.id, ["Hund", "chien"], 1, cards=(0, 1))])
+    open_collection(package, unpacked_max=MB, max_seconds=10, max_cards=2)
+    with pytest.raises(AnkiRefused, match="anki_too_big"):
+        open_collection(package, unpacked_max=MB, max_seconds=10, max_cards=1)
+
+
+def test_the_numbers_of_a_card_are_read_as_numbers() -> None:
+    """#47: whatever the file puts there."""
+    sql = """
+    ALTER TABLE cards RENAME TO old;
+    CREATE TABLE cards (id, nid, ord, did AS (printf('%.*c', 1000, 'x')));
+    INSERT INTO cards (id, nid, ord) SELECT id, nid, ord FROM old;
+    """
+    package = _changed(apkg(TYPES, DECKS, NOTES), sql)
+    cards = open_collection(package, unpacked_max=MB, max_seconds=10).cards
+    assert {deck for _, deck, _ in cards} == {0}
