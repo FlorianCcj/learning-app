@@ -1,6 +1,6 @@
 # ADR 151 — Signalement d'un deck d'administrateur
 
-- Status: proposed
+- Status: superseded by ADR 162
 - Date: 2026-12-21
 - Scope: framing
 - Number in the code and the docs: D-151

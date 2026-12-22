@@ -67,4 +67,11 @@ Changements du PRD, à écrire en décisions avec les stories :
 Demande de la personne qui porte le projet, le 2026-12-22, en suivant le guide de mise en ligne (`docs/deployment.md`, étape 3).
 
 ## Stories
-None
+- s46-password-sign-in — S'inscrire et se connecter avec un mot de passe
+- s47-change-password — Changer son mot de passe
+- s48-recovery-codes — Retrouver son compte avec un code de secours
+- s49-first-admin — Devenir le premier administrateur
+- s50-no-email-sharing — Partager sans adresse e-mail
+- s52-admin-own-reports — Traiter les signalements de ses propres decks
+- s51-name-admins — Nommer d'autres administrateurs
+- s53-security-questions — Retrouver son compte avec des questions

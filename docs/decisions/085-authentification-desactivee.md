@@ -4,7 +4,7 @@
 - Date: 2026-12-19
 - Scope: framing
 - Number in the code and the docs: D-85
-- Completed or changed by: ADR 152
+- Completed or changed by: ADR 152, 159
 
 ## Context
 Question ouverte Q-10 : Désactiver l'authentification : qui est alors l'utilisateur, et est-ce permis en production ?
