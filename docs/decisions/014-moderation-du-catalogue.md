@@ -4,7 +4,7 @@
 - Date: 2026-12-16
 - Scope: framing
 - Number in the code and the docs: D-14
-- Completed or changed by: ADR 054, 073
+- Completed or changed by: ADR 054, 073, 161
 
 ## Context
 Question ouverte Q-3 : Modération du catalogue public (contenu illicite, signalement).

@@ -4,6 +4,7 @@
 - Date: 2026-12-19
 - Scope: framing
 - Number in the code and the docs: D-64
+- Completed or changed by: ADR 163
 
 ## Context
 Question ouverte Q-18 : Droit en attente (D-62) : qui voit l'adresse saisie, et combien de temps la garde-t-on ?

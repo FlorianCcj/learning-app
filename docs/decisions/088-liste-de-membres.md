@@ -4,7 +4,7 @@
 - Date: 2026-12-19
 - Scope: framing
 - Number in the code and the docs: D-88
-- Completed or changed by: ADR 095, 114, 116
+- Completed or changed by: ADR 095, 114, 116, 163
 
 ## Context
 Question ouverte Q-22 : Comment ajouter toute une classe à un groupe ? Un par un, par pseudonyme ou e-mail exact (D-68), c'est long pour 28 élèves.

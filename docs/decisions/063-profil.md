@@ -4,7 +4,7 @@
 - Date: 2026-12-19
 - Scope: framing
 - Number in the code and the docs: D-63
-- Completed or changed by: ADR 066, 089
+- Completed or changed by: ADR 066, 089, 159, 163
 
 ## Context
 Question ouverte Q-17 : Le pseudonyme (D-60) est-il unique, peut-on le changer, et peut-on partager avec quelqu'un par son pseudonyme ?
