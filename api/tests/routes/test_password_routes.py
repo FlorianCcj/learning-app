@@ -2,6 +2,7 @@
 
 import json
 import logging
+from pathlib import Path
 
 import pytest
 from cryptography.hazmat.primitives.kdf import argon2
@@ -13,6 +14,7 @@ from learning_app_api.config import Settings
 from learning_app_api.main import create_app
 from learning_app_api.services import passwords
 from learning_app_api.store.engine import Database
+from learning_app_api.store.migrate import migrate
 
 PASSWORD = "quatre-chevaux-verts-42"  # noqa: S105 - made up for these tests
 NINA = {
@@ -26,10 +28,13 @@ ONE_FINGERPRINT = [(19456, 2, 1)]
 
 
 def test_ac1_production_starts_without_google_and_offers_a_password(
-    monkeypatch: pytest.MonkeyPatch, database_url: str
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     for name in Settings.model_fields:
         monkeypatch.delenv(name.upper(), raising=False)
+    # Its own file, even in `make test-turso`: production refuses the http:// of that server.
+    database_url = f"sqlite:///{tmp_path / 'production.db'}"
+    migrate(database_url)
     # AUTH_MODE is not set either: nothing to know before the first start.
     production = PRODUCTION | {"database_url": database_url}
     assert why_refused(**production) == ""
