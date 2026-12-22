@@ -202,3 +202,12 @@ def test_a_folder_shown_by_a_link_only_is_back_to_a_tag_once_revoked(
     assert "T" not in [found.name for found in list_labels(context, sam)]
     revoke_link(context, sam, link.id)
     assert "T" in [found.name for found in list_labels(context, sam)]
+
+
+@pytest.mark.parametrize("person", ["lea", None])
+def test_without_an_account_no_link(context: Context, lea: UUID, person: str | None) -> None:
+    """#49, D-45: sharing needs an account, whatever the screen shows."""
+    deck = new_deck(context, lea, "Analyse")
+    with pytest.raises(AccountRequired):
+        create_link(context, lea if person else None, DECK, deck, max_uses=None, days=30, now=NOW)
+    assert list_links(context, lea, DECK, deck, now=NOW) == []
