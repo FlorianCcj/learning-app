@@ -4,6 +4,7 @@
 - Date: 2026-12-19
 - Scope: framing
 - Number in the code and the docs: D-89
+- Completed or changed by: ADR 090, 097
 
 ## Context
 Question ouverte Q-23 : Des élèves mineurs utiliseront l'app : quelles obligations ? En France, à ma connaissance, une personne de moins de 15 ans ne consent pas seule au traitement de ses données.

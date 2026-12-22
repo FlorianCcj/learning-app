@@ -4,6 +4,7 @@
 - Date: 2026-12-20
 - Scope: framing
 - Number in the code and the docs: D-96
+- Completed or changed by: ADR 108, 113
 
 ## Context
 Question ouverte Q-30 : Dans un groupe, comment une enseignante sait-elle qui est derrière un pseudonyme (D-60, D-64, D-66) ?

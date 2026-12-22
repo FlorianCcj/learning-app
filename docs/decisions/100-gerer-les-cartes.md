@@ -4,6 +4,7 @@
 - Date: 2026-12-20
 - Scope: framing
 - Number in the code and the docs: D-100
+- Completed or changed by: ADR 104
 
 ## Context
 Question ouverte Q-34 : Gérer les cartes d'un deck : rien n'est prévu pour chercher, supprimer, déplacer ou traiter plusieurs cartes à la fois.

@@ -4,6 +4,7 @@
 - Date: 2026-12-20
 - Scope: framing
 - Number in the code and the docs: D-98
+- Completed or changed by: ADR 108
 
 ## Context
 Question ouverte Q-32 : Une enseignante voit-elle si sa classe révise ?

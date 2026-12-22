@@ -4,6 +4,7 @@
 - Date: 2026-12-20
 - Scope: framing
 - Number in the code and the docs: D-110
+- Completed or changed by: ADR 111
 
 ## Context
 Question ouverte Q-42 : Matière et niveau (D-103, D-109) : est-ce la même chose qu'un label ?

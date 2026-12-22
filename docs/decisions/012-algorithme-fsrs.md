@@ -4,6 +4,7 @@
 - Date: 2026-12-16
 - Scope: framing
 - Number in the code and the docs: D-12
+- Completed or changed by: ADR 128
 
 ## Context
 Question ouverte Q-1 : Algorithme de répétition espacée : FSRS ou SM-2 ?

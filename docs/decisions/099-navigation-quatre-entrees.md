@@ -4,6 +4,7 @@
 - Date: 2026-12-20
 - Scope: framing
 - Number in the code and the docs: D-99
+- Completed or changed by: ADR 118
 
 ## Context
 Question ouverte Q-33 : « Mes decks » et « Partagé » : deux entrées (D-81) ou une seule ?

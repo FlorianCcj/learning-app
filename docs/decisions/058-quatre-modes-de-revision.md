@@ -4,6 +4,7 @@
 - Date: 2026-12-19
 - Scope: framing
 - Number in the code and the docs: D-58
+- Completed or changed by: ADR 059, 093, 136
 
 ## Context
 Question ouverte Q-12 : Qu'est-ce qui fait avancer l'intervalle global (D-50) ? Si toute révision demandée ne touche que l'intervalle quotidien, rien ne le fait avancer.

@@ -4,6 +4,7 @@
 - Date: 2026-12-20
 - Scope: framing
 - Number in the code and the docs: D-97
+- Completed or changed by: ADR 119, 137
 
 ## Context
 Question ouverte Q-31 : Les élèves de moins de 15 ans ne peuvent ni créer de compte (D-89), ni lire un deck sans compte (D-46). Les laisse-t-on dehors ?

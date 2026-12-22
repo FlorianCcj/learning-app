@@ -4,6 +4,7 @@
 - Date: 2026-12-19
 - Scope: framing
 - Number in the code and the docs: D-79
+- Completed or changed by: ADR 106, 117, 118, 142
 
 ## Context
 Question ouverte Q-14 : Quels types de notifications (D-54), et lesquels ne se désactivent pas ?

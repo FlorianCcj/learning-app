@@ -4,6 +4,7 @@
 - Date: 2026-12-19
 - Scope: framing
 - Number in the code and the docs: D-91
+- Completed or changed by: ADR 092
 
 ## Context
 Question ouverte Q-4 : Formats `.apkg` à supporter : Anki a fait évoluer le format interne de la collection (versions récentes compressées).
