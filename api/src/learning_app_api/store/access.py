@@ -208,9 +208,10 @@ def is_shared(session: Session, label: Label, now: datetime) -> bool:
     )
 
 
-def remove_all_rights(session: Session, target: Target) -> None:
-    for table in (Grant, Invitation):
-        session.execute(delete(table).where(column(table, target) == target.id))
+def remove_all_rights(session: Session, label: Label) -> None:
+    """Reading links included: nobody else reads it any more (#48)."""
+    for table in (Grant, Invitation, ReadingLink):
+        session.execute(delete(table).where(table.label_id == label.id))
 
 
 def labels_with_old_invitations(session: Session, before: datetime) -> list[Label]:
