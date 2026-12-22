@@ -1,3 +1,5 @@
+import time
+
 import pytest
 
 from learning_app_api.domain.imports.reading import Limits, Reason
@@ -168,3 +170,27 @@ def test_labels_that_cannot_be_used_are_reported() -> None:
         (Reason.PUBLIC_TAG_LIMIT, 2),
         (Reason.LABEL_TOO_LONG, 4),
     ]
+
+
+@pytest.mark.parametrize("line", ['x","', 'x,"', '"', '"a"b', 'x,"" ,"'])
+def test_a_malformed_file_takes_a_time_in_proportion(line: str) -> None:
+    """#45: a quote that nothing closes is not looked for again from every line."""
+    start = time.perf_counter()
+    read("\n".join([line] * 20_000))
+    assert time.perf_counter() - start < 3
+
+
+def test_after_a_wrong_row_the_next_ones_are_read_as_before() -> None:
+    """#45: a row that spans lines is still read after one whose quote is forgotten."""
+    reading = read('a;"b\nc;"d\ne"\nf;"g\nh;i\n')
+
+    assert faces(reading) == [("c", "d\ne"), ("h", "i")]
+    assert notes(reading) == [(Reason.LINE_UNREADABLE, 1), (Reason.LINE_UNREADABLE, 4)]
+
+
+def test_a_very_long_cell_is_said_too_long() -> None:
+    """#45: beyond what Python's reader takes by default, 131,072 characters."""
+    reading = read('a;"' + "b" * 200_000 + '"\nc;d\n')
+
+    assert faces(reading) == [("c", "d")]
+    assert notes(reading) == [(Reason.BACK_TOO_LONG, 1)]
