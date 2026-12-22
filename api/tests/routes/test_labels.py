@@ -50,3 +50,50 @@ def test_lists_have_a_size(client: TestClient) -> None:
         assert (answer.status_code, answer.json()) == (422, {"detail": "invalid_request"}), path
     body = {"names": names[:100]}
     assert client.put(f"/api/cards/{card}/labels", json=body).status_code == 204
+
+
+def test_a_name_has_a_greatest_size(client: TestClient) -> None:
+    """Refused by the model, before anything reads it. A name a little too long keeps the answer
+    that says how long it can be."""
+    deck = client.post("/api/decks", json={"name": "Bio"}).json()["id"]
+    card = client.post(f"/api/decks/{deck}/cards", json={"front": "Q", "back": "R"}).json()["id"]
+    body = {"names": ["Partiel"]}
+    assert client.put(f"/api/cards/{card}/labels", json=body).status_code == 204
+    label = client.get("/api/labels").json()[0]["id"]
+    selected, account = {"card_ids": [card]}, {"age_declared": True, "pseudonym": "sam"}
+    confirmation = f"/api/imports/{uuid4()}/confirmation"
+    for method, path, make in (
+        ("PUT", f"/api/cards/{card}/labels", lambda name: {"names": [name]}),
+        ("PUT", f"/api/decks/{deck}/labels", lambda name: {"names": [name]}),
+        ("POST", "/api/selection/label", lambda name: selected | {"names": [name]}),
+        ("POST", confirmation, lambda name: {"labels": {"deck": [name]}}),
+        ("POST", confirmation, lambda name: {"labels": {"public_tags": [name]}}),
+        ("POST", confirmation, lambda name: {"labels": {"all_cards": [name]}}),
+        ("POST", confirmation, lambda name: {"deck_name": name}),
+        ("PUT", f"/api/decks/{deck}/publication", lambda name: {"public_tags": [name]}),
+        ("GET", "/api/catalog", lambda name: {"tags": [name]}),
+        ("PUT", f"/api/labels/{label}", lambda name: {"name": name}),
+        ("POST", "/api/decks", lambda name: {"name": name}),
+        ("POST", f"/api/cards/{card}/copy", lambda name: {"deck_name": name}),
+        ("POST", "/api/groups", lambda name: {"name": name}),
+        ("PUT", f"/api/groups/{uuid4()}", lambda name: {"name": name}),
+        ("POST", "/api/exams", lambda name: {"exam_on": "2027-01-10", "name": name}),
+        ("PUT", "/api/me/profile", lambda name: {"pseudonym": name}),
+        ("PUT", "/api/me/profile", lambda name: {"pseudonym": "sam", "first_name": name}),
+        ("PUT", "/api/me/profile", lambda name: {"pseudonym": "sam", "last_name": name}),
+        ("POST", "/api/auth/mock", lambda name: {"email": name * 2}),
+        ("POST", "/api/auth/account", lambda name: account | {"pseudonym": name}),
+        ("POST", "/api/auth/account", lambda name: account | {"first_name": name}),
+        ("POST", "/api/auth/account", lambda name: account | {"last_name": name}),
+    ):
+        sent = "params" if method == "GET" else "json"
+        answer = client.request(method, path, **{sent: make("a" * 201)})
+        assert (answer.status_code, answer.json()) == (422, {"detail": "invalid_request"}), path
+
+    path = f"/api/cards/{card}/labels"
+    answer = client.put(path, json={"names": ["a" * 51]})
+    assert (answer.status_code, answer.json()) == (422, {"detail": "label_too_long", "limit": 50})
+    # Spaces around it do not count, as before.
+    assert client.put(path, json={"names": [f"  {'a' * 50}  "]}).status_code == 204
+    answer = client.post("/api/decks", json={"name": "a" * 101})
+    assert (answer.status_code, answer.json()) == (422, {"detail": "name_too_long", "limit": 100})

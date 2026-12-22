@@ -11,6 +11,7 @@ from learning_app_api.auth.session import now, set_cookie
 from learning_app_api.domain.imports.reading import Reason
 from learning_app_api.routes.errors import errors
 from learning_app_api.routes.labels import Names
+from learning_app_api.routes.texts import Name
 from learning_app_api.services import imports
 from learning_app_api.services.context import AccountRequired, NotFound, Refused
 
@@ -68,7 +69,7 @@ class Confirmation(BaseModel):
     """`deck_id`: a deck that exists. Otherwise `deck_name` names a new one."""
 
     deck_id: UUID | None = None
-    deck_name: str | None = None
+    deck_name: Name | None = None
     keep_duplicates: bool = False
     labels: ImportedLabelsModel = ImportedLabelsModel()
 

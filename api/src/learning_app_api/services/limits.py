@@ -39,7 +39,7 @@ def count_sign_in_address(context: Context, address: str, *, now: datetime) -> N
         key = _key(context, "sign-in address", address, now)
         count = store.count_request(session, key, now=now)
     if count > context.settings.sign_in_rate_limit_address:
-        raise TooManyRequests
+        raise TooManyRequests(retry_after=int(WINDOW.total_seconds()))
 
 
 def count_sign_in(context: Context, identifier: str, *, now: datetime) -> None:
@@ -56,7 +56,9 @@ def count_sign_in(context: Context, identifier: str, *, now: datetime) -> None:
         left = found.started_at + wait - now if found else timedelta(0)
         if found and found.count >= settings.sign_in_attempts and left > timedelta(0):
             minutes = math.ceil(left / timedelta(minutes=1))
-            raise TooManyRequests("sign_in_blocked", limit=minutes)
+            raise TooManyRequests(
+                "sign_in_blocked", limit=minutes, retry_after=math.ceil(left.total_seconds())
+            )
         store.count_again(session, key, after=now - wait, now=now)
 
 

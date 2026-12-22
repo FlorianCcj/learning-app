@@ -283,7 +283,7 @@ Une échéance dépassée compte tout de suite, même avant ce passage : les ser
 ### Connexion
 
 - **Mot de passe** (D-159) : on se connecte avec son pseudonyme ou son adresse. La base ne garde qu'une empreinte Argon2id (D-164), calculée hors de toute transaction. Un compte inconnu, un compte sans mot de passe et un mauvais mot de passe donnent la même réponse, après le même calcul.
-- **Essais ratés** : comptés par identifiant saisi, une fois nettoyé, et avant de vérifier le mot de passe. Au-delà de la limite, cet identifiant attend, même avec le bon mot de passe. Un tiers peut donc bloquer un moment la connexion d'une autre personne ; ses sessions déjà ouvertes restent (risque accepté, s46).
+- **Essais ratés** : comptés par identifiant saisi, une fois nettoyé, et avant de vérifier le mot de passe. Au-delà de la limite, cet identifiant attend, même avec le bon mot de passe. Un tiers peut donc bloquer cet identifiant, et le blocage peut être renouvelé. La personne entre toujours avec son autre identifiant, pseudonyme ou adresse, que le message conseille d'essayer, dans les mêmes termes pour tous ; ses sessions déjà ouvertes restent (risque accepté, s46). Le refus dit le délai, en minutes à l'écran et en secondes dans `Retry-After`.
 - **Adresse e-mail** : elle ne sert qu'à un compte. L'app n'envoie pas d'e-mail, donc une adresse tapée à l'inscription n'est pas vérifiée : elle n'ouvre ni partage, ni invitation, ni notification (D-163). Seule compte l'adresse d'un compte qui a un identifiant Google (`verified_email`).
 - **Google**, hors production pour l'instant, par OpenID Connect (`httpx` et `joserfc`), avec PKCE, et les seules portées `openid email`. Nom et photo ne sont pas demandés (D-63). Une adresse non vérifiée par Google est refusée.
 - **Première connexion avec Google** : rien n'est écrit en base avant l'âge déclaré et le pseudonyme choisi (D-89). D'ici là, l'identité tient dans un cookie chiffré de 15 minutes.
@@ -305,7 +305,7 @@ Essai du 2026-12-20 sur une copie du site : les 14 scripts de la page portent le
 | Savoir si une adresse a un compte | Même réponse, même statut dans tous les cas (D-62, D-116), à la connexion aussi. Seule l'inscription dit qu'une adresse est prise (D-159) |
 | Deviner un mot de passe | 16 caractères au moins, essais limités par identifiant saisi, connexions et inscriptions limitées par adresse IP |
 | Dépasser les places d'un lien à plusieurs en même temps | La place est prise et vérifiée dans la même instruction (vérifié avec 20 entrées simultanées) |
-| Saturer l'app | Limites par session et par adresse IP, comptées en base. L'adresse n'y est jamais : seulement une empreinte, dont la clé change chaque jour, effacée au passage quotidien. Le compte des essais ratés garde, lui, une empreinte de l'identifiant qui ne change pas avec le jour : il doit passer minuit |
+| Saturer l'app | Un texte reçu a une taille maximale, vérifiée par le modèle de la route avant toute lecture : `routes/texts.py` pour les noms, `routes/auth.py` pour la connexion. Limites par session et par adresse IP, comptées en base. L'adresse n'y est jamais : seulement une empreinte, dont la clé change chaque jour, effacée au passage quotidien. Le compte des essais ratés garde, lui, une empreinte de l'identifiant qui ne change pas avec le jour : il doit passer minuit |
 | Lire le lien d'un autre dans un journal | Les journaux ne gardent pas les jetons des liens |
 | Faille dans une dépendance | `make security` sur chaque PR et chaque semaine (D-123) |
 
@@ -454,6 +454,8 @@ Chacune est une variable d'environnement, documentée dans `.env.example` (D-134
 | `PSEUDONYM_MAX_CHARS` | 30 | Longueur d'un pseudonyme |
 | `MIN_AGE`, `MIN_AGE_LAW`, `MIN_AGE_LAW_URL` | 15, article 45, son lien | Âge minimum (D-89, D-90) |
 | `BACKUP_DAYS` | 1 | Conservation des sauvegardes ; 1 jour chez Turso gratuit |
+
+Les réglages de longueur d'un nom (`DECK_NAME_MAX_CHARS`, `LABEL_NAME_MAX_CHARS`, `PUBLIC_TAG_MAX_CHARS`, `PSEUDONYM_MAX_CHARS`) vont jusqu'à 200, la taille maximale d'un nom reçu.
 
 Trois réglages doivent rester cohérents ; l'app refuse de démarrer sinon : `ACCOUNT_DELETION_DAYS` ≥ `BACKUP_DAYS`, `REVIEW_LOG_DAYS` ≥ `OFFLINE_RATING_MAX_DAYS`, et `DAY_START_HOUR_UTC` entre 0 et 23. Changer l'heure de début ne recalcule pas les journées passées.
 

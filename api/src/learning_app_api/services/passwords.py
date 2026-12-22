@@ -9,7 +9,7 @@ from base64 import b64encode
 from cryptography.exceptions import InvalidKey
 from cryptography.hazmat.primitives.kdf.argon2 import Argon2id
 
-from learning_app_api.domain.accounts import normal_password
+from learning_app_api.domain.accounts import PasswordRefused, normal_password
 
 # One of the minimums that OWASP advises. Each fingerprint carries its own: raising them here does
 # not lose the older ones.
@@ -33,9 +33,13 @@ def hash_password(password: str) -> str:
 
 def matches(password: str, stored: str | None) -> bool:
     """Without a fingerprint, the same computation takes place: the time to answer would tell which
-    accounts exist (D-159)."""
+    accounts exist (D-159). Too long to be a password, it is refused before, for everyone."""
     try:
-        Argon2id.verify_phc_encoded(_bytes(password), stored or NOBODY)
+        typed = _bytes(password)
+    except PasswordRefused:
+        return False
+    try:
+        Argon2id.verify_phc_encoded(typed, stored or NOBODY)
     except InvalidKey:
         return False
     return stored is not None

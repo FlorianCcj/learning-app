@@ -1,5 +1,7 @@
 """s46: what the acceptance tests of `test_password_routes.py`, which are frozen, do not cover."""
 
+import json
+
 import pytest
 from tests.routes.test_password_routes import NINA, PASSWORD
 from tests.whole_database import places_of
@@ -54,3 +56,63 @@ def test_the_page_to_find_again_is_on_this_site(make_client) -> None:
     for elsewhere in ("https://example.org/", "//example.org", "/\\example.org", "decks"):
         assert sent_to("sign-in", SIGN_IN, elsewhere) == "/decks"
     assert sent_to("sign-in", SIGN_IN, "/join?code=ABCD") == "/join?code=ABCD"
+
+
+def test_every_text_sent_at_the_door_has_a_greatest_size(make_client) -> None:
+    """Refused by the model, before anything reads it: the same for an account that exists."""
+    client = make_client()
+    assert client.post("/api/auth/sign-up", json=NINA).status_code == 201
+
+    def ask(path: str, body: dict[str, object]) -> tuple[int, dict[str, object]]:
+        # json.dumps writes half a character as an escape, as a program could.
+        answer = client.post(
+            f"/api/auth/{path}",
+            content=json.dumps(body),
+            headers={"content-type": "application/json"},
+        )
+        return answer.status_code, answer.json()
+
+    refused = (422, {"detail": "invalid_request"})
+    other = NINA | {"pseudonym": "sam", "email": "sam@example.com"}
+    too_long = {"pseudonym": 201, "email": 255, "password": 1025, "destination": 2001}
+    for field, size in too_long.items():
+        assert ask("sign-up", other | {field: "a" * size}) == refused, field
+    too_long = {"identifier": 255, "password": 1025, "destination": 2001}
+    for field, size in too_long.items():
+        assert ask("sign-in", SIGN_IN | {field: "a" * size}) == refused, field
+    for identifier in ("nina_bio", "personne"):
+        typed = {"identifier": identifier, "password": "a" * 1025}
+        assert ask("sign-in", typed) == refused, identifier
+    # Half a character.
+    assert ask("sign-up", other | {"email": "sam\ud800@example.com"}) == refused
+    for identifier in ("nina\ud800", "nina\ud800@example.com"):
+        assert ask("sign-in", SIGN_IN | {"identifier": identifier}) == refused
+
+    # Up to there, each rule keeps its own answer. Two accents on a letter, typed apart.
+    letter = "e\u0302\u0301"
+    told = (422, {"detail": "password_too_long", "limit": 128})
+    assert ask("sign-up", other | {"password": letter * 129}) == told
+    told = (422, {"detail": "pseudonym_invalid", "limit": 30})
+    assert ask("sign-up", other | {"pseudonym": "a" * 31}) == told
+    assert ask("sign-up", other | {"password": letter * 128})[0] == 201
+
+
+def test_a_refusal_says_how_long_to_wait(make_client) -> None:
+    """In seconds, for the programs that ask (RFC 9110). The same for an account that exists."""
+    client = make_client(sign_in_attempts=1, sign_in_wait_minutes=2)
+    assert client.post("/api/auth/sign-up", json=NINA).status_code == 201
+
+    def wait(client, identifier: str) -> tuple[str, str | None]:
+        body = {"identifier": identifier, "password": "trois-vaches-bleues-17"}
+        for _ in range(2):
+            answer = client.post("/api/auth/sign-in", json=body)
+        assert answer.status_code == 429
+        return answer.json()["detail"], answer.headers.get("retry-after")
+
+    for identifier in ("nina_bio", "personne"):
+        code, seconds = wait(client, identifier)
+        assert code == "sign_in_blocked"
+        # Two minutes, less the time that this test takes.
+        assert seconds and 100 < int(seconds) <= 120
+    busy = make_client(sign_in_rate_limit_address=1)
+    assert wait(busy, "nina_bio") == ("too_many_requests", "60")

@@ -80,7 +80,8 @@ class Settings(DatabaseSettings):
     min_age_law_url: HttpUrl = HttpUrl(
         "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037823135"
     )
-    pseudonym_max_chars: int = Field(default=30, ge=3)
+    # At most NAME_MAX_CHARS, in routes/texts.py, like the other names.
+    pseudonym_max_chars: int = Field(default=30, ge=3, le=200)
 
     deck_trash_days: int = Field(default=30, ge=1)
     notification_days: int = Field(default=180, ge=1)
@@ -102,15 +103,15 @@ class Settings(DatabaseSettings):
     transfer_creator_reply_days: int = Field(default=7, ge=1)
     invite_link_uses: int = Field(default=40, ge=1)
 
-    deck_name_max_chars: int = Field(default=100, ge=1)
+    deck_name_max_chars: int = Field(default=100, ge=1, le=200)
     card_field_max_chars: int = Field(default=10_000, ge=1)
 
     exam_final_days: int = Field(default=3, ge=1)
     exam_max_days: int = Field(default=730, ge=1)
 
-    label_name_max_chars: int = Field(default=50, ge=1)
+    label_name_max_chars: int = Field(default=50, ge=1, le=200)
     public_tags_max: int = Field(default=5, ge=0)
-    public_tag_max_chars: int = Field(default=30, ge=1)
+    public_tag_max_chars: int = Field(default=30, ge=1, le=200)
 
     day_start_hour_utc: int = Field(default=2, ge=0, le=23)
     again_minutes: int = Field(default=10, ge=1, lt=24 * 60)

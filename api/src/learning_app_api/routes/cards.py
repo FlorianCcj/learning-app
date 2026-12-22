@@ -8,6 +8,7 @@ from learning_app_api.auth.access import CurrentContext, Visitor, anyone
 from learning_app_api.auth.session import now
 from learning_app_api.domain.cards.content import Kind
 from learning_app_api.routes.errors import errors
+from learning_app_api.routes.texts import Name
 from learning_app_api.services import copies, decks
 from learning_app_api.services.context import AccountRequired, Conflict, Forbidden, NotFound
 
@@ -85,7 +86,7 @@ def delete_card(context: CurrentContext, person: Visitor, card_id: UUID) -> None
 class CopyTarget(BaseModel):
     # One of my decks, or the name of a new one.
     deck_id: UUID | None = None
-    deck_name: str | None = None
+    deck_name: Name | None = None
 
 
 class CopiedCard(BaseModel):

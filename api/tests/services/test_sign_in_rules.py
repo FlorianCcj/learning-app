@@ -1,5 +1,6 @@
 """s46: what the acceptance tests of `test_passwords.py`, which are frozen, do not cover."""
 
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier
 from uuid import UUID
@@ -92,6 +93,28 @@ def test_a_password_has_a_greatest_length(context: Context) -> None:
     assert outcome(enter, context, "nina_bio", longest) == SIGNED_IN
     # Not cut: the end counts too.
     assert outcome(enter, context, "nina_bio", longest + "a")[1] == "sign_in_wrong"
+
+
+def test_a_password_far_too_long_is_refused_unread(
+    context: Context, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The services too, whoever calls them: nothing reworks a text whose size is not known."""
+    join(context)
+    normalize, reworked = unicodedata.normalize, []
+
+    def record(form: str, text: str) -> str:
+        reworked.append(len(text))
+        return normalize(form, text)
+
+    monkeypatch.setattr(unicodedata, "normalize", record)
+    password = "a" * 5000
+    told = outcome(join, context, pseudonym="sam", email="sam@example.com", password=password)
+    assert told == (Refused, "password_too_long", 128)
+    for identifier in ("nina_bio", "personne"):
+        assert outcome(enter, context, identifier, password) == (Refused, "sign_in_wrong", None)
+    # The names were read, not the password.
+    assert reworked
+    assert max(reworked) < 1024
 
 
 def test_google_does_not_take_the_address_of_someone_else(context: Context, alice: UUID) -> None:

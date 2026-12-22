@@ -51,6 +51,7 @@ export const ERROR_CODES = [
   "heir_not_possible",
   "import_empty",
   "import_not_found",
+  "invalid_request",
   "invitation_not_found",
   "join_request_not_found",
   "label_empty",

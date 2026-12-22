@@ -4,15 +4,21 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query, Request, Response, status
 from fastapi.responses import RedirectResponse
-from pydantic import BaseModel, ConfigDict, SecretStr
+from pydantic import BaseModel, ConfigDict, Field, SecretStr
 
 from learning_app_api.auth import google, sign_in
 from learning_app_api.auth.access import CurrentContext, Visitor, anyone
 from learning_app_api.auth.limits import address_of
 from learning_app_api.auth.session import forget_cookie, now, read_cookie, set_cookie
 from learning_app_api.auth.sign_in import SigningIn
-from learning_app_api.domain.accounts import Identity, clean_email
+from learning_app_api.domain.accounts import (
+    EMAIL_MAX_CHARS,
+    PASSWORD_MAX_TYPED,
+    Identity,
+    clean_email,
+)
 from learning_app_api.routes.errors import errors
+from learning_app_api.routes.texts import Name
 from learning_app_api.services import accounts
 from learning_app_api.services.context import Context, NotFound, TooManyRequests
 from learning_app_api.services.limits import count_sign_in_address
@@ -25,9 +31,15 @@ SIGN_IN_PAGE = "/sign-in"
 MOCK_PAGE = "/sign-in/mock"
 WELCOME_PAGE = "/sign-in/welcome"
 
+# Far more than the longest address of a page to find again.
+DESTINATION_MAX_CHARS = 2000
+Destination = Annotated[str, Field(max_length=DESTINATION_MAX_CHARS)]
+Email = Annotated[str, Field(max_length=EMAIL_MAX_CHARS)]
+Password = Annotated[SecretStr, Field(max_length=PASSWORD_MAX_TYPED)]
+
 
 class MockPerson(BaseModel):
-    email: str
+    email: Email
 
 
 class Pending(BaseModel):
@@ -43,25 +55,25 @@ class Pending(BaseModel):
 
 class NewAccount(BaseModel):
     age_declared: bool
-    pseudonym: str
-    first_name: str = ""
-    last_name: str = ""
+    pseudonym: Name
+    first_name: Name = ""
+    last_name: Name = ""
 
 
 class SignUp(BaseModel):
     age_declared: bool
-    pseudonym: str
-    email: str
-    password: SecretStr
+    pseudonym: Name
+    email: Email
+    password: Password
     # The page to find again.
-    destination: str | None = None
+    destination: Destination | None = None
 
 
 class SignIn(BaseModel):
-    # A pseudonym, or an address.
-    identifier: str
-    password: SecretStr
-    destination: str | None = None
+    # A pseudonym, or an address, which is the longer of the two.
+    identifier: Email
+    password: Password
+    destination: Destination | None = None
 
 
 class SignedInAnswer(BaseModel):

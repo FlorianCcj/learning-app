@@ -21,7 +21,7 @@ S'inscrire avec un pseudonyme, une adresse et un mot de passe, garder ses decks,
 | Ce que le site sait | `Instance` gagne `password_sign_in`, `google_sign_in`, `password_min_chars`, `min_age`, `min_age_law`, `min_age_law_url` | Le site ne devine rien |
 | Routes | `POST /api/auth/sign-in` et `POST /api/auth/sign-up`, règle `Visitor`. La page à retrouver est dans la demande et passe par `safe_destination` | Pas de cookie intermédiaire : rien n'est gardé avant la création |
 | Empreinte | Argon2id de `cryptography`, 19 Mio, 2 passes, 1 voie, format PHC, dans `services/passwords.py` | ADR 164. Aucun nouveau paquet |
-| Texte du mot de passe | Mis en forme NFC, rien d'autre. 16 caractères au moins (`PASSWORD_MIN_CHARS`), 128 au plus, en dur | Un « é » tapé sur deux appareils doit rester le même. 128 borne le calcul ; le régler n'aiderait personne |
+| Texte du mot de passe | Mis en forme NFC, rien d'autre. 16 caractères au moins (`PASSWORD_MIN_CHARS`), 128 au plus, en dur | Un « é » tapé sur deux appareils doit rester le même. Le calcul, lui, est borné par la taille du texte reçu : 1024 caractères, vérifiés avant la mise en forme. Régler ces deux tailles n'aiderait personne |
 | Base | `users.password_hash`, vide par défaut, migration `0027` | La version précédente l'ignore (D-145) |
 | Adresse vérifiée | `google_id` rempli. Pas de colonne | Le mock et Google le remplissent, le mot de passe non |
 | Adresse unique | Vérifiée dans la transaction qui écrit, contre **tous** les comptes, à l'inscription comme dans `create_account` (Google et son mock). Pas de contrainte en base | D-159. Des doublons peuvent exister ; `BEGIN IMMEDIATE` suffit |
@@ -31,6 +31,8 @@ S'inscrire avec un pseudonyme, une adresse et un mot de passe, garder ses decks,
 | Réglages | `SIGN_IN_ATTEMPTS=5`, `SIGN_IN_WAIT_MINUTES=15` (1440 au plus : le ménage passe après un jour) | |
 | Ordre des refus | Âge, pseudonyme, adresse, mot de passe mal formés ; puis pseudonyme pris, adresse prise | Le calcul de l'empreinte se fait hors de la transaction d'écriture, donc avant de savoir ce qui est pris |
 | Codes | `sign_in_wrong` (422), `sign_in_blocked` (429, `limit` = minutes restantes), `email_invalid`, `email_taken`, `password_too_short`, `password_too_long` | `fieldOf` relie les quatre derniers à leur champ |
+| Taille des textes reçus (ajouté après la revue) | Identifiant et adresse : 254 ; mot de passe : 1024 ; page à retrouver : 2000 ; tout nom, étiquettes comprises : 200, plafond aussi des quatre réglages de longueur d'un nom. Au-delà : `invalid_request`, que le site traduit | Même règle que `NewAccess.to`. Un nom un peu trop long garde sa réponse, avec sa limite |
+| Attendre (ajouté après la revue) | `Retry-After`, en secondes, sur les 429 des deux routes | Comme la limite qui existe déjà |
 | Adresse IP | `SIGN_IN_RATE_LIMIT_ADDRESS=300` par minute, connexions et inscriptions ensemble. Empreinte de l'adresse par `_key`, qui change chaque jour ; refus `too_many_requests` | Demandé par la story (D-134). Une école entière partage une adresse : 300 la laisse passer, 3000 calculs d'empreinte occuperaient le serveur. Valeur proposée |
 
 ## Tasks (ordered)
@@ -46,11 +48,11 @@ S'inscrire avec un pseudonyme, une adresse et un mot de passe, garder ses decks,
 9. [x] **Site.** `/sign-in` refait, `/sign-in/new` créé, `SignInLink` mène à `/sign-in?next=…`, textes et codes dans les deux langues, `aboutEmail` corrigé aussi pour « Moi », `ProfileFields` découpé pour ne reprendre que le pseudonyme. Composants existants seulement. `UI check` : les treize cas de la maquette, dans les six thèmes, à 375 et 320 px, plus lint et types. → AC12
 10. [x] **Navigateur, stack et documents.** Un scénario neuf, `e2e/tests/password.spec.ts`. Adapter `sign-in.spec.ts`, `sharing.spec.ts` et `test_stack.py:68` au nouveau texte. `docs/deployment.md` perd l'étape « Le client Google » et les variables `GOOGLE_*`. `docs/prd.md` gagne la ligne « Se connecter sans Google » et reprend CA-42 et CA-61. Mettre à jour `docs/architecture.md`, `AGENTS.local.md` (ligne « Auth ») et les notes inexactes de s46 dans `docs/stories.md` (voir la recherche).
 
-Dix tâches et 21 tests : dans les limites que la story fixe avant de découper, mais dans le haut. Si l'exécution déborde, la coupe est AC8 seul (tâche 5), dans une story s54 à livrer **avant** toute mise en ligne.
+Dix tâches et 25 tests, dont quatre ajoutés après la revue : dans les limites que la story fixe avant de découper, mais dans le haut. Si l'exécution déborde, la coupe est AC8 seul (tâche 5), dans une story s54 à livrer **avant** toute mise en ligne.
 
 ## Run interdicts
 
-- Ne pas toucher `auth/google.py`, `/callback`, `/mock`, `/pending`, `/account` ni `web/app/sign-in/welcome/` : leur diff reste vide. Dans `web/app/sign-in/mock/`, rien ne change non plus.
+- Ne pas toucher `auth/google.py`, `/callback`, `/mock`, `/pending`, `/account` (levé après la revue pour la seule taille des textes reçus) ni `web/app/sign-in/welcome/` : leur diff reste vide. Dans `web/app/sign-in/mock/`, rien ne change non plus.
 - Ne pas changer la signature de `create_account` ni les aides `join`, `account` et `signIn` des tests.
 - Aucun nouveau paquet, côté API comme côté site.
 - Aucune valeur de mot de passe dans un journal, une erreur, une adresse de page ou une réponse.
@@ -73,11 +75,12 @@ Trois endroits où ce plan peut se tromper :
 - **Une réponse qui diffère** entre compte inconnu, compte Google sans mot de passe et mauvais mot de passe : code, statut, corps, en-têtes et calcul effectué.
 - **Un verrou tenu pendant le calcul** : `hash_password` et `matches` ne sont jamais appelés dans `database.write()`.
 
-Risque accepté : une personne peut bloquer la connexion d'une autre en se trompant cinq fois avec son pseudonyme. Les sessions déjà ouvertes ne sont pas touchées.
+Risque accepté : une personne peut bloquer l'identifiant d'une autre, et le blocage peut être renouvelé. L'autre identifiant, pseudonyme ou adresse, permet toujours d'entrer, et le message le conseille à tous. Les sessions déjà ouvertes ne sont pas touchées.
 
 ## Files touched
 
 - API : `config.py`, `domain/accounts.py`, `services/{accounts,passwords,limits,context,groups,notifications}.py`, `store/{accounts,access,limits,account_deletions,tables}.py`, `store/migrations/versions/0027_*.py`, `routes/{auth,instance}.py`
+- Correction après la revue : `routes/{texts,errors,labels,decks,cards,groups,exams,me,imports,catalog}.py`, `web/lib/review/outbox.ts`, `AGENTS.md` (par `install.sh`)
 - Site : `web/app/sign-in/page.tsx` et son formulaire, `web/app/sign-in/new/`, `web/components/account/{sign-in-link,profile-fields}.tsx`, `web/lib/api/{refusal.ts,openapi.json,schema.ts}`, `web/messages/{fr,en}.json`
 - Tests : les fichiers du tableau, `api/tests/{test_config,test_contract}.py`, `e2e/tests/{password,sign-in,sharing}.spec.ts`, `tests/stack/test_stack.py`
 - Configuration et documents : `.env.example`, `docker-compose.yml`, `docs/{deployment,architecture,prd,stories}.md`, `AGENTS.local.md`, `docs/decisions/164-empreinte-du-mot-de-passe.md` et `docs/decisions/README.md`
@@ -109,7 +112,7 @@ Ce que quatre d'entre eux doivent contenir pour ne pas être creux :
 
 ## Test strategy
 
-Dix tests de plus, soit **21 sur 25**. Les deux qui parlent d'une adresse non vérifiée viennent de la relecture des tests d'acceptation. Les fichiers de ces tests sont gelés : ceux-ci vont dans `services/test_sign_in_rules.py` et `routes/test_password_door.py`.
+Quatorze tests de plus, soit **25 sur 25**. Les deux qui parlent d'une adresse non vérifiée viennent de la relecture des tests d'acceptation ; les quatre marqués « revue », de la correction de F1, F2 et F5. Les fichiers de ces tests sont gelés : ceux-ci vont dans `services/test_sign_in_rules.py` et `routes/test_password_door.py`.
 
 | Règle | Fichier |
 |---|---|
@@ -122,6 +125,10 @@ Dix tests de plus, soit **21 sur 25**. Les deux qui parlent d'une adresse non v�
 | La page à retrouver ne mène jamais à un autre site | `routes/test_password_door.py` |
 | Avec une adresse non vérifiée, entrer dans un groupe d'une autre façon n'efface pas l'invitation envoyée à cette adresse | `services/test_sign_in_rules.py` |
 | Avec une adresse non vérifiée, une notification ne mène pas au groupe où seule l'adresse est invitée | `services/test_sign_in_rules.py` |
+| Revue : chaque texte envoyé aux deux routes a une taille maximale, la même pour un compte connu ou non ; en dessous, chaque règle garde sa réponse | `routes/test_password_door.py` |
+| Revue : un refus 429 dit combien de secondes attendre, à un compte inconnu aussi | `routes/test_password_door.py` |
+| Revue : un mot de passe bien trop long est refusé sans être lu, même sans passer par les routes | `services/test_sign_in_rules.py` |
+| Revue : un nom reçu, étiquettes comprises, a une taille maximale ; un peu trop long, il garde sa réponse | `routes/test_labels.py` |
 | Dans un navigateur : créer un deck sans compte, s'inscrire, puis se connecter avec son adresse dans un autre navigateur et rouvrir le deck | `e2e/tests/password.spec.ts` |
 
 - **Une fois, à la fin de l'exécution** : `make check`. `make test-turso`, car la base change. `make test-stack`, car la configuration change.
