@@ -2,12 +2,13 @@
 
 > One story = one shippable slice, written to be executed by an agent.
 > Id format: `s<number>-<short-slug>` — reused in every pipeline file and in the branch name.
-> **Next unused number: s46.** `s30` est pris par une correction (`docs/tickets/`).
+> **Next unused number: s54.** `s30` est pris par une correction (`docs/tickets/`).
 
 ## Lire l'état des stories
 
 - **s01 à s29 sont livrées** : fusionnées dans `dev` par la PR 20, pas encore en production. État : « merged — production not evidenced ». Elles ont été faites avant ces fichiers : pas de recherche, de plan ni de revue à leur nom, et il n'en manque pas. Aucune commande du cycle n'est à lancer dessus.
 - **s31 à s45 restent à faire** : voir « Reste à faire ». L'état de la relecture est dans `docs/reviews/stories.md`.
+- **s46 à s53 restent à faire** : voir « Se connecter sans Google ». s46 à s50 et s52 passent en premier : la mise en ligne les attend.
 - Une story peut commencer dès que ses dépendances sont fusionnées dans `dev`.
 - Six critères de stories livrées restent ouverts :
   - AC5 de `s04-choose-session` (CA-09) : « Réviser quand même » n'est pas proposé partout ([issue 64](https://github.com/FlorianCcj/learning-app/issues/64)) ;
@@ -843,7 +844,7 @@ s15-notifications, s20-create-group, s22-join-group-by-code, s23-class-tracking,
 - **Risque :** en oublier un. La liste, dans `api/src/learning_app_api/services/` : `groups.py` (créateur, membres, invitations), `group_links.py` (demandes d'entrée), `class_tracking.py` (lignes, enseignants), `notifications.py`, `card_errors.py`, `transfers.py` (demandes, personne proposée), `trash.py`, `shared_cards.py`, `decks.py` (« suspendue par »), `reports.py` (auteurs de signalements, pour l'administration seule). La refaire au plan avec `grep -rn "pseudonym"`.
 - `groups.py`, `group_links.py`, `class_tracking.py`, `transfers.py` et `reports.py` lisent `User.pseudonym` directement.
 - AC6 et AC7 : dans `services/transfers.py`, ni `answer` ni `advance_transfers` ne regardent si le créateur est en cours de suppression. L'heure du gel est celle de la suppression (`AccountDeletion.asked_at`).
-- Le créateur d'un deck ne doit rien apprendre sur qui l'a signalé (D-73).
+- Le créateur d'un deck ne doit rien apprendre sur qui l'a signalé (D-73), sauf s'il est administrateur (D-162).
 - Réutiliser la source et le composant de s33. Pas de migration attendue.
 - Contrat d'API : parcours complet.
 
@@ -1135,9 +1136,276 @@ s25-report-moderate
 
 #### Agentic notes
 - Écrans, dans `docs/storyboards.html` : « Signaler un deck et suivre son signalement »
-- Code : le menu est dans `web/components/review/review-session.tsx`, à côté de « Signaler une erreur » (`ReportError`) : les deux textes doivent bien se distinguer. Le formulaire existe dans `web/app/decks/[id]/report`.
+- Code : le menu est dans `web/components/review/review-session.tsx`, à côté de « Signaler une erreur » (`ReportError`) : les deux textes doivent bien se distinguer. Le formulaire existe dans `web/app/decks/[id]/report`. Reprendre son texte sur qui voit le signalement, que s52 change (D-162).
 - La session ne sait pas aujourd'hui si le deck d'une carte est public et créé par un autre : à ajouter à la réponse.
 - Contrat d'API : parcours complet, malgré la complexité (`AGENTS.md`).
+
+## Se connecter sans Google
+
+Source : l'intention acceptée [i001-internal-sign-in](intents/i001-internal-sign-in.md). Elle change des règles du PRD ; les décisions D-159 à D-163 l'emportent sur lui. La story qui livre un changement met à jour, dans la même PR, les lignes concernées de `docs/prd.md`, `docs/architecture.md`, `docs/deployment.md` et `AGENTS.local.md` (puis `AGENTS.md`).
+
+**Avant la première mise en ligne : s46 à s50, puis s52.** Les stories s51 et s53 peuvent suivre. s52 n'attend pas : sinon, des signalements seraient envoyés sous une promesse que l'app ne tiendrait plus.
+
+### Story s46-password-sign-in — S'inscrire et se connecter avec un mot de passe
+
+Source: `docs/intents/i001-internal-sign-in.md` ; D-159, D-163
+
+**Parcours.** J'ai essayé l'app sans compte. Je m'inscris avec un pseudonyme, une adresse e-mail et un mot de passe, et je garde mes decks. Sur un autre appareil, je me connecte et je les retrouve. L'instance n'a aucun réglage Google.
+
+#### Complexity
+4
+
+#### Acceptance criteria
+- [ ] AC1 — Étant donné une configuration de production sans aucun réglage Google, quand l'app démarre, alors elle démarre, propose de s'inscrire et de se connecter avec un mot de passe, et ne propose pas Google. (D-159)
+- [ ] AC2 — Étant donné une configuration de production sans authentification, avec le faux Google ou avec Google, quand l'app démarre, alors elle refuse et dit pourquoi. (CA-61, D-159)
+- [ ] AC3 — Étant donné des decks et une progression créés sans compte, quand je m'inscris avec un pseudonyme, une adresse, un mot de passe et l'âge minimum déclaré, alors je suis connecté et ils sont sur mon compte. (CA-54, D-159)
+- [ ] AC4 — Étant donné une inscription sans pseudonyme, sans adresse valable, sans l'âge déclaré ou avec un mot de passe trop court, quand je l'envoie, alors l'app dit ce qui manque, aucun compte n'est créé et rien n'est gardé. (CA-41, CA-42, D-159)
+- [ ] AC5 — Étant donné un pseudonyme ou une adresse déjà pris, même écrits avec d'autres majuscules, quand je m'inscris avec, alors c'est refusé et l'app dit lequel des deux est pris. (D-159)
+- [ ] AC6 — Étant donné mon compte, quand je me connecte sur un autre appareil avec mon pseudonyme, ou avec mon adresse, et mon mot de passe, alors je retrouve mes decks et ma progression. (D-159)
+- [ ] AC7 — Étant donné un compte qui n'existe pas et un compte dont le mot de passe est faux, quand j'essaie de me connecter, alors la réponse est la même, API comprise. (D-159)
+- [ ] AC8 — Étant donné trop d'essais ratés avec un même identifiant saisi, quand j'essaie encore avec lui, même avec le bon mot de passe, alors c'est refusé pour un temps ; la réponse est la même si le compte n'existe pas, et un blocage sur une adresse ne dit rien du pseudonyme qui va avec. (D-60, D-159)
+- [ ] AC9 — Étant donné un compte, quand on lit la base, les réponses de l'API, l'export de mes données et les journaux, alors le mot de passe n'y est jamais en clair, et son empreinte n'est que dans la base. (D-159)
+- [ ] AC10 — Étant donné un partage ou une invitation de groupe en attente pour une adresse, quand une personne s'inscrit avec cette adresse, alors elle n'obtient aucun accès, aucune invitation et aucune notification. (D-163)
+- [ ] AC11 — Étant donné un compte en cours de suppression, quand je me connecte avec mon mot de passe, alors je peux seulement annuler ; une fois le compte effacé, l'empreinte et l'adresse ont disparu, et l'adresse peut resservir. (CA-55, D-80)
+- [ ] AC12 — Étant donné l'écran d'inscription, quand je le lis, alors il dit qu'un mot de passe oublié fait perdre le compte. (D-160)
+
+#### Dependencies
+s10-google-sign-in et s29-delete-account
+
+#### Agentic notes
+- Écrans, dans `docs/storyboards.html` : « Essayer l'app sans compte, puis se connecter », « Créer son compte et choisir son pseudonyme ». Ils montrent Google : l'inscription et la connexion par mot de passe sont à dessiner.
+- Code : `config.py` (`auth_mode`, `_holes_in_production`), `routes/auth.py`, `services/accounts.py` (`create_account`, `_enter` : reprise des decks et nouvelle session, à garder), `services/limits.py`, `store/accounts.py`, `store/account_deletions.py` (`make_tombstone`), `web/app/sign-in/`.
+- **Risque :** cette story ouvre la porte de l'app. Un test de refus par règle, et une revue de sécurité avant la fusion.
+- **Piège, adresse non vérifiée :** le code suppose partout que Google l'a vérifiée. À reprendre : `store/access.py` (jointure sur `Invitation.email`), `waiting_for` et `delete_answered` (`store/groups.py`), `tell_waiting_shares`, `find_by_email` (`services/sharing.py`, `services/groups.py`). « Vérifiée » se note par compte, pas par mode : Google arrivera à côté.
+- **Piège, tests :** les tests de l'API et du navigateur se connectent par le faux Google (`AUTH_MODE=mock`), qui reste. Choix proposé : en développement, le mode `mock` propose aussi le mot de passe, pour essayer les deux sur la même stack.
+- **Piège, temps de réponse :** faire le même calcul d'empreinte quand le compte n'existe pas, sinon la durée dit s'il existe.
+- **Si le plan dépasse une dizaine de tâches ou les 25 tests, on découpe :** s'inscrire et se connecter d'abord, puis les protections et l'effacement (AC8 à AC11). Les deux avant la mise en ligne.
+- **Piège, compteur :** compter par identifiant saisi (pseudonyme ou adresse, sans tenir compte des majuscules), jamais par compte : un compteur commun dirait à qui est une adresse. Au pire, une personne a deux fois plus d'essais.
+- **Piège, blocage :** un tiers peut bloquer l'identifiant de quelqu'un. L'attente est courte, et elle ne bloque ni les codes de secours ni une personne déjà connectée (D-160). Prévoir aussi une limite par adresse IP, jamais écrite en clair (D-134). Le compteur existant (`services/limits.py`) compte à la minute : il ne suffit pas pour 15 minutes.
+- L'empreinte se fait avec une fonction lente faite pour les mots de passe. `cryptography` est déjà une dépendance et la bibliothèque standard a `scrypt` : pas de nouveau paquet, à vérifier au plan.
+- L'unicité de l'adresse ne doit pas faire échouer la migration : aujourd'hui, deux comptes peuvent avoir la même.
+- **Piège, faux Google :** il crée un compte ou change une adresse sans regarder si un autre compte l'a déjà. Choix proposé : la règle vaut pour tous les comptes, et une adresse déjà prise est refusée. Relier deux comptes viendra avec Google.
+- **À confirmer au plan**, tout étant réglable : 12 caractères au moins pour le mot de passe ; 5 essais ratés, puis 15 minutes d'attente.
+- Le guide de mise en ligne perd son étape « Le client Google » et les variables `GOOGLE_*`.
+- Dans `docs/prd.md` : ajouter la ligne « Se connecter sans Google » (s46 à s53) au tableau du périmètre, et reprendre CA-42, qui parle du compte Google.
+- Le texte `aboutEmail` (« Celle de votre compte Google »), sur la page « Moi » et à l'inscription, devient faux : le changer ici.
+- Migration, écrans nouveaux et contrat d'API : parcours complet.
+
+### Story s47-change-password — Changer son mot de passe
+
+Source: `docs/intents/i001-internal-sign-in.md` ; D-160
+
+**Parcours.** Je pense que quelqu'un connaît mon mot de passe. Je le change dans mon compte, et mes autres appareils sont déconnectés.
+
+#### Complexity
+2
+
+#### Acceptance criteria
+- [ ] AC1 — Étant donné mon compte, quand je donne mon mot de passe actuel et un nouveau, alors le nouveau me connecte et l'ancien ne me connecte plus. (D-160)
+- [ ] AC2 — Étant donné deux appareils connectés, quand je change de mot de passe sur l'un, alors l'autre est déconnecté et le premier reste connecté. (D-160)
+- [ ] AC3 — Étant donné un mot de passe actuel faux, quand j'en veux un nouveau, alors c'est refusé, API comprise, et les essais sont limités. (D-159)
+- [ ] AC4 — Étant donné un nouveau mot de passe trop court, quand je l'enregistre, alors il est refusé avec la limite, et l'ancien reste. (D-159)
+- [ ] AC5 — Étant donné une session sans compte, quand elle appelle cette fonction, alors c'est refusé, API comprise. (D-159)
+- [ ] AC6 — Étant donné une connexion bloquée par trop d'essais ratés, quand je change mon mot de passe depuis un appareil déjà connecté, alors c'est accepté. (D-160)
+
+#### Dependencies
+s46-password-sign-in
+
+#### Agentic notes
+- Écrans : aucune maquette. Le formulaire va près de « Profil » (`web/app/me/profile`).
+- Code : `services/accounts.py`, `store/sessions.py`. `sign_out_everywhere` (`store/account_deletions.py`) ferme toutes les sessions : ici, il faut garder celle en cours.
+- « Retaper son mot de passe » sert aussi à s48, s51 et s53 : une seule fonction. Ses essais ont leur propre compteur, à part de la connexion : un tiers ne peut pas bloquer une personne déjà connectée.
+- Un compte du faux Google n'a pas de mot de passe : l'écran ne propose pas de le changer.
+- Ce que deviennent les codes de secours et les questions après un changement est dans s48 et s53.
+- Contrat d'API : parcours complet, malgré la complexité (`AGENTS.md`).
+
+### Story s48-recovery-codes — Retrouver son compte avec un code de secours
+
+Source: `docs/intents/i001-internal-sign-in.md` ; D-160
+
+**Parcours.** À l'inscription, l'app me donne des codes de secours, que je range. Le jour où j'oublie mon mot de passe, un code me permet d'en choisir un autre.
+
+#### Complexity
+4
+
+#### Acceptance criteria
+- [ ] AC1 — Étant donné une inscription, quand mon compte est créé, alors l'app me montre mes codes de secours, que je peux copier, et dit que sans mot de passe ni code le compte est perdu. (D-160)
+- [ ] AC2 — Étant donné un mot de passe oublié, quand je donne mon pseudonyme ou mon adresse, un code et un nouveau mot de passe, alors je suis connecté, mes autres appareils sont déconnectés, et l'app me donne de nouveaux codes ; les anciens, celui-ci compris, ne marchent plus. (D-160)
+- [ ] AC3 — Étant donné un code faux, un code déjà utilisé ou un compte qui n'existe pas, quand j'essaie, alors la réponse est la même, API comprise, et les essais sont limités. (D-159, D-160)
+- [ ] AC4 — Étant donné mon compte, quand je retape mon mot de passe, alors je revois mes codes ; sans mot de passe, ou avec un faux, l'API n'en donne aucun. (D-160)
+- [ ] AC5 — Étant donné des codes, quand on lit la base, les autres réponses de l'API, l'export de mes données et les journaux, alors aucun code n'y est lisible. (D-160)
+- [ ] AC6 — Étant donné un compte, avec ou sans codes, quand je retape mon mot de passe et que j'en demande de nouveaux, alors je les reçois et les anciens ne marchent plus. (D-160)
+- [ ] AC7 — Étant donné un compte effacé, quand on lit la base, alors ses codes n'y sont plus. (D-80)
+- [ ] AC8 — Étant donné mon compte, quand j'y change mon mot de passe, alors l'app me donne de nouveaux codes et les anciens ne marchent plus. (D-160)
+- [ ] AC9 — Étant donné une connexion bloquée par trop d'essais ratés, quand je donne un bon code, alors il marche. (D-160)
+- [ ] AC10 — Étant donné des codes devenus illisibles, quand je veux les revoir, alors l'app le dit et me propose d'en demander de nouveaux. (D-160)
+
+#### Dependencies
+s47-change-password
+
+#### Agentic notes
+- Écrans : aucune maquette. À dessiner : les codes après l'inscription, « Mot de passe oublié », les codes dans le compte.
+- **Risque :** ces codes ouvrent le compte et doivent pouvoir se relire. Une fuite de la base et du secret de l'app les donnerait tous.
+- **Piège, clé :** les codes se relisent, donc ils sont chiffrés et non réduits à une empreinte. La clé vient de `Context.key_for` (`services/context.py`), donc de `SESSION_SECRET` : le changer rend tous les codes illisibles (AC10). À écrire à l'étape 8 de `docs/deployment.md`, qui conseille ce changement sans avertir.
+- **Piège, deux essais à la fois :** un code ne sert qu'une fois, même envoyé deux fois au même instant.
+- Les codes ne vont jamais dans ce que le navigateur garde pour l'usage hors ligne.
+- Les codes changent avec le mot de passe : sinon, une personne qui connaissait l'ancien garde un moyen d'entrer. Un compte créé avant cette story n'a pas de codes : il les demande par AC6.
+- Un code est long et tiré au hasard : la limite d'essais peut se compter par adresse IP plutôt que par compte, pour qu'un tiers ne bloque personne.
+- **À confirmer au plan :** le nombre de codes, réglable. Un code utilisé remplace toute la série : en avoir plusieurs sert seulement à les ranger à plusieurs endroits. L'écran le dit. Choix proposé : 8.
+- Migration, écrans nouveaux et contrat d'API : parcours complet.
+
+### Story s49-first-admin — Devenir le premier administrateur
+
+Source: `docs/intents/i001-internal-sign-in.md` ; D-161
+
+**Parcours.** Je viens de mettre l'app en ligne. J'ai mis un code d'installation dans la configuration. Je m'inscris, je saisis ce code, et je peux traiter les signalements.
+
+#### Complexity
+3
+
+#### Acceptance criteria
+- [ ] AC1 — Étant donné un code d'installation dans la configuration, quand je le saisis avec mon compte, alors je suis administrateur et la modération s'ouvre. (D-161)
+- [ ] AC2 — Étant donné un code qui a déjà servi, quand quelqu'un le saisit, alors c'est refusé, même après un redémarrage, et même s'il n'y a plus d'administrateur. (D-161)
+- [ ] AC3 — Étant donné un code faux, déjà utilisé ou absent de la configuration, quand je le saisis, alors la réponse est la même, API comprise, et les essais sont limités. (D-161)
+- [ ] AC4 — Étant donné une configuration de production avec un code trop court, quand l'app démarre, alors elle refuse et dit pourquoi ; sans code, elle démarre. (D-161)
+- [ ] AC5 — Étant donné une session sans compte, quand elle saisit le bon code, alors c'est refusé, API comprise, et le code peut encore servir. (D-161)
+- [ ] AC6 — Étant donné un administrateur qui change de pseudonyme, quand une autre personne prend l'ancien, alors le rôle reste au premier et l'autre n'a rien. (D-161)
+- [ ] AC7 — Étant donné un compte qui n'a pas le rôle, même nommé dans l'ancienne variable `ADMIN_GOOGLE_IDS`, quand il demande la modération, alors c'est refusé, API comprise. (CA-98, D-161)
+- [ ] AC8 — Étant donné un administrateur dont le compte est effacé, quand on lit la base, alors le rôle a disparu avec lui. (D-80)
+- [ ] AC9 — Étant donné un code qui a déjà servi, quand une nouvelle valeur le remplace dans la configuration et que je la saisis, alors je suis administrateur, même s'il en reste un autre. (D-161)
+- [ ] AC10 — Étant donné le dernier administrateur, quand il supprime son compte, alors l'app l'avertit qu'il ne restera aucun administrateur ; s'il confirme, c'est accepté. (D-161)
+
+#### Dependencies
+s46-password-sign-in et s25-report-moderate
+
+#### Agentic notes
+- Écrans : aucune maquette. Choix proposé : une page à part, dont l'adresse est dans `docs/deployment.md` et vers laquelle l'app ne mène pas.
+- Code : `is_admin` (`services/reports.py`) et `read_profile` (`services/accounts.py`) lisent aujourd'hui la configuration ; les deux passent à la base. `config.py` : `admin_google_ids` et `admins` disparaissent, le code suit la règle de `SECRET_MIN_CHARS`.
+- **Piège, deux personnes à la fois :** une seule obtient le rôle.
+- **Piège, tests :** `signInAsAdmin` (`e2e/tests/app.ts`) compte sur `ADMIN_GOOGLE_IDS`, et des tests qui tournent ensemble partagent ce compte. Le premier saisira le code. `ADMIN_GOOGLE_IDS` est aussi dans `api/tests/conftest.py`, `test_reports.py`, `test_config.py`, `test_contract.py`, `docker-compose.yml` et `.env.example`.
+- La base garde l'empreinte de **tous** les codes utilisés, jamais les codes, même quand le compte qui s'en est servi est effacé : une ancienne valeur ne ressert pas.
+- AC10 : l'avertissement va dans l'aperçu de suppression (`preview`, `services/account_deletion.py`).
+- AC9 est le recours si l'unique administrateur perd son compte. Qui change la configuration est déjà maître de l'instance.
+- « Nommer les administrateurs » est à réécrire dans `docs/deployment.md`, et « Deux administrateurs nommés » à retirer de ses « Open points ».
+- Droits, migration et contrat d'API : parcours complet.
+
+### Story s50-no-email-sharing — Partager sans adresse e-mail
+
+Source: `docs/intents/i001-internal-sign-in.md` ; D-163
+
+**Parcours.** Je partage un deck ou j'invite dans un groupe. L'app me demande un pseudonyme et ne me propose plus une adresse, qui n'ouvrirait rien.
+
+#### Complexity
+2
+
+#### Acceptance criteria
+- [ ] AC1 — Étant donné une instance sans Google, quand je partage un deck, une carte ou un dossier avec une adresse, alors c'est refusé, API comprise, aucune invitation n'est gardée, et l'app me dit d'utiliser un pseudonyme. (D-163)
+- [ ] AC2 — Étant donné une liste collée dans un groupe avec des pseudonymes et des adresses, quand je vois l'aperçu, alors les adresses sont dans les lignes non reconnues ; quand je confirme, alors seuls les pseudonymes sont invités. (CA-43, D-163)
+- [ ] AC3 — Étant donné une adresse qui a un compte et une qui n'en a pas, quand je les essaie, alors la réponse est la même, API comprise. (D-62)
+- [ ] AC4 — Étant donné une instance sans Google, quand j'ouvre les écrans de partage et d'invitation, alors ils ne parlent plus d'adresse e-mail. (D-163)
+- [ ] AC5 — Étant donné une instance avec le faux Google, quand je partage avec une adresse, alors tout marche comme avant. (CA-40, D-163)
+
+#### Dependencies
+s46-password-sign-in, s11-share-deck et s20-create-group
+
+#### Agentic notes
+- Code : `share` (`services/sharing.py`), `_read` et `_invite` (`services/groups.py`), `domain/groups/invitees.py`. Textes : « Pseudonyme ou e-mail » (`to`), `shared`, `inviteesHint`, `person_unknown` dans `web/messages/`.
+- Le site doit savoir si l'instance vérifie les adresses : à ajouter à `routes/instance.py`, à côté de `fake_sign_in`.
+- **Piège :** le code des invitations par adresse reste, il servira avec Google. Il s'éteint, il ne se supprime pas.
+- Dans `docs/prd.md`, CA-40 et la partie « adresses » de CA-43 ne sont plus vérifiables en production : y noter « avec Google seulement ».
+- Contrat d'API : parcours complet, malgré la complexité (`AGENTS.md`).
+
+### Story s52-admin-own-reports — Traiter les signalements de ses propres decks
+
+Source: `docs/intents/i001-internal-sign-in.md` ; D-162
+
+**Parcours.** Je suis le seul administrateur et un de mes decks est signalé. Je vois le signalement et je le traite, au lieu de le laisser attendre.
+
+#### Complexity
+2
+
+#### Acceptance criteria
+- [ ] AC1 — Étant donné un signalement sur un deck que j'ai créé, quand j'ouvre la modération comme administrateur, alors je vois qui l'a envoyé, son texte et ses commentaires, et je peux répondre et le traiter. (D-162)
+- [ ] AC2 — Étant donné un deck que j'ai créé, quand je le retire du catalogue ou que j'autorise à le republier comme administrateur, alors c'est accepté. (D-162)
+- [ ] AC3 — Étant donné un deck dont j'ai transmis le rôle de créateur, quand il est signalé, alors je vois et je traite aussi ce signalement comme administrateur. (D-162)
+- [ ] AC4 — Étant donné un créateur qui n'est pas administrateur, quand son deck est signalé, alors il n'apprend ni qui, ni le texte, ni les commentaires, API comprise. (CA-50, CA-51, D-73)
+- [ ] AC5 — Étant donné le formulaire de signalement, quand je le lis, alors il dit que les administrateurs voient mon pseudonyme et mon texte, même si le deck est à l'un d'eux. (D-162)
+
+#### Dependencies
+s25-report-moderate et s49-first-admin
+
+#### Agentic notes
+- Code : `_not_on_my_deck`, `_not_mine` et `list_reports` (`services/reports.py`), `all_reports` (`store/reports.py`, `seen_by`). Des tests existants vérifient l'inverse : ils changent avec D-162.
+- **Piège, promesse fausse :** le formulaire dit aujourd'hui que le créateur « ne saura jamais que c'est vous » (vérifié par `e2e/tests/moderation.spec.ts`). Avec D-162, c'est faux si le créateur est administrateur. Le nouveau texte est le même pour tous les decks : il ne dit pas qui est administrateur.
+- `former_creator_ids` et `deck_creator_id` ne servent plus à ce refus. Les colonnes restent, pour la version précédente (D-145).
+- Droits : parcours complet, malgré la complexité (`AGENTS.md`).
+
+### Story s51-name-admins — Nommer d'autres administrateurs
+
+Source: `docs/intents/i001-internal-sign-in.md` ; D-161
+
+**Parcours.** J'administre l'instance. Je nomme une autre personne pour m'aider, et je peux lui retirer ce rôle.
+
+#### Complexity
+3
+
+#### Acceptance criteria
+- [ ] AC1 — Étant donné un administrateur, quand il retape son mot de passe et donne un pseudonyme exact, alors cette personne est administrateur. (D-161)
+- [ ] AC2 — Étant donné un administrateur, quand il veut nommer ou retirer quelqu'un sans son mot de passe, ou avec un faux, alors c'est refusé, API comprise, et les essais sont limités. (D-161)
+- [ ] AC3 — Étant donné un pseudonyme que personne n'a, quand un administrateur le donne, alors c'est refusé et l'app le dit. (D-161)
+- [ ] AC4 — Étant donné deux administrateurs, quand l'un retape son mot de passe et retire le rôle à l'autre, alors la modération lui est refusée tout de suite, API comprise. (D-161)
+- [ ] AC5 — Étant donné un seul administrateur, quand il veut se retirer le rôle, alors c'est refusé, API comprise. (D-161)
+- [ ] AC6 — Étant donné une personne qui n'est pas administrateur, quand elle veut voir la liste, nommer ou retirer, alors c'est refusé, API comprise. (CA-98)
+- [ ] AC7 — Étant donné la liste des administrateurs, quand un administrateur l'ouvre, alors il n'y trouve que des pseudonymes : ni nom, ni adresse, API comprise. (CA-39)
+- [ ] AC8 — Étant donné un seul administrateur, quand il ouvre la modération et la liste des administrateurs, alors aucun message ne lui demande d'en nommer un deuxième. (D-161)
+
+#### Dependencies
+s47-change-password et s49-first-admin
+
+#### Agentic notes
+- Écrans : aucune maquette. La liste va dans la modération (`web/app/moderation`).
+- Code : la vérification du mot de passe vient de s47.
+- **Piège, dernier administrateur :** deux administrateurs qui se retirent le rôle l'un à l'autre au même instant n'en laissent aucun. Le contrôle et l'écriture vont dans la même transaction. Un compte en cours de suppression ne compte pas comme administrateur restant.
+- **Piège, tests :** un compte du faux Google n'a pas de mot de passe, il ne peut donc nommer personne. Ces tests partent d'un compte à mot de passe.
+- Droits et contrat d'API : parcours complet.
+
+### Story s53-security-questions — Retrouver son compte avec des questions
+
+Source: `docs/intents/i001-internal-sign-in.md` ; D-160
+
+**Parcours.** J'ai configuré des questions de sécurité. J'ai perdu mon mot de passe et mes codes. Je réponds, je choisis un nouveau mot de passe, et il marche 48 heures plus tard, sauf si quelqu'un l'annule depuis mon compte.
+
+#### Complexity
+4
+
+#### Acceptance criteria
+- [ ] AC1 — Étant donné les paramètres de mon compte, quand je retape mon mot de passe et que je choisis des questions et leurs réponses, alors elles sont enregistrées ; je peux les changer ou les retirer de la même façon. (D-160)
+- [ ] AC2 — Étant donné de bonnes réponses et un nouveau mot de passe, quand je les envoie, alors l'app dit quand il marchera ; avant cette date, il ne me connecte pas et l'ancien marche encore. (D-160)
+- [ ] AC3 — Étant donné une demande que personne n'a annulée, quand le délai est passé, alors le nouveau mot de passe me connecte, l'ancien ne marche plus, les autres appareils sont déconnectés et l'app me donne de nouveaux codes de secours. (D-160)
+- [ ] AC4 — Étant donné une demande en cours, quand j'ouvre l'app sur un appareil connecté, alors je suis prévenu et je peux l'annuler ; annulée, son mot de passe ne marche jamais. (D-160)
+- [ ] AC5 — Étant donné une réponse fausse, un compte sans question ou un compte qui n'existe pas, quand j'essaie, alors la réponse est la même, API comprise, et les essais sont limités. (D-159, D-160)
+- [ ] AC6 — Étant donné une demande en cours, quand le mot de passe est changé dans le compte ou avec un code de secours, alors la demande est annulée et son mot de passe ne marche jamais. (D-160)
+- [ ] AC7 — Étant donné une réponse, quand je l'écris avec d'autres majuscules ou accents, alors elle est acceptée ; quand on lit la base, l'API, l'export ou les journaux, alors elle n'y est jamais en clair. (D-160)
+- [ ] AC8 — Étant donné un compte effacé, quand on lit la base, alors ses questions, ses réponses et sa demande n'y sont plus. (D-80)
+- [ ] AC9 — Étant donné des questions configurées, quand mon mot de passe change, quelle que soit la façon, alors elles ne servent plus et l'app me propose d'en choisir de nouvelles. (D-160)
+- [ ] AC10 — Étant donné les réglages de notifications, quand je les ouvre, alors l'annonce d'une demande est activée et bloquée, avec sa raison. (D-117, D-160)
+- [ ] AC11 — Étant donné l'inscription, quand l'app me montre mes codes, alors elle dit que le compte est perdu sans mot de passe, ni code, ni question configurée. (D-160)
+
+#### Dependencies
+s48-recovery-codes et s15-notifications
+
+#### Agentic notes
+- Écrans : aucune maquette. À dessiner : les questions dans les paramètres du compte, la demande à côté du code de secours, l'annulation.
+- **Si le plan dépasse une dizaine de tâches ou les 25 tests, on découpe :** configurer ses questions, puis s'en servir avec le délai et l'annulation. À mettre en ligne ensemble : la première partie seule ne sert à rien.
+- **Risque :** des réponses se devinent. Le délai et l'annulation sont la vraie protection : sans eux, cette story affaiblit tous les comptes.
+- Les essais se comptent par identifiant saisi, comme à la connexion (s46).
+- **Piège, questions qui parlent :** montrer les questions d'un compte dit qu'il existe, et aide à deviner. Choix proposé : la personne choisit elle-même ses questions dans la liste commune, puis répond.
+- **Piège, rien ne tourne en arrière-plan** (D-142) : la demande prend effet quand elle est lue après l'heure prévue, sans attendre le passage quotidien.
+- AC10 : l'ajouter à `IMPOSED` (`domain/notifications/kinds.py`), et passer de trois à quatre dans `docs/prd.md` (« Notifications »).
+- AC9 : une personne qui connaissait le mot de passe a pu choisir ces questions elle-même. D'où leur retrait.
+- Les réponses sont gardées comme un mot de passe : une empreinte lente, jamais un texte qui se relit.
+- **À confirmer au plan :** 3 questions, toutes à répondre ; délai de 48 heures ; une seule demande à la fois. Tout est réglable.
+- Migration, écrans nouveaux et contrat d'API : parcours complet.
 
 ## À venir
 

@@ -1,151 +1,146 @@
 # Stories Review — Learning App
 
-> Relecture à contexte neuf de `docs/stories.md` contre `docs/prd.md`, après correction du découpage. Chaque constat est classé critical / major / minor. Ce rapport remplace le précédent.
+> Relecture à contexte neuf de `docs/stories.md` contre `docs/prd.md` et l'intention acceptée i001. Chaque constat est classé critical / major / minor. Ce rapport remplace le précédent et reprend ses constats ouverts.
 
-**Portée.** Cette passe juge les corrections faites depuis la relecture complète, règle par règle, qui s'était conclue par « no » (constats G1 à G11 et m1 à m10). Le PRD n'a pas été reparcouru en entier contre le code.
+**Deux passes, le 2026-12-22.** La première a jugé tout le découpage de s46 à s53. La seconde, par le même relecteur, a contrôlé les corrections. D'autres corrections ont suivi (q1 à q9) : **elles n'ont pas été relues**.
 
-**Sources relues**
-- `docs/prd.md`, `docs/stories.md`, `docs/foundation.md`, `docs/decisions/README.md` : arbre de travail de `chore/stories-remaining-rules` au 2026-12-22, base `436e5a8`, modifications non commitées comprises. Empreintes sha256 : `03d603e8fac9…` pour le PRD, `62c800d52f15…` pour les stories.
-- Intentions : `docs/intents/` n'existe pas et aucune story n'en lie. Le PRD est tout le périmètre approuvé.
-- Décisions lues : D-21, D-35, D-38, D-39, D-42, D-43, D-44, D-56, D-61, D-67, D-71, D-80, D-108, D-115, D-116, D-153 à D-158.
-- Issues 58 à 64 : ouvertes selon la consigne, pas lues sur GitHub.
-- Code : `services/` (transferts, groupes, suivi, partage, accès, decks, exports, suppression de compte, liens de lecture), règle de succession, tables, `config.py`, écrans cités. **Rien n'a été exécuté.**
+**Portée.** Liste complète appliquée à s46 à s53, et à leurs conflits avec s01 à s45. Pour s01 à s45, le rapport précédent est repris ; ses constats ouverts, ou corrigés sans relecture, sont recontrôlés.
+
+**Sources relues** : tout vient de la branche `chore/stories-internal-sign-in`, base `f9b1311`, modifications non commitées comprises.
+- `docs/prd.md` : version de la base, sha256 `94bcf9e26775…`.
+- `docs/intents/i001-internal-sign-in.md` : `validated: yes`, 2026-12-22T18:33:56Z, source `repo`. Comparé ensuite à la version validée, hors du relecteur : seule la partie « Stories » a changé.
+- `docs/stories.md` : version non commitée, sha256 `034f6d4211ff…` à la première passe. Après les dernières corrections : `c2412299557b…`.
+- D-159 à D-163, et les décisions qu'elles touchent : D-14, D-45, D-62, D-63, D-64, D-73, D-79, D-85, D-88, D-89, D-116, D-117, D-151, D-152.
+- `docs/deployment.md`, des extraits de `docs/architecture.md`, `.env.example`, et le code cité de `api/`, `web/` et `e2e/`.
+- **Rien n'a été exécuté**, et les issues GitHub n'ont pas été lues.
 
 ## Perimeter coverage
 
 | PRD feature / accepted intent outcome | Covered by | OK ? |
 |---|---|---|
-| Réviser seul | s01 à s10 | oui ; défauts suivis : issue 64 |
-| Partager | s11 à s19 | oui ; renommer un deck : s45 ; défauts suivis : issues 59, 62 |
-| La classe | s20 à s23 | oui ; défauts suivis : issues 59, 62 |
-| Ouvrir au public | s24 à s29 | oui ; défauts suivis : issues 58, 60, 61, 63 |
+| Réviser seul | s01 à s10 | oui ; issue 64 |
+| Partager | s11 à s19 | oui ; issues 59, 62 |
+| La classe | s20 à s23 | oui ; issues 59, 62 |
+| Ouvrir au public | s24 à s29 | oui ; issues 58, 60, 61, 63 |
 | Finir la classe | s31, s36 à s38 | oui |
 | Finir le partage | s32 à s35, s42, s45 | oui |
 | Finir l'import Anki | s39 à s41 | oui |
 | Finir le catalogue | s43, s44 | oui |
+| **i001 : démarrer en production sans réglage Google** | s46 (AC1, AC2) | oui |
+| **i001 : s'inscrire, se déconnecter, revenir sur un autre appareil, tout retrouver** | s46 (AC3, AC6) ; se déconnecter existe déjà (`routes/auth.py:143`) | oui |
+| i001 : le compte (adresse non vérifiée, une adresse par compte, âge, essais limités) | s46 | oui |
+| i001 : l'adresse n'ouvre aucun partage | s46 (AC10), s50 | oui |
+| i001 : mot de passe oublié | s47, s48, s53 | oui |
+| i001 : administrateurs | s49, s51 | oui |
+| i001 : signalements de ses propres decks | s52 | oui |
 
-**CA-01 à CA-106** : chacun est dans la ligne `Source` d'une seule story, revérifié. CA-89 et CA-90 sont « plus tard ».
-
-- [x] Every feature of the PRD "In scope (core loop)" table is delivered by at least one story. Une règle non tenue a une story ou une issue, sauf G9 à G11 (mineurs, non tranchés).
-- [x] Every linked intent is accepted and its outcome covered. Sans objet.
+- [x] Every feature of the PRD "In scope (core loop)" table is delivered by at least one story
+- [x] Every linked intent is accepted and its outcome covered ; source `repo`, pas de tracker
 
 ## Scope
 
-- [x] Any change to a PRD exclusion has an explicit approved intent decision (aucun changement)
-- [x] No story goes beyond the perimeter
+- [x] Any change to a PRD exclusion has an explicit approved intent decision. Aucune exclusion n'est rouverte. Les règles changées sont toutes dans « Scope decisions » de i001. Relier un compte à Google reste dehors.
+- [x] No story goes beyond the perimeter. Les ajouts à l'intention sont écrits dans une décision (p5).
 
-## Story quality (s31 à s45)
+## Story quality (s46 à s53)
 
-- [x] Each story is an end-to-end shippable slice, not a technical layer. s35 mêle toutefois affichage et règle (n7).
-- [x] Every acceptance criterion can become a test. AC1 de s45 est à borner (n12).
-- [x] Agentic notes present and useful. Un fichier manque dans s36 (n3).
-- [x] Complexity scored; no unsplit 5; every 4 states its risk (s35, s36, s39)
+- [x] Each story is an end-to-end shippable slice, not a technical layer
+- [x] Every acceptance criterion can become a test. AC4 de s50 a été borné après la seconde passe (q3).
+- [x] Agentic notes present and useful. Une affirmation fausse dans s50, corrigée ensuite (q2).
+- [x] Complexity scored ; no unsplit 5 ; every 4 states its risk. s48 est passée à 4 ; s46 et s53 disent quand se découper (p6, q6).
 
 ## The list as a whole
 
-- [x] Dependency order executable : s31, s32, s33, s35, s34, s36 à s42, s45, s43, s44. Ni cycle, ni référence en avant. s45 passe avant s43, qui en dépend. Issues avant stories : 58 avant s34 et s38, 63 avant s38 ; le tableau et les dépendances disent la même chose.
-- [x] Ids well-formed, unique and stable. Prochain numéro libre : s46. s30 est un ticket.
-- [x] No overlap or duplication between stories
+- [x] Dependency order executable. Ni cycle, ni référence en avant.
+- [x] Ids well-formed, unique and stable. Prochain numéro : s54, exact.
+- [x] No overlap or duplication between stories. s46 (AC10) empêche une adresse d'ouvrir un accès, s50 cesse de la proposer.
 
 ## Findings
 
-Aucun critical, aucun major. Ordre conseillé : n1, n2 et n5 d'abord, car ils touchent les droits et des données d'élèves.
+Aucun critical. Trois majors en deux passes : p1 et p2 clos par le relecteur ; q1 corrigé, à confirmer par une relecture.
 
-### Nouveaux constats
+### Première passe
 
-- **n1 · minor — s36 (AC6) — la déclaration d'enseignement quand un propriétaire part.**
-  - AC6 l'efface quand on retire le rôle. La note permet aussi à un propriétaire de quitter le groupe, et rien ne dit ce que devient alors sa déclaration.
-  - Dans le code, elle est gardée à part de l'appartenance : `leave_group` et `remove_member` (`services/groups.py:256-271`) n'y touchent pas. Aujourd'hui c'est sans effet, car seul le créateur enseigne.
-  - Attendu : une personne qui quitte le groupe, ou en est retirée, perd le rôle et la déclaration. Si elle revient, elle est simple membre et ne voit pas le suivi, API comprise. À écrire en critère.
-- **n2 · minor — s36, s37, s38 (AC3) — « le plus ancien » n'a pas de date.**
-  - D-38 compte l'ancienneté depuis l'obtention du rôle. La migration de s36 garde un rôle, celle de s37 garde qui a nommé, mais aucune ne garde quand.
-  - Le code date un modérateur par son entrée dans le groupe (`store/transfers.py:55-61`).
-  - À ajouter aux notes de s36 et s37. Sinon s38 devra dater après coup des rôles déjà donnés.
-- **n3 · minor — s36 — un endroit manque dans la liste du risque.** `share_with_group` (`services/sharing.py:163-168`) n'accepte que le créateur ou un modérateur. AC2 en dépend.
-- **n4 · minor — s36 — « À confirmer au plan » encore ouvert.** Un propriétaire nommé reste membre : apparaît-il comme élève dans le suivi ? La note propose que non. À trancher, puis à écrire en critère : le total de la classe en dépend.
-- **n5 · minor — s38 — trois effets de D-155 sans critère.**
-  - Avant d'accepter, une personne extérieure ne voit que le nom du groupe et qui le propose : c'est dans les notes, pas dans un critère. Il faut un test, API comprise.
-  - Le nouveau créateur ne voit pas le suivi tant qu'il n'a pas déclaré enseigner (conséquence de D-155, CA-76).
-  - L'ancien créateur devient membre sans être passé par la page d'entrée. Son nom ne doit pas être montré tant qu'il ne l'a pas choisi (CA-67).
-- **n6 · minor — s38 — ce que les issues 58 et 63 doivent porter.**
-  - s38 prend son ordre de succession dans l'issue 58. Vérifier que l'issue cite D-155 : un simple membre compte comme lecteur, depuis sa date d'entrée.
-  - L'issue 63 porte sur l'accès reçu par un dossier ou un groupe. D-155 date un membre par son entrée : cette dépendance semble bloquer s38 sans nécessité.
-- **n7 · minor — s35 (AC6, AC7) — une règle dans une story d'affichage.**
-  - Geler une demande n'est pas « voir la même chose ». Le risque écrit ne parle que des écrans oubliés.
-  - La règle manque déjà dans le code livré (`answer` et `advance_transfers`, `services/transfers.py:142-210`), alors que D-80 dit que rien n'est transmis pendant ce délai. AC1 de s29 (CA-55) est pourtant coché.
-  - Conseil : une issue ou une petite story à part, et s35 garde l'affichage. Sinon, ajouter ce second risque.
-  - Deux cas ne sont pas dits : refuser pendant le gel, et le délai de réponse du créateur quand une personne préconisée lui est déjà indiquée.
-- **n8 · minor — « Lire l'état des stories » — deux critères cochés contredits par une issue ouverte.**
-  - AC5 de s04 (CA-09, issue 64) et AC1 de s27 (CA-52, issue 61).
-  - La règle de la l. 17 compte donc ces CA comme terminés. AC3 et AC4 de s29 et AC5 de s15 ont été décochés pour la même raison. À décocher, ou à expliquer.
-- **n9 · minor — D-155 — un troisième moyen d'entrer dans un groupe.** Accepter le rôle de créateur vaut accord pour entrer. D-116 ne cite pas D-155 dans « Completed or changed by », alors que le README des décisions le demande. Le PRD (l. 194-196) ne parle que d'une invitation ou d'un code.
-- **n10 · minor — D-157 et D-158 — `docs/architecture.md` n'a pas suivi.** La l. 434 garde `CATALOG_SAMPLE_CARDS`, alors que D-158 dit que ce n'est pas un réglage ; le code ne l'a pas. Le schéma de la transmission (l. 254-261) ne montre pas le gel.
-- **n11 · minor — s43 (AC2, AC3) — un changement non classé.** Changer les étiquettes publiques ou la langue d'un deck public change-t-il sa date de mise à jour ?
-- **n12 · minor — s45 (AC1) — « partout où je le vois » est trop large.** La note garde l'ancien nom dans les notifications passées et dans « copié de ». Un signalement garde aussi le nom d'alors (`store/tables.py:647`). Écrire l'exception dans le critère.
+| Constat | Gravité | Sujet | Statut | Preuve |
+|---|---|---|---|---|
+| p1 | major | Après un changement de mot de passe, les anciens codes et questions servaient encore | clos | s48 AC2 et AC8, s53 AC3 et AC9, D-160 |
+| p2 | major | s52 après la mise en ligne trahirait la promesse du formulaire de signalement | clos | s52 passe avant la mise en ligne (en-têtes de `docs/stories.md`) |
+| p3 | minor | L'annonce d'une demande pouvait être coupée | clos | s53 AC10, D-160 |
+| p4 | minor | Texte d'inscription à changer avec les questions | clos | s53 AC11 |
+| p5 | minor | Ajouts que l'intention ne dit pas | clos en partie | Écrits dans D-159 à D-161. **À confirmer par la personne :** refuser de démarrer si Google est choisi en production ; retaper son mot de passe pour retirer le rôle d'administrateur |
+| p6 | minor | s46 très large | clos | consigne de découpage dans ses notes |
+| p7 | minor | Adresse déjà prise, avec le faux Google | clos | note de s46 |
+| p8 | minor | AC4 de s50 trop large | clos en partie, puis q2 et q3 | s50 |
+| p9 | minor | Un compteur d'essais ou plusieurs | clos en partie, puis q1 et q4 | s46, s48 AC9, D-160 |
+| p10 | minor | Tests touchés par les administrateurs | clos | notes de s49 et s51 |
+| p11 | minor | Codes illisibles après un changement de secret | clos | s48 AC10 |
+| p12 | minor | Renvois entre décisions | clos | D-45, D-79, D-88, D-116, D-117 |
+| p13 | minor | AC8 de s51 difficile à tester | clos | écrans nommés |
+| p14 | minor | En-têtes en désaccord | clos | en-têtes ; ligne du PRD confiée à s46 |
+| p15 | minor | Conflits avec s11, s20, s35, s44 et CA-42 | clos | notes de s35, s44, s46 et s50 |
 
-### Toujours ouverts, non tranchés
+Le relecteur juge que retirer toutes les questions après un changement de mot de passe est le bon choix : les garder laisserait servir des réponses choisies par quelqu'un d'autre.
 
-- **G9 · minor — s14 — une carte seule se partage aussi en gestion et en propriété.** Le PRD (l. 151) dit « en lecture ou en édition ». `share-form.tsx:17` offre les quatre droits. À trancher, dans le code ou dans le PRD.
-- **G10 · minor — s15, s19 — perdre un accès par un lien de lecture n'est pas annoncé** (PRD l. 187). `revoke_link` (`services/reading_links.py:108-117`) ne prévient personne, même avec un compte. À ajouter à l'issue 59, ou à écarter par écrit.
-- **G11 · minor — s11, s20, s28 — les personnes déjà désignées ne sont proposées que pour un partage** (PRD l. 147), ni pour inviter dans un groupe, ni pour transmettre.
-- **G12 · minor — s19 — créer un lien de lecture sur un dossier ne demande pas de confirmer** (`reading-links.tsx`). Est-ce « partager un label » (PRD l. 184) ? Ce point était dans G4 ; le titre de l'issue 62 ne parle que des groupes.
+### Seconde passe
 
-### Statut des constats précédents
+Corrigés après la passe, **sans nouvelle relecture**.
+
+| Constat | Gravité | Sujet | Correction |
+|---|---|---|---|
+| q1 | major | Un compteur d'essais commun au pseudonyme et à l'adresse dirait à qui est une adresse (D-60). Le conseil venait de p9 | s46 AC8 et D-159 : on compte par identifiant saisi. s53 fait de même |
+| q2 | minor | `person_unknown` ne sert pas à transmettre un deck ; `aboutEmail` concerne s46 | notes de s50 et s46 |
+| q3 | minor | AC4 et AC5 de s50 se contredisaient | AC4 vaut pour une instance sans Google |
+| q4 | minor | Changer son mot de passe quand la connexion est bloquée : pas de critère | s47 AC6 |
+| q5 | minor | Qui connaît le mot de passe peut le changer le premier et garder le compte | limite acceptée, écrite dans D-160 |
+| q6 | minor | s48 et s53 ont grossi | s48 notée 4, risque nommé ; consigne de découpage dans s53 |
+| q7 | minor | Un code utilisé remplace toute la série | note de s48 ; nombre à fixer au plan |
+| q8 | minor | Garder l'empreinte de tous les codes d'installation ; avertir le dernier administrateur dès s49 | note et AC10 de s49 |
+| q9 | minor | Ajouts à l'intention sans trace | dit dans D-160 et D-161 |
+
+### Décisions et code contrôlés
+
+- **D-159 à D-163** suivent l'intention, hors p5. Aucune ne contredit une autre.
+- **Exact dans le code :**
+  - s46 : les endroits qui supposent l'adresse vérifiée, deux comptes possibles avec la même adresse, `cryptography` déjà présent. Un pseudonyme ne peut pas contenir `@` : pas de confusion avec une adresse à la connexion.
+  - s47 : `sign_out_everywhere` ferme toutes les sessions.
+  - s48 : `Context.key_for` dépend de `SESSION_SECRET`.
+  - s49 : `is_admin` et `read_profile` lisent la configuration.
+  - s50 : `share`, `_read`, `_invite` et `fake_sign_in`.
+  - s52 : `_not_on_my_deck`, `_not_mine`, `seen_by`, et la promesse vérifiée par `moderation.spec.ts:30`.
+  - Ajouté à la seconde passe : `IMPOSED`, `preview`, le compteur à la minute, les fichiers qui utilisent `ADMIN_GOOGLE_IDS`.
+- Une seule affirmation fausse, corrigée ensuite : q2.
+
+### Constats du rapport précédent
 
 | Constat | Statut | Preuve |
 |---|---|---|
-| G1 | clos | s45, placée avant s43 ; PRD l. 43 |
-| G2, G3 | clos, suivis | issue 61 ; le défaut est toujours dans le code (`services/exports.py:48`) |
-| G4 | clos, suivi | issue 62 ; reste G12 |
-| G5 | clos, suivi | issue 63, AC3 de s29 décoché ; toujours vrai (`services/transfers.py:217-226`) |
-| G6, G7 | clos, suivis | issue 64 ; toujours vrai (`decks/[id]/page.tsx:159`, `ended.tsx:47-55`). Reste n8 |
-| G8 | clos | AC7 de s40 ; le manque dans `anki-report.tsx` est confirmé |
-| G9, G10, G11 | ouverts | ci-dessus |
-| m1 | clos | PRD l. 34 et « Reste à faire » : s31 à s45 et les issues, relecture règle par règle |
-| m2 | clos | AC9 (deck et dossier ensemble), AC7 (deck hors du groupe) ; l'évolution par semaine est tranchée dans les notes de s31 |
-| m3 | clos | D-157, AC6 et AC7 de s35 ; reste n7 |
-| m4 | clos | critère retiré de s43 |
-| m5 | clos | AC2 de s43 : un renommage change la date |
-| m6 | clos | D-158, PRD l. 157, note de s43 |
-| m7 | clos en partie | retirer un autre propriétaire : AC2 ; quitter : dans les notes (n1) ; élève dans le suivi : ouvert (n4) |
-| m8 | clos | D-156, AC8 de s36 |
-| m9 | clos | D-155, AC7 de s38 |
-| m10 | clos | D-155, AC1 et AC3 de s38 |
-
-### Cohérence des décisions 155 à 158
-
-- **D-155** suit l'ordre de D-38. AC3 de s38 ne cite ni gestionnaire ni éditeur : c'est cohérent, car le code ne permet pas de donner ces droits sur un groupe. Écarts : n2, n9.
-- **D-156** est cohérente avec D-39 et D-116. L'ancien créateur, qui devient propriétaire, devient aussi membre (notes de s38) : la règle tient.
-- **D-157** est cohérente avec D-38, D-67 et D-80. Le délai d'annulation est de 30 jours par défaut : AC7 de s35 est donc jouable. Écarts : n7, n10.
-- **D-158** modifie D-71, et le PRD suit. La page d'un deck public montre bien toutes ses cartes. Écart : n10.
-- Les renvois dans D-38, D-39, D-67, D-71, D-80 et D-108 sont à jour ; il manque celui de D-116 (n9).
-
-### Affirmations de code contrôlées dans les stories modifiées
-
-Exactes : s31 (filtre par deck), s35 (`answer`, `advance_transfers`, `asked_at`), s36 (confusion entre créateur et propriétaire, créateur non membre), s38 (`_mine` ne trouve pas un groupe, nom unique par créateur), s40 (`anki-report.tsx`), s43 (aucune date de mise à jour en base), s45 (menu montré au créateur seul, `deck_name_max_chars`, geste de renommage d'une étiquette).
-
-### Pour information, sans effet sur le verdict
-
-- s01 à s29 n'ont pas de complexité notée, et copier une carte n'a pas de critère dans s14 : c'est livré.
-- PRD l. 247 (« ne suppose jamais mon genre ») ne suit pas D-149.
-- « Problem » et « Hypothesis to verify » restent à compléter dans le PRD, qui le dit lui-même.
+| n1 | clos | AC8 de s36 |
+| n2 | clos | dates dans les notes de migration de s36 et s37 |
+| n3 | clos | `share_with_group` cité dans le risque de s36 |
+| n4 | **ouvert** | s36 : « À confirmer au plan » (élève dans le suivi) |
+| n5 | clos | AC8, AC9 et AC10 de s38 |
+| n6 | clos en partie | s38 ne dépend plus de l'issue 63 ; contenu de l'issue 58 non lu |
+| n7 | **ouvert en partie** | risque écrit dans s35 ; deux cas encore « À confirmer au plan » |
+| n8 | clos | AC5 de s04 et AC1 de s27 décochés |
+| n9 | clos | D-116 cite D-155 ; PRD l. 196 |
+| n10 | clos | `CATALOG_SAMPLE_CARDS` absent de l'architecture ; gel décrit l. 261 |
+| n11 | **ouvert** | s43 : « À confirmer au plan » (étiquettes publiques, langue) |
+| n12 | clos | AC1 de s45 nomme les écrans ; exceptions dans les notes |
+| G9 | **ouvert** (minor) | `share-form.tsx:17` offre toujours les quatre droits sur une carte |
+| G10 | **ouvert** (minor) | `revoke_link` (`services/reading_links.py:108`) ne prévient personne |
+| G11 | **ouvert** (minor) | personnes déjà désignées proposées seulement dans `access-panel.tsx` |
+| G12 | **ouvert** (minor) | créer un lien de lecture ne demande pas de confirmer |
 
 ### Limites
 
-- Lecture seule : aucun test lancé, aucune issue lue sur GitHub.
-- La couverture règle par règle vient de la relecture précédente. Seuls ses constats et ce qui a changé ont été recontrôlés.
-
-### Corrections faites après cette relecture
-
-Ajout de l'auteur des stories, **non relu** par la relecture ci-dessus. Les empreintes données en tête sont celles d'avant ces corrections.
-
-- Corrigés dans les stories, le PRD, D-116 et l'architecture : n1, n2, n3, n5, n6, n8, n9, n10, n12.
-- n7 : le second risque est écrit dans s35, qui garde la règle du gel.
-- Encore à trancher : n4 (s36), n11 (s43), les deux cas de n7 (s35), et G9 à G12.
+- Lecture seule : aucun test lancé, aucune issue lue.
+- s01 à s45 n'ont pas été relues règle par règle. Leur couverture vient du rapport précédent.
 
 ## Verdict
 
-G1 à G7, qui bloquaient, ont chacun une story ou une issue. Il reste des constats mineurs. Le découpage peut servir. Je conseille de corriger n1, n2 et n5 avant les plans de s36, s37 et s38, et de trancher n7 avant celui de s35.
+L'intention est couverte, l'ordre est faisable et rien ne sort du périmètre approuvé. Le découpage peut servir.
 
-Max severity: minor
+Les deux lignes ci-dessous sont le verdict de la seconde passe. Le major est q1, corrigé depuis ; seul un relecteur peut le clore.
+
+Max severity: major
 Stories ready: yes
