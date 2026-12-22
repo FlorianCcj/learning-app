@@ -27,3 +27,8 @@ __pycache__/
 # decks from protected works: only the empty folder is committed
 /decks/private-not-commit/*
 !/decks/private-not-commit/.gitkeep
+/docs/verif/
+/.ztp/evidence/
+
+# zero-to-prod: one worktree per story
+/.worktrees/

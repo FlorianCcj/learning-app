@@ -1,14 +1,14 @@
 ---
 paths:
-  - "api/src/learning_app_api/domain/**"
-  - "api/tests/domain/**"
+  - "**/api/src/learning_app_api/domain/**"
+  - "**/api/tests/domain/**"
 ---
 
 # API, couche `domain` : les règles métier
 
 - **Du calcul pur** : mêmes entrées, même résultat. Ni base, ni web, ni fichier, ni réseau, ni réglage.
 - **L'heure et le hasard se reçoivent en paramètre**, sinon une règle de révision ne se teste pas à une date choisie.
-- **Une règle cite sa décision** (D-xx) quand le code seul n'explique pas le pourquoi.
+- **Une règle cite sa décision** (D-xx, ou le numéro de l'ADR) quand le code seul n'explique pas le pourquoi.
 - **Le test d'abord** : un test par cas de la décision, limites comprises, sans base.
 
 ## Comment vérifier

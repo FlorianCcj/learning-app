@@ -314,7 +314,7 @@ section.theme[hidden] { display: none; }
 <nav class="nav" aria-label="Thématiques"><div class="wrap scroll" id="nav"></div></nav>
 <main class="wrap" id="main"></main>
 <nav class="wrap pager" id="pager" aria-label="Domaine précédent ou suivant" hidden></nav>
-<footer class="wrap foot">Source : <code>docs/INTENT.md</code> et <code>docs/DECISIONS.md</code>. Tokens visuels : <code>web/app/themes.css</code> (D-48). Ces écrans illustrent le comportement attendu ; ce ne sont pas des maquettes définitives.</footer>
+<footer class="wrap foot">Source : <code>docs/prd.md</code> et les décisions D-xx (<code>assets/archives/docs/DECISIONS.md</code>). Tokens visuels : <code>web/app/themes.css</code> (D-48). Ces écrans illustrent le comportement attendu ; ce ne sont pas des maquettes définitives.</footer>
 
 <script>
 {
@@ -348,7 +348,7 @@ section.theme[hidden] { display: none; }
   const cols = (...c) => `<div class="cols">${c.map((x) => `<div>${x}</div>`).join("")}</div>`;
   const scr = (title, body, right = "", attrs = "") => !right && !attrs && NAV.some(([, n]) => n === title) ? app(title, body, title) : `<div class="screen"${attrs}>${bar(title, right)}<div class="sc">${body}</div></div>`;
 
-  // ---------- Thématiques et cas d'usage (d'après docs/INTENT.md) ----------
+  // ---------- Thématiques et cas d'usage (d'après docs/prd.md) ----------
   const THEMES = [
     { id: "navigation", name: "Navigation", intro: "Quatre entrées, en bas sur mobile, à gauche sur grand écran (D-99).",
       stories: [

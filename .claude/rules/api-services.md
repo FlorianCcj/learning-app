@@ -1,7 +1,7 @@
 ---
 paths:
-  - "api/src/learning_app_api/services/**"
-  - "api/tests/services/**"
+  - "**/api/src/learning_app_api/services/**"
+  - "**/api/tests/services/**"
 ---
 
 # API, couche `services` : les cas d'usage
