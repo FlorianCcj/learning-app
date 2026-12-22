@@ -3,6 +3,8 @@ from io import BytesIO
 from uuid import uuid4
 from zipfile import ZipFile
 
+import pytest
+
 
 def test_my_data_and_nobody_else_s(join, client) -> None:
     """CA-52, CA-39: my decks, cards, labels and progress; no detail of another person."""
@@ -65,3 +67,14 @@ def test_exporting_a_deck_needs_an_account(join, make_client) -> None:
     assert guest.get(f"/api/decks/{deck}").status_code == 200
     assert guest.get(f"/api/decks/{deck}/anki").status_code == 401
     assert alice.get(f"/api/decks/{deck}/anki").status_code == 200
+
+
+@pytest.mark.parametrize("path", ["/api/me/export", "/api/decks/{deck}/anki"])
+def test_exports_count_as_writes(make_client, path: str) -> None:
+    """#51: a file takes far more time to make than a page to read."""
+    client = make_client(rate_limit_address=3)
+    deck = client.post("/api/decks", json={"name": "Bio"}).json()["id"]
+    answers = [client.get(path.format(deck=deck)).status_code for _ in range(3)]
+
+    assert (answers[0] == 429, answers[-1]) == (False, 429)
+    assert client.get("/api/decks").status_code == 200

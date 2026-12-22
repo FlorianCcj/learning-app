@@ -1,7 +1,10 @@
 """CA-53 and CA-02: what a deck becomes in an Anki collection. The package itself is tested in
 `tests/store/test_anki_package.py`."""
 
+import time
 from itertools import count
+
+import pytest
 
 from learning_app_api.domain.cards.content import Content, Kind
 from learning_app_api.domain.exports.anki import ExportedCard, build_anki, to_html
@@ -31,3 +34,27 @@ def test_one_note_per_card_and_one_anki_card_per_part() -> None:
 
 def test_markdown_becomes_simple_html() -> None:
     assert to_html("**a** *b* `<c>`\nd") == "<b>a</b> <i>b</i> <code>&lt;c&gt;</code><br>d"
+
+
+@pytest.mark.parametrize(
+    ("markdown", "html"),
+    [
+        ("*a* et *b*", "<i>a</i> et <i>b</i>"),
+        ("2 * 3 * 4", "2 * 3 * 4"),
+        ("*a *b*", "<i>a *b</i>"),
+        ("a*b*c", "a*b*c"),
+        ("*a\nb*", "<i>a<br>b</i>"),
+        ("*a", "*a"),
+        ("**", "**"),
+    ],
+)
+def test_italic_marks(markdown: str, html: str) -> None:
+    assert to_html(markdown) == html
+
+
+@pytest.mark.parametrize("mark", [" *a", "*a ", "**a", "==a", "`a", "* ", "**", "*"])
+def test_a_card_full_of_marks_takes_little_time(mark: str) -> None:
+    """#51: the time grows with the length of the card, not its square."""
+    start = time.perf_counter()
+    to_html(mark * 50_000)
+    assert time.perf_counter() - start < 1

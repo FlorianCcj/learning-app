@@ -1,4 +1,4 @@
-"""Counts the writes, and refuses for a while whoever sends too many (D-134)."""
+"""Counts the writes and the exports, and refuses for a while whoever sends too many (D-134)."""
 
 from collections.abc import Awaitable, Callable
 
@@ -12,13 +12,17 @@ from learning_app_api.config import Settings
 from learning_app_api.services.context import TooManyRequests
 from learning_app_api.services.limits import WINDOW, count_request
 
+# Files made on request, which take far more time than a page (#51).
+EXPORTS = ("/me/export", "/anki")
+
 
 async def not_too_many(
     request: Request, call_next: Callable[[Request], Awaitable[Response]]
 ) -> Response:
-    """Reads are not counted: counting costs a write, which would cost more than the read."""
+    """Other reads are not counted: counting costs a write, which would cost more than the
+    read."""
     context = request.app.state.context
-    if request.method not in READS:
+    if request.method not in READS or request.url.path.endswith(EXPORTS):
         try:
             await run_in_threadpool(
                 count_request,
