@@ -5,14 +5,13 @@ Ce guide vaut pour tout le monde, avec ou sans assistant IA. Les consignes desti
 ## Avant d'écrire du code
 
 - Lis [docs/prd.md](docs/prd.md) : périmètre, règles, contraintes, hors-périmètre et critères d'acceptation.
-- Lis les décisions : [docs/decisions/](docs/decisions/), et D-01 à D-152 dans [les archives](assets/archives/docs/DECISIONS.md).
+- Lis les décisions : [docs/decisions/](docs/decisions/). D-58 est le fichier `058-…`.
 - Spec d'abord : une nouveauté commence par `/ztp-intent`, un bug par une issue, pas par le code. Avec ou sans agent, le parcours est celui de zero-to-prod ([AGENTS.md](AGENTS.md)).
 
 ## Décisions
 
 - Une nouvelle décision est un fichier `docs/decisions/NNN-<sujet>.md`, sur le modèle `templates/adr.md`.
-- Une décision ne s'efface jamais : une nouvelle la remplace, en citant son numéro (ADR ou D-xx).
-- Le registre D-01 à D-152 est figé.
+- Une décision ne s'efface jamais : une nouvelle la remplace, en citant son numéro.
 
 ## Branches et pull requests
 

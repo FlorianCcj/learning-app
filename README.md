@@ -46,7 +46,7 @@ Elle vient de git (tag, commit, « dirty » si du code n'est pas commité) et se
 | [docs/stories.md](docs/stories.md) | Ce qui est livré, ce qui vient |
 | [docs/architecture.md](docs/architecture.md) | Comment l'app est construite |
 | [docs/design-system.md](docs/design-system.md) | Styles, tokens et composants |
-| [docs/decisions/](docs/decisions/) | Décisions ; D-01 à D-152 sont dans [les archives](assets/archives/docs/DECISIONS.md) |
+| [docs/decisions/](docs/decisions/) | Décisions, une par fichier : D-58 est le fichier `058-…` |
 | [docs/specs/format-import.md](docs/specs/format-import.md) | Le format des fichiers CSV à importer |
 | [docs/deployment.md](docs/deployment.md) | Mettre en ligne sur Vercel et Turso, vérifier, revenir en arrière |
 | [docs/storyboards.html](docs/storyboards.html) | Les écrans, cas par cas (à ouvrir dans un navigateur) |

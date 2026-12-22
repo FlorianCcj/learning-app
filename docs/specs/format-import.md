@@ -1,6 +1,6 @@
 # Format d'import CSV et TSV · Learning App
 
-Comment l'app lit un fichier texte de cartes. Ce qu'elle doit faire est dans [prd.md](../prd.md), section « Import » ; le pourquoi, dans [le registre des décisions](../../assets/archives/docs/DECISIONS.md) (D-47, D-74, D-146).
+Comment l'app lit un fichier texte de cartes. Ce qu'elle doit faire est dans [prd.md](../prd.md), section « Import » ; le pourquoi, dans les décisions [D-47](../decisions/047-precisions-imports-medias-export.md), [D-74](../decisions/074-import-en-plusieurs-fois.md) et [D-146](../decisions/146-en-tetes-csv.md).
 
 | Version | Date | Changement |
 |---------|------|------------|
