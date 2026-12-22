@@ -175,6 +175,11 @@ class Settings(DatabaseSettings):
                     f"{name.upper()} must be a private value of at least {SECRET_MIN_CHARS}"
                     " characters in production"
                 )
+        if self.session_secret and self.session_secret == self.cron_secret:
+            problems.append("CRON_SECRET must differ from SESSION_SECRET")
+        if not all(one.isascii() and one.isdigit() for one in self.admins):
+            # An address or a pseudonym would name nobody, without a word (#56).
+            problems.append("ADMIN_GOOGLE_IDS must hold Google ids: digits, separated by commas")
         return problems
 
 

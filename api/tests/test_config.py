@@ -10,13 +10,15 @@ from learning_app_api.config import Settings
 
 REPOSITORY = Path(__file__).parents[2]
 PRIVATE = "x" * 40
+OTHER = "y" * 40
 PRODUCTION = {
     "app_env": "production",
     "auth_mode": "google",
     "public_url": "https://example.org",
     "database_url": "libsql://example.org",
     "session_secret": PRIVATE,
-    "cron_secret": PRIVATE,
+    "cron_secret": OTHER,
+    "admin_google_ids": "104857600123456789012, 104857600123456789013",
     "google_client_id": "id",
     "google_client_secret": "secret",
     "client_ip_header": "x-vercel-forwarded-for",
@@ -46,6 +48,12 @@ def test_is_in_production_with_google_unless_told_otherwise(make_settings) -> No
         ({"cron_secret": None}, "CRON_SECRET"),
         ({"cron_secret": "local-only-" + PRIVATE}, "CRON_SECRET"),
         ({"client_ip_header": None}, "CLIENT_IP_HEADER"),
+        # #56: whoever learns one would have both.
+        ({"cron_secret": PRIVATE}, "CRON_SECRET"),
+        # #56: nobody would be an administrator, without a word.
+        ({"admin_google_ids": "nina@example.com"}, "ADMIN_GOOGLE_IDS"),
+        ({"admin_google_ids": "104857600123456789012,nina"}, "ADMIN_GOOGLE_IDS"),
+        ({"admin_google_ids": "104857600123456789012;104857600123456789013"}, "ADMIN_GOOGLE_IDS"),
     ],
 )
 def test_refuses_to_start_in_production(make_settings, change, named) -> None:
