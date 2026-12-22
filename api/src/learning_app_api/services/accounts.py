@@ -96,6 +96,27 @@ def create_account(
         return _enter(session, account, visitor, now)
 
 
+def sign_up(
+    context: Context,
+    *,
+    visitor: UUID | None,
+    age_declared: bool,
+    pseudonym: str,
+    email: str,
+    password: str,
+    now: datetime,
+) -> SignedIn:
+    """Creates an account that opens with a password (D-159)."""
+    return SignedIn("", 0)
+
+
+def sign_in_with_password(
+    context: Context, *, identifier: str, password: str, visitor: UUID | None, now: datetime
+) -> SignedIn:
+    """With the pseudonym or the address (D-159)."""
+    return SignedIn("", 0)
+
+
 def free_pseudonym(
     context: Context, session: Session, text: str, *, holder: UUID | None = None
 ) -> str:
