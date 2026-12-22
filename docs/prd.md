@@ -31,7 +31,7 @@ Anki, pour le format des cartes à trous et des fichiers `.apkg` seulement. Hors
 
 ### In scope (core loop)
 
-Tout ce périmètre est livré dans `dev` (29 lots, voir `docs/stories.md`). La complexité n'a pas été notée à l'époque.
+Ce périmètre est livré dans `dev` (29 lots), sauf trois règles pas encore codées : voir « Reste à faire » dans `docs/stories.md`. La complexité n'a pas été notée à l'époque.
 
 | Feature | Lots |
 |---|---|

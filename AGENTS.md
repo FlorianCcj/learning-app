@@ -443,7 +443,7 @@ command/script must be trusted and outside the replay; use `ZTP_EVAL_SOURCE` to 
 
 ### zero-to-prod, et ce que le projet impose
 
-zero-to-prod est la seule méthode (`docs/decisions/001-zero-to-prod-seule-methode.md`). Le skill `project-cycle` ne s'utilise plus ici. Ses fichiers sont dans `assets/archives/` : on peut les lire, on ne les modifie pas.
+zero-to-prod est la seule méthode (`docs/decisions/001-zero-to-prod-seule-methode.md`). Le skill `project-cycle` reconnaît ztp : il peut donner l'état du projet et renvoyer aux commandes `/ztp-*`, mais il n'écrit plus ses propres documents. Ceux d'avant sont dans `assets/archives/` : on peut les lire, on ne les modifie pas.
 
 Quand la méthode contredit une règle ci-dessous, le projet l'emporte :
 
