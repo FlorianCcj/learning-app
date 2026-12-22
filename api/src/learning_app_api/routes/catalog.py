@@ -8,6 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from learning_app_api.auth.access import CurrentContext, Visitor
 from learning_app_api.auth.session import now
 from learning_app_api.routes.errors import errors
+from learning_app_api.routes.texts import Name
 from learning_app_api.services import catalog
 from learning_app_api.services.context import AccountRequired, Forbidden, NotFound, Refused
 
@@ -19,7 +20,7 @@ _REFUSED = errors(AccountRequired, Forbidden, NotFound, Refused)
 class NewPublication(BaseModel):
     """`public_tags`: free, the same whatever the spelling (D-111). `language`: optional."""
 
-    public_tags: list[str] = Field(default=[], max_length=50)
+    public_tags: list[Name] = Field(default=[], max_length=50)
     language: str | None = Field(default=None, max_length=20)
 
 
@@ -85,7 +86,7 @@ def list_catalog(
     context: CurrentContext,
     person: Visitor,
     text: Annotated[str, Query(max_length=100)] = "",
-    tags: Annotated[list[str], Query(max_length=10)] = [],  # noqa: B006 - FastAPI copies it
+    tags: Annotated[list[Name], Query(max_length=10)] = [],  # noqa: B006 - FastAPI copies it
     language: Annotated[str | None, Query(max_length=20)] = None,
 ) -> list[CatalogDeckAnswer]:
     """For accounts only (D-46). Personal tags never appear (D-69)."""

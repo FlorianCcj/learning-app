@@ -9,6 +9,7 @@ from learning_app_api.auth.session import now
 from learning_app_api.routes.decks import DeckAnswer
 from learning_app_api.routes.errors import errors
 from learning_app_api.routes.sharing import RightName
+from learning_app_api.routes.texts import Name
 from learning_app_api.services import folders, labels
 from learning_app_api.services.context import Forbidden, NotFound
 
@@ -16,7 +17,7 @@ router = APIRouter()
 
 # Each name is a line to write, for each card: one request must stay short (#50).
 MAX_NAMES = 100
-Names = Annotated[list[str], Field(max_length=MAX_NAMES)]
+Names = Annotated[list[Name], Field(max_length=MAX_NAMES)]
 
 
 class LabelNames(BaseModel):
@@ -26,7 +27,7 @@ class LabelNames(BaseModel):
 
 
 class LabelName(BaseModel):
-    name: str
+    name: Name
 
 
 class LabelAnswer(BaseModel):

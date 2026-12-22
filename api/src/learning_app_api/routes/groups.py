@@ -8,6 +8,7 @@ from learning_app_api.auth.access import CurrentContext, Visitor
 from learning_app_api.auth.session import now
 from learning_app_api.domain.groups.invitees import Line
 from learning_app_api.routes.errors import errors
+from learning_app_api.routes.texts import Name
 from learning_app_api.services import groups
 from learning_app_api.services.context import (
     AccountRequired,
@@ -26,7 +27,7 @@ _REFUSED = errors(AccountRequired, Forbidden, NotFound, Refused)
 class NewGroup(BaseModel):
     """`invitees`: pseudonyms and addresses, one per line, or separated by commas."""
 
-    name: str
+    name: Name
     invitees: str = Field(default="", max_length=20_000)
 
 
@@ -132,7 +133,7 @@ class Choice(BaseModel):
 
 
 class Renamed(BaseModel):
-    name: str
+    name: Name
 
 
 @router.post(

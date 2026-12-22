@@ -28,7 +28,12 @@ type Memory = Pick<Storage, "getItem" | "setItem">;
 const KEY = "ratings-to-send";
 export const NOTHING: OutboxState = { waiting: 0, leftOut: 0, recovered: false };
 /** Refus qui ne disent rien de la note elle-même : on réessaiera. */
-const TRY_AGAIN: readonly ErrorCode[] = ["network", "too_many_requests", "unexpected"];
+const TRY_AGAIN: readonly ErrorCode[] = [
+  "invalid_request",
+  "network",
+  "too_many_requests",
+  "unexpected",
+];
 
 const isUndo = (entry: Entry): entry is Undo => "undo" in entry;
 

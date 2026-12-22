@@ -61,8 +61,11 @@ def sign_in_key(typed: str) -> str:
     return clean_email(typed) if looks_like_email(typed) else pseudonym_key(typed)
 
 
-# Enough for a sentence, and bounds the computation: a setting would help nobody.
+# Enough for a sentence: a setting would help nobody.
 PASSWORD_MAX_CHARS = 128
+# As sent, before its accents are put together: a character is then written with four at most, so
+# the longest password always fits. This is what bounds the work, and it is checked first.
+PASSWORD_MAX_TYPED = 1024
 
 
 class PasswordRefused(ValueError):
@@ -77,6 +80,8 @@ class PasswordRefused(ValueError):
 def normal_password(typed: str) -> str:
     """An `é` typed on two devices can be written in two ways: it stays the same password. Nothing
     else changes, neither capitals nor spaces."""
+    if len(typed) > PASSWORD_MAX_TYPED:
+        raise PasswordRefused("password_too_long", PASSWORD_MAX_CHARS)
     return unicodedata.normalize("NFC", typed)
 
 

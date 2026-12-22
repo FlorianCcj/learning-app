@@ -10,6 +10,7 @@ from learning_app_api.auth.session import now, set_cookie
 from learning_app_api.domain.cards.content import Kind
 from learning_app_api.routes.errors import errors
 from learning_app_api.routes.sharing import RightName
+from learning_app_api.routes.texts import Name
 from learning_app_api.services import copies, decks, trash
 from learning_app_api.services.context import AccountRequired, Forbidden, NotFound
 
@@ -17,7 +18,7 @@ router = APIRouter(prefix="/decks")
 
 
 class NewDeck(BaseModel):
-    name: str
+    name: Name
 
 
 class DeckAnswer(BaseModel):

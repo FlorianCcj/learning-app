@@ -254,7 +254,7 @@ Règles métier qui ne s'inventent pas (voir `docs/prd.md` et les décisions D-x
 - Modèle ReBAC : droit effectif = le plus haut des droits obtenus par un chemin de relations (utilisateur ou label porté → deck, carte ou label ; deck → ses cartes ; label → objets qui le portent), et de la lecture publique. Pas de règle d'accès, pas de plafond (D-39).
 - Signalement d'un deck public : son auteur le suit et le commente ; le créateur du deck ne doit jamais pouvoir l'identifier, ni lire son texte, API comprise (D-73).
 - Interface en français et en anglais : aucun texte d'interface en dur, l'API renvoie des codes que le client traduit (D-86). Langue par défaut : celle du navigateur, jamais de localisation par l'adresse IP (D-87). Les nouveaux textes ne sont plus tenus d'être neutres (D-149, remplace D-82). Chaque erreur affichée montre son code (D-150) : on passe par `useErrorText`.
-- En production, l'app refuse de démarrer sans authentification ou avec le mock Google (D-85).
+- En production, l'app refuse de démarrer sans authentification ou avec le mock Google (D-85), et pour l'instant aussi avec Google (D-159).
 - Algorithme de révision : FSRS (D-12). Modifier le contenu d'une carte : « correction mineure » garde la progression de chacun, « changement de sens », choisi par défaut, la remet à zéro pour tous (D-51, D-104).
 - Partager donne accès à l'original ; copier crée un objet indépendant.
 - Première version en texte seul : ni image ni son pour l'instant (D-49, P-3).

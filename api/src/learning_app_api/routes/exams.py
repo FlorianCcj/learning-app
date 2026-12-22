@@ -10,6 +10,7 @@ from learning_app_api.auth.access import CurrentContext, Visitor
 from learning_app_api.auth.session import now
 from learning_app_api.routes.errors import errors
 from learning_app_api.routes.review import ReviewAnswer, Size
+from learning_app_api.routes.texts import Name
 from learning_app_api.services import exams
 from learning_app_api.services.context import AccountRequired, NotFound
 
@@ -29,7 +30,7 @@ class ExamDraft(BaseModel):
 
 
 class NewExam(ExamDraft):
-    name: str
+    name: Name
 
 
 class CreatedExam(BaseModel):

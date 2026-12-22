@@ -41,7 +41,10 @@ def _answer(code: int, error: ErrorAnswer) -> JSONResponse:
 
 
 def _use_case(_: Request, error: UseCaseError) -> JSONResponse:
-    return _answer(STATUS[type(error)], ErrorAnswer(detail=error.code, limit=error.limit))
+    answer = _answer(STATUS[type(error)], ErrorAnswer(detail=error.code, limit=error.limit))
+    if isinstance(error, TooManyRequests) and error.retry_after is not None:
+        answer.headers["Retry-After"] = str(error.retry_after)
+    return answer
 
 
 def _malformed(_: Request, __: RequestValidationError) -> JSONResponse:
