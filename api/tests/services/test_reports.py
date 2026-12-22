@@ -198,3 +198,38 @@ def test_the_report_follows_the_role_of_creator(
     with pytest.raises(NotFound):
         set_state(context, admin, report, State.IN_PROGRESS, now=NOW)
     assert [seen.id for seen in list_reports(context, other, open_only=False)] == [report]
+
+
+@pytest.mark.parametrize("reported", ["before", "after"])
+def test_a_deck_handed_over_keeps_its_reports_from_all_who_created_it(
+    make_settings, database_url: str, alice: UUID, sam: UUID, reported: str
+) -> None:
+    """#54, D-73, D-151: whoever had the role of creator, before or after the report."""
+    admins = "google-admin,google-second,google-other"
+    context = Context.open(make_settings(database_url=database_url, admin_google_ids=admins))
+    admin, second = account(context, "admin"), account(context, "second")
+    other = account(context, "other")
+    deck = public_deck(context, admin)
+
+    def hand_over(giver: UUID, name: str, taker: UUID) -> None:
+        offer(context, giver, TargetKind.DECK, deck, name, now=NOW)
+        (offered,) = my_offers(context, taker, now=NOW)
+        answer(context, taker, offered.id, accept=True, now=NOW)
+
+    def send() -> UUID:
+        return report_deck(context, sam, deck, Category.OTHER, "Recopié d'un livre", now=NOW)
+
+    report = send() if reported == "before" else None
+    hand_over(admin, "second", second)
+    hand_over(second, "alice_d", alice)
+    report = report or send()
+    for gone in (False, True):
+        if gone:
+            delete_now(context, alice, deck, now=NOW)
+        for creator in (admin, second):
+            assert list_reports(context, creator, open_only=False) == []
+            with pytest.raises(NotFound):
+                set_state(context, creator, report, State.IN_PROGRESS, now=NOW)
+            with pytest.raises(NotFound):
+                comment(context, creator, report, "Réponse", now=NOW)
+        assert [seen.id for seen in list_reports(context, other, open_only=False)] == [report]

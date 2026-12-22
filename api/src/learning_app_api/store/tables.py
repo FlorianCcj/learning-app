@@ -104,6 +104,8 @@ class Deck(Table):
     # How many cards their creator keeps here from a deck that someone else deleted. Only in
     # their trash.
     kept: Mapped[int | None]
+    # Those who handed over the role of creator: they never see its reports (D-151, #54).
+    former_creator_ids: Mapped[list[str]] = mapped_column(JSON, default=list, server_default="[]")
 
 
 class Card(Table):
@@ -648,6 +650,8 @@ class Report(Table):
     deck_creator_id: Mapped[UUID | None] = mapped_column(
         ForeignKey("users.id", ondelete="SET NULL")
     )
+    # Those of the deck, kept here for when it is gone (#54).
+    former_creator_ids: Mapped[list[str]] = mapped_column(JSON, default=list, server_default="[]")
     reporter_id: Mapped[UUID] = mapped_column(
         ForeignKey("users.id", ondelete="CASCADE"), index=True
     )

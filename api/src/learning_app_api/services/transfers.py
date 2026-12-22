@@ -167,7 +167,7 @@ def answer(
             _check_tag(session, before, target)
         target.creator_id = me.id
         if isinstance(target, Deck):
-            report_store.follow_creator(session, target.id, me.id)
+            report_store.follow_creator(session, target, before)
         mine = access_store.find_grant_of(session, target, me.id)
         if mine is not None:
             access_store.delete_row(session, mine)

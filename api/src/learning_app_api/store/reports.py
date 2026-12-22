@@ -18,6 +18,7 @@ def add_report(
         deck_id=deck.id,
         deck_name=deck.name,
         deck_creator_id=deck.creator_id,
+        former_creator_ids=deck.former_creator_ids,
         reporter_id=reporter,
         category=category,
         text=text,
@@ -42,8 +43,8 @@ def reports_by(session: Session, person: UUID) -> list[Report]:
 
 
 def all_reports(session: Session, *, open_only: bool, seen_by: UUID) -> list[Report]:
-    """Without the reports on the decks that `seen_by` created, or had created when reported,
-    even once gone (D-73, D-151)."""
+    """Without the reports on the decks that `seen_by` created, even once handed over or gone
+    (D-73, D-151)."""
     mine = select(Deck.id).where(Deck.creator_id == seen_by)
     query = (
         select(Report)
@@ -53,7 +54,9 @@ def all_reports(session: Session, *, open_only: bool, seen_by: UUID) -> list[Rep
     )
     if open_only:
         query = query.where(Report.state.in_(OPEN))
-    return list(session.scalars(query))
+    return [
+        report for report in session.scalars(query) if str(seen_by) not in report.former_creator_ids
+    ]
 
 
 def reporters(session: Session) -> list[User]:
@@ -108,6 +111,12 @@ def delete_decided_before(session: Session, before: datetime) -> int:
     ).rowcount
 
 
-def follow_creator(session: Session, deck_id: UUID, creator: UUID) -> None:
-    """The reports on a deck follow its role of creator: hidden from whoever holds it (#37)."""
-    session.execute(update(Report).where(Report.deck_id == deck_id).values(deck_creator_id=creator))
+def follow_creator(session: Session, deck: Deck, before: UUID) -> None:
+    """The reports on a deck follow its role of creator: hidden from whoever holds it (#37), or
+    held it (#54)."""
+    deck.former_creator_ids = [*deck.former_creator_ids, str(before)]
+    session.execute(
+        update(Report)
+        .where(Report.deck_id == deck.id)
+        .values(deck_creator_id=deck.creator_id, former_creator_ids=deck.former_creator_ids)
+    )
