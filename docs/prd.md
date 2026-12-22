@@ -1,6 +1,6 @@
 # PRD — Learning App
 
-> Référence produit : périmètre, règles, exclusions et critères d'acceptation. Repris tel quel de l'intention d'origine (`assets/archives/docs/INTENT.md`), mise au format de zero-to-prod. Une évolution passe par `/ztp-intent`. Les décisions citées (D-xx) sont dans `assets/archives/docs/DECISIONS.md`, puis dans `docs/decisions/`.
+> Référence produit : périmètre, règles, exclusions et critères d'acceptation. Repris tel quel de l'intention d'origine (`assets/archives/docs/INTENT.md`), mise au format de zero-to-prod. Une évolution passe par `/ztp-intent`. Les décisions citées (D-xx) sont dans `docs/decisions/` : D-58 est le fichier `058-…`.
 
 ## Idea validation
 
@@ -31,14 +31,14 @@ Anki, pour le format des cartes à trous et des fichiers `.apkg` seulement. Hors
 
 ### In scope (core loop)
 
-Ce périmètre est livré dans `dev` (29 lots), sauf trois règles pas encore codées : voir « Reste à faire » dans `docs/stories.md`. La complexité n'a pas été notée à l'époque.
+Ce périmètre est livré dans `dev` (stories s01 à s29), sauf trois règles pas encore codées : voir « Reste à faire » dans `docs/stories.md`. La complexité n'a pas été notée à l'époque.
 
-| Feature | Lots |
+| Feature | Stories |
 |---|---|
-| Réviser seul : decks, cartes, import CSV et Markdown, sessions, examens, étiquettes, téléphone, réglages, connexion Google | 1 à 10 |
-| Partager : decks, cartes, dossiers, droits, notifications, corbeille, lien de lecture | 11 à 19 |
-| La classe : groupes, invitations, codes, suivi | 20 à 23 |
-| Ouvrir au public : catalogue, signalements, Anki, export, transmission, suppression de compte | 24 à 29 |
+| Réviser seul : decks, cartes, import CSV et Markdown, sessions, examens, étiquettes, téléphone, réglages, connexion Google | s01 à s10 |
+| Partager : decks, cartes, dossiers, droits, notifications, corbeille, lien de lecture | s11 à s19 |
+| La classe : groupes, invitations, codes, suivi | s20 à s23 |
+| Ouvrir au public : catalogue, signalements, Anki, export, transmission, suppression de compte | s24 à s29 |
 
 ### Out of scope
 
