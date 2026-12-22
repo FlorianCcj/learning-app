@@ -28,7 +28,7 @@ async def not_too_many(
                 count_request,
                 context,
                 token=read_cookie(request),
-                address=_address(request, context.settings),
+                address=address_of(request, context.settings),
                 now=now(),
             )
         except TooManyRequests as refusal:
@@ -44,7 +44,8 @@ async def not_too_many(
 UNKNOWN = "unknown"
 
 
-def _address(request: Request, settings: Settings) -> str:
+def address_of(request: Request, settings: Settings) -> str:
+    """Never to be written down: only its fingerprint is counted (D-134)."""
     if settings.client_ip_header:
         return request.headers.get(settings.client_ip_header) or UNKNOWN
     return request.client.host if request.client else UNKNOWN

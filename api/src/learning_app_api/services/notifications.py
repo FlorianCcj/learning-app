@@ -213,8 +213,8 @@ def _in_or_invited(session: Session, person: UUID, group_id: UUID) -> bool:
         return False
     if group.creator_id == person or group_store.find_membership(session, group_id, person):
         return True
-    me = account_store.find_person(session, person)
-    waiting = group_store.waiting_for(session, person, me and me.email, clock.now())
+    email = account_store.verified_email(account_store.find_person(session, person))
+    waiting = group_store.waiting_for(session, person, email, clock.now())
     return any(invitation.group_id == group_id for invitation in waiting)
 
 

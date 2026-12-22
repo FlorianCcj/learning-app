@@ -65,7 +65,7 @@ def test_api_refuses_to_start_in_production_with_these_settings() -> None:
     )
 
     assert refused.returncode != 0
-    assert "AUTH_MODE must be google in production" in refused.stderr
+    assert "AUTH_MODE must be password in production" in refused.stderr
 
 
 @pytest.mark.parametrize("service", RUNNING)

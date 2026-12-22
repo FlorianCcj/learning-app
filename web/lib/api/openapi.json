@@ -5115,6 +5115,123 @@
         }
       }
     },
+    "/api/auth/sign-up": {
+      "post": {
+        "summary": "Sign Up",
+        "operationId": "sign_up_api_auth_sign_up_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignUp"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignedInAnswer"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/sign-in": {
+      "post": {
+        "summary": "Sign In With Password",
+        "description": "The answer never tells whether the account exists (D-159).",
+        "operationId": "sign_in_with_password_api_auth_sign_in_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignedInAnswer"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/auth/mock": {
       "post": {
         "summary": "Sign In As",
@@ -10075,6 +10192,30 @@
             "type": "boolean",
             "title": "Fake Sign In"
           },
+          "password_sign_in": {
+            "type": "boolean",
+            "title": "Password Sign In"
+          },
+          "google_sign_in": {
+            "type": "boolean",
+            "title": "Google Sign In"
+          },
+          "password_min_chars": {
+            "type": "integer",
+            "title": "Password Min Chars"
+          },
+          "min_age": {
+            "type": "integer",
+            "title": "Min Age"
+          },
+          "min_age_law": {
+            "type": "string",
+            "title": "Min Age Law"
+          },
+          "min_age_law_url": {
+            "type": "string",
+            "title": "Min Age Law Url"
+          },
           "pseudonym_max_chars": {
             "type": "integer",
             "title": "Pseudonym Max Chars"
@@ -10122,6 +10263,12 @@
         "required": [
           "import_max_mb",
           "fake_sign_in",
+          "password_sign_in",
+          "google_sign_in",
+          "password_min_chars",
+          "min_age",
+          "min_age_law",
+          "min_age_law_url",
           "pseudonym_max_chars",
           "reading_link_days",
           "reading_link_uses",
@@ -12458,6 +12605,78 @@
           "in_review"
         ],
         "title": "SharedCardsAnswer"
+      },
+      "SignIn": {
+        "properties": {
+          "identifier": {
+            "type": "string",
+            "title": "Identifier"
+          },
+          "password": {
+            "type": "string",
+            "format": "password",
+            "title": "Password",
+            "writeOnly": true
+          },
+          "destination": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Destination"
+          }
+        },
+        "type": "object",
+        "required": [
+          "identifier",
+          "password"
+        ],
+        "title": "SignIn"
+      },
+      "SignUp": {
+        "properties": {
+          "age_declared": {
+            "type": "boolean",
+            "title": "Age Declared"
+          },
+          "pseudonym": {
+            "type": "string",
+            "title": "Pseudonym"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "password": {
+            "type": "string",
+            "format": "password",
+            "title": "Password",
+            "writeOnly": true
+          },
+          "destination": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Destination"
+          }
+        },
+        "type": "object",
+        "required": [
+          "age_declared",
+          "pseudonym",
+          "email",
+          "password"
+        ],
+        "title": "SignUp"
       },
       "SignedInAnswer": {
         "properties": {

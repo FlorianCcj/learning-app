@@ -36,7 +36,7 @@ class DatabaseSettings(BaseSettings):
 class Settings(DatabaseSettings):
     # Strict unless told otherwise: forgetting the variable must not weaken a real instance.
     app_env: Literal["production", "development"] = "production"
-    auth_mode: Literal["google", "mock", "off"] = "google"
+    auth_mode: Literal["password", "google", "mock", "off"] = "password"
     public_url: HttpUrl
     # Set to 1 by Vercel itself, never by hand: the app runs online (#34).
     vercel: bool = False
@@ -55,6 +55,16 @@ class Settings(DatabaseSettings):
     # Writes per minute: for one browser, and for one address, which a whole school can share.
     rate_limit_session: int = Field(default=300, ge=1)
     rate_limit_address: int = Field(default=3000, ge=1)
+
+    # At most PASSWORD_MAX_CHARS, in domain/accounts.py.
+    password_min_chars: int = Field(default=16, ge=8, le=128)
+    # Wrong passwords in a row for one pseudonym or address, then the wait, counted from the last
+    # one. A day at most: older counts are erased.
+    sign_in_attempts: int = Field(default=5, ge=1)
+    sign_in_wait_minutes: int = Field(default=15, ge=1, le=24 * 60)
+    # Sign-ins and sign-ups per minute from one address, which a whole school can share. Each one
+    # costs the computation of a fingerprint.
+    sign_in_rate_limit_address: int = Field(default=300, ge=1)
 
     anonymous_enabled: bool = True
     guest_inactivity_days: int = Field(default=30, ge=1)
@@ -126,6 +136,11 @@ class Settings(DatabaseSettings):
     app_commit: str | None = None
 
     @property
+    def password_sign_in(self) -> bool:
+        """The fake Google offers both, to try them on the same stack."""
+        return self.auth_mode in ("password", "mock")
+
+    @property
     def admins(self) -> frozenset[str]:
         return frozenset(filter(None, (one.strip() for one in self.admin_google_ids.split(","))))
 
@@ -160,8 +175,9 @@ class Settings(DatabaseSettings):
 
     def _holes_in_production(self) -> list[str]:
         problems = []
-        if self.auth_mode != "google":
-            problems.append("AUTH_MODE must be google in production")
+        if self.auth_mode != "password":
+            # Google comes back beside the password in another story (D-159).
+            problems.append("AUTH_MODE must be password in production")
         if self.public_url.scheme != "https":
             problems.append("PUBLIC_URL must use https in production")
         if self.database_url.startswith("http://"):

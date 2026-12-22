@@ -6,11 +6,22 @@ from uuid import UUID
 
 from sqlalchemy.orm import Session
 
-from learning_app_api.domain.accounts import Identity, clean_pseudonym, pseudonym_key
+from learning_app_api.domain.accounts import (
+    Identity,
+    PasswordRefused,
+    clean_email,
+    clean_password,
+    clean_pseudonym,
+    looks_like_email,
+    pseudonym_key,
+    sign_in_key,
+)
 from learning_app_api.domain.cards.text import clean_line
 from learning_app_api.services.access import require_account
 from learning_app_api.services.context import Context, Refused
+from learning_app_api.services.limits import count_sign_in, forget_sign_in
 from learning_app_api.services.notifications import count_unread, tell_waiting_shares
+from learning_app_api.services.passwords import hash_password, matches
 from learning_app_api.services.sessions import open_session
 from learning_app_api.services.text import accepted
 from learning_app_api.store import account_deletions as deletion_store
@@ -64,7 +75,10 @@ def sign_in(
         account = store.find_by_google_id(session, identity.google_id)
         if account is None:
             return None
-        account.email = identity.email
+        # An address serves one account (D-159). Taken by another one, the old one stays: refusing
+        # would close the door to someone who can do nothing about it.
+        if not store.is_email_taken(session, identity.email, holder=account.id):
+            account.email = identity.email
         return _enter(session, account, visitor, now)
 
 
@@ -84,10 +98,13 @@ def create_account(
     with context.database.write() as session:
         account = store.find_by_google_id(session, identity.google_id)
         if account is None:
+            name = free_pseudonym(context, session, pseudonym)
+            _refuse_taken_email(session, identity.email)
             account = store.add_account(
                 session,
-                identity,
-                free_pseudonym(context, session, pseudonym),
+                name,
+                identity.email,
+                google_id=identity.google_id,
                 first_name=_optional_name("first_name", first_name),
                 last_name=_optional_name("last_name", last_name),
                 now=now,
@@ -106,24 +123,55 @@ def sign_up(
     password: str,
     now: datetime,
 ) -> SignedIn:
-    """Creates an account that opens with a password (D-159)."""
-    return SignedIn("", 0)
+    """Creates an account that opens with a password (D-159). Nothing is told to it: nobody proved
+    that the address is theirs (D-163)."""
+    settings = context.settings
+    if not age_declared:
+        raise Refused("age_not_declared", limit=settings.min_age)
+    _well_formed_pseudonym(context, pseudonym)
+    if not looks_like_email(email):
+        raise Refused("email_invalid")
+    email = clean_email(email)
+    try:
+        password = clean_password(password, min_chars=settings.password_min_chars)
+    except PasswordRefused as refusal:
+        raise Refused(refusal.code, limit=refusal.limit) from None
+    # Slow: before the transaction, where everyone would wait for it.
+    fingerprint = hash_password(password)
+    with context.database.write() as session:
+        name = free_pseudonym(context, session, pseudonym)
+        _refuse_taken_email(session, email)
+        account = store.add_account(session, name, email, password_hash=fingerprint, now=now)
+        return _enter(session, account, visitor, now)
 
 
 def sign_in_with_password(
     context: Context, *, identifier: str, password: str, visitor: UUID | None, now: datetime
 ) -> SignedIn:
-    """With the pseudonym or the address (D-159)."""
-    return SignedIn("", 0)
+    """With the pseudonym or the address (D-159). An unknown account, one without a password and a
+    wrong password get the same answer, after the same work."""
+    key = sign_in_key(identifier)
+    # First, and kept whatever happens next.
+    count_sign_in(context, key, now=now)
+    with context.database.read() as session:
+        found = store.find_by_sign_in_key(session, key)
+        person, fingerprint = (found.id, found.password_hash) if found else (None, None)
+    # Outside any transaction: it is slow.
+    if not matches(password, fingerprint):
+        raise Refused("sign_in_wrong")
+    with context.database.write() as session:
+        account = store.find_person(session, person)
+        if account is None or account.password_hash != fingerprint:
+            # Erased, or another password, since it was read.
+            raise Refused("sign_in_wrong")
+        forget_sign_in(context, session, key)
+        return _enter(session, account, visitor, now)
 
 
 def free_pseudonym(
     context: Context, session: Session, text: str, *, holder: UUID | None = None
 ) -> str:
-    limit = context.settings.pseudonym_max_chars
-    pseudonym = clean_pseudonym(text, max_chars=limit)
-    if pseudonym is None:
-        raise Refused("pseudonym_invalid", limit=limit)
+    pseudonym = _well_formed_pseudonym(context, text)
     found = store.find_by_pseudonym(session, pseudonym)
     if found and found.id != holder:
         raise Refused("pseudonym_taken")
@@ -194,7 +242,7 @@ def ensure_test_account(context: Context, *, now: datetime) -> UUID:
             return found.id
     with context.database.write() as session:
         account = store.find_by_google_id(session, TEST_PERSON.google_id) or store.add_account(
-            session, TEST_PERSON, "test", first_name=None, last_name=None, now=now
+            session, "test", TEST_PERSON.email, google_id=TEST_PERSON.google_id, now=now
         )
         return account.id
 
@@ -212,6 +260,20 @@ def _enter(session: Session, account: User, visitor: UUID | None, now: datetime)
     if guest and guest.kind == GUEST:
         added = store.give_everything(session, guest.id, account.id)
     return SignedIn(open_session(session, account, now=now), added)
+
+
+def _well_formed_pseudonym(context: Context, text: str) -> str:
+    limit = context.settings.pseudonym_max_chars
+    pseudonym = clean_pseudonym(text, max_chars=limit)
+    if pseudonym is None:
+        raise Refused("pseudonym_invalid", limit=limit)
+    return pseudonym
+
+
+def _refuse_taken_email(session: Session, email: str) -> None:
+    """In the transaction that writes: two sign-ups at once cannot both get it (D-159)."""
+    if store.is_email_taken(session, email):
+        raise Refused("email_taken")
 
 
 def _optional_name(field: str, text: str) -> str | None:

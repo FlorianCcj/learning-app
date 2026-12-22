@@ -14,6 +14,9 @@ from learning_app_api.main import PREFIX
 # Another person is shown by their pseudonym (D-60). An exception (D-64, D-66, D-96) is
 # written here as "Model.field", with its decision.
 PERSONAL_FIELDS = {"email", "first_name", "last_name", "full_name", "google_id"}
+# Never answered, to anyone (D-159).
+SECRET_FIELDS = {"password", "password_hash"}
+WATCHED = PERSONAL_FIELDS | SECRET_FIELDS
 ALLOWED: set[str] = {
     # One's own, given to nobody else (D-63).
     "Pending.email",
@@ -26,6 +29,9 @@ ALLOWED: set[str] = {
     "NewAccount.last_name",
     "NewProfile.first_name",
     "NewProfile.last_name",
+    "SignUp.email",
+    "SignUp.password",
+    "SignIn.password",
 }
 
 
@@ -70,7 +76,7 @@ def test_no_answer_carries_personal_data(client: TestClient) -> None:
         f"{name}.{field}" for name, model in models.items() for field in model.get("properties", {})
     }
 
-    assert {field for field in fields if field.split(".")[1] in PERSONAL_FIELDS} == ALLOWED
+    assert {field for field in fields if field.split(".")[1] in WATCHED} == ALLOWED
 
 
 def test_every_path_is_under_the_prefix(client: TestClient) -> None:
@@ -86,10 +92,8 @@ def test_interactive_documentation_is_only_for_development(
     settings = {
         "app_env": environment,
         "database_url": f"sqlite:///{tmp_path / 'docs.db'}",
-        "auth_mode": "google",
+        "auth_mode": "password",
         "public_url": "https://example.test",
-        "google_client_id": "id",
-        "google_client_secret": "secret",
         "session_secret": "x" * 40,
         "cron_secret": "y" * 40,
         "admin_google_ids": "",

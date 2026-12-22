@@ -1,18 +1,21 @@
 from typing import Annotated
+from urllib.parse import urlencode
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query, Request, Response, status
 from fastapi.responses import RedirectResponse
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, SecretStr
 
 from learning_app_api.auth import google, sign_in
 from learning_app_api.auth.access import CurrentContext, Visitor, anyone
+from learning_app_api.auth.limits import address_of
 from learning_app_api.auth.session import forget_cookie, now, read_cookie, set_cookie
 from learning_app_api.auth.sign_in import SigningIn
 from learning_app_api.domain.accounts import Identity, clean_email
 from learning_app_api.routes.errors import errors
 from learning_app_api.services import accounts
-from learning_app_api.services.context import Context, NotFound
+from learning_app_api.services.context import Context, NotFound, TooManyRequests
+from learning_app_api.services.limits import count_sign_in_address
 from learning_app_api.services.sessions import close_session
 
 router = APIRouter(prefix="/auth")
@@ -45,6 +48,22 @@ class NewAccount(BaseModel):
     last_name: str = ""
 
 
+class SignUp(BaseModel):
+    age_declared: bool
+    pseudonym: str
+    email: str
+    password: SecretStr
+    # The page to find again.
+    destination: str | None = None
+
+
+class SignIn(BaseModel):
+    # A pseudonym, or an address.
+    identifier: str
+    password: SecretStr
+    destination: str | None = None
+
+
 class SignedInAnswer(BaseModel):
     """The page where to go next."""
 
@@ -59,6 +78,8 @@ def start(
     wanted = sign_in.safe_destination(destination)
     if context.settings.auth_mode == "off":
         return _go(wanted)
+    if context.settings.auth_mode == "password":
+        return _go(f"{SIGN_IN_PAGE}?{urlencode({'next': wanted})}")
     if context.settings.auth_mode == "mock":
         answer = _go(MOCK_PAGE)
         sign_in.remember(answer, context, SigningIn(wanted))
@@ -93,6 +114,53 @@ def callback(
     destination = _enter(answer, context, visitor, identity, signing_in.destination)
     answer.headers["location"] = destination
     return answer
+
+
+@router.post(
+    "/sign-up",
+    status_code=status.HTTP_201_CREATED,
+    responses=errors(NotFound, TooManyRequests),
+)
+def sign_up(
+    context: CurrentContext,
+    visitor: Visitor,
+    request: Request,
+    response: Response,
+    asked: SignUp,
+) -> SignedInAnswer:
+    _password_door(context, request)
+    signed_in = accounts.sign_up(
+        context,
+        visitor=visitor,
+        age_declared=asked.age_declared,
+        pseudonym=asked.pseudonym,
+        email=asked.email,
+        password=asked.password.get_secret_value(),
+        now=now(),
+    )
+    destination = sign_in.safe_destination(asked.destination)
+    return SignedInAnswer(destination=_arrive(response, context, signed_in, destination))
+
+
+@router.post("/sign-in", responses=errors(NotFound, TooManyRequests))
+def sign_in_with_password(
+    context: CurrentContext,
+    visitor: Visitor,
+    request: Request,
+    response: Response,
+    asked: SignIn,
+) -> SignedInAnswer:
+    """The answer never tells whether the account exists (D-159)."""
+    _password_door(context, request)
+    signed_in = accounts.sign_in_with_password(
+        context,
+        identifier=asked.identifier,
+        password=asked.password.get_secret_value(),
+        visitor=visitor,
+        now=now(),
+    )
+    destination = sign_in.safe_destination(asked.destination)
+    return SignedInAnswer(destination=_arrive(response, context, signed_in, destination))
 
 
 @router.post("/mock", responses=errors(NotFound))
@@ -144,6 +212,13 @@ def create_account(
 def sign_out(context: CurrentContext, request: Request, response: Response) -> None:
     close_session(context, read_cookie(request))
     forget_cookie(response)
+
+
+def _password_door(context: Context, request: Request) -> None:
+    """Closed when the instance signs in another way, and to an address that asks too much."""
+    if not context.settings.password_sign_in:
+        raise NotFound("not_found")
+    count_sign_in_address(context, address_of(request, context.settings), now=now())
 
 
 def _enter(

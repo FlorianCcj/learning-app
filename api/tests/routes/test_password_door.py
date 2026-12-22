@@ -1,0 +1,56 @@
+"""s46: what the acceptance tests of `test_password_routes.py`, which are frozen, do not cover."""
+
+import pytest
+from tests.routes.test_password_routes import NINA, PASSWORD
+from tests.whole_database import places_of
+
+from learning_app_api.store.engine import Database
+
+SIGN_IN = {"identifier": "nina_bio", "password": PASSWORD}
+
+
+def test_an_address_that_signs_in_too_much_waits(make_client, database_url: str) -> None:
+    """Sign-ins and sign-ups together, whoever they are about."""
+    client = make_client(sign_in_rate_limit_address=2, client_ip_header="x-real-ip")
+
+    def ask(path: str, address: str, body: dict[str, object]) -> tuple[int, str | None]:
+        client.cookies.clear()
+        answer = client.post(f"/api/auth/{path}", json=body, headers={"x-real-ip": address})
+        return answer.status_code, answer.json().get("detail")
+
+    assert ask("sign-up", "203.0.113.7", NINA)[0] == 201
+    assert ask("sign-in", "203.0.113.7", SIGN_IN)[0] == 200
+    refused = (429, "too_many_requests")
+    assert ask("sign-in", "203.0.113.7", SIGN_IN | {"identifier": "sam"}) == refused
+    assert ask("sign-up", "203.0.113.7", NINA) == refused
+    assert ask("sign-in", "203.0.113.8", SIGN_IN)[0] == 200
+    assert places_of(Database(database_url), "203.0.113") == set()
+
+
+@pytest.mark.parametrize(
+    "mode",
+    [
+        {"auth_mode": "off"},
+        {"auth_mode": "google", "google_client_id": "a", "google_client_secret": "b"},
+    ],
+)
+def test_a_password_only_opens_the_instances_that_offer_it(make_client, mode) -> None:
+    client = make_client(**mode)
+    for path, body in (("sign-up", NINA), ("sign-in", SIGN_IN)):
+        answer = client.post(f"/api/auth/{path}", json=body)
+        assert (answer.status_code, answer.json()) == (404, {"detail": "not_found"})
+    assert client.get("/api/instance").json()["password_sign_in"] is False
+
+
+def test_the_page_to_find_again_is_on_this_site(make_client) -> None:
+    client = make_client()
+
+    def sent_to(path: str, body: dict[str, object], destination: str) -> str:
+        client.cookies.clear()
+        answer = client.post(f"/api/auth/{path}", json=body | {"destination": destination})
+        return answer.json()["destination"]
+
+    assert sent_to("sign-up", NINA, "https://example.org/") == "/decks"
+    for elsewhere in ("https://example.org/", "//example.org", "/\\example.org", "decks"):
+        assert sent_to("sign-in", SIGN_IN, elsewhere) == "/decks"
+    assert sent_to("sign-in", SIGN_IN, "/join?code=ABCD") == "/join?code=ABCD"

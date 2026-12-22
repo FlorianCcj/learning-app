@@ -69,6 +69,8 @@ class User(Table):
     pseudonym: Mapped[str | None]
     # The pseudonym without capitals nor accents: two that look the same are the same.
     pseudonym_key: Mapped[str | None] = mapped_column(unique=True, index=True)
+    # Empty: this account does not open with a password. Never the password itself (D-164).
+    password_hash: Mapped[str | None]
     first_name: Mapped[str | None]
     last_name: Mapped[str | None]
     age_declared_at: Mapped[datetime | None]
@@ -452,7 +454,8 @@ class CardErrorReport(Table):
 
 
 class RequestCount(Table):
-    """How many requests came from one place in one minute. The key says nothing about who."""
+    """How many requests came from one place in one minute, or how many wrong passwords were typed
+    in a row for one account. The key says nothing about who."""
 
     __tablename__ = "request_counts"
 

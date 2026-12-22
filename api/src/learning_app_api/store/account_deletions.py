@@ -93,6 +93,7 @@ def make_tombstone(session: Session, person: UUID) -> None:
             email=None,
             pseudonym=None,
             pseudonym_key=None,
+            password_hash=None,
             first_name=None,
             last_name=None,
             age_declared_at=None,
