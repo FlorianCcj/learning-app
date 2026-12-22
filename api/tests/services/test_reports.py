@@ -233,3 +233,29 @@ def test_a_deck_handed_over_keeps_its_reports_from_all_who_created_it(
             with pytest.raises(NotFound):
                 comment(context, creator, report, "Réponse", now=NOW)
         assert [seen.id for seen in list_reports(context, other, open_only=False)] == [report]
+
+
+@pytest.mark.parametrize("handed_over", [False, True])
+def test_an_administrator_never_moderates_a_deck_they_created(
+    make_settings, database_url: str, alice: UUID, sam: UUID, handed_over: bool
+) -> None:
+    """D-151: neither its removal nor its return, even once handed over. The report stays open for
+    another administrator."""
+    two = make_settings(database_url=database_url, admin_google_ids="google-admin,google-other")
+    context = Context.open(two)
+    admin, other = account(context, "admin"), account(context, "other")
+    deck = public_deck(context, admin)
+    if handed_over:
+        offer(context, admin, TargetKind.DECK, deck, "alice_d", now=NOW)
+        (offered,) = my_offers(context, alice, now=NOW)
+        answer(context, alice, offered.id, accept=True, now=NOW)
+    report = report_deck(context, sam, deck, Category.OTHER, "Recopié d'un livre", now=NOW)
+
+    with pytest.raises(Forbidden):
+        remove_deck(context, admin, deck, "Hors sujet", now=NOW)
+    assert [seen.id for seen in list_reports(context, other, open_only=True)] == [report]
+    remove_deck(context, other, deck, "Hors sujet", now=NOW)
+    with pytest.raises(Forbidden):
+        allow_republish(context, admin, deck, now=NOW)
+    assert not read_removal(context, other, deck).republish_allowed
+    allow_republish(context, other, deck, now=NOW)
