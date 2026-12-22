@@ -1,14 +1,14 @@
 # Archives : fichiers de project-cycle
 
-Méthode suivie jusqu'au 2026-12-21, remplacée par zero-to-prod ([ADR 001](../../docs/decisions/001-zero-to-prod-seule-methode.md)). Ces fichiers ne sont plus modifiés. Leurs liens internes peuvent être cassés.
+Méthode suivie jusqu'au 2026-12-21, puis remplacée. Ces fichiers ne sont plus modifiés. Leurs liens internes peuvent être cassés.
 
 | Archive | Référence actuelle |
 |---|---|
 | `docs/INTENT.md` | `docs/prd.md` |
 | `docs/specs/tad.md` | `docs/architecture.md` |
 | `docs/deploiement.md` | `docs/deployment.md` |
-| `docs/DECISIONS.md` | Toujours valable pour D-01 à D-152 ; la suite est dans `docs/decisions/` |
-| `lots.md` | `docs/stories.md` (nouvelles stories à partir de s30) |
+| `docs/DECISIONS.md` | `docs/decisions/`, un fichier par décision, même numéro ; les idées pour plus tard (P-1 à P-6) sont restées ici |
+| `lots.md` | `docs/stories.md` (le lot 7 est la story s07) ; les constats et les idées hors lot sont restés ici |
 | `docs/progress.md` | `/ztp-status` |
 | `skills/lot/` | `/ztp-flow`, `/ztp-orchestrator` |
 | `agents/revue.md` | `/ztp-review` |

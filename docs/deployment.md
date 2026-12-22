@@ -1,6 +1,6 @@
 # Deployment — Learning App
 
-> Lu par `/ztp-ship` après chaque fusion. Le résumé d'abord, le guide pas à pas ensuite. Le pourquoi est dans les décisions D-140 à D-145 (`assets/archives/docs/DECISIONS.md`), l'architecture dans [architecture.md](architecture.md), sections 1 et 8.
+> Lu par `/ztp-ship` après chaque fusion. Le résumé d'abord, le guide pas à pas ensuite. Le pourquoi est dans les décisions D-140 à D-145 (`docs/decisions/`), l'architecture dans [architecture.md](architecture.md), sections 1 et 8.
 
 ## Environments
 

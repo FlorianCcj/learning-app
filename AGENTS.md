@@ -443,7 +443,7 @@ command/script must be trusted and outside the replay; use `ZTP_EVAL_SOURCE` to 
 
 ### zero-to-prod, et ce que le projet impose
 
-zero-to-prod est la seule méthode (`docs/decisions/001-zero-to-prod-seule-methode.md`). Le skill `project-cycle` reconnaît ztp : il peut donner l'état du projet et renvoyer aux commandes `/ztp-*`, mais il n'écrit plus ses propres documents. Ceux d'avant sont dans `assets/archives/` : on peut les lire, on ne les modifie pas.
+Les documents d'avant sont dans `assets/archives/` : on peut les lire, on ne les modifie pas.
 
 Quand la méthode contredit une règle ci-dessous, le projet l'emporte :
 
@@ -451,7 +451,8 @@ Quand la méthode contredit une règle ci-dessous, le projet l'emporte :
 - La fusion est faite par une personne, sur GitHub. Le format des commits est celui de `CONTRIBUTING.md`.
 - Ne jamais lire, copier ni importer `.env` ou `.env.*` dans un worktree (sauf `*.example`). S'il en faut un, le demander à la personne.
 - `dev` n'est pas en ligne : `/ztp-ship` s'arrête après la fusion dans `dev`. La production vient d'une PR de `dev` vers `main` (`docs/deployment.md`).
-- Les décisions D-01 à D-152 restent valables, dans `assets/archives/docs/DECISIONS.md`, figé. Une nouvelle décision est un fichier de `docs/decisions/`.
+- Toutes les décisions sont dans `docs/decisions/`, un fichier par décision : D-58 est le fichier `058-…`. Le statut `accepted` fait loi. `proposed` est déjà appliqué dans le code et se respecte de la même façon, mais attend l'accord de la personne : ne pas passer une décision à `accepted` sans lui demander.
+- Les stories s01 à s29 sont livrées dans `dev`, sans recherche, plan ni revue à leur nom : voir « Lire l'état des stories » dans `docs/stories.md`. `/ztp-status` les compte comme fusionnées et ne propose aucune commande pour elles. Une dépendance fusionnée dans `dev` suffit pour commencer une story.
 
 ### Consignes du projet
 

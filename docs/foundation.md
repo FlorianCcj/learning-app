@@ -14,7 +14,7 @@
 | 8 | Project commands match the repository | relues dans le `Makefile` et les `package.json` | yes |
 | 9 | Project conventions describe the real code | reprises des consignes du projet | yes |
 | 10 | Project profile filled | `AGENTS.local.md` | yes |
-| 11 | Every structural choice has an ADR | D-01 à D-152 (`assets/archives/docs/DECISIONS.md`), puis `docs/decisions/` | 001 |
+| 11 | Every structural choice has an ADR | `docs/decisions/` | 001 à 152 |
 | 12 | Production, trigger, smoke test, rollback | `docs/deployment.md` | open points : rien n'est en ligne |
 | 13 | Zone rules, indexed with the same paths | `../zero-to-prod/install.sh --check` | 6 zones, index cohérent ; pas de ligne `Anchor:`, chaque règle a une section « Comment vérifier » |
 

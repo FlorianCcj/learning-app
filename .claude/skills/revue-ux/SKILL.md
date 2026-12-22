@@ -11,7 +11,7 @@ Une revue lit et mesure ; elle ne modifie ni l'app, ni les storyboards. Les corr
 
 ## 1. Lire
 
-- `docs/prd.md`, puis les décisions (`docs/decisions/`, et D-xx dans `assets/archives/docs/DECISIONS.md`) : une décision « Validée » ou « accepted » n'est pas un défaut. On peut la contester, en citant son numéro et le problème concret qu'elle crée.
+- `docs/prd.md`, puis les décisions (`docs/decisions/`, D-58 est le fichier `058-…`) : une décision `accepted` n'est pas un défaut. On peut la contester, en citant son numéro et le problème concret qu'elle crée.
 - La dernière revue de `docs/revues-ux/` : dire ce qui est corrigé, ce qui reste, sans répéter le reste.
 - La cible : `docs/storyboards.html` tant que l'écran n'existe pas dans `web/`, l'app réelle ensuite. Si l'app et le storyboard diffèrent, c'est un constat.
 
