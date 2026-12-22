@@ -1,6 +1,6 @@
 """What every format gives once read: cards, and why the rest is not one."""
 
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from enum import StrEnum
 
@@ -25,6 +25,7 @@ class Reason(StrEnum):
     HEADER_NOT_APPLIED = "header_not_applied"
     COLUMN_NOT_IMPORTED = "column_not_imported"
     LABEL_TOO_LONG = "label_too_long"
+    LABEL_LIMIT = "label_limit"
     # A name that the person already gave to a folder: putting cards there would share them.
     LABEL_IS_FOLDER = "label_is_folder"
     PUBLIC_TAG_LIMIT = "public_tag_limit"
@@ -73,6 +74,8 @@ class Limits:
     name_chars: int
     card_chars: int
     label_chars: int = 50
+    # On one card or one deck: each one is a line to write (#50). More than anyone uses.
+    labels: int = 50
     public_tags: int = 5
     public_tag_chars: int = 30
 
@@ -103,6 +106,15 @@ class Reading:
                 self.note(Reason(f"{name}_{refused.problem}"), line, front or back)
                 return
         self.cards.append(ImportedCard(line, **faces, labels=labels))
+
+
+def first_labels(
+    names: list[str], line: int, limits: Limits, note: Callable[[Reason, int, str], None]
+) -> list[str]:
+    """As many as the limit; `note` says what is left out."""
+    if len(names) > limits.labels:
+        note(Reason.LABEL_LIMIT, line, " ".join(names[limits.labels :]))
+    return names[: limits.labels]
 
 
 def deck_name_from(file_name: str, limits: Limits) -> str | None:

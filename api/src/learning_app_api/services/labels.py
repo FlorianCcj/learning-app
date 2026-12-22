@@ -33,6 +33,9 @@ from learning_app_api.store import labels as store
 from learning_app_api.store import review as review_store
 from learning_app_api.store.tables import Card, Deck, Label
 
+# Each one is a line to write, while nobody else can write (#50): a few seconds at this size.
+MAX_PUT = 100_000
+
 
 @dataclass(frozen=True)
 class LabelSummary:
@@ -296,6 +299,8 @@ def label_cards(
     """For cards just created, so without any label yet: each one's own, and those for all."""
     for_all = _accepted_names(context, for_all)
     by_card = [(card, {key_of(name): name for name in [*own, *for_all]}) for card, own in cards]
+    if sum(len(own) for _, own in by_card) > MAX_PUT:
+        raise Refused("too_many_labels", limit=MAX_PUT)
     names = {key: name for _, own in by_card for key, name in own.items()}
     labels = _tags_named(session, person, list(names.values()), now=now)
     items = ((labels[key], card) for card, own in by_card for key in own)

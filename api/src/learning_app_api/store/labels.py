@@ -2,7 +2,7 @@ from collections.abc import Iterable
 from datetime import datetime
 from uuid import UUID
 
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, func, insert, select
 from sqlalchemy.orm import Session
 
 from learning_app_api.domain.labels.names import key_of
@@ -42,16 +42,18 @@ def add_items(
     session: Session, items: Iterable[tuple[Label, Deck | Card]], person: UUID, *, now: datetime
 ) -> None:
     """The object must not carry the label yet."""
-    session.add_all(
-        LabelItem(
-            label_id=label.id,
-            deck_id=found.id if isinstance(found, Deck) else None,
-            card_id=found.id if isinstance(found, Card) else None,
-            added_by=person,
-            created_at=now,
-        )
+    rows = [
+        {
+            "label_id": label.id,
+            "deck_id": found.id if isinstance(found, Deck) else None,
+            "card_id": found.id if isinstance(found, Card) else None,
+            "added_by": person,
+            "created_at": now,
+        }
         for label, found in items
-    )
+    ]
+    if rows:
+        session.execute(insert(LabelItem), rows)
 
 
 def remove_items(session: Session, label_ids: Iterable[UUID], found: Deck | Card) -> None:

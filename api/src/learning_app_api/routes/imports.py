@@ -10,6 +10,7 @@ from learning_app_api.auth.access import CurrentContext, Visitor
 from learning_app_api.auth.session import now, set_cookie
 from learning_app_api.domain.imports.reading import Reason
 from learning_app_api.routes.errors import errors
+from learning_app_api.routes.labels import Names
 from learning_app_api.services import imports
 from learning_app_api.services.context import AccountRequired, NotFound, Refused
 
@@ -41,9 +42,9 @@ class ImportedLabelsModel(BaseModel):
 
     model_config = ConfigDict(from_attributes=True)
 
-    deck: list[str] = []
-    public_tags: list[str] = []
-    all_cards: list[str] = []
+    deck: Names = []
+    public_tags: Names = []
+    all_cards: Names = []
     # Also the labels that each card carries in the file.
     each_card: bool = True
 

@@ -1,6 +1,7 @@
 """CA-28 and CA-02: what an Anki package gives, whatever its version."""
 
 import time
+from dataclasses import replace
 
 import pytest
 from tests.anki_files import BASIC, CLOZE, CUSTOM, OCCLUSION, REVERSED, Note, collection
@@ -67,6 +68,14 @@ def test_a_field_full_of_unclosed_tags_takes_little_time() -> None:
     start = time.perf_counter()
     read_anki(collection(TYPES, DECKS, notes), limits=LIMITS)
     assert time.perf_counter() - start < 1.0
+
+
+def test_a_note_keeps_its_first_labels() -> None:
+    """#50."""
+    notes = [Note(BASIC.id, ["Hund", "chien"], 11, tags="un deux trois")]
+    reading = read_anki(collection(TYPES, DECKS, notes), limits=replace(LIMITS, labels=2))
+    assert reading.decks["Langues::Allemand"][0].labels == ("un", "deux")
+    assert [(note.reason, note.text) for note in reading.notes] == [(Reason.LABEL_LIMIT, "trois")]
 
 
 def test_a_field_far_too_long_is_refused_without_being_converted() -> None:

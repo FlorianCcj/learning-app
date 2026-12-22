@@ -1,9 +1,11 @@
 """CA-24, CA-26, CA-27, CA-93: what a file becomes, and what it leaves alone."""
 
+from dataclasses import replace
 from datetime import timedelta
 from uuid import UUID, uuid7
 
 import pytest
+from tests.services.conftest import account
 from tests.services.conftest import person as new_person
 from tests.services.test_decks import NOW, new_deck, rows
 
@@ -11,6 +13,7 @@ from learning_app_api.domain.review.schedule import Grade
 from learning_app_api.services.context import AccountRequired, Context, NotFound, Refused
 from learning_app_api.services.decks import add_card, list_cards, list_decks
 from learning_app_api.services.imports import (
+    ImportedLabels,
     confirm_import,
     delete_old_drafts,
     import_anki,
@@ -190,3 +193,37 @@ def test_without_anonymous_use_the_file_is_not_read(make_settings, database_url:
         )
     with pytest.raises(AccountRequired):
         import_anki(closed, None, b"not a package", file_name="a.apkg", now=NOW)
+
+
+def test_the_labels_put_at_once_are_limited(
+    context: Context, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """#50: each label of each card is a line to write, while nobody else can write."""
+    alice = account(context, "alice_d")
+    monkeypatch.setattr("learning_app_api.services.labels.MAX_PUT", 4)
+    labels = ImportedLabels(deck=[], public_tags=[], all_cards=["un", "deux", "trois"])
+    draft = start(context, alice).id
+    with pytest.raises(Refused) as refused:
+        confirm_import(
+            context,
+            alice,
+            draft,
+            deck_id=None,
+            deck_name="Biologie",
+            keep_duplicates=False,
+            labels=labels,
+            now=NOW,
+        )
+    assert (refused.value.code, refused.value.limit) == ("too_many_labels", 4)
+    assert list_decks(context, alice) == []
+    fewer = replace(labels, all_cards=["un", "deux"])
+    confirm_import(
+        context,
+        alice,
+        draft,
+        deck_id=None,
+        deck_name="Biologie",
+        keep_duplicates=False,
+        labels=fewer,
+        now=NOW,
+    )
