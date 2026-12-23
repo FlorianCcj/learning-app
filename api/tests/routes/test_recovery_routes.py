@@ -25,6 +25,7 @@ NEW = "nuages-gris-du-matin"
 LATEST = "neige-douce-du-soir"
 OMAR = NINA | {"pseudonym": "omar", "email": "omar@example.com"}
 LOU = NINA | {"pseudonym": "lou", "email": "lou@example.com"}
+ZOE = NINA | {"pseudonym": "zoe", "email": "zoe@example.com"}
 # Four groups of four, without what is easy to mistake: 0, O, 1, I and L.
 SHAPE = re.compile(r"[A-HJKMNP-Z2-9]{4}(-[A-HJKMNP-Z2-9]{4}){3}")
 CODES = "/api/auth/recovery-codes"
@@ -131,6 +132,7 @@ def test_ac3_every_refusal_looks_the_same_and_attempts_are_limited(
     take_codes_away(Database(database_url), "omar")
     # Kept under another secret: unreadable for the others.
     of_lou = sign_up(browser(session_secret="t" * 40), LOU)
+    of_zoe = sign_up(browser(), ZOE)
 
     answers, work = {}, {}
     for case, identifier, code in (
@@ -140,7 +142,7 @@ def test_ac3_every_refusal_looks_the_same_and_attempts_are_limited(
         ("unreadable codes", "lou", of_lou[0]),
         ("wrong code", "nina_bio", "ABCD-EFGH-JKMN-PQRS"),
         ("not a code", "nina_bio", "é" * 16),
-        ("code of someone else", "nina_bio", of_lou[0]),
+        ("code of someone else", "nina_bio", of_zoe[0]),
         ("used code", "nina_bio", used[0]),
     ):
         done.clear()
@@ -150,6 +152,8 @@ def test_ac3_every_refusal_looks_the_same_and_attempts_are_limited(
     assert answers == dict.fromkeys(answers, expected)
     # As long to answer: the duration would tell which accounts exist.
     assert work == dict.fromkeys(answers, ONE_FINGERPRINT)
+    # A good code, for her own account only.
+    assert recover(browser(), "zoe", of_zoe[0]).status_code == 200
 
     limited = browser(recovery_rate_limit_address=3, client_ip_header="x-real-ip")
     blocked = []
