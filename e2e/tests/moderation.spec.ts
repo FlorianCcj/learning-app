@@ -27,7 +27,7 @@ test("je signale un deck public ; un administrateur le retire ; son créateur co
   const sam = await someoneElse(browser);
   await sam.page.goto(deck);
   await sam.page.getByRole("link", { name: "Signaler" }).click();
-  await expect(sam.page.getByText("ne saura jamais que c'est vous")).toBeVisible();
+  await expect(sam.page.getByText("même si le deck est à l'un d'eux")).toBeVisible();
   await sam.page.getByLabel("Motif").selectOption("copyright");
   await sam.page.getByLabel("Ce qui pose problème").fill("Copie d'un manuel");
   await expectReadable(sam.page);
@@ -50,7 +50,8 @@ test("je signale un deck public ; un administrateur le retire ; son créateur co
   await moderator.goto("/me");
   await moderator.getByRole("link", { name: "Modération" }).click();
   const report = moderator.getByRole("listitem").filter({ hasText: name });
-  await expect(report.getByText(`@${sam.pseudonym}`)).toBeVisible();
+  // Seul au-dessus du commentaire : dans l'en-tête, il suit le motif et la date.
+  await expect(report.getByText(`@${sam.pseudonym}`, { exact: true })).toBeVisible();
   await expect(report.getByText("Page 12 surtout")).toBeVisible();
   await expectReadable(moderator);
   await report.getByLabel("Motif du retrait").fill("Droit d'auteur");

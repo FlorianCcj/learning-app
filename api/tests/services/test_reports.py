@@ -5,7 +5,7 @@ from uuid import UUID
 import pytest
 from tests.services.conftest import NOW, account, administrator
 from tests.services.test_decks import new_deck
-from tests.services.test_notifications import kinds
+from tests.services.test_notifications import kinds, told
 
 from learning_app_api.domain.notifications.kinds import NotificationKind
 from learning_app_api.services.catalog import list_catalog, publish
@@ -28,6 +28,7 @@ from learning_app_api.services.reports import (
 )
 from learning_app_api.services.transfers import TargetKind, answer, my_offers, offer
 from learning_app_api.services.trash import delete_now
+from learning_app_api.store.tables import Report
 
 
 @pytest.fixture
@@ -138,111 +139,76 @@ def test_only_a_public_deck_of_someone_else_is_reported(
     assert report_deck(context, nina, deck, Category.OTHER, "x", now=NOW)
 
 
-def test_an_administrator_never_sees_the_reports_on_a_deck_they_created(
-    context: Context, sam: UUID
+def hand_over(context: Context, deck: UUID, giver: UUID, name: str, taker: UUID) -> None:
+    offer(context, giver, TargetKind.DECK, deck, name, now=NOW)
+    (offered,) = my_offers(context, taker, now=NOW)
+    answer(context, taker, offered.id, accept=True, now=NOW)
+
+
+def test_an_administrator_handles_a_report_once_their_deck_is_deleted(
+    context: Context, alice: UUID, sam: UUID, admin: UUID
 ) -> None:
-    """#27, D-73: the creator never learns who reported nor what, even as an administrator;
-    another administrator deals with it."""
-    admin, other = administrator(context, "admin"), administrator(context, "other")
-    deck = public_deck(context, admin)
-    report = report_deck(context, sam, deck, Category.OTHER, "Recopié d'un livre", now=NOW)
-
-    assert list_reports(context, admin, open_only=False) == []
-    for act in (
-        lambda: set_state(context, admin, report, State.IN_PROGRESS, now=NOW),
-        lambda: comment(context, admin, report, "Je regarde", now=NOW),
-    ):
-        with pytest.raises(NotFound):
-            act()
-    (seen,) = list_reports(context, other, open_only=False)
-    assert (seen.id, seen.reporter, seen.text) == (report, "sam_k", "Recopié d'un livre")
-
-
-def test_once_the_deck_is_deleted_its_creator_still_never_sees_the_reports(
-    context: Context, sam: UUID
-) -> None:
-    """#33, D-151: the report keeps who created the deck, even once the deck is gone."""
-    admin, other = administrator(context, "admin"), administrator(context, "other")
-    deck = public_deck(context, admin)
-    report = report_deck(context, sam, deck, Category.OTHER, "Recopié d'un livre", now=NOW)
-    delete_now(context, admin, deck, now=NOW)
-
-    assert list_reports(context, admin, open_only=False) == []
-    with pytest.raises(NotFound):
-        set_state(context, admin, report, State.IN_PROGRESS, now=NOW)
-    (seen,) = list_reports(context, other, open_only=False)
-    assert (seen.id, seen.deck_id) == (report, None)
-
-
-def test_the_report_follows_the_role_of_creator(context: Context, alice: UUID, sam: UUID) -> None:
-    """#37, D-151: handed to an administrator, the deck's reports stay hidden from them, even
-    once they delete it."""
-    admin, other = administrator(context, "admin"), administrator(context, "other")
+    """D-162: a deck they received, then deleted. The report outlives the deck."""
     deck = public_deck(context, alice)
     report = report_deck(context, sam, deck, Category.OTHER, "Recopié d'un livre", now=NOW)
-    offer(context, alice, TargetKind.DECK, deck, "admin", now=NOW)
-    (offered,) = my_offers(context, admin, now=NOW)
-    answer(context, admin, offered.id, accept=True, now=NOW)
+    hand_over(context, deck, alice, "admin", admin)
     delete_now(context, admin, deck, now=NOW)
 
-    assert list_reports(context, admin, open_only=False) == []
-    with pytest.raises(NotFound):
-        set_state(context, admin, report, State.IN_PROGRESS, now=NOW)
-    assert [seen.id for seen in list_reports(context, other, open_only=False)] == [report]
+    (seen,) = list_reports(context, admin, open_only=True)
+    assert (seen.id, seen.deck_id, seen.reporter) == (report, None, "sam_k")
+    comment(context, admin, report, "Le deck est supprimé", now=NOW)
+    set_state(context, admin, report, State.DONE, now=NOW)
+    (mine,) = my_reports(context, sam)
+    assert (mine.state, [c.text for c in mine.comments]) == (State.DONE, ["Le deck est supprimé"])
 
 
-@pytest.mark.parametrize("reported", ["before", "after"])
-def test_a_deck_handed_over_keeps_its_reports_from_all_who_created_it(
-    context: Context, alice: UUID, sam: UUID, reported: str
+def test_who_is_told_when_an_administrator_handles_a_deck_they_created(
+    context: Context, alice: UUID, sam: UUID, admin: UUID
 ) -> None:
-    """#54, D-73, D-151: whoever had the role of creator, before or after the report."""
-    admin, second = administrator(context, "admin"), administrator(context, "second")
-    other = administrator(context, "other")
-    deck = public_deck(context, admin)
+    """D-73, D-162: never told of their own removal. The creator is told of the removal only,
+    without who did it."""
+    own, given = public_deck(context, admin), public_deck(context, admin)
+    hand_over(context, given, admin, "alice_d", alice)
+    reports = [
+        report_deck(context, sam, deck, Category.OTHER, "Recopié d'un livre", now=NOW)
+        for deck in (own, given)
+    ]
+    before = {person: told(context, person) for person in (admin, alice)}
 
-    def hand_over(giver: UUID, name: str, taker: UUID) -> None:
-        offer(context, giver, TargetKind.DECK, deck, name, now=NOW)
-        (offered,) = my_offers(context, taker, now=NOW)
-        answer(context, taker, offered.id, accept=True, now=NOW)
+    for report in reports:
+        set_state(context, admin, report, State.IN_PROGRESS, now=NOW)
+    # Whatever the state, nothing says that there is a report.
+    assert {person: told(context, person) for person in before} == before
+    for deck in (own, given):
+        remove_deck(context, admin, deck, "Hors sujet", now=NOW)
+
+    assert told(context, admin) == before[admin]
+    (news,) = [shown for shown in told(context, alice) if shown not in before[alice]]
+    assert (news.kind, news.actor, news.params) == (
+        NotificationKind.CATALOG_REMOVED,
+        None,
+        {"name": "Analyse"},
+    )
+    # In progress, then done: for each of the two reports.
+    assert kinds(context, sam) == [NotificationKind.REPORT_UPDATED] * 4
+
+
+def test_the_reports_still_note_who_has_and_had_the_role_of_creator(
+    context: Context, alice: UUID, sam: UUID
+) -> None:
+    """D-145, D-162: only the version before reads these two columns, if we go back to it."""
+    nina, hugo = account(context, "nina"), account(context, "hugo")
+    deck = public_deck(context, alice)
 
     def send() -> UUID:
         return report_deck(context, sam, deck, Category.OTHER, "Recopié d'un livre", now=NOW)
 
-    report = send() if reported == "before" else None
-    hand_over(admin, "second", second)
-    hand_over(second, "alice_d", alice)
-    report = report or send()
-    for gone in (False, True):
-        if gone:
-            delete_now(context, alice, deck, now=NOW)
-        for creator in (admin, second):
-            assert list_reports(context, creator, open_only=False) == []
-            with pytest.raises(NotFound):
-                set_state(context, creator, report, State.IN_PROGRESS, now=NOW)
-            with pytest.raises(NotFound):
-                comment(context, creator, report, "Réponse", now=NOW)
-        assert [seen.id for seen in list_reports(context, other, open_only=False)] == [report]
-
-
-@pytest.mark.parametrize("handed_over", [False, True])
-def test_an_administrator_never_moderates_a_deck_they_created(
-    context: Context, alice: UUID, sam: UUID, handed_over: bool
-) -> None:
-    """D-151: neither its removal nor its return, even once handed over. The report stays open for
-    another administrator."""
-    admin, other = administrator(context, "admin"), administrator(context, "other")
-    deck = public_deck(context, admin)
-    if handed_over:
-        offer(context, admin, TargetKind.DECK, deck, "alice_d", now=NOW)
-        (offered,) = my_offers(context, alice, now=NOW)
-        answer(context, alice, offered.id, accept=True, now=NOW)
-    report = report_deck(context, sam, deck, Category.OTHER, "Recopié d'un livre", now=NOW)
-
-    with pytest.raises(Forbidden):
-        remove_deck(context, admin, deck, "Hors sujet", now=NOW)
-    assert [seen.id for seen in list_reports(context, other, open_only=True)] == [report]
-    remove_deck(context, other, deck, "Hors sujet", now=NOW)
-    with pytest.raises(Forbidden):
-        allow_republish(context, admin, deck, now=NOW)
-    assert not read_removal(context, other, deck).republish_allowed
-    allow_republish(context, other, deck, now=NOW)
+    before = send()
+    hand_over(context, deck, alice, "nina", nina)
+    hand_over(context, deck, nina, "hugo", hugo)
+    after = send()
+    with context.database.read() as session:
+        noted = [session.get(Report, report) for report in (before, after)]
+        assert [(report.deck_creator_id, report.former_creator_ids) for report in noted] == [
+            (hugo, [str(alice), str(nina)])
+        ] * 2

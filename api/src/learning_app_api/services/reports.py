@@ -1,6 +1,7 @@
 """Reports on public decks, and the catalog's moderation (D-14, D-73). Being an administrator is the
 only role of the instance (D-161) and gives no right on private decks.
-The creator of a reported deck never learns who reported it, nor reads what was written."""
+The creator of a reported deck never learns who reported it, nor reads what was written, unless
+they are an administrator: administrators deal with the reports on their own decks too (D-162)."""
 
 from dataclasses import dataclass
 from datetime import datetime, timedelta
@@ -20,7 +21,7 @@ from learning_app_api.services.text import accepted
 from learning_app_api.store import catalog as catalog_store
 from learning_app_api.store import decks as deck_store
 from learning_app_api.store import reports as store
-from learning_app_api.store.tables import Deck, Report, User
+from learning_app_api.store.tables import Report, User
 
 # Long enough for a reason, short enough to read.
 TEXT_MAX_CHARS = 2000
@@ -113,8 +114,6 @@ def comment(
         admin = is_admin(session, me)
         if report is None or (report.reporter_id != me.id and not admin):
             raise NotFound("report_not_found")
-        if report.reporter_id != me.id:
-            _not_on_my_deck(session, me, report)
         store.add_comment(
             session, report.id, by_admin=report.reporter_id != me.id, text=text, now=now
         )
@@ -125,11 +124,11 @@ def comment(
 def list_reports(context: Context, person: UUID | None, *, open_only: bool) -> list[SentReport]:
     """Administrators only (CA-98)."""
     with context.database.read() as session:
-        admin = _admin(session, person)
+        _admin(session, person)
         names = {user.id: user.pseudonym or "" for user in store.reporters(session)}
         return [
             _sent(session, report, names.get(report.reporter_id))
-            for report in store.all_reports(session, open_only=open_only, seen_by=admin.id)
+            for report in store.all_reports(session, open_only=open_only)
         ]
 
 
@@ -143,11 +142,10 @@ def set_state(
 ) -> None:
     """In progress, done and kept, or open again. Removing goes through `remove_deck`."""
     with context.database.write() as session:
-        admin = _admin(session, person)
+        _admin(session, person)
         report = store.find_report(session, report_id)
         if report is None:
             raise NotFound("report_not_found")
-        _not_on_my_deck(session, admin, report)
         report.state = state
         report.decision = Decision.KEPT if state is State.DONE else None
         report.decided_at = now if state is State.DONE else None
@@ -157,14 +155,14 @@ def set_state(
 def remove_deck(
     context: Context, person: UUID | None, deck_id: UUID, reason: str, *, now: datetime
 ) -> None:
-    """Private at once; those who added it lose it. The creator gets the reason (D-73)."""
+    """Private at once; those who added it lose it. The creator gets the reason (D-73), without who
+    removed it; unless they just did it themselves."""
     reason = accepted(clean_text, "reason", reason, TEXT_MAX_CHARS)
     with context.database.write() as session:
         admin = _admin(session, person)
         deck = deck_store.find_deck(session, deck_id)
         if deck is None or catalog_store.find_publication(session, deck.id) is None:
             raise NotFound("deck_not_found")
-        _not_mine(admin, deck)
         catalog_store.unpublish(session, deck.id, None)
         notify(
             session,
@@ -177,7 +175,7 @@ def remove_deck(
         store.remove(session, deck.id, reason, now=now)
         notify(
             session,
-            [deck.creator_id],
+            {deck.creator_id} - {admin.id},
             NotificationKind.CATALOG_REMOVED,
             actor=None,
             target=opens(deck),
@@ -223,12 +221,11 @@ def list_removals(context: Context, person: UUID | None) -> list[Removal]:
 
 def allow_republish(context: Context, person: UUID | None, deck_id: UUID, *, now: datetime) -> None:
     with context.database.write() as session:
-        admin = _admin(session, person)
+        _admin(session, person)
         removal = store.find_removal(session, deck_id)
         deck = deck_store.find_deck(session, deck_id)
         if removal is None or deck is None:
             raise NotFound("removal_not_found")
-        _not_mine(admin, deck)
         removal.republish_allowed = True
 
 
@@ -250,15 +247,6 @@ def _admin(session: Session, person: UUID | None) -> User:
     if not is_admin(session, me):
         raise Forbidden
     return me
-
-
-def _not_on_my_deck(session: Session, admin: User, report: Report) -> None:
-    """An administrator who created the deck never sees who reported it, nor what (D-73):
-    another administrator deals with it (#27)."""
-    deck = report.deck_id and deck_store.find_deck(session, report.deck_id)
-    creators = {report.deck_creator_id, deck and deck.creator_id}
-    if admin.id in creators or str(admin.id) in report.former_creator_ids:
-        raise NotFound("report_not_found")
 
 
 def _tell(session: Session, report: Report, kind: NotificationKind, now: datetime) -> None:
@@ -291,10 +279,3 @@ def _removal(session: Session, found) -> Removal:
         found.contested_at,
         found.republish_allowed,
     )
-
-
-def _not_mine(admin: User, deck: Deck) -> None:
-    """Whoever has, or had, the role of creator leaves its moderation to another administrator:
-    removing it would close its reports (D-151)."""
-    if deck.creator_id == admin.id or str(admin.id) in deck.former_creator_ids:
-        raise Forbidden

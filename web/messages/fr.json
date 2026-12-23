@@ -974,7 +974,7 @@
     "title": "Mes signalements",
     "report": "Signaler",
     "none": "Vous n'avez rien signalé.",
-    "private": "La personne qui a créé le deck ne saura jamais que c'est vous et ne lira pas votre texte. L'administration de l'instance le traite.",
+    "private": "Les administrateurs de l'instance voient votre pseudonyme et ce que vous écrivez, même si le deck est à l'un d'eux. Personne d'autre ne les voit.",
     "category": "Motif",
     "categories": {
       "illegal": "Contenu illicite",

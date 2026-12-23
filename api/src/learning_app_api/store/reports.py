@@ -3,7 +3,7 @@
 from datetime import datetime
 from uuid import UUID
 
-from sqlalchemy import delete, or_, select, update
+from sqlalchemy import delete, select, update
 from sqlalchemy.orm import Session
 
 from learning_app_api.store.tables import CatalogRemoval, Deck, Report, ReportComment, User
@@ -42,21 +42,11 @@ def reports_by(session: Session, person: UUID) -> list[Report]:
     )
 
 
-def all_reports(session: Session, *, open_only: bool, seen_by: UUID) -> list[Report]:
-    """Without the reports on the decks that `seen_by` created, even once handed over or gone
-    (D-73, D-151)."""
-    mine = select(Deck.id).where(Deck.creator_id == seen_by)
-    query = (
-        select(Report)
-        .where(or_(Report.deck_id.is_(None), Report.deck_id.not_in(mine)))
-        .where(or_(Report.deck_creator_id.is_(None), Report.deck_creator_id != seen_by))
-        .order_by(Report.created_at)
-    )
+def all_reports(session: Session, *, open_only: bool) -> list[Report]:
+    query = select(Report).order_by(Report.created_at)
     if open_only:
         query = query.where(Report.state.in_(OPEN))
-    return [
-        report for report in session.scalars(query) if str(seen_by) not in report.former_creator_ids
-    ]
+    return list(session.scalars(query))
 
 
 def reporters(session: Session) -> list[User]:
@@ -112,8 +102,9 @@ def delete_decided_before(session: Session, before: datetime) -> int:
 
 
 def follow_creator(session: Session, deck: Deck, before: UUID) -> None:
-    """The reports on a deck follow its role of creator: hidden from whoever holds it (#37), or
-    held it (#54)."""
+    """The reports on a deck note who has its role of creator, and who had it. No rule reads this
+    any more (D-162): the version before hides the reports with it, if we go back to it
+    (D-145)."""
     deck.former_creator_ids = [*deck.former_creator_ids, str(before)]
     session.execute(
         update(Report)

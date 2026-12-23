@@ -33,7 +33,6 @@ What a rollback does NOT undo :
 
 Bloquent la première mise en ligne :
 - [ ] Comptes Vercel et Turso à créer, variables à saisir (guide, étapes 2 à 4).
-- [ ] Story s52 : avant elle, un administrateur seul ne voit pas les signalements de ses propres decks (D-151, D-162).
 
 Bloquent l'ouverture à de vraies personnes, pas les comptes de test :
 - [ ] Avis juridique sur le lien de lecture sans compte (D-97).
