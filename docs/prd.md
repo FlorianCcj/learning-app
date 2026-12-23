@@ -205,7 +205,7 @@ Un utilisateur voit les labels posés sur lui et peut se les retirer : il perd a
 
 Quand je vois une erreur dans une carte que je ne peux pas modifier, je la signale avec un mot depuis son menu. Les personnes qui peuvent modifier la carte le reçoivent avec mon pseudonyme, et je suis prévenu de la suite.
 Un utilisateur signale un deck public depuis sa fiche ou pendant la révision, avec une catégorie (illicite, hors sujet, droit d'auteur, autre) et un texte libre.
-Il suit ses signalements : il revoit ce qu'il a envoyé, l'état et la décision, et peut ajouter un commentaire à tout moment. Il est prévenu quand l'état change ou qu'un administrateur lui répond. Le créateur du deck ne sait jamais qui a signalé.
+Il suit ses signalements : il revoit ce qu'il a envoyé, l'état et la décision, et peut ajouter un commentaire à tout moment. Il est prévenu quand l'état change ou qu'un administrateur lui répond. Le créateur du deck ne sait jamais qui a signalé, sauf s'il est administrateur de l'instance : le formulaire le dit avant l'envoi.
 Un administrateur de l'instance traite les signalements et peut retirer un deck du catalogue : le deck redevient privé tout de suite. Son créateur en est prévenu avec le motif et peut contester une fois ; il ne republie le deck qu'avec l'accord d'un administrateur.
 
 ### Mes données
@@ -307,8 +307,8 @@ Chaque critère garde son numéro : un nouveau critère prend le suivant, un cri
 - **CA-47** · Un utilisateur qui n'a ni la propriété ni la modération d'un label ne peut pas y inviter quelqu'un, ni partager un deck avec ses porteurs.
 - **CA-48** · Je perds l'accès à un deck, puis il m'est rendu : j'ai été prévenu de la perte, et je retrouve ma progression.
 - **CA-49** · Je révise uniquement les cartes qui portent un label donné, ou dont le deck le porte.
-- **CA-50** · Je signale un deck public ; un administrateur le retire du catalogue. Son créateur reçoit le motif, sans savoir que c'est moi, et ne peut pas le republier sans l'accord d'un administrateur.
-- **CA-51** · Je retrouve mon signalement dans « Mes signalements » : mon texte, son état et la décision. J'y ajoute un commentaire : l'administrateur le voit, pas le créateur du deck.
+- **CA-50** · Je signale un deck public ; un administrateur le retire du catalogue. Son créateur reçoit le motif, sans savoir que c'est moi, sauf s'il est administrateur, et ne peut pas le republier sans l'accord d'un administrateur.
+- **CA-51** · Je retrouve mon signalement dans « Mes signalements » : mon texte, son état et la décision. J'y ajoute un commentaire : l'administrateur le voit, pas le créateur du deck, sauf s'il est administrateur.
 - **CA-52** · J'exporte mes données et je retrouve mes decks, mes cartes, mes labels et ma progression dans le fichier.
 - **CA-53** · J'exporte un deck au format `.apkg` : Anki l'importe avec ses cartes.
 - **CA-54** · Sans compte, je crée un deck et des cartes en texte et je les révise ; le catalogue public ne m'est pas accessible ; ajouter une image m'est refusé ; j'importe un deck Anki, ses cartes arrivent sans images ni sons, et le fichier n'est pas gardé. Je me connecte : mes decks et ma progression sont sur mon compte.

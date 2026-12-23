@@ -6,7 +6,8 @@ import type { components } from "@/lib/api/schema";
 
 type Report = components["schemas"]["SentReportAnswer"];
 
-/** Ce qui a été envoyé, son état, la décision et les échanges. `children` : les actions. */
+/** Ce qui a été envoyé, son état, la décision et les échanges. `children` : les actions.
+ * `reporter` n'est donné qu'à la modération : sans lui, la personne lit son propre signalement. */
 export async function ReportCard({
   report,
   children,
@@ -43,7 +44,11 @@ export async function ReportCard({
           {report.comments.map((comment, index) => (
             <li key={index} className="flex flex-col">
               <span className="text-sm text-muted">
-                {comment.by_admin ? t("fromAdmin") : t("fromReporter")}
+                {comment.by_admin
+                  ? t("fromAdmin")
+                  : report.reporter
+                    ? `@${report.reporter}`
+                    : t("fromReporter")}
               </span>
               <span className="whitespace-pre-line">{comment.text}</span>
             </li>

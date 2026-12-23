@@ -138,7 +138,8 @@ class Deck(Table):
     # How many cards their creator keeps here from a deck that someone else deleted. Only in
     # their trash.
     kept: Mapped[int | None]
-    # Those who handed over the role of creator: they never see its reports (D-151, #54).
+    # Those who handed over the role of creator. Still written, but no rule reads it any more
+    # (D-162): the version before hides its reports with it, if we go back to it (D-145).
     former_creator_ids: Mapped[list[str]] = mapped_column(JSON, default=list, server_default="[]")
 
 
@@ -669,8 +670,8 @@ class DeckPrivateGrace(Table):
 
 
 class Report(Table):
-    """A report on a public deck (D-73). Its creator never learns who sent it, nor reads it.
-    Kept REPORT_DAYS after the decision."""
+    """A report on a public deck (D-73). Its creator never learns who sent it, nor reads it, unless
+    they are an administrator (D-162). Kept REPORT_DAYS after the decision."""
 
     __tablename__ = "reports"
 
@@ -680,12 +681,13 @@ class Report(Table):
         ForeignKey("decks.id", ondelete="SET NULL"), index=True
     )
     deck_name: Mapped[str]
-    # Who created the deck when it was reported: they never see the report, even once the deck
-    # is gone (D-151, #33). None for a report made before, or once their account is erased.
+    # Who has the role of creator of the deck. Still written, but no rule reads it any more (D-162):
+    # the version before hides the report with it, if we go back to it (D-145). None for a report
+    # made before, or once their account is erased.
     deck_creator_id: Mapped[UUID | None] = mapped_column(
         ForeignKey("users.id", ondelete="SET NULL")
     )
-    # Those of the deck, kept here for when it is gone (#54).
+    # Those of the deck, kept here for when it is gone. Same use as above (D-162).
     former_creator_ids: Mapped[list[str]] = mapped_column(JSON, default=list, server_default="[]")
     reporter_id: Mapped[UUID] = mapped_column(
         ForeignKey("users.id", ondelete="CASCADE"), index=True

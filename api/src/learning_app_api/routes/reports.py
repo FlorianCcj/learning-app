@@ -1,5 +1,6 @@
 """Reports and the moderation of the catalog (D-14, D-73). Whoever created the reported deck
-never reads who reported it, nor what was written (CA-50)."""
+never reads who reported it, nor what was written (CA-50), unless they are an administrator
+(D-162)."""
 
 from datetime import datetime
 from uuid import UUID

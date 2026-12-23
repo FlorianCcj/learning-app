@@ -974,7 +974,7 @@
     "title": "My reports",
     "report": "Report",
     "none": "You have reported nothing.",
-    "private": "The creator of the deck will never know it was you and will not read your text. An administrator of the instance handles it.",
+    "private": "The administrators of the instance see your username and what you write, even if the deck belongs to one of them. No one else does.",
     "category": "Reason",
     "categories": {
       "illegal": "Illegal content",
