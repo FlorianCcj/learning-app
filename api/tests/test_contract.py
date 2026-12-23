@@ -22,6 +22,7 @@ SECRET_FIELDS = {
     "new_password",
     "recovery_code",
     "recovery_codes",
+    "install_code",
 }
 WATCHED = PERSONAL_FIELDS | SECRET_FIELDS
 ALLOWED: set[str] = {
@@ -44,6 +45,7 @@ ALLOWED: set[str] = {
     "Recovery.recovery_code",
     "Recovery.new_password",
     "TypedAgain.current_password",
+    "NewAdministrator.install_code",
     # One's own, when they are new, or after one's password (D-160).
     "SignedInWithCodes.recovery_codes",
     "RecoveryCodesAnswer.recovery_codes",
@@ -111,7 +113,6 @@ def test_interactive_documentation_is_only_for_development(
         "public_url": "https://example.test",
         "session_secret": "x" * 40,
         "cron_secret": "y" * 40,
-        "admin_google_ids": "",
         "client_ip_header": "x-vercel-forwarded-for",
     }
     assert make_client(**settings).get(f"{PREFIX}/docs").status_code == expected

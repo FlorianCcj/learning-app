@@ -18,6 +18,7 @@ from learning_app_api.domain.accounts import (
 )
 from learning_app_api.domain.cards.text import clean_line
 from learning_app_api.services.access import require_account
+from learning_app_api.services.administrators import is_admin
 from learning_app_api.services.context import Context, Refused
 from learning_app_api.services.limits import (
     count_password_check,
@@ -297,7 +298,7 @@ def read_profile(
                 found.first_name,
                 found.last_name,
                 count_unread(session, person),
-                found.google_id in settings.admins if found.google_id else False,
+                is_admin(session, found),
                 deletion.erase_at if (deletion := deletion_store.find(session, person)) else None,
                 has_password=found.password_hash is not None,
             )

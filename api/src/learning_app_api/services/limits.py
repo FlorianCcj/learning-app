@@ -16,6 +16,7 @@ KEEP = timedelta(days=1)
 # What an attempt is for: each kind is counted apart.
 SIGN_IN = "sign-in"
 TYPED_AGAIN = "password-check"
+INSTALL_CODE = "install-code"
 
 
 def count_request(
@@ -73,6 +74,13 @@ def forget_password_checks(context: Context, session: Session, person: UUID) -> 
     store.forget_count(session, _attempts_key(context, TYPED_AGAIN, str(person)))
 
 
+def count_install_code(context: Context, person: UUID, *, now: datetime) -> None:
+    """One more attempt by this account, and by no other. Never forgotten by hand: once an
+    administrator, a person does not come back here (D-161)."""
+    key = _attempts_key(context, INSTALL_CODE, str(person))
+    _count_attempt(context, key, "install_code_blocked", now=now)
+
+
 def forget_requests(context: Context, now: datetime) -> int:
     with context.database.write() as session:
         return store.forget_requests(session, now - KEEP)
@@ -87,8 +95,8 @@ def _count_address(context: Context, kind: str, address: str, limit: int, *, now
 
 def _count_attempt(context: Context, key: str, blocked: str, *, now: datetime) -> None:
     """One more, or a refusal with the code `blocked` if there were too many. To call before the
-    password is checked, in its own transaction: a refusal raised later would erase the count, and
-    attempts sent together would all be checked before the first one counts.
+    password or the install code is checked, in its own transaction: a refusal raised later would
+    erase the count, and attempts sent together would all be checked before the first one counts.
 
     An attempt refused here is not counted: insisting does not make the wait longer."""
     settings = context.settings

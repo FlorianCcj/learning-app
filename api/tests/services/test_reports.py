@@ -3,7 +3,7 @@
 from uuid import UUID
 
 import pytest
-from tests.services.conftest import NOW, account
+from tests.services.conftest import NOW, account, administrator
 from tests.services.test_decks import new_deck
 from tests.services.test_notifications import kinds
 
@@ -32,8 +32,7 @@ from learning_app_api.services.trash import delete_now
 
 @pytest.fixture
 def admin(context: Context) -> UUID:
-    """Named by the configuration of the tests."""
-    return account(context, "admin")
+    return administrator(context, "admin")
 
 
 def public_deck(context: Context, creator: UUID) -> UUID:
@@ -140,13 +139,11 @@ def test_only_a_public_deck_of_someone_else_is_reported(
 
 
 def test_an_administrator_never_sees_the_reports_on_a_deck_they_created(
-    make_settings, database_url: str, sam: UUID
+    context: Context, sam: UUID
 ) -> None:
     """#27, D-73: the creator never learns who reported nor what, even as an administrator;
     another administrator deals with it."""
-    two = make_settings(database_url=database_url, admin_google_ids="google-admin,google-other")
-    context = Context.open(two)
-    admin, other = account(context, "admin"), account(context, "other")
+    admin, other = administrator(context, "admin"), administrator(context, "other")
     deck = public_deck(context, admin)
     report = report_deck(context, sam, deck, Category.OTHER, "Recopié d'un livre", now=NOW)
 
@@ -162,12 +159,10 @@ def test_an_administrator_never_sees_the_reports_on_a_deck_they_created(
 
 
 def test_once_the_deck_is_deleted_its_creator_still_never_sees_the_reports(
-    make_settings, database_url: str, sam: UUID
+    context: Context, sam: UUID
 ) -> None:
     """#33, D-151: the report keeps who created the deck, even once the deck is gone."""
-    two = make_settings(database_url=database_url, admin_google_ids="google-admin,google-other")
-    context = Context.open(two)
-    admin, other = account(context, "admin"), account(context, "other")
+    admin, other = administrator(context, "admin"), administrator(context, "other")
     deck = public_deck(context, admin)
     report = report_deck(context, sam, deck, Category.OTHER, "Recopié d'un livre", now=NOW)
     delete_now(context, admin, deck, now=NOW)
@@ -179,14 +174,10 @@ def test_once_the_deck_is_deleted_its_creator_still_never_sees_the_reports(
     assert (seen.id, seen.deck_id) == (report, None)
 
 
-def test_the_report_follows_the_role_of_creator(
-    make_settings, database_url: str, alice: UUID, sam: UUID
-) -> None:
+def test_the_report_follows_the_role_of_creator(context: Context, alice: UUID, sam: UUID) -> None:
     """#37, D-151: handed to an administrator, the deck's reports stay hidden from them, even
     once they delete it."""
-    two = make_settings(database_url=database_url, admin_google_ids="google-admin,google-other")
-    context = Context.open(two)
-    admin, other = account(context, "admin"), account(context, "other")
+    admin, other = administrator(context, "admin"), administrator(context, "other")
     deck = public_deck(context, alice)
     report = report_deck(context, sam, deck, Category.OTHER, "Recopié d'un livre", now=NOW)
     offer(context, alice, TargetKind.DECK, deck, "admin", now=NOW)
@@ -202,13 +193,11 @@ def test_the_report_follows_the_role_of_creator(
 
 @pytest.mark.parametrize("reported", ["before", "after"])
 def test_a_deck_handed_over_keeps_its_reports_from_all_who_created_it(
-    make_settings, database_url: str, alice: UUID, sam: UUID, reported: str
+    context: Context, alice: UUID, sam: UUID, reported: str
 ) -> None:
     """#54, D-73, D-151: whoever had the role of creator, before or after the report."""
-    admins = "google-admin,google-second,google-other"
-    context = Context.open(make_settings(database_url=database_url, admin_google_ids=admins))
-    admin, second = account(context, "admin"), account(context, "second")
-    other = account(context, "other")
+    admin, second = administrator(context, "admin"), administrator(context, "second")
+    other = administrator(context, "other")
     deck = public_deck(context, admin)
 
     def hand_over(giver: UUID, name: str, taker: UUID) -> None:
@@ -237,13 +226,11 @@ def test_a_deck_handed_over_keeps_its_reports_from_all_who_created_it(
 
 @pytest.mark.parametrize("handed_over", [False, True])
 def test_an_administrator_never_moderates_a_deck_they_created(
-    make_settings, database_url: str, alice: UUID, sam: UUID, handed_over: bool
+    context: Context, alice: UUID, sam: UUID, handed_over: bool
 ) -> None:
     """D-151: neither its removal nor its return, even once handed over. The report stays open for
     another administrator."""
-    two = make_settings(database_url=database_url, admin_google_ids="google-admin,google-other")
-    context = Context.open(two)
-    admin, other = account(context, "admin"), account(context, "other")
+    admin, other = administrator(context, "admin"), administrator(context, "other")
     deck = public_deck(context, admin)
     if handed_over:
         offer(context, admin, TargetKind.DECK, deck, "alice_d", now=NOW)

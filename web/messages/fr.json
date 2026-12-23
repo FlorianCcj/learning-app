@@ -296,9 +296,11 @@
   "Errors": {
     "access_not_found": "Cet accès n'existe plus.",
     "account_being_deleted": "Ce compte est en cours de suppression.",
+    "account_changed": "Le compte connecté n'est plus le même. Vérifiez le nom affiché, puis recommencez.",
     "account_required": "Connectez-vous à votre compte pour continuer.",
     "account_without_password": "Ce compte n'a pas de mot de passe.",
     "age_not_declared": "Il faut avoir {limit, number} ans ou plus pour créer un compte. Vous pouvez continuer sans compte.",
+    "already_admin": "Vous êtes déjà administrateur.",
     "already_contested": "Ce retrait a déjà été contesté.",
     "anki_collection_package": "C'est une sauvegarde complète d'Anki (.colpkg). Exportez plutôt un deck, au format .apkg.",
     "anki_file_too_big": "Ce deck Anki est trop gros : {limit, number} Mo au plus. Dans Anki, exportez-le de nouveau sans cocher « Inclure les médias » : l'app ne garde ni les images ni les sons.",
@@ -348,6 +350,8 @@
     "heir_not_possible": "Cette personne ne peut pas recevoir ce rôle.",
     "import_empty": "Il n'y a aucune carte à importer.",
     "import_not_found": "Cet import a expiré. Choisissez de nouveau le fichier.",
+    "install_code_blocked": "Trop d'essais. Réessayez dans {limit, plural, one {# minute} other {# minutes}} : d'ici là, même le bon code est refusé.",
+    "install_code_wrong": "Ce code ne marche pas. Vérifiez-le : il doit être dans la configuration de l'app en ligne, et ne sert qu'une fois.",
     "invalid_request": "Cette demande n'est pas acceptée : un texte est trop long, ou une valeur n'est pas valable.",
     "invitation_not_found": "Cette invitation n'existe plus.",
     "join_request_not_found": "Cette demande n'existe plus.",
@@ -1002,6 +1006,17 @@
     "sendContest": "Envoyer la contestation",
     "contested": "Votre contestation a été envoyée."
   },
+  "Administrator": {
+    "title": "Devenir administrateur",
+    "accountNeeded": "Le rôle d'administrateur est donné à un compte. Connectez-vous, ou créez un compte, puis revenez sur cette page.",
+    "about": "Cette page sert à la personne qui a installé l'app. Un administrateur traite les signalements des decks publics.",
+    "whoGetsIt": "@{name} deviendra administrateur. Si ce n'est pas votre compte, déconnectez-vous d'abord dans « Moi ».",
+    "code": "Code d'installation",
+    "aboutCode": "Celui que vous avez mis dans la configuration. Il ne sert qu'une fois.",
+    "done": "@{name} est administrateur.",
+    "removeCode": "Si un code d'installation est encore dans la configuration, retirez-le : vous n'en avez plus besoin.",
+    "open": "Ouvrir la modération"
+  },
   "Moderation": {
     "title": "Modération",
     "reports": "{count, plural, =0 {Aucun signalement ouvert} one {# signalement ouvert} other {# signalements ouverts}}",
@@ -1059,6 +1074,7 @@
     },
     "confirm": "Supprimer mon compte",
     "warning": "Votre compte est désactivé dès maintenant. Vous pourrez annuler en vous reconnectant pendant le délai.",
+    "lastAdmin": "Vous êtes le dernier administrateur. Dès que vous supprimez votre compte, plus personne ne traite les signalements. Pour nommer un autre administrateur, il faudra mettre un nouveau code d'installation dans la configuration.",
     "pending": "Suppression en cours",
     "pendingAbout": "Votre compte sera effacé le {date}. D'ici là, rien n'est effacé ni transmis.",
     "cancel": "Annuler la suppression"

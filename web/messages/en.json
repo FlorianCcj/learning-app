@@ -296,9 +296,11 @@
   "Errors": {
     "access_not_found": "This access no longer exists.",
     "account_being_deleted": "This account is being deleted.",
+    "account_changed": "The signed-in account is no longer the same. Check the name shown, then try again.",
     "account_required": "Sign in to your account to continue.",
     "account_without_password": "This account has no password.",
     "age_not_declared": "You must be {limit, number} or older to create an account. You can continue without one.",
+    "already_admin": "You are already an administrator.",
     "already_contested": "This removal was already contested.",
     "anki_collection_package": "This is a full Anki backup (.colpkg). Export a deck instead, as .apkg.",
     "anki_file_too_big": "This Anki deck is too big: {limit, number} MB at most. In Anki, export it again without ticking “Include media”: the app keeps neither images nor sounds.",
@@ -348,6 +350,8 @@
     "heir_not_possible": "This person cannot receive this role.",
     "import_empty": "There is no card to import.",
     "import_not_found": "This import has expired. Choose the file again.",
+    "install_code_blocked": "Too many attempts. Try again in {limit, plural, one {# minute} other {# minutes}}: until then, even the right code is refused.",
+    "install_code_wrong": "This code does not work. Check it: it must be in the configuration of the online app, and works only once.",
     "invalid_request": "This request was not accepted: a text is too long, or a value is not valid.",
     "invitation_not_found": "This invitation no longer exists.",
     "join_request_not_found": "This request no longer exists.",
@@ -1002,6 +1006,17 @@
     "sendContest": "Send the contest",
     "contested": "Your contest was sent."
   },
+  "Administrator": {
+    "title": "Become an administrator",
+    "accountNeeded": "The administrator role is given to an account. Sign in, or create an account, then come back to this page.",
+    "about": "This page is for the person who installed the app. An administrator handles the reports on public decks.",
+    "whoGetsIt": "@{name} will become an administrator. If this is not your account, sign out first in “Me”.",
+    "code": "Installation code",
+    "aboutCode": "The one you put in the configuration. It works only once.",
+    "done": "@{name} is an administrator.",
+    "removeCode": "If an installation code is still in the configuration, remove it: you no longer need it.",
+    "open": "Open moderation"
+  },
   "Moderation": {
     "title": "Moderation",
     "reports": "{count, plural, =0 {No open reports} one {# open report} other {# open reports}}",
@@ -1059,6 +1074,7 @@
     },
     "confirm": "Delete my account",
     "warning": "Your account is turned off now. You can cancel by signing in again during the delay.",
+    "lastAdmin": "You are the last administrator. As soon as you delete your account, nobody handles the reports. To name another administrator, a new installation code will have to be put in the configuration.",
     "pending": "Deletion in progress",
     "pendingAbout": "Your account will be erased on {date}. Until then, nothing is erased or handed over.",
     "cancel": "Cancel the deletion"

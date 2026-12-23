@@ -1,6 +1,6 @@
 # Décisions
 
-Un fichier par décision, `NNN-<sujet>.md`. Le code et les documents les citent par « D-xx » : D-58 est le fichier `058-…`. La prochaine est la 166.
+Un fichier par décision, `NNN-<sujet>.md`. Le code et les documents les citent par « D-xx » : D-58 est le fichier `058-…`. La prochaine est la 167.
 
 - `accepted` : elle s'applique.
 - `proposed` : elle se respecte de la même façon, mais attend encore un accord.

@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from learning_app_api.config import NAME_MAX_CHARS, Settings
+from learning_app_api.config import INSTALL_CODE_MAX_CHARS, NAME_MAX_CHARS, Settings
 
 REPOSITORY = Path(__file__).parents[2]
 PRIVATE = "x" * 40
@@ -18,7 +18,6 @@ PRODUCTION = {
     "database_url": "libsql://example.org",
     "session_secret": PRIVATE,
     "cron_secret": OTHER,
-    "admin_google_ids": "104857600123456789012, 104857600123456789013",
     "client_ip_header": "x-vercel-forwarded-for",
 }
 
@@ -49,10 +48,9 @@ def test_is_in_production_with_a_password_unless_told_otherwise(make_settings) -
         ({"client_ip_header": None}, "CLIENT_IP_HEADER"),
         # #56: whoever learns one would have both.
         ({"cron_secret": PRIVATE}, "CRON_SECRET"),
-        # #56: nobody would be an administrator, without a word.
-        ({"admin_google_ids": "nina@example.com"}, "ADMIN_GOOGLE_IDS"),
-        ({"admin_google_ids": "104857600123456789012,nina"}, "ADMIN_GOOGLE_IDS"),
-        ({"admin_google_ids": "104857600123456789012;104857600123456789013"}, "ADMIN_GOOGLE_IDS"),
+        ({"install_code": "local-only-" + PRIVATE}, "INSTALL_CODE"),
+        ({"install_code": PRIVATE}, "INSTALL_CODE"),
+        ({"install_code": OTHER}, "INSTALL_CODE"),
     ],
 )
 def test_refuses_to_start_in_production(make_settings, change, named) -> None:
@@ -74,6 +72,8 @@ def test_refuses_to_start_in_production(make_settings, change, named) -> None:
         {"deck_name_max_chars": NAME_MAX_CHARS + 1},
         {"label_name_max_chars": NAME_MAX_CHARS + 1},
         {"public_tag_max_chars": NAME_MAX_CHARS + 1},
+        # The same for a code: nobody could type it.
+        {"install_code": "x" * (INSTALL_CODE_MAX_CHARS + 1)},
     ],
 )
 def test_refuses_contradictions_even_in_development(make_settings, change) -> None:

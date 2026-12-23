@@ -103,6 +103,26 @@ class RecoveryCodes(Table):
     sealed: Mapped[str]
 
 
+class Administrator(Table):
+    """Who deals with the reports of the instance. The role goes with the account (D-161, D-166)."""
+
+    __tablename__ = "administrators"
+
+    user_id: Mapped[UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+
+
+class UsedInstallCode(Table):
+    """An install code works once, even once the account that used it is gone: never deleted, and
+    says nothing about who used it (D-166)."""
+
+    __tablename__ = "used_install_codes"
+
+    fingerprint: Mapped[str] = mapped_column(primary_key=True)
+    used_at: Mapped[datetime]
+
+
 class Deck(Table):
     __tablename__ = "decks"
 

@@ -18,7 +18,7 @@ export default async function DeleteAccountPage() {
   return (
     <Screen title={t("title")} back={{ href: "/me", label: nav("me") }}>
       <p>{t("about", { days: preview.days })}</p>
-      <DeleteForm objects={preview.objects} />
+      <DeleteForm objects={preview.objects} lastAdmin={preview.last_admin} />
     </Screen>
   );
 }

@@ -2050,6 +2050,77 @@
         }
       }
     },
+    "/api/me/administrator": {
+      "post": {
+        "summary": "Become Admin",
+        "operationId": "become_admin_api_me_administrator_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewAdministrator"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/decks": {
       "get": {
         "summary": "List Decks",
@@ -9709,13 +9780,18 @@
             },
             "type": "array",
             "title": "Objects"
+          },
+          "last_admin": {
+            "type": "boolean",
+            "title": "Last Admin"
           }
         },
         "type": "object",
         "required": [
           "erase_at",
           "days",
-          "objects"
+          "objects",
+          "last_admin"
         ],
         "title": "DeletionPreviewAnswer"
       },
@@ -11166,6 +11242,29 @@
           "pseudonym"
         ],
         "title": "NewAccount"
+      },
+      "NewAdministrator": {
+        "properties": {
+          "pseudonym": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Pseudonym"
+          },
+          "install_code": {
+            "type": "string",
+            "maxLength": 200,
+            "format": "password",
+            "title": "Install Code",
+            "writeOnly": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "pseudonym",
+          "install_code"
+        ],
+        "title": "NewAdministrator",
+        "description": "`pseudonym`: the one the page shows, in case the account has changed in another tab."
       },
       "NewCard": {
         "properties": {
