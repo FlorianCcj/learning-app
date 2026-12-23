@@ -16,6 +16,8 @@ test("je m'inscris avec un mot de passe et retrouve mon deck ailleurs avec mon a
   await page.getByLabel("Adresse e-mail").fill(email);
   await page.getByLabel("Mot de passe", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Créer mon compte" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Mes codes de secours");
+  await page.getByRole("button", { name: "Continuer" }).click();
   await expect(page).toHaveURL(/\/decks\?added=1$/);
 
   const elsewhere = await browser.newContext({ locale: "fr-FR" });

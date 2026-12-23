@@ -10,6 +10,12 @@ from learning_app_api.store.engine import Database
 
 CHANGE = {"current_password": PASSWORD, "new_password": "nuages-gris-du-matin"}
 SIGN_IN = {"identifier": "nina_bio", "password": PASSWORD}
+RECOVERY = {
+    "identifier": "nina_bio",
+    "recovery_code": "ABCD-EFGH-JKMN-PQRS",
+    "new_password": "nuages-gris-du-matin",
+}
+TYPED_AGAIN = {"current_password": PASSWORD}
 
 
 def test_an_address_that_signs_in_too_much_waits(make_client, database_url: str) -> None:
@@ -39,7 +45,14 @@ def test_an_address_that_signs_in_too_much_waits(make_client, database_url: str)
 )
 def test_a_password_only_opens_the_instances_that_offer_it(make_client, mode) -> None:
     client = make_client(**mode)
-    asked = (("POST", "sign-up", NINA), ("POST", "sign-in", SIGN_IN), ("PUT", "password", CHANGE))
+    asked = (
+        ("POST", "sign-up", NINA),
+        ("POST", "sign-in", SIGN_IN),
+        ("PUT", "password", CHANGE),
+        ("POST", "recovery", RECOVERY),
+        ("POST", "recovery-codes", TYPED_AGAIN),
+        ("PUT", "recovery-codes", TYPED_AGAIN),
+    )
     for method, path, body in asked:
         answer = client.request(method, f"/api/auth/{path}", json=body)
         assert (answer.status_code, answer.json()) == (404, {"detail": "not_found"})

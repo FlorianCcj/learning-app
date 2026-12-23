@@ -9,7 +9,7 @@ from uuid import UUID
 
 from sqlalchemy.orm import Session
 
-from learning_app_api.domain.groups.codes import new_code, read_code, shown
+from learning_app_api.domain.codes import GROUP_LENGTH, new_code, read_code, shown
 from learning_app_api.services.access import require_account
 from learning_app_api.services.context import Context, NotFound, Refused
 from learning_app_api.services.groups import full_name, responsible, role_of, tracked_by
@@ -93,9 +93,9 @@ def create_link(
     with context.database.write() as session:
         me = require_account(session, person)
         group, _ = responsible(session, me.id, group_id)
-        code = new_code(secrets.choice)
+        code = new_code(secrets.choice, GROUP_LENGTH)
         while store.code_taken(session, code):
-            code = new_code(secrets.choice)
+            code = new_code(secrets.choice, GROUP_LENGTH)
         link = store.add_link(
             session,
             group.id,
@@ -232,7 +232,7 @@ def delete_old_group_links(context: Context, now: datetime) -> int:
 
 def _usable(session: Session, typed: str, now: datetime) -> GroupLink:
     """Unknown, expired or revoked: the same answer, without the group's name (CA-81)."""
-    code = read_code(typed)
+    code = read_code(typed, GROUP_LENGTH)
     link = code and store.find_by_code(session, code)
     if not link or (link.expires_at is not None and link.expires_at <= now):
         raise NotFound("group_code_not_valid")

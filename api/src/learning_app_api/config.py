@@ -66,9 +66,14 @@ class Settings(DatabaseSettings):
     # most: older counts are erased.
     sign_in_attempts: int = Field(default=5, ge=1)
     sign_in_wait_minutes: int = Field(default=15, ge=1, le=24 * 60)
-    # Sign-ins, sign-ups and changes of password per minute from one address, which a whole school
-    # can share. Each one costs the computation of a fingerprint.
+    # Sign-ins, sign-ups, changes of password and recovery codes asked for, per minute from one
+    # address, which a whole school can share. Each one costs the computation of a fingerprint.
     sign_in_rate_limit_address: int = Field(default=300, ge=1)
+    # Recovery codes given at a time: two at least, the screens speak of several. Those already
+    # given stay as they are.
+    recovery_codes: int = Field(default=8, ge=2, le=20)
+    # Recovery codes tried per minute from one address, counted apart from the sign-ins (D-160).
+    recovery_rate_limit_address: int = Field(default=60, ge=1)
 
     anonymous_enabled: bool = True
     guest_inactivity_days: int = Field(default=30, ge=1)

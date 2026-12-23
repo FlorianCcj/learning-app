@@ -21,8 +21,8 @@ from learning_app_api.routes.errors import errors
 from learning_app_api.routes.texts import Name
 from learning_app_api.services import accounts
 from learning_app_api.services.context import AccountRequired, Context, NotFound, TooManyRequests
-from learning_app_api.services.limits import count_sign_in_address
-from learning_app_api.services.recovery_codes import State
+from learning_app_api.services.limits import count_recovery_address, count_sign_in_address
+from learning_app_api.services.recovery_codes import RecoveryCodes, State
 from learning_app_api.services.sessions import close_session
 
 router = APIRouter(prefix="/auth")
@@ -179,10 +179,7 @@ def sign_up(
         password=asked.password.get_secret_value(),
         now=now(),
     )
-    destination = sign_in.safe_destination(asked.destination)
-    return SignedInWithCodes(
-        destination=_arrive(response, context, signed_in, destination), recovery_codes=[]
-    )
+    return _arrive_with_codes(response, context, signed_in, asked.destination)
 
 
 @router.post("/sign-in", responses=errors(NotFound, TooManyRequests))
@@ -239,7 +236,16 @@ def recover_account(
     asked: Recovery,
 ) -> SignedInWithCodes:
     """The answer never tells whether the account exists (D-159)."""
-    return SignedInWithCodes(destination="", recovery_codes=[])
+    _recovery_door(context, request)
+    signed_in = accounts.recover_account(
+        context,
+        identifier=asked.identifier,
+        code=asked.recovery_code.get_secret_value(),
+        new=asked.new_password.get_secret_value(),
+        visitor=visitor,
+        now=now(),
+    )
+    return _arrive_with_codes(response, context, signed_in, asked.destination)
 
 
 @router.post("/recovery-codes", responses=errors(AccountRequired, NotFound, TooManyRequests))
@@ -251,7 +257,10 @@ def see_recovery_codes(
     asked: TypedAgain,
 ) -> RecoveryCodesAnswer:
     """Not a GET: the password goes with it, and never in an address."""
-    return RecoveryCodesAnswer(state="none", recovery_codes=[])
+    _password_door(context, request)
+    password = asked.current_password.get_secret_value()
+    codes = accounts.see_recovery_codes(context, person, password=password, now=now())
+    return _codes(response, codes)
 
 
 @router.put("/recovery-codes", responses=errors(AccountRequired, NotFound, TooManyRequests))
@@ -263,7 +272,10 @@ def renew_recovery_codes(
     asked: TypedAgain,
 ) -> RecoveryCodesAnswer:
     """The former ones do not work any more (D-160)."""
-    return RecoveryCodesAnswer(state="none", recovery_codes=[])
+    _password_door(context, request)
+    password = asked.current_password.get_secret_value()
+    codes = accounts.renew_recovery_codes(context, person, password=password, now=now())
+    return _codes(response, codes)
 
 
 @router.post("/mock", responses=errors(NotFound))
@@ -319,9 +331,18 @@ def sign_out(context: CurrentContext, request: Request, response: Response) -> N
 
 def _password_door(context: Context, request: Request) -> None:
     """Closed when the instance signs in another way, and to an address that asks too much."""
+    count_sign_in_address(context, _address_at_the_door(context, request), now=now())
+
+
+def _recovery_door(context: Context, request: Request) -> None:
+    """The same, counted apart: sign-ins never close it (D-160)."""
+    count_recovery_address(context, _address_at_the_door(context, request), now=now())
+
+
+def _address_at_the_door(context: Context, request: Request) -> str:
     if not context.settings.password_sign_in:
         raise NotFound("not_found")
-    count_sign_in_address(context, address_of(request, context.settings), now=now())
+    return address_of(request, context.settings)
 
 
 def _enter(
@@ -344,6 +365,24 @@ def _arrive(
     if signed_in.added_decks:
         return f"{sign_in.HOME}?added={signed_in.added_decks}"
     return destination
+
+
+def _arrive_with_codes(
+    answer: Response, context: Context, signed_in: accounts.SignedIn, asked: str | None
+) -> SignedInWithCodes:
+    _keep_nowhere(answer)
+    destination = _arrive(answer, context, signed_in, sign_in.safe_destination(asked))
+    return SignedInWithCodes(destination=destination, recovery_codes=list(signed_in.recovery_codes))
+
+
+def _codes(answer: Response, codes: RecoveryCodes) -> RecoveryCodesAnswer:
+    _keep_nowhere(answer)
+    return RecoveryCodesAnswer(state=codes.state, recovery_codes=list(codes.codes))
+
+
+def _keep_nowhere(answer: Response) -> None:
+    """Neither the browser nor a proxy keeps an answer that carries codes."""
+    answer.headers["cache-control"] = "no-store"
 
 
 def _pending(context: Context, request: Request) -> tuple[Identity, str]:

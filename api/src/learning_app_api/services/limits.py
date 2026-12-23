@@ -38,13 +38,17 @@ def count_request(
 
 
 def count_sign_in_address(context: Context, address: str, *, now: datetime) -> None:
-    """A sign-in, a sign-up or a change of password: each costs the computation of a fingerprint
-    (D-164)."""
-    with context.database.write() as session:
-        key = _key(context, "sign-in address", address, now)
-        count = store.count_request(session, key, now=now)
-    if count > context.settings.sign_in_rate_limit_address:
-        raise TooManyRequests(retry_after=int(WINDOW.total_seconds()))
+    """A sign-in, a sign-up, a change of password, or recovery codes asked for: each costs the
+    computation of a fingerprint (D-164)."""
+    limit = context.settings.sign_in_rate_limit_address
+    _count_address(context, "sign-in address", address, limit, now=now)
+
+
+def count_recovery_address(context: Context, address: str, *, now: datetime) -> None:
+    """A recovery code that is tried. Apart from the sign-ins: those of a whole school do not close
+    the only way left to someone (D-160)."""
+    limit = context.settings.recovery_rate_limit_address
+    _count_address(context, "recovery address", address, limit, now=now)
 
 
 def count_sign_in(context: Context, identifier: str, *, now: datetime) -> None:
@@ -72,6 +76,13 @@ def forget_password_checks(context: Context, session: Session, person: UUID) -> 
 def forget_requests(context: Context, now: datetime) -> int:
     with context.database.write() as session:
         return store.forget_requests(session, now - KEEP)
+
+
+def _count_address(context: Context, kind: str, address: str, limit: int, *, now: datetime) -> None:
+    with context.database.write() as session:
+        count = store.count_request(session, _key(context, kind, address, now), now=now)
+    if count > limit:
+        raise TooManyRequests(retry_after=int(WINDOW.total_seconds()))
 
 
 def _count_attempt(context: Context, key: str, blocked: str, *, now: datetime) -> None:

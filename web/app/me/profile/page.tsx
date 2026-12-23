@@ -11,9 +11,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ProfilePage() {
-  const [t, password, nav, { profile }, instance] = await Promise.all([
+  const [t, password, codes, nav, { profile }, instance] = await Promise.all([
     getTranslations("Profile"),
     getTranslations("Password"),
+    getTranslations("RecoveryCodes"),
     getTranslations("Nav"),
     getMe(),
     getInstance(),
@@ -29,6 +30,9 @@ export default async function ProfilePage() {
           <h2 className="text-xl">{password("title")}</h2>
           <ButtonLink href="/me/profile/password" variant="secondary">
             {password("change")}
+          </ButtonLink>
+          <ButtonLink href="/me/profile/recovery-codes" variant="secondary">
+            {codes("title")}
           </ButtonLink>
         </section>
       )}

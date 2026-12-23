@@ -27,7 +27,7 @@ from learning_app_api.services.limits import (
 )
 from learning_app_api.services.notifications import count_unread, tell_waiting_shares
 from learning_app_api.services.passwords import hash_password, matches
-from learning_app_api.services.recovery_codes import RecoveryCodes
+from learning_app_api.services.recovery_codes import RecoveryCodes, give_codes, opens, read_codes
 from learning_app_api.services.sessions import open_session
 from learning_app_api.services.text import accepted
 from learning_app_api.store import account_deletions as deletion_store
@@ -150,7 +150,8 @@ def sign_up(
         name = free_pseudonym(context, session, pseudonym)
         _refuse_taken_email(session, email)
         account = store.add_account(session, name, email, password_hash=fingerprint, now=now)
-        return _enter(session, account, visitor, now)
+        codes = give_codes(context, session, account.id)
+        return _enter(session, account, visitor, now, codes)
 
 
 def sign_in_with_password(
@@ -187,7 +188,7 @@ def change_password(
     replacement = hash_password(new)
     with context.database.write() as session:
         account = confirmed_account(context, session, person, fingerprint)
-        _set_password(session, account, replacement)
+        _set_password(context, session, account, replacement)
         # A new one here too: whoever knows the password maybe has the session as well.
         return open_session(session, account, now=now)
 
@@ -201,22 +202,44 @@ def recover_account(
     visitor: UUID | None,
     now: datetime,
 ) -> SignedIn:
-    """A recovery code opens the account, with another password and other codes (D-160)."""
-    return SignedIn("", 0)
+    """A recovery code opens the account, with another password and other codes (D-160). Every
+    refusal is the same, after the same work: nobody learns which accounts exist (D-159)."""
+    # First: a mistake there does not cost the code.
+    new = _well_formed_password(context, new)
+    # Slow, so before the transaction; and for everyone, whatever the identifier and the code.
+    replacement = hash_password(new)
+    key = sign_in_key(identifier)
+    # Checked and replaced in one transaction: the same code sent twice at once works once.
+    with context.database.write() as session:
+        found = store.find_with_codes(session, key)
+        if found is None or not opens(context, found[0].id, found[1], code):
+            raise Refused("recovery_wrong")
+        account = found[0]
+        codes = _set_password(context, session, account, replacement)
+        # Every session is over: whoever was typing wrong passwords in one of them is out.
+        forget_password_checks(context, session, account.id)
+        return _enter(session, account, visitor, now, codes)
 
 
 def see_recovery_codes(
     context: Context, person: UUID | None, *, password: str, now: datetime
 ) -> RecoveryCodes:
     """Only for someone who types their password again (D-160)."""
-    return RecoveryCodes("none")
+    fingerprint = confirm_password(context, person, password, now=now)
+    # Read where the password is confirmed: a change made meanwhile would give the former ones.
+    with context.database.write() as session:
+        account = confirmed_account(context, session, person, fingerprint)
+        return read_codes(context, session, account.id)
 
 
 def renew_recovery_codes(
     context: Context, person: UUID | None, *, password: str, now: datetime
 ) -> RecoveryCodes:
     """The former ones, if there are some, do not work any more (D-160)."""
-    return RecoveryCodes("none")
+    fingerprint = confirm_password(context, person, password, now=now)
+    with context.database.write() as session:
+        account = confirmed_account(context, session, person, fingerprint)
+        return RecoveryCodes("ready", give_codes(context, session, account.id))
 
 
 def confirm_password(context: Context, person: UUID | None, typed: str, *, now: datetime) -> str:
@@ -332,19 +355,29 @@ def delete_inactive_guests(context: Context, now: datetime) -> int:
         return store.delete_guests(session, before)
 
 
-def _enter(session: Session, account: User, visitor: UUID | None, now: datetime) -> SignedIn:
+def _enter(
+    session: Session,
+    account: User,
+    visitor: UUID | None,
+    now: datetime,
+    codes: tuple[str, ...] = (),
+) -> SignedIn:
     """Always a new session: the one the browser had could be known to someone else."""
     added = 0
     guest = store.find_person(session, visitor) if visitor else None
     if guest and guest.kind == GUEST:
         added = store.give_everything(session, guest.id, account.id)
-    return SignedIn(open_session(session, account, now=now), added)
+    return SignedIn(open_session(session, account, now=now), added, codes)
 
 
-def _set_password(session: Session, account: User, fingerprint: str) -> None:
-    """The only place that replaces a password: every device is signed out with it (D-160)."""
+def _set_password(
+    context: Context, session: Session, account: User, fingerprint: str
+) -> tuple[str, ...]:
+    """The only place that replaces a password: every device is signed out with it, and the
+    recovery codes are replaced (D-160). Gives the new ones."""
     account.password_hash = fingerprint
     session_store.sign_out_everywhere(session, account.id)
+    return give_codes(context, session, account.id)
 
 
 def _well_formed_password(context: Context, text: str) -> str:

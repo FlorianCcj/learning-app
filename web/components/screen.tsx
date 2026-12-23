@@ -1,18 +1,26 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { ReactNode, Ref } from "react";
 import { MainNav } from "@/components/main-nav";
 import { Icon } from "@/components/ui/icon";
 
-type Back = { href: string; label: ReactNode };
+type Back = {
+  href: string;
+  label: ReactNode;
+  /** Pour partir autrement que par le lien, qui garde cette page dans l'historique. */
+  leave?: () => void;
+};
 type Props = {
   title: ReactNode;
   /** Écran d'où l'on vient. Sans lui, l'écran est de premier niveau et montre la navigation. */
   back?: Back;
+  /** Pour donner le focus au titre, quand l'écran change sans changer d'adresse. */
+  titleRef?: Ref<HTMLHeadingElement>;
   children: ReactNode;
 };
 
 /** Cadre de chaque écran. */
-export function Screen({ title, back, children }: Props) {
+export function Screen({ title, back, titleRef, children }: Props) {
+  const leave = back?.leave;
   return (
     <div className="flex flex-1 flex-col lg:flex-row">
       {!back && <MainNav />}
@@ -21,13 +29,22 @@ export function Screen({ title, back, children }: Props) {
           {back && (
             <Link
               href={back.href}
+              onNavigate={
+                leave &&
+                ((event) => {
+                  event.preventDefault();
+                  leave();
+                })
+              }
               className="inline-flex min-h-11 items-center gap-2 underline wrap-anywhere"
             >
               <Icon name="decks" />
               {back.label}
             </Link>
           )}
-          <h1 className="text-3xl wrap-anywhere">{title}</h1>
+          <h1 ref={titleRef} tabIndex={titleRef ? -1 : undefined} className="text-3xl wrap-anywhere">
+            {title}
+          </h1>
         </div>
         {children}
       </main>

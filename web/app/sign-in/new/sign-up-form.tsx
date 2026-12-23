@@ -21,9 +21,13 @@ function showRefusal(form: HTMLFormElement, refusal: Refusal) {
   else form.scrollIntoView();
 }
 
-type Props = { instance: components["schemas"]["Instance"]; destination?: string };
+type Props = {
+  instance: components["schemas"]["Instance"];
+  destination?: string;
+  onCreated: (created: components["schemas"]["SignedInWithCodes"]) => void;
+};
 
-export function SignUpForm({ instance, destination }: Props) {
+export function SignUpForm({ instance, destination, onCreated }: Props) {
   const t = useTranslations("Account");
   const errorText = useErrorText();
   const { onSubmit, refusal } = useSend(async ({ currentTarget: form }) => {
@@ -43,8 +47,7 @@ export function SignUpForm({ instance, destination }: Props) {
       showRefusal(form, refusal);
       return refusal;
     }
-    // Une page entière : rien ne reste de la session d'avant.
-    window.location.assign(data.destination);
+    onCreated(data);
   });
   const field = fieldOf(refusal, NAMES);
   const error = refusal && errorText(refusal);

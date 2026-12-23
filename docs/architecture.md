@@ -136,7 +136,7 @@ Tout cela tient dans `store/engine.py`. La CI lance les tests de l'API deux fois
 
 | Domaine | Tables | À retenir |
 |---------|--------|-----------|
-| Personnes | `users`, `sessions` | Une session sans compte est une ligne `users` de type `guest`, sans profil. Elle crée et révise avec le même code qu'un compte |
+| Personnes | `users`, `sessions`, `recovery_codes` | Une session sans compte est une ligne `users` de type `guest`, sans profil. Elle crée et révise avec le même code qu'un compte. `recovery_codes` a une ligne par compte : toute la série, chiffrée ensemble (D-165) |
 | Contenu | `decks`, `cards`, `card_editors` | `creator_id` sur chaque objet, toujours rempli. Une carte donne une ou plusieurs cartes à réviser (recto, verso, une par trou), désignées par la carte et sa partie (D-147) |
 | Révision | `progress`, `review_log`, `card_suspensions`, `review_sources`, `review_exclusions`, `exams`, `exam_targets` | `progress` a une ligne par personne et par carte à réviser. Pas de ligne : carte nouvelle. Remettre à zéro : supprimer la ligne |
 | Droits | `grants` | Un sujet (personne ou groupe), un droit, un objet (deck, carte ou label), qui l'a donné et quand |
@@ -260,7 +260,7 @@ stateDiagram-v2
 
 Tant que le créateur peut annuler la suppression de son compte, sa demande est gelée : ni acceptation, ni passage à la personne suivante, et le temps restant est gardé (D-157, pas encore codé : s35). Une fois le compte effacé, l'étape « à confirmer » disparaît. L'ordre de succession (D-38) est une fonction pure de `domain/succession`.
 
-Effacer un compte vide la ligne `users` (identifiant Google, e-mail, empreinte du mot de passe, pseudonyme, nom). Une ligne sans donnée personnelle reste tant qu'un objet attend un nouveau créateur, puis disparaît.
+Effacer un compte vide la ligne `users` (identifiant Google, e-mail, empreinte du mot de passe, pseudonyme, nom) et supprime ses codes de secours. Une ligne sans donnée personnelle reste tant qu'un objet attend un nouveau créateur, puis disparaît.
 
 ## 6. Échéances
 
@@ -283,13 +283,14 @@ Une échéance dépassée compte tout de suite, même avant ce passage : les ser
 ### Connexion
 
 - **Mot de passe** (D-159) : on se connecte avec son pseudonyme ou son adresse. La base ne garde qu'une empreinte Argon2id (D-164), calculée hors de toute transaction. Un compte inconnu, un compte sans mot de passe et un mauvais mot de passe donnent la même réponse, après le même calcul.
-- **Essais ratés** : comptés par identifiant saisi, une fois nettoyé, et avant de vérifier le mot de passe. Au-delà de la limite, cet identifiant attend, même avec le bon mot de passe. Un tiers peut donc bloquer cet identifiant, et le blocage peut être renouvelé. La personne peut entrer avec son autre identifiant, pseudonyme ou adresse, s'il n'est pas bloqué lui aussi : chacun se bloque séparément. Le message conseille de l'essayer, dans les mêmes termes pour tous. Ses sessions déjà ouvertes restent (risque accepté, s46). Les codes de secours, à venir avec s48, marcheront aussi pendant un blocage (D-160). Le refus dit le délai, en minutes à l'écran et en secondes dans `Retry-After`.
+- **Essais ratés** : comptés par identifiant saisi, une fois nettoyé, et avant de vérifier le mot de passe. Au-delà de la limite, cet identifiant attend, même avec le bon mot de passe. Un tiers peut donc bloquer cet identifiant, et le blocage peut être renouvelé. La personne peut entrer avec son autre identifiant, pseudonyme ou adresse, s'il n'est pas bloqué lui aussi : chacun se bloque séparément. Le message conseille de l'essayer, dans les mêmes termes pour tous. Ses sessions déjà ouvertes restent (risque accepté, s46). Un code de secours marche aussi pendant un blocage, et ne le lève pas (D-160). Le refus dit le délai, en minutes à l'écran et en secondes dans `Retry-After`.
 - **Changer son mot de passe** (D-160) : il faut retaper l'actuel. Le nouveau est posé, toutes les sessions du compte sont fermées et une neuve est ouverte pour l'appareil utilisé, avec un cookie neuf, dans une seule transaction. Elle relit d'abord l'empreinte vérifiée : si le mot de passe a changé entre-temps, c'est refusé. L'appareil utilisé change aussi de session, car qui connaît le mot de passe a peut-être aussi la session.
 - **Retaper son mot de passe** : une seule fonction, `confirm_password` (`services/accounts.py`), avec `confirmed_account` au moment d'écrire. Ses essais sont comptés par personne, à part de la connexion, avec les mêmes réglages : un tiers qui bloque la connexion n'empêche pas de changer de mot de passe, et changer ne lève pas ce blocage. Une personne qui tient une session ouverte du compte peut, elle, bloquer le changement, et recommencer (risque accepté, s47).
+- **Codes de secours** (D-160, D-165) : donnés à l'inscription, relus ou renouvelés en retapant son mot de passe. Un code ouvre le compte avec un nouveau mot de passe. Toute la série est remplacée quand un code sert, quand le mot de passe change ou à la demande. Ils sont chiffrés avec une clé par compte, tirée de `SESSION_SECRET` : changer ce secret les rend illisibles, et l'app le dit à qui veut les revoir. Le code est vérifié et remplacé dans une seule transaction, après le calcul de l'empreinte : envoyé deux fois au même instant, il ne sert qu'une fois. Tous les refus sont les mêmes, après le même calcul et le même nombre de requêtes. Ses essais sont comptés par adresse IP, à part de la connexion, et jamais par compte : un tiers bloquerait la personne. Qui trouve un code et connaît le pseudonyme prend le compte sans délai (risque accepté, D-160). Les réponses qui portent des codes interdisent le cache.
 - **Adresse e-mail** : elle ne sert qu'à un compte. L'app n'envoie pas d'e-mail, donc une adresse tapée à l'inscription n'est pas vérifiée : elle n'ouvre ni partage, ni invitation, ni notification (D-163). Seule compte l'adresse d'un compte qui a un identifiant Google (`verified_email`).
 - **Google**, hors production pour l'instant, par OpenID Connect (`httpx` et `joserfc`), avec PKCE, et les seules portées `openid email`. Nom et photo ne sont pas demandés (D-63). Une adresse non vérifiée par Google est refusée.
 - **Première connexion avec Google** : rien n'est écrit en base avant l'âge déclaré et le pseudonyme choisi (D-89). D'ici là, l'identité tient dans un cookie chiffré de 15 minutes.
-- **Session** : un identifiant aléatoire de 256 bits dans un cookie `HttpOnly`, `Secure`, `SameSite=Lax`. La base n'en garde que l'empreinte. Se déconnecter la supprime ; changer son mot de passe les supprime toutes.
+- **Session** : un identifiant aléatoire de 256 bits dans un cookie `HttpOnly`, `Secure`, `SameSite=Lax`. La base n'en garde que l'empreinte. Se déconnecter la supprime ; changer son mot de passe, avec ou sans code de secours, les supprime toutes.
 - **Requêtes venues d'un autre site** : toute écriture exige un en-tête `Origin` identique à l'adresse de l'app.
 - **Modes** : `AUTH_MODE` vaut `password` par défaut, ou `google`, `mock` (le faux Google, et le mot de passe aussi) ou `off`. `APP_ENV` vaut `production` par défaut ; l'API refuse alors de démarrer si le mode n'est pas `password` (D-85, D-159). Avec `mock` ou `off`, n'importe qui pourrait entrer sous l'identité d'un autre. Elle refuse aussi le mode développement sur Vercel ou avec une `PUBLIC_URL` qui n'est pas sur la machine, et la production sans `CLIENT_IP_HEADER` (D-152).
 
@@ -305,9 +306,10 @@ Essai du 2026-12-20 sur une copie du site : les 14 scripts de la page portent le
 |--------|---------|
 | Deviner un code d'invitation | 8 caractères sans ambiguïté (plus de 800 milliards de combinaisons) et nombre d'essais limité |
 | Savoir si une adresse a un compte | Même réponse, même statut dans tous les cas (D-62, D-116), à la connexion aussi. Seule l'inscription dit qu'une adresse est prise (D-159) |
-| Deviner un mot de passe | 16 caractères au moins, essais limités par identifiant saisi, ou par personne quand elle est connectée ; connexions, inscriptions et changements de mot de passe limités par adresse IP |
+| Deviner un mot de passe | 16 caractères au moins, essais limités par identifiant saisi, ou par personne quand elle est connectée ; connexions, inscriptions, changements de mot de passe et demandes de codes de secours limités par adresse IP |
+| Deviner un code de secours | 16 caractères, environ 79 bits, et essais limités par adresse IP |
 | Dépasser les places d'un lien à plusieurs en même temps | La place est prise et vérifiée dans la même instruction (vérifié avec 20 entrées simultanées) |
-| Saturer l'app | Un nom reçu, et chaque texte envoyé pour se connecter, s'inscrire ou changer son mot de passe, a une taille maximale, vérifiée par le modèle de la route avant toute lecture : `routes/texts.py` et `routes/auth.py`. Le texte d'une carte est vérifié par son service, contre son propre réglage (`CARD_FIELD_MAX_CHARS`). Limites par session et par adresse IP, comptées en base. L'adresse n'y est jamais : seulement une empreinte, dont la clé change chaque jour, effacée au passage quotidien. Le compte des essais ratés garde, lui, une empreinte de l'identifiant, ou de la personne, qui ne change pas avec le jour : il doit passer minuit |
+| Saturer l'app | Un nom reçu, et chaque texte envoyé pour se connecter, s'inscrire, changer son mot de passe ou se servir d'un code de secours, a une taille maximale, vérifiée par le modèle de la route avant toute lecture : `routes/texts.py` et `routes/auth.py`. Le texte d'une carte est vérifié par son service, contre son propre réglage (`CARD_FIELD_MAX_CHARS`). Limites par session et par adresse IP, comptées en base. L'adresse n'y est jamais : seulement une empreinte, dont la clé change chaque jour, effacée au passage quotidien. Le compte des essais ratés garde, lui, une empreinte de l'identifiant, ou de la personne, qui ne change pas avec le jour : il doit passer minuit |
 | Lire le lien d'un autre dans un journal | Les journaux ne gardent pas les jetons des liens |
 | Faille dans une dépendance | `make security` sur chaque PR et chaque semaine (D-123) |
 
@@ -319,6 +321,7 @@ Les jetons des liens de lecture et d'invitation sont gardés en clair en base, p
 |--------|----------|-------|
 | Identifiant Google, e-mail | Se connecter, recevoir un partage | Jusqu'à l'effacement du compte |
 | Empreinte du mot de passe | Se connecter | Idem |
+| Codes de secours, chiffrés | Retrouver son compte sans mot de passe | Idem, ou jusqu'à la série suivante |
 | Pseudonyme | Être reconnu des autres | Idem |
 | Nom, prénom (facultatifs) | Être reconnu dans un groupe, si la personne le choisit | Idem |
 | Date de la déclaration d'âge | Prouver qu'elle a été faite | Idem |
@@ -450,7 +453,9 @@ Chacune est une variable d'environnement, documentée dans `.env.example` (D-134
 | `RATE_LIMIT_SESSION`, `RATE_LIMIT_ADDRESS` | 300, 3000 | Écritures par minute, par navigateur et par adresse (D-134) |
 | `PASSWORD_MIN_CHARS` | 16 | Longueur minimale d'un mot de passe, de 8 à 128 (D-159) |
 | `SIGN_IN_ATTEMPTS`, `SIGN_IN_WAIT_MINUTES` | 5, 15 | Essais ratés de suite pour un identifiant, puis attente en minutes, 1440 au plus (D-159). Les mêmes, comptés à part, pour une personne connectée qui retape son mot de passe |
-| `SIGN_IN_RATE_LIMIT_ADDRESS` | 300 | Connexions, inscriptions et changements de mot de passe par minute et par adresse IP |
+| `SIGN_IN_RATE_LIMIT_ADDRESS` | 300 | Connexions, inscriptions, changements de mot de passe et demandes de codes de secours par minute et par adresse IP |
+| `RECOVERY_CODES` | 8 | Codes de secours donnés à la fois, de 2 à 20. Ne change pas les séries déjà données (D-160) |
+| `RECOVERY_RATE_LIMIT_ADDRESS` | 60 | Essais d'un code de secours par minute et par adresse IP, comptés à part. Aucune mesure derrière ce chiffre |
 | `CLIENT_IP_HEADER` | vide ; obligatoire en production | En-tête où le proxy écrit l'adresse du visiteur ; sur Vercel, `x-vercel-forwarded-for` (D-152) |
 | `VERCEL` | vide | Mis à 1 par Vercel, jamais à la main : le mode développement est alors refusé (D-152) |
 | `PSEUDONYM_MAX_CHARS` | 30 | Longueur d'un pseudonyme |

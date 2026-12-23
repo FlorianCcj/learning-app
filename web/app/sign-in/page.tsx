@@ -15,8 +15,9 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function SignInPage({ searchParams }: PageProps<"/sign-in">) {
   const { error, next } = await searchParams;
-  const [t, errors, withCode, nav, instance] = await Promise.all([
+  const [t, codes, errors, withCode, nav, instance] = await Promise.all([
     getTranslations("Account"),
+    getTranslations("RecoveryCodes"),
     getTranslations("Errors"),
     getTranslations("ErrorCode"),
     getTranslations("Nav"),
@@ -37,6 +38,11 @@ export default async function SignInPage({ searchParams }: PageProps<"/sign-in">
       {instance.password_sign_in ? (
         <>
           <SignInForm destination={destination} />
+          <div>
+            <ButtonLink href={`/sign-in/recovery${wanted}`} variant="ghost">
+              {codes("forgottenLink")}
+            </ButtonLink>
+          </div>
           <Card className="flex flex-col items-start gap-3">
             <p className="font-semibold">{t("noAccount")}</p>
             <p>{t("whySignIn")}</p>

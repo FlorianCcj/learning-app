@@ -20,6 +20,8 @@ export const ERROR_CODES = [
   "card_error_not_found",
   "card_not_found",
   "card_of_someone_else",
+  "codes_not_received",
+  "copy_failed",
   "current_password_blocked",
   "current_password_wrong",
   "deck_being_deleted",
@@ -90,7 +92,10 @@ export const ERROR_CODES = [
   "reading_link_used_up",
   "reading_link_uses",
   "reading_links_disabled",
+  "recovery_unanswered",
+  "recovery_wrong",
   "removal_not_found",
+  "renewal_unanswered",
   "report_not_found",
   "republish_needs_admin",
   "right_too_low",
@@ -138,6 +143,13 @@ export const toRefusal = (error: Answer<never>["error"], status?: number): Refus
 
 /** Le code montré avec chaque erreur, pour savoir d'où elle vient (D-150). */
 export const shownCode = (refusal: Refusal): string => refusal.detail ?? refusal.code;
+
+/** Sans réponse, l'action a peut-être eu lieu : un autre texte que « Rien n'est enregistré », avec
+ * le même code montré. Un refus clair reste tel quel. */
+export const unanswered = (refusal: Refusal, code: ErrorCode): Refusal =>
+  refusal.code === "network" || refusal.code === "unexpected"
+    ? { ...refusal, code, detail: shownCode(refusal) }
+    : refusal;
 
 /** Attend la réponse. Une coupure du réseau est un refus comme un autre : rien n'est perdu. */
 export async function attempt<Data>(

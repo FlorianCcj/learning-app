@@ -14,8 +14,15 @@ from learning_app_api.main import PREFIX
 # Another person is shown by their pseudonym (D-60). An exception (D-64, D-66, D-96) is
 # written here as "Model.field", with its decision.
 PERSONAL_FIELDS = {"email", "first_name", "last_name", "full_name", "google_id"}
-# Never answered, to anyone (D-159).
-SECRET_FIELDS = {"password", "password_hash", "current_password", "new_password"}
+# Never answered, to anyone (D-159), but for the codes that a person is given (D-160).
+SECRET_FIELDS = {
+    "password",
+    "password_hash",
+    "current_password",
+    "new_password",
+    "recovery_code",
+    "recovery_codes",
+}
 WATCHED = PERSONAL_FIELDS | SECRET_FIELDS
 ALLOWED: set[str] = {
     # One's own, given to nobody else (D-63).
@@ -34,6 +41,12 @@ ALLOWED: set[str] = {
     "SignIn.password",
     "NewPassword.current_password",
     "NewPassword.new_password",
+    "Recovery.recovery_code",
+    "Recovery.new_password",
+    "TypedAgain.current_password",
+    # One's own, when they are new, or after one's password (D-160).
+    "SignedInWithCodes.recovery_codes",
+    "RecoveryCodesAnswer.recovery_codes",
 }
 
 
