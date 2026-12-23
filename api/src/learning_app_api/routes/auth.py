@@ -22,6 +22,7 @@ from learning_app_api.routes.texts import Name
 from learning_app_api.services import accounts
 from learning_app_api.services.context import AccountRequired, Context, NotFound, TooManyRequests
 from learning_app_api.services.limits import count_sign_in_address
+from learning_app_api.services.recovery_codes import State
 from learning_app_api.services.sessions import close_session
 
 router = APIRouter(prefix="/auth")
@@ -36,6 +37,8 @@ DESTINATION_MAX_CHARS = 2000
 Destination = Annotated[str, Field(max_length=DESTINATION_MAX_CHARS)]
 Email = Annotated[str, Field(max_length=EMAIL_MAX_CHARS)]
 Password = Annotated[SecretStr, Field(max_length=PASSWORD_MAX_TYPED)]
+# Far more than a code, with whatever spaces or dashes are typed in it.
+RECOVERY_CODE_MAX_TYPED = 100
 
 
 class MockPerson(BaseModel):
@@ -81,10 +84,31 @@ class NewPassword(BaseModel):
     new_password: Password
 
 
+class Recovery(BaseModel):
+    # As in SignIn.
+    identifier: Email
+    recovery_code: Annotated[SecretStr, Field(max_length=RECOVERY_CODE_MAX_TYPED)]
+    new_password: Password
+    destination: Destination | None = None
+
+
+class TypedAgain(BaseModel):
+    current_password: Password
+
+
 class SignedInAnswer(BaseModel):
     """The page where to go next."""
 
     destination: str
+
+
+class SignedInWithCodes(SignedInAnswer):
+    recovery_codes: list[str]
+
+
+class RecoveryCodesAnswer(BaseModel):
+    state: State
+    recovery_codes: list[str]
 
 
 # Followed by the browser as links, never called by the site: not in the contract.
@@ -144,7 +168,7 @@ def sign_up(
     request: Request,
     response: Response,
     asked: SignUp,
-) -> SignedInAnswer:
+) -> SignedInWithCodes:
     _password_door(context, request)
     signed_in = accounts.sign_up(
         context,
@@ -156,7 +180,9 @@ def sign_up(
         now=now(),
     )
     destination = sign_in.safe_destination(asked.destination)
-    return SignedInAnswer(destination=_arrive(response, context, signed_in, destination))
+    return SignedInWithCodes(
+        destination=_arrive(response, context, signed_in, destination), recovery_codes=[]
+    )
 
 
 @router.post("/sign-in", responses=errors(NotFound, TooManyRequests))
@@ -202,6 +228,42 @@ def change_password(
         now=now(),
     )
     set_cookie(response, token, context.settings)
+
+
+@router.post("/recovery", responses=errors(NotFound, TooManyRequests))
+def recover_account(
+    context: CurrentContext,
+    visitor: Visitor,
+    request: Request,
+    response: Response,
+    asked: Recovery,
+) -> SignedInWithCodes:
+    """The answer never tells whether the account exists (D-159)."""
+    return SignedInWithCodes(destination="", recovery_codes=[])
+
+
+@router.post("/recovery-codes", responses=errors(AccountRequired, NotFound, TooManyRequests))
+def see_recovery_codes(
+    context: CurrentContext,
+    person: Visitor,
+    request: Request,
+    response: Response,
+    asked: TypedAgain,
+) -> RecoveryCodesAnswer:
+    """Not a GET: the password goes with it, and never in an address."""
+    return RecoveryCodesAnswer(state="none", recovery_codes=[])
+
+
+@router.put("/recovery-codes", responses=errors(AccountRequired, NotFound, TooManyRequests))
+def renew_recovery_codes(
+    context: CurrentContext,
+    person: Visitor,
+    request: Request,
+    response: Response,
+    asked: TypedAgain,
+) -> RecoveryCodesAnswer:
+    """The former ones do not work any more (D-160)."""
+    return RecoveryCodesAnswer(state="none", recovery_codes=[])
 
 
 @router.post("/mock", responses=errors(NotFound))

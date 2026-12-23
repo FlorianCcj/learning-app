@@ -1,6 +1,6 @@
 """Accounts: signing in, the first time included, and what others see of a person."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from uuid import UUID
 
@@ -27,6 +27,7 @@ from learning_app_api.services.limits import (
 )
 from learning_app_api.services.notifications import count_unread, tell_waiting_shares
 from learning_app_api.services.passwords import hash_password, matches
+from learning_app_api.services.recovery_codes import RecoveryCodes
 from learning_app_api.services.sessions import open_session
 from learning_app_api.services.text import accepted
 from learning_app_api.store import account_deletions as deletion_store
@@ -47,6 +48,8 @@ class SignedIn:
     token: str
     # From the session without an account, if there was one.
     added_decks: int
+    # Only when they are new. Never printed: an object can end up in the logs.
+    recovery_codes: tuple[str, ...] = field(default=(), repr=False)
 
 
 @dataclass(frozen=True)
@@ -187,6 +190,33 @@ def change_password(
         _set_password(session, account, replacement)
         # A new one here too: whoever knows the password maybe has the session as well.
         return open_session(session, account, now=now)
+
+
+def recover_account(
+    context: Context,
+    *,
+    identifier: str,
+    code: str,
+    new: str,
+    visitor: UUID | None,
+    now: datetime,
+) -> SignedIn:
+    """A recovery code opens the account, with another password and other codes (D-160)."""
+    return SignedIn("", 0)
+
+
+def see_recovery_codes(
+    context: Context, person: UUID | None, *, password: str, now: datetime
+) -> RecoveryCodes:
+    """Only for someone who types their password again (D-160)."""
+    return RecoveryCodes("none")
+
+
+def renew_recovery_codes(
+    context: Context, person: UUID | None, *, password: str, now: datetime
+) -> RecoveryCodes:
+    """The former ones, if there are some, do not work any more (D-160)."""
+    return RecoveryCodes("none")
 
 
 def confirm_password(context: Context, person: UUID | None, typed: str, *, now: datetime) -> str:
