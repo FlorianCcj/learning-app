@@ -351,7 +351,8 @@ def _read(context: Context, session: Session, text: str):
         for candidate in candidates
         if account_store.find_by_pseudonym(session, candidate)
     }
-    return read_invitees(text, known, max_lines=max_lines)
+    addresses = context.settings.share_by_address
+    return read_invitees(text, known, max_lines=max_lines, addresses=addresses)
 
 
 def role_of(session: Session, person: UUID | None, group: Label | None) -> Role | None:

@@ -15,6 +15,8 @@ class Instance(BaseModel):
     # What the sign-in page offers.
     password_sign_in: bool
     google_sign_in: bool
+    # Sharing and inviting accept an address, not only a pseudonym (D-163).
+    share_by_address: bool
     password_min_chars: int
     # Declared by whoever signs up, with the text that sets it (D-89, D-90).
     min_age: int
@@ -40,6 +42,7 @@ def get_instance(context: CurrentContext) -> Instance:
         fake_sign_in=settings.auth_mode == "mock",
         password_sign_in=settings.password_sign_in,
         google_sign_in=settings.auth_mode == "google",
+        share_by_address=settings.share_by_address,
         password_min_chars=settings.password_min_chars,
         min_age=settings.min_age,
         min_age_law=settings.min_age_law,

@@ -37,3 +37,29 @@ for (const locale of LOCALES) {
     assert.deepEqual(flatten(read(locale)).filter(([, text]) => /\blabels?\b/i.test(text)), []);
   });
 }
+
+// D-163 : sans Google, on partage par pseudonyme seulement. Ces textes-là parlent d'une adresse, et
+// l'écran ne les montre que là où elle est acceptée. Un de plus doit être voulu.
+test("where people share, only six texts speak of an address", () => {
+  const screens = ["Access", "Folders", "Groups", "GroupLinks", "ReadingLinks", "Transfer"];
+  const errors = ["Errors.person_unknown", "Errors.share_needs_pseudonym"];
+  for (const locale of LOCALES) {
+    const shown = flatten(read(locale)).filter(
+      ([key]) => screens.includes(key.split(".")[0]) || errors.includes(key),
+    );
+    const keys = shown.map(([key]) => key);
+    assert.deepEqual(errors.filter((key) => !keys.includes(key)), [], locale);
+    assert.deepEqual(
+      shown.filter(([, text]) => /e-?mail|adresse|address/i.test(text)).map(([key]) => key).sort(),
+      [
+        "Access.cancelWarning",
+        "Access.onlyYou",
+        "Access.shared",
+        "Access.to",
+        "Groups.inviteesHint",
+        "Groups.lines.address",
+      ],
+      locale,
+    );
+  }
+});

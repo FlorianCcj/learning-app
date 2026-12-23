@@ -2936,6 +2936,8 @@ export interface components {
             password_sign_in: boolean;
             /** Google Sign In */
             google_sign_in: boolean;
+            /** Share By Address */
+            share_by_address: boolean;
             /** Password Min Chars */
             password_min_chars: number;
             /** Min Age */
@@ -3206,7 +3208,8 @@ export interface components {
         };
         /**
          * NewAccess
-         * @description `to`: an exact pseudonym or an exact address.
+         * @description `to`: an exact pseudonym. An exact address too, only if the instance says
+         *     `share_by_address`.
          */
         NewAccess: {
             /** To */
@@ -3294,7 +3297,8 @@ export interface components {
         };
         /**
          * NewGroup
-         * @description `invitees`: pseudonyms and addresses, one per line, or separated by commas.
+         * @description `invitees`: pseudonyms, one per line, or separated by commas. Addresses too, only if the
+         *     instance says `share_by_address`: elsewhere they are skipped.
          */
         NewGroup: {
             /** Name */

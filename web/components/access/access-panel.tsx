@@ -52,7 +52,13 @@ export async function AccessPanel({ target, confirm }: Props) {
   return (
     <>
       <p>{t("original")}</p>
-      <ShareForm target={target} giveable={giveable} known={known} confirm={confirm} />
+      <ShareForm
+        target={target}
+        giveable={giveable}
+        known={known}
+        confirm={confirm}
+        byAddress={instance.share_by_address}
+      />
       {mine.length > 0 && <GroupShareForm target={target} giveable={giveable} groups={mine} />}
       <section className="flex flex-col gap-3">
         <h2 className="text-xl">{t("who")}</h2>

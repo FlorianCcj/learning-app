@@ -25,7 +25,8 @@ _REFUSED = errors(AccountRequired, Forbidden, NotFound, Refused)
 
 
 class NewGroup(BaseModel):
-    """`invitees`: pseudonyms and addresses, one per line, or separated by commas."""
+    """`invitees`: pseudonyms, one per line, or separated by commas. Addresses too, only if the
+    instance says `share_by_address`: elsewhere they are skipped."""
 
     name: Name
     invitees: str = Field(default="", max_length=20_000)

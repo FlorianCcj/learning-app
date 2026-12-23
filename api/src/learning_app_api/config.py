@@ -150,6 +150,12 @@ class Settings(DatabaseSettings):
         """The fake Google offers both, to try them on the same stack."""
         return self.auth_mode in ("password", "mock")
 
+    @property
+    def share_by_address(self) -> bool:
+        """Only where Google, or the fake one, proves the addresses (D-163). It names the modes that
+        do: one added later starts closed."""
+        return self.auth_mode in ("google", "mock")
+
     @field_validator("install_code", mode="before")
     @classmethod
     def trim_install_code(cls, given: object) -> object:

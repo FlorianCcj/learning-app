@@ -8,8 +8,8 @@
 
 - **s01 à s29 sont livrées** : fusionnées dans `dev` par la PR 20, pas encore en production. État : « merged — production not evidenced ». Elles ont été faites avant ces fichiers : pas de recherche, de plan ni de revue à leur nom, et il n'en manque pas. Aucune commande du cycle n'est à lancer dessus.
 - **s31 à s45 restent à faire** : voir « Reste à faire ». L'état de la relecture est dans `docs/reviews/stories.md`.
-- **s46 à s49 sont livrées** : fusionnées dans `dev`, pas encore en production.
-- **s50 à s53 restent à faire** : voir « Se connecter sans Google ». s50 et s52 passent en premier : la mise en ligne les attend.
+- **s46 à s49 et s52 sont livrées** : fusionnées dans `dev`, pas encore en production.
+- **s50, s51 et s53 restent à faire** : voir « Se connecter sans Google ». s50 passe en premier : c'est la dernière que la mise en ligne attend.
 - Une story peut commencer dès que ses dépendances sont fusionnées dans `dev`.
 - Six critères de stories livrées restent ouverts :
   - AC5 de `s04-choose-session` (CA-09) : « Réviser quand même » n'est pas proposé partout ([issue 64](https://github.com/FlorianCcj/learning-app/issues/64)) ;

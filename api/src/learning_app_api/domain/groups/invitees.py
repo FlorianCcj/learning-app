@@ -36,13 +36,17 @@ class Invitees:
         return [one for one in self.found if one.line in (Line.ADDRESS, Line.PSEUDONYM)]
 
 
-def read_invitees(text: str, known: set[str], *, max_lines: int) -> Invitees:
-    """`known`: the keys of the pseudonyms that exist. Only the first `max_lines` are read."""
+def read_invitees(
+    text: str, known: set[str], *, max_lines: int, addresses: bool = True
+) -> Invitees:
+    """`known`: the keys of the pseudonyms that exist. Only the first `max_lines` are read.
+    `addresses`: false where nothing proves them, and each one is then not recognized (D-163)."""
     read = Invitees()
     seen: set[str] = set()
     for part in [part.strip() for part in SEPARATORS.split(text) if part.strip()][:max_lines]:
         if looks_like_email(part):
-            value, line, key = clean_email(part), Line.ADDRESS, clean_email(part)
+            key = clean_email(part)
+            value, line = (key, Line.ADDRESS) if addresses else ("", Line.UNKNOWN)
         else:
             match = PSEUDONYM.fullmatch(part)
             value = match[1] if match else ""

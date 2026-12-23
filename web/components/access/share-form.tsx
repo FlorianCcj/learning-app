@@ -23,9 +23,11 @@ type Props = {
   known: string[];
   /** Un dossier : ce qu'il ouvre se confirme avant (D-68). */
   confirm?: { items: number };
+  /** L'instance prouve les adresses : on peut aussi en donner une (D-163). */
+  byAddress: boolean;
 };
 
-export function ShareForm({ target, giveable, known, confirm }: Props) {
+export function ShareForm({ target, giveable, known, confirm, byAddress }: Props) {
   const t = useTranslations("Access");
   const errorText = useErrorText();
   const router = useRouter();
@@ -64,7 +66,7 @@ export function ShareForm({ target, giveable, known, confirm }: Props) {
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
       <TextField
         ref={to}
-        label={t("to")}
+        label={t(byAddress ? "to" : "toPseudonym")}
         hint={t("aboutTo")}
         error={refusal && errorText(refusal)}
         list={suggestions}

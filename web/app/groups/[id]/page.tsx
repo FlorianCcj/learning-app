@@ -100,7 +100,7 @@ export default async function GroupPage({ params }: PageProps<"/groups/[id]">) {
         <>
           <section className="flex flex-col gap-3">
             <h2 className="text-xl">{t("inviteTitle")}</h2>
-            <InviteesForm groupId={id} />
+            {instance && <InviteesForm groupId={id} byAddress={instance.share_by_address} />}
           </section>
           {links && instance && (
             <GroupLinks
