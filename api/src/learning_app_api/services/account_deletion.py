@@ -37,6 +37,8 @@ class DeletionPreview:
     erase_at: datetime | None
     days: int
     objects: list[Heirs]
+    # Nobody else would deal with the reports (D-161).
+    last_admin: bool
 
 
 def preview(context: Context, person: UUID | None, *, now: datetime) -> DeletionPreview:
@@ -53,7 +55,10 @@ def preview(context: Context, person: UUID | None, *, now: datetime) -> Deletion
             for kind, target in _created(session, me.id)
         ]
         return DeletionPreview(
-            pending.erase_at if pending else None, context.settings.account_deletion_days, objects
+            pending.erase_at if pending else None,
+            context.settings.account_deletion_days,
+            objects,
+            last_admin=False,
         )
 
 

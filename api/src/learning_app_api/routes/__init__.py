@@ -4,6 +4,7 @@ from fastapi import APIRouter
 
 from learning_app_api.routes import (
     account_deletion,
+    administrators,
     auth,
     cards,
     catalog,
@@ -36,6 +37,7 @@ router.include_router(exports.router)
 router.include_router(reports.router)
 router.include_router(transfers.router)
 router.include_router(account_deletion.router)
+router.include_router(administrators.router)
 router.include_router(decks.router)
 router.include_router(health.router)
 router.include_router(imports.router)

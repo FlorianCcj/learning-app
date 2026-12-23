@@ -19,6 +19,8 @@ DOCKER_HOST = "host.docker.internal"
 # The greatest size of a name that a request gives (routes/texts.py): a setting that limits a name
 # stops there too, or the routes would refuse what it allows.
 NAME_MAX_CHARS = 200
+# The same for the install code: one that the route refuses could never be used.
+INSTALL_CODE_MAX_CHARS = 200
 # docker-compose.yml gives secrets that start with this: they are public, like the repository.
 LOCAL_SECRET_PREFIX = "local-only"  # noqa: S105 - a marker, not a secret
 
@@ -51,6 +53,8 @@ class Settings(DatabaseSettings):
     # Administrators of the instance, by Google id, separated by commas (D-14). The only role of
     # the instance: it moderates the catalog and gives no right on private decks.
     admin_google_ids: str = ""
+    # Whoever types it becomes an administrator, once (D-161). Empty: nobody.
+    install_code: SecretStr | None = None
 
     # Where the address of the visitor is, when a proxy stands in front of the API. Only name
     # a header that this proxy always writes itself: a visitor could send any other one.
