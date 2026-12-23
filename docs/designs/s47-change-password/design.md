@@ -94,7 +94,7 @@ Les noms des codes sont proposés, le plan les fixe. Les minutes s'accordent au 
 
 - Codes de secours et questions de sécurité (s48, s53) : rien ne les annonce.
 - Prévenir l'appareil déconnecté : il se retrouve sans compte, comme après une session expirée. Aucun critère ne demande plus.
-- Les notes en attente sur les autres appareils (F14 de s46) : à part. Ici, celles de cet appareil partent avant le changement. Si elles ne partent pas, le changement a lieu quand même.
+- Les notes en attente sur les autres appareils (F14 de s46) : à part. Ici, celles de cet appareil partent après le changement, avec la session neuve ; seule celle déjà en route est attendue (changé après la revue : elles partaient avant, et une longue file retardait ou empêchait le changement).
 
 ## Design system gaps
 

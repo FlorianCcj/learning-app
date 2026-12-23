@@ -23,10 +23,10 @@ export function PasswordForm({ minChars }: { minChars: number }) {
     setChanged(false);
     const [current, next] = NAMES.map((name) => form.elements.namedItem(name) as HTMLInputElement);
     const body = { current_password: current.value, new_password: next.value };
-    // Avant : la session de cet appareil change aussi. Une note qui ne part pas attend son tour,
-    // sans empêcher de se protéger.
-    await ratings.retry();
-    const refusal = await refused(browserApi.PUT("/api/auth/password", { body }));
+    // La session de cet appareil change aussi : les notes en attente partent après, avec la neuve.
+    const refusal = await ratings.hold(() =>
+      refused(browserApi.PUT("/api/auth/password", { body })),
+    );
     if (refusal) {
       const field = fieldOf(refusal, NAMES);
       if (field) (field === "password" ? next : current).focus();

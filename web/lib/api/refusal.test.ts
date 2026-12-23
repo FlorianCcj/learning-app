@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { attempt, ERROR_CODES, fieldOf, shownCode } from "./refusal.ts";
+import createClient from "openapi-fetch";
+import { attempt, ERROR_CODES, fieldOf, refused, shownCode } from "./refusal.ts";
+import type { paths } from "./schema.ts";
 
 const FIELDS = ["front", "back"] as const;
 
@@ -59,4 +61,25 @@ test("an answer without code shows its HTTP status", async () => {
 test("a lost network shows network", async () => {
   const { refusal } = await attempt(Promise.reject(new TypeError("Failed to fetch")));
   assert.equal(refusal && shownCode(refusal), "network");
+});
+
+// Par la vraie bibliothèque : selon les en-têtes, elle rend une erreur vide "" ou undefined.
+test("an error without content is never a success", async () => {
+  const change = (answer: () => Response) => {
+    const api = createClient<paths>({ baseUrl: "http://site.test", fetch: async () => answer() });
+    const body = { current_password: "before", new_password: "after" };
+    return refused(api.PUT("/api/auth/password", { body }));
+  };
+  for (const headers of [undefined, { "Content-Length": "0" }]) {
+    const refusal = await change(() => new Response(null, { status: 502, headers }));
+    assert.equal(refusal && shownCode(refusal), "http_502", JSON.stringify(headers));
+  }
+
+  assert.equal(await change(() => new Response(null, { status: 204 })), undefined);
+  const wrong = Response.json({ detail: "current_password_wrong" }, { status: 422 });
+  assert.equal((await change(() => wrong))?.code, "current_password_wrong");
+  const lost = await change(() => {
+    throw new TypeError("Failed to fetch");
+  });
+  assert.equal(lost?.code, "network");
 });

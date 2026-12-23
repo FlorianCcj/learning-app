@@ -105,3 +105,46 @@ test("a device that refuses to store anything still sends", async () => {
 
   assert.deepEqual(sent, ["a", "b"]);
 });
+
+// Changer son mot de passe ferme la session : une note partie avec elle serait refusée, donc perdue.
+test("what waits lets an action go first, then leaves, whether it succeeded or not", async () => {
+  const events: string[] = [];
+  let answer = () => {};
+  const answered = () => new Promise<void>((resolve) => (answer = resolve));
+  const { memory } = setUp(JSON.stringify([rating("a"), rating("b")]));
+  const outbox = createOutbox(() => memory, async ({ id }) => {
+    events.push(id);
+    await answered();
+    return {};
+  });
+  const settle = () => new Promise((resolve) => setImmediate(resolve));
+
+  void outbox.retry();
+  const change = outbox.hold(async () => {
+    events.push("change");
+    await answered();
+    return "changed";
+  });
+  void outbox.deliver(rating("c"));
+  await settle();
+  assert.deepEqual(events, ["a"], "the one on its way is waited for");
+  answer();
+  await settle();
+  assert.deepEqual(events, ["a", "change"], "the others are held");
+  answer();
+  assert.equal(await change, "changed"); // sans attendre « b », encore sans réponse
+  for (const id of ["b", "c"]) {
+    await settle();
+    assert.equal(events.at(-1), id);
+    answer();
+  }
+  await settle();
+  assert.deepEqual(events, ["a", "change", "b", "c"]);
+  assert.deepEqual(outbox.state(), { waiting: 0, leftOut: 0, recovered: true });
+
+  // Un échec ne retient rien non plus, et personne d'autre n'a besoin de relancer l'envoi.
+  memory.setItem("ratings-to-send", JSON.stringify([rating("d")]));
+  await assert.rejects(outbox.hold(() => Promise.reject(new Error("broken"))), /broken/);
+  await settle();
+  assert.equal(events.at(-1), "d");
+});
