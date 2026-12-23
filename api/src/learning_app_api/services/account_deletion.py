@@ -16,6 +16,7 @@ from learning_app_api.services.sharing import TargetKind
 from learning_app_api.services.transfers import heirs_of, offer_in_succession
 from learning_app_api.store import access as access_store
 from learning_app_api.store import account_deletions as store
+from learning_app_api.store import sessions as session_store
 from learning_app_api.store import transfers as transfer_store
 from learning_app_api.store.tables import Card, Deck, Label
 
@@ -75,7 +76,7 @@ def delete_account(
             chosen[key] = str(heirs[names.index(pseudonym)])
         erase_at = now + timedelta(days=context.settings.account_deletion_days)
         store.ask(session, me.id, chosen, now=now, erase_at=erase_at)
-        store.sign_out_everywhere(session, me.id)
+        session_store.sign_out_everywhere(session, me.id)
         return erase_at
 
 

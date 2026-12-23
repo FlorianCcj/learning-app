@@ -296,7 +296,8 @@
   "Errors": {
     "access_not_found": "Cet accès n'existe plus.",
     "account_being_deleted": "Ce compte est en cours de suppression.",
-    "account_required": "Il faut un compte pour créer un deck ici.",
+    "account_required": "Connectez-vous à votre compte pour continuer.",
+    "account_without_password": "Ce compte n'a pas de mot de passe.",
     "age_not_declared": "Il faut avoir {limit, number} ans ou plus pour créer un compte. Vous pouvez continuer sans compte.",
     "already_contested": "Ce retrait a déjà été contesté.",
     "anki_collection_package": "C'est une sauvegarde complète d'Anki (.colpkg). Exportez plutôt un deck, au format .apkg.",
@@ -311,6 +312,8 @@
     "card_error_not_found": "Ce message n'existe plus.",
     "card_not_found": "Cette carte n'est plus accessible.",
     "card_of_someone_else": "Seules la personne qui a créé la carte et celle qui a créé le deck peuvent la supprimer.",
+    "current_password_blocked": "Trop d'essais. Réessayez dans {limit, plural, one {# minute} other {# minutes}} : d'ici là, même le bon mot de passe est refusé.",
+    "current_password_wrong": "Ce n'est pas votre mot de passe actuel.",
     "deck_being_deleted": "Ce deck est supprimé : il ne change plus.",
     "deck_deleted": "Ce deck est dans une corbeille.",
     "deck_not_found": "Ce deck n'est plus accessible.",
@@ -534,6 +537,16 @@
     "title": "Mon profil",
     "save": "Enregistrer",
     "about": "Changer de pseudonyme ne change ni vos droits, ni vos decks, ni votre progression. Les autres verront le nouveau."
+  },
+  "Password": {
+    "title": "Mot de passe",
+    "change": "Changer mon mot de passe",
+    "about": "Vos autres appareils seront déconnectés. Vous restez connecté sur celui-ci.",
+    "current": "Mot de passe actuel",
+    "showCurrent": "Afficher le mot de passe actuel",
+    "new": "Nouveau mot de passe",
+    "showNew": "Afficher le nouveau mot de passe",
+    "changed": "Votre mot de passe est changé. Vos autres appareils sont déconnectés."
   },
   "CardList": {
     "search": "Chercher dans les cartes",

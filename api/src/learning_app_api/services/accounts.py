@@ -19,13 +19,19 @@ from learning_app_api.domain.accounts import (
 from learning_app_api.domain.cards.text import clean_line
 from learning_app_api.services.access import require_account
 from learning_app_api.services.context import Context, Refused
-from learning_app_api.services.limits import count_sign_in, forget_sign_in
+from learning_app_api.services.limits import (
+    count_password_check,
+    count_sign_in,
+    forget_password_checks,
+    forget_sign_in,
+)
 from learning_app_api.services.notifications import count_unread, tell_waiting_shares
 from learning_app_api.services.passwords import hash_password, matches
 from learning_app_api.services.sessions import open_session
 from learning_app_api.services.text import accepted
 from learning_app_api.store import account_deletions as deletion_store
 from learning_app_api.store import accounts as store
+from learning_app_api.store import sessions as session_store
 from learning_app_api.store.accounts import ACCOUNT, GUEST
 from learning_app_api.store.tables import User
 
@@ -64,6 +70,8 @@ class Profile:
     admin: bool = False
     # The account is being deleted: this is the day it will be erased (D-80).
     erase_at: datetime | None = None
+    # In production every account has one (D-159); one that the fake Google opens does not.
+    has_password: bool = True
 
 
 def sign_in(
@@ -132,10 +140,7 @@ def sign_up(
     if not looks_like_email(email):
         raise Refused("email_invalid")
     email = clean_email(email)
-    try:
-        password = clean_password(password, min_chars=settings.password_min_chars)
-    except PasswordRefused as refusal:
-        raise Refused(refusal.code, limit=refusal.limit) from None
+    password = _well_formed_password(context, password)
     # Slow: before the transaction, where everyone would wait for it.
     fingerprint = hash_password(password)
     with context.database.write() as session:
@@ -172,7 +177,43 @@ def change_password(
     context: Context, person: UUID | None, *, current: str, new: str, now: datetime
 ) -> str:
     """The session that replaces the one of this device; all the others are over (D-160)."""
-    return ""
+    # First: a mistake there does not cost an attempt.
+    new = _well_formed_password(context, new)
+    fingerprint = confirm_password(context, person, current, now=now)
+    # Slow: before the transaction, where everyone would wait for it.
+    replacement = hash_password(new)
+    with context.database.write() as session:
+        account = confirmed_account(context, session, person, fingerprint)
+        _set_password(session, account, replacement)
+        # A new one here too: whoever knows the password maybe has the session as well.
+        return open_session(session, account, now=now)
+
+
+def confirm_password(context: Context, person: UUID | None, typed: str, *, now: datetime) -> str:
+    """Someone signed in types their password again, before what matters most. Gives the
+    fingerprint that was checked, for `confirmed_account`, in the transaction that writes."""
+    with context.database.read() as session:
+        me = require_account(session, person)
+        holder, fingerprint = me.id, me.password_hash
+    if fingerprint is None:
+        raise Refused("account_without_password")
+    # Kept whatever happens next.
+    count_password_check(context, holder, now=now)
+    # Outside any transaction: it is slow.
+    if not matches(typed, fingerprint):
+        raise Refused("current_password_wrong")
+    return fingerprint
+
+
+def confirmed_account(
+    context: Context, session: Session, person: UUID | None, fingerprint: str
+) -> User:
+    """The account whose password was just checked, unless it changed since."""
+    account = require_account(session, person)
+    if account.password_hash != fingerprint:
+        raise Refused("current_password_wrong")
+    forget_password_checks(context, session, account.id)
+    return account
 
 
 def free_pseudonym(
@@ -205,6 +246,7 @@ def read_profile(
                 count_unread(session, person),
                 found.google_id in settings.admins if found.google_id else False,
                 deletion.erase_at if (deletion := deletion_store.find(session, person)) else None,
+                has_password=found.password_hash is not None,
             )
         warned = found.nearly_deleted_at
         return GuestLimits(
@@ -267,6 +309,19 @@ def _enter(session: Session, account: User, visitor: UUID | None, now: datetime)
     if guest and guest.kind == GUEST:
         added = store.give_everything(session, guest.id, account.id)
     return SignedIn(open_session(session, account, now=now), added)
+
+
+def _set_password(session: Session, account: User, fingerprint: str) -> None:
+    """The only place that replaces a password: every device is signed out with it (D-160)."""
+    account.password_hash = fingerprint
+    session_store.sign_out_everywhere(session, account.id)
+
+
+def _well_formed_password(context: Context, text: str) -> str:
+    try:
+        return clean_password(text, min_chars=context.settings.password_min_chars)
+    except PasswordRefused as refusal:
+        raise Refused(refusal.code, limit=refusal.limit) from None
 
 
 def _well_formed_pseudonym(context: Context, text: str) -> str:

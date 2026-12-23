@@ -284,10 +284,12 @@ Une échéance dépassée compte tout de suite, même avant ce passage : les ser
 
 - **Mot de passe** (D-159) : on se connecte avec son pseudonyme ou son adresse. La base ne garde qu'une empreinte Argon2id (D-164), calculée hors de toute transaction. Un compte inconnu, un compte sans mot de passe et un mauvais mot de passe donnent la même réponse, après le même calcul.
 - **Essais ratés** : comptés par identifiant saisi, une fois nettoyé, et avant de vérifier le mot de passe. Au-delà de la limite, cet identifiant attend, même avec le bon mot de passe. Un tiers peut donc bloquer cet identifiant, et le blocage peut être renouvelé. La personne peut entrer avec son autre identifiant, pseudonyme ou adresse, s'il n'est pas bloqué lui aussi : chacun se bloque séparément. Le message conseille de l'essayer, dans les mêmes termes pour tous. Ses sessions déjà ouvertes restent (risque accepté, s46). Les codes de secours, à venir avec s48, marcheront aussi pendant un blocage (D-160). Le refus dit le délai, en minutes à l'écran et en secondes dans `Retry-After`.
+- **Changer son mot de passe** (D-160) : il faut retaper l'actuel. Le nouveau est posé, toutes les sessions du compte sont fermées et une neuve est ouverte pour l'appareil utilisé, avec un cookie neuf, dans une seule transaction. Elle relit d'abord l'empreinte vérifiée : si le mot de passe a changé entre-temps, c'est refusé. L'appareil utilisé change aussi de session, car qui connaît le mot de passe a peut-être aussi la session.
+- **Retaper son mot de passe** : une seule fonction, `confirm_password` (`services/accounts.py`), avec `confirmed_account` au moment d'écrire. Ses essais sont comptés par personne, à part de la connexion, avec les mêmes réglages : un tiers qui bloque la connexion n'empêche pas de changer de mot de passe, et changer ne lève pas ce blocage. Une personne qui tient une session ouverte du compte peut, elle, bloquer le changement, et recommencer (risque accepté, s47).
 - **Adresse e-mail** : elle ne sert qu'à un compte. L'app n'envoie pas d'e-mail, donc une adresse tapée à l'inscription n'est pas vérifiée : elle n'ouvre ni partage, ni invitation, ni notification (D-163). Seule compte l'adresse d'un compte qui a un identifiant Google (`verified_email`).
 - **Google**, hors production pour l'instant, par OpenID Connect (`httpx` et `joserfc`), avec PKCE, et les seules portées `openid email`. Nom et photo ne sont pas demandés (D-63). Une adresse non vérifiée par Google est refusée.
 - **Première connexion avec Google** : rien n'est écrit en base avant l'âge déclaré et le pseudonyme choisi (D-89). D'ici là, l'identité tient dans un cookie chiffré de 15 minutes.
-- **Session** : un identifiant aléatoire de 256 bits dans un cookie `HttpOnly`, `Secure`, `SameSite=Lax`. La base n'en garde que l'empreinte. Se déconnecter la supprime.
+- **Session** : un identifiant aléatoire de 256 bits dans un cookie `HttpOnly`, `Secure`, `SameSite=Lax`. La base n'en garde que l'empreinte. Se déconnecter la supprime ; changer son mot de passe les supprime toutes.
 - **Requêtes venues d'un autre site** : toute écriture exige un en-tête `Origin` identique à l'adresse de l'app.
 - **Modes** : `AUTH_MODE` vaut `password` par défaut, ou `google`, `mock` (le faux Google, et le mot de passe aussi) ou `off`. `APP_ENV` vaut `production` par défaut ; l'API refuse alors de démarrer si le mode n'est pas `password` (D-85, D-159). Avec `mock` ou `off`, n'importe qui pourrait entrer sous l'identité d'un autre. Elle refuse aussi le mode développement sur Vercel ou avec une `PUBLIC_URL` qui n'est pas sur la machine, et la production sans `CLIENT_IP_HEADER` (D-152).
 
@@ -303,9 +305,9 @@ Essai du 2026-12-20 sur une copie du site : les 14 scripts de la page portent le
 |--------|---------|
 | Deviner un code d'invitation | 8 caractères sans ambiguïté (plus de 800 milliards de combinaisons) et nombre d'essais limité |
 | Savoir si une adresse a un compte | Même réponse, même statut dans tous les cas (D-62, D-116), à la connexion aussi. Seule l'inscription dit qu'une adresse est prise (D-159) |
-| Deviner un mot de passe | 16 caractères au moins, essais limités par identifiant saisi, connexions et inscriptions limitées par adresse IP |
+| Deviner un mot de passe | 16 caractères au moins, essais limités par identifiant saisi, ou par personne quand elle est connectée ; connexions, inscriptions et changements de mot de passe limités par adresse IP |
 | Dépasser les places d'un lien à plusieurs en même temps | La place est prise et vérifiée dans la même instruction (vérifié avec 20 entrées simultanées) |
-| Saturer l'app | Un nom reçu, et chaque texte envoyé pour se connecter ou s'inscrire, a une taille maximale, vérifiée par le modèle de la route avant toute lecture : `routes/texts.py` et `routes/auth.py`. Le texte d'une carte est vérifié par son service, contre son propre réglage (`CARD_FIELD_MAX_CHARS`). Limites par session et par adresse IP, comptées en base. L'adresse n'y est jamais : seulement une empreinte, dont la clé change chaque jour, effacée au passage quotidien. Le compte des essais ratés garde, lui, une empreinte de l'identifiant qui ne change pas avec le jour : il doit passer minuit |
+| Saturer l'app | Un nom reçu, et chaque texte envoyé pour se connecter, s'inscrire ou changer son mot de passe, a une taille maximale, vérifiée par le modèle de la route avant toute lecture : `routes/texts.py` et `routes/auth.py`. Le texte d'une carte est vérifié par son service, contre son propre réglage (`CARD_FIELD_MAX_CHARS`). Limites par session et par adresse IP, comptées en base. L'adresse n'y est jamais : seulement une empreinte, dont la clé change chaque jour, effacée au passage quotidien. Le compte des essais ratés garde, lui, une empreinte de l'identifiant, ou de la personne, qui ne change pas avec le jour : il doit passer minuit |
 | Lire le lien d'un autre dans un journal | Les journaux ne gardent pas les jetons des liens |
 | Faille dans une dépendance | `make security` sur chaque PR et chaque semaine (D-123) |
 
@@ -447,8 +449,8 @@ Chacune est une variable d'environnement, documentée dans `.env.example` (D-134
 | `SESSION_DAYS` | 30 | Session sans visite |
 | `RATE_LIMIT_SESSION`, `RATE_LIMIT_ADDRESS` | 300, 3000 | Écritures par minute, par navigateur et par adresse (D-134) |
 | `PASSWORD_MIN_CHARS` | 16 | Longueur minimale d'un mot de passe, de 8 à 128 (D-159) |
-| `SIGN_IN_ATTEMPTS`, `SIGN_IN_WAIT_MINUTES` | 5, 15 | Essais ratés de suite pour un identifiant, puis attente en minutes, 1440 au plus (D-159) |
-| `SIGN_IN_RATE_LIMIT_ADDRESS` | 300 | Connexions et inscriptions par minute et par adresse IP |
+| `SIGN_IN_ATTEMPTS`, `SIGN_IN_WAIT_MINUTES` | 5, 15 | Essais ratés de suite pour un identifiant, puis attente en minutes, 1440 au plus (D-159). Les mêmes, comptés à part, pour une personne connectée qui retape son mot de passe |
+| `SIGN_IN_RATE_LIMIT_ADDRESS` | 300 | Connexions, inscriptions et changements de mot de passe par minute et par adresse IP |
 | `CLIENT_IP_HEADER` | vide ; obligatoire en production | En-tête où le proxy écrit l'adresse du visiteur ; sur Vercel, `x-vercel-forwarded-for` (D-152) |
 | `VERCEL` | vide | Mis à 1 par Vercel, jamais à la main : le mode développement est alors refusé (D-152) |
 | `PSEUDONYM_MAX_CHARS` | 30 | Longueur d'un pseudonyme |

@@ -193,6 +193,15 @@ def change_password(
     asked: NewPassword,
 ) -> None:
     """Signs the other devices out; this one gets a new session (D-160)."""
+    _password_door(context, request)
+    token = accounts.change_password(
+        context,
+        person,
+        current=asked.current_password.get_secret_value(),
+        new=asked.new_password.get_secret_value(),
+        now=now(),
+    )
+    set_cookie(response, token, context.settings)
 
 
 @router.post("/mock", responses=errors(NotFound))

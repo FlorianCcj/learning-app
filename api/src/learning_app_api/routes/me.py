@@ -28,6 +28,8 @@ class ProfileAnswer(BaseModel):
     admin: bool
     # Being deleted: everything else is refused until it is cancelled (D-80).
     erase_at: datetime | None
+    # Without one, there is nothing to change: opened by the fake Google.
+    has_password: bool
 
 
 class GuestLimitsAnswer(BaseModel):

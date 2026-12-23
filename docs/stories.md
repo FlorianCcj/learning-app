@@ -8,7 +8,8 @@
 
 - **s01 à s29 sont livrées** : fusionnées dans `dev` par la PR 20, pas encore en production. État : « merged — production not evidenced ». Elles ont été faites avant ces fichiers : pas de recherche, de plan ni de revue à leur nom, et il n'en manque pas. Aucune commande du cycle n'est à lancer dessus.
 - **s31 à s45 restent à faire** : voir « Reste à faire ». L'état de la relecture est dans `docs/reviews/stories.md`.
-- **s46 à s53 restent à faire** : voir « Se connecter sans Google ». s46 à s50 et s52 passent en premier : la mise en ligne les attend.
+- **s46 est livrée** : fusionnée dans `dev`, pas encore en production.
+- **s47 à s53 restent à faire** : voir « Se connecter sans Google ». s47 à s50 et s52 passent en premier : la mise en ligne les attend.
 - Une story peut commencer dès que ses dépendances sont fusionnées dans `dev`.
 - Six critères de stories livrées restent ouverts :
   - AC5 de `s04-choose-session` (CA-09) : « Réviser quand même » n'est pas proposé partout ([issue 64](https://github.com/FlorianCcj/learning-app/issues/64)) ;
@@ -1214,7 +1215,7 @@ s46-password-sign-in
 
 #### Agentic notes
 - Écrans : aucune maquette. Le formulaire va près de « Profil » (`web/app/me/profile`).
-- Code : `services/accounts.py`, `store/sessions.py`. `sign_out_everywhere` (`store/account_deletions.py`) ferme toutes les sessions : ici, il faut garder celle en cours.
+- Code : `services/accounts.py`, `store/sessions.py`. `sign_out_everywhere` (`store/sessions.py`) ferme toutes les sessions, celle en cours comprise. L'appareil utilisé en reçoit une neuve, et reste donc connecté : qui connaît le mot de passe a peut-être aussi la session.
 - « Retaper son mot de passe » sert aussi à s48, s51 et s53 : une seule fonction. Ses essais ont leur propre compteur, à part de la connexion : un tiers ne peut pas bloquer une personne déjà connectée.
 - Un compte du faux Google n'a pas de mot de passe : l'écran ne propose pas de le changer.
 - Ce que deviennent les codes de secours et les questions après un changement est dans s48 et s53.
