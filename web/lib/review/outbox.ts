@@ -27,13 +27,16 @@ type Memory = Pick<Storage, "getItem" | "setItem">;
 
 const KEY = "ratings-to-send";
 export const NOTHING: OutboxState = { waiting: 0, leftOut: 0, recovered: false };
-/** Refus qui ne disent rien de la note elle-même : on réessaiera. */
-const TRY_AGAIN: readonly ErrorCode[] = [
-  "invalid_request",
-  "network",
-  "too_many_requests",
-  "unexpected",
-];
+/** Refus qui ne disent rien de la note elle-même : on réessaiera. Tout autre refus parle d'elle
+ * et ne changera pas : la garder bloquerait les suivantes. */
+const TRY_AGAIN: readonly ErrorCode[] = ["network", "too_many_requests", "unexpected"];
+
+/** L'âge le plus grand que l'API lit : `YEAR`, dans routes/review.py. */
+const MAX_AGE_SECONDS = 366 * 24 * 3600;
+/** Une note encore plus vieille part avec cet âge : l'API répond alors qu'elle l'est trop, tant que
+ * OFFLINE_RATING_MAX_DAYS ne dépasse pas 365. */
+export const ageInSeconds = (at: number, now: number) =>
+  Math.min(MAX_AGE_SECONDS, Math.max(0, Math.round((now - at) / 1000)));
 
 const isUndo = (entry: Entry): entry is Undo => "undo" in entry;
 

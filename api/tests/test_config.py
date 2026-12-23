@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from learning_app_api.config import Settings
+from learning_app_api.config import NAME_MAX_CHARS, Settings
 
 REPOSITORY = Path(__file__).parents[2]
 PRIVATE = "x" * 40
@@ -69,6 +69,11 @@ def test_refuses_to_start_in_production(make_settings, change, named) -> None:
         {"app_env": "prod"},
         {"auth_mode": "google"},
         {"database_url": "postgresql://example.org"},
+        # Past the greatest name that a route reads.
+        {"pseudonym_max_chars": NAME_MAX_CHARS + 1},
+        {"deck_name_max_chars": NAME_MAX_CHARS + 1},
+        {"label_name_max_chars": NAME_MAX_CHARS + 1},
+        {"public_tag_max_chars": NAME_MAX_CHARS + 1},
     ],
 )
 def test_refuses_contradictions_even_in_development(make_settings, change) -> None:

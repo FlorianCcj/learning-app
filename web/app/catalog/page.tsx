@@ -42,7 +42,7 @@ export default async function CatalogPage({ searchParams }: PageProps<"/catalog"
     tags,
     language: one(query.language) || undefined,
   };
-  const found = await getCatalog(filters);
+  const { found, refusal } = await getCatalog(filters);
   const languages = new Intl.DisplayNames([locale], { type: "language" });
 
   return (
@@ -50,12 +50,15 @@ export default async function CatalogPage({ searchParams }: PageProps<"/catalog"
       <p>{t("about")}</p>
       <CatalogFilters
         values={{ text: filters.text, tags: tags.join(", "), language: filters.language ?? "" }}
+        refusal={refusal}
       />
-      <p aria-live="polite" className="font-semibold">
-        {t("found", { count: found.length })}
-      </p>
+      {found && (
+        <p aria-live="polite" className="font-semibold">
+          {t("found", { count: found.length })}
+        </p>
+      )}
       <ul className="flex flex-col gap-3">
-        {found.map((deck) => (
+        {found?.map((deck) => (
           <li key={deck.id}>
             <Card className="flex flex-col gap-2">
               <Link

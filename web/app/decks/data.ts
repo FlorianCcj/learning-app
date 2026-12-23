@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import type { Target } from "@/components/access/types";
 import { personApi } from "@/lib/api/person";
+import { toRefusal } from "@/lib/api/refusal";
 import { openSource } from "@/lib/review/open";
 import { SIZES, type Choice, type Mode, type Source } from "@/lib/review/types";
 
@@ -229,12 +230,14 @@ export async function getMyLine(group_id: string) {
 
 export type CatalogFilter = { text?: string; tags?: string[]; language?: string };
 
+/** Une recherche refusée, trop longue par exemple, se dit dans la page : elle se corrige. */
 export async function getCatalog(query: CatalogFilter) {
-  const { data, response } = await (
+  const { data, error, response } = await (
     await personApi()
   ).GET("/api/catalog", { params: { query } });
+  if (response.status === 422) return { refusal: toRefusal(error, response.status) };
   if (!data) throw new Error(`GET /api/catalog: ${response.status}`);
-  return data;
+  return { found: data };
 }
 
 export async function getPublication(deck_id: string) {

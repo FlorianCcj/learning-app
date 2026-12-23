@@ -16,6 +16,9 @@ LOCAL_HOSTS = {"localhost", "127.0.0.1", "[::1]", "::1"}
 LOCAL_SUFFIXES = (".localhost", ".test")
 # This machine, seen from a container.
 DOCKER_HOST = "host.docker.internal"
+# The greatest size of a name that a request gives (routes/texts.py): a setting that limits a name
+# stops there too, or the routes would refuse what it allows.
+NAME_MAX_CHARS = 200
 # docker-compose.yml gives secrets that start with this: they are public, like the repository.
 LOCAL_SECRET_PREFIX = "local-only"  # noqa: S105 - a marker, not a secret
 
@@ -80,8 +83,7 @@ class Settings(DatabaseSettings):
     min_age_law_url: HttpUrl = HttpUrl(
         "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037823135"
     )
-    # At most NAME_MAX_CHARS, in routes/texts.py, like the other names.
-    pseudonym_max_chars: int = Field(default=30, ge=3, le=200)
+    pseudonym_max_chars: int = Field(default=30, ge=3, le=NAME_MAX_CHARS)
 
     deck_trash_days: int = Field(default=30, ge=1)
     notification_days: int = Field(default=180, ge=1)
@@ -103,15 +105,15 @@ class Settings(DatabaseSettings):
     transfer_creator_reply_days: int = Field(default=7, ge=1)
     invite_link_uses: int = Field(default=40, ge=1)
 
-    deck_name_max_chars: int = Field(default=100, ge=1, le=200)
+    deck_name_max_chars: int = Field(default=100, ge=1, le=NAME_MAX_CHARS)
     card_field_max_chars: int = Field(default=10_000, ge=1)
 
     exam_final_days: int = Field(default=3, ge=1)
     exam_max_days: int = Field(default=730, ge=1)
 
-    label_name_max_chars: int = Field(default=50, ge=1, le=200)
+    label_name_max_chars: int = Field(default=50, ge=1, le=NAME_MAX_CHARS)
     public_tags_max: int = Field(default=5, ge=0)
-    public_tag_max_chars: int = Field(default=30, ge=1, le=200)
+    public_tag_max_chars: int = Field(default=30, ge=1, le=NAME_MAX_CHARS)
 
     day_start_hour_utc: int = Field(default=2, ge=0, le=23)
     again_minutes: int = Field(default=10, ge=1, lt=24 * 60)

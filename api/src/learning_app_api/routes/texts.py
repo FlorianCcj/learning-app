@@ -5,6 +5,6 @@ from typing import Annotated
 
 from pydantic import Field
 
-# The settings of config.py that limit a name stop there too.
-NAME_MAX_CHARS = 200
+from learning_app_api.config import NAME_MAX_CHARS
+
 Name = Annotated[str, Field(max_length=NAME_MAX_CHARS)]
