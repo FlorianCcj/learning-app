@@ -1,6 +1,6 @@
 # ADR 164 — Garder l'empreinte des mots de passe avec Argon2id
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-22
 - Scope: story s46-password-sign-in
 - Number in the code and the docs: D-164
