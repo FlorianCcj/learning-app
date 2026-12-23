@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { PasswordField } from "@/components/account/password-field";
 import { PseudonymField } from "@/components/account/profile-fields";
 import { Button } from "@/components/ui/button";
 import { CheckboxField, TextField } from "@/components/ui/field";
@@ -10,7 +11,6 @@ import { attempt, fieldOf, type Refusal } from "@/lib/api/refusal";
 import type { components } from "@/lib/api/schema";
 import { useErrorText } from "@/lib/use-error-text";
 import { useSend } from "@/lib/use-send";
-import { PasswordField } from "../password-field";
 
 const NAMES = ["age", "pseudonym", "email", "password"] as const;
 

@@ -296,7 +296,8 @@
   "Errors": {
     "access_not_found": "This access no longer exists.",
     "account_being_deleted": "This account is being deleted.",
-    "account_required": "You need an account to create a deck here.",
+    "account_required": "Sign in to your account to continue.",
+    "account_without_password": "This account has no password.",
     "age_not_declared": "You must be {limit, number} or older to create an account. You can continue without one.",
     "already_contested": "This removal was already contested.",
     "anki_collection_package": "This is a full Anki backup (.colpkg). Export a deck instead, as .apkg.",
@@ -311,6 +312,8 @@
     "card_error_not_found": "This message no longer exists.",
     "card_not_found": "This card is no longer available.",
     "card_of_someone_else": "Only the person who created the card and the one who created the deck can delete it.",
+    "current_password_blocked": "Too many attempts. Try again in {limit, plural, one {# minute} other {# minutes}}: until then, even the right password is refused.",
+    "current_password_wrong": "This is not your current password.",
     "deck_being_deleted": "This deck is deleted: it no longer changes.",
     "deck_deleted": "This deck is in a trash.",
     "deck_not_found": "This deck is no longer available.",
@@ -534,6 +537,16 @@
     "title": "My profile",
     "save": "Save",
     "about": "Changing your username does not change your rights, decks or progress. Others will see the new one."
+  },
+  "Password": {
+    "title": "Password",
+    "change": "Change my password",
+    "about": "Your other devices will be signed out. You stay signed in on this one.",
+    "current": "Current password",
+    "showCurrent": "Show current password",
+    "new": "New password",
+    "showNew": "Show new password",
+    "changed": "Your password is changed. Your other devices are signed out."
   },
   "CardList": {
     "search": "Search the cards",

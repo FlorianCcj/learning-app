@@ -5233,6 +5233,68 @@
         }
       }
     },
+    "/api/auth/password": {
+      "put": {
+        "summary": "Change Password",
+        "description": "Signs the other devices out; this one gets a new session (D-160).",
+        "operationId": "change_password_api_auth_password_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewPassword"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorAnswer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/auth/mock": {
       "post": {
         "summary": "Sign In As",
@@ -11113,6 +11175,30 @@
         "title": "NewLink",
         "description": "`max_uses`: null for as many browsers as want. The instance proposes values: see\n`/api/instance`."
       },
+      "NewPassword": {
+        "properties": {
+          "current_password": {
+            "type": "string",
+            "maxLength": 1024,
+            "format": "password",
+            "title": "Current Password",
+            "writeOnly": true
+          },
+          "new_password": {
+            "type": "string",
+            "maxLength": 1024,
+            "format": "password",
+            "title": "New Password",
+            "writeOnly": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "current_password",
+          "new_password"
+        ],
+        "title": "NewPassword"
+      },
       "NewProfile": {
         "properties": {
           "pseudonym": {
@@ -11740,6 +11826,10 @@
               }
             ],
             "title": "Erase At"
+          },
+          "has_password": {
+            "type": "boolean",
+            "title": "Has Password"
           }
         },
         "type": "object",
@@ -11750,7 +11840,8 @@
           "last_name",
           "unread_notifications",
           "admin",
-          "erase_at"
+          "erase_at",
+          "has_password"
         ],
         "title": "ProfileAnswer",
         "description": "Of the person who asks, and of nobody else."

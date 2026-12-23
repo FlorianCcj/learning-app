@@ -8,6 +8,7 @@ from tests.whole_database import places_of
 
 from learning_app_api.store.engine import Database
 
+CHANGE = {"current_password": PASSWORD, "new_password": "nuages-gris-du-matin"}
 SIGN_IN = {"identifier": "nina_bio", "password": PASSWORD}
 
 
@@ -38,8 +39,9 @@ def test_an_address_that_signs_in_too_much_waits(make_client, database_url: str)
 )
 def test_a_password_only_opens_the_instances_that_offer_it(make_client, mode) -> None:
     client = make_client(**mode)
-    for path, body in (("sign-up", NINA), ("sign-in", SIGN_IN)):
-        answer = client.post(f"/api/auth/{path}", json=body)
+    asked = (("POST", "sign-up", NINA), ("POST", "sign-in", SIGN_IN), ("PUT", "password", CHANGE))
+    for method, path, body in asked:
+        answer = client.request(method, f"/api/auth/{path}", json=body)
         assert (answer.status_code, answer.json()) == (404, {"detail": "not_found"})
     assert client.get("/api/instance").json()["password_sign_in"] is False
 
@@ -114,5 +116,27 @@ def test_a_refusal_says_how_long_to_wait(make_client) -> None:
         assert code == "sign_in_blocked"
         # Two minutes, less the time that this test takes.
         assert seconds and 100 < int(seconds) <= 120
+
+    # Someone signed in, who types their password again.
+    typed = CHANGE | {"current_password": "trois-vaches-bleues-17"}
+    told = [client.put("/api/auth/password", json=typed) for _ in range(2)]
+    codes = [(answer.status_code, answer.json()["detail"]) for answer in told]
+    assert codes == [(422, "current_password_wrong"), (429, "current_password_blocked")]
+    assert 100 < int(told[1].headers["retry-after"]) <= 120
+
     busy = make_client(sign_in_rate_limit_address=1)
     assert wait(busy, "nina_bio") == ("too_many_requests", "60")
+
+
+def test_a_change_ends_the_session_of_the_device_that_asked(make_client) -> None:
+    """It gets another one: whoever knows the password maybe has the session too (D-160)."""
+    client, thief = make_client(), make_client()
+    assert client.post("/api/auth/sign-up", json=NINA).status_code == 201
+    before = client.cookies["session"]
+    thief.cookies["session"] = before
+    assert thief.get("/api/me").json()["kind"] == "account"
+
+    assert client.put("/api/auth/password", json=CHANGE).status_code == 204
+    assert client.cookies["session"] != before
+    assert thief.get("/api/me").json()["kind"] == "nobody"
+    assert client.get("/api/me").json()["kind"] == "account"

@@ -11,7 +11,6 @@ from learning_app_api.store.tables import (
     Card,
     Deck,
     Label,
-    LoginSession,
     Table,
     User,
 )
@@ -41,10 +40,6 @@ def due(session: Session, now: datetime) -> list[UUID]:
     return list(
         session.scalars(select(AccountDeletion.user_id).where(AccountDeletion.erase_at <= now))
     )
-
-
-def sign_out_everywhere(session: Session, person: UUID) -> None:
-    session.execute(delete(LoginSession).where(LoginSession.user_id == person))
 
 
 def decks_created_by(session: Session, person: UUID) -> list[Deck]:

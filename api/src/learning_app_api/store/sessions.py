@@ -43,6 +43,10 @@ def delete_session(session: Session, token_hash: str) -> None:
     session.execute(delete(LoginSession).where(LoginSession.token_hash == token_hash))
 
 
+def sign_out_everywhere(session: Session, person: UUID) -> None:
+    session.execute(delete(LoginSession).where(LoginSession.user_id == person))
+
+
 def delete_sessions(session: Session, before: datetime) -> int:
     found: CursorResult = session.execute(
         delete(LoginSession).where(LoginSession.last_seen_at < before)

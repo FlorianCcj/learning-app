@@ -62,11 +62,12 @@ class Settings(DatabaseSettings):
     # At most PASSWORD_MAX_CHARS, in domain/accounts.py.
     password_min_chars: int = Field(default=16, ge=8, le=128)
     # Wrong passwords in a row for one pseudonym or address, then the wait, counted from the last
-    # one. A day at most: older counts are erased.
+    # one. Counted apart, the same for someone signed in who types their password again. A day at
+    # most: older counts are erased.
     sign_in_attempts: int = Field(default=5, ge=1)
     sign_in_wait_minutes: int = Field(default=15, ge=1, le=24 * 60)
-    # Sign-ins and sign-ups per minute from one address, which a whole school can share. Each one
-    # costs the computation of a fingerprint.
+    # Sign-ins, sign-ups and changes of password per minute from one address, which a whole school
+    # can share. Each one costs the computation of a fingerprint.
     sign_in_rate_limit_address: int = Field(default=300, ge=1)
 
     anonymous_enabled: bool = True

@@ -15,7 +15,7 @@ from learning_app_api.main import PREFIX
 # written here as "Model.field", with its decision.
 PERSONAL_FIELDS = {"email", "first_name", "last_name", "full_name", "google_id"}
 # Never answered, to anyone (D-159).
-SECRET_FIELDS = {"password", "password_hash"}
+SECRET_FIELDS = {"password", "password_hash", "current_password", "new_password"}
 WATCHED = PERSONAL_FIELDS | SECRET_FIELDS
 ALLOWED: set[str] = {
     # One's own, given to nobody else (D-63).
@@ -32,6 +32,8 @@ ALLOWED: set[str] = {
     "SignUp.email",
     "SignUp.password",
     "SignIn.password",
+    "NewPassword.current_password",
+    "NewPassword.new_password",
 }
 
 

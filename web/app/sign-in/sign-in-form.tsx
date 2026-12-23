@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { PasswordField } from "@/components/account/password-field";
 import { Button } from "@/components/ui/button";
 import { TextField } from "@/components/ui/field";
 import { Message } from "@/components/ui/message";
@@ -8,7 +9,6 @@ import { browserApi } from "@/lib/api/browser";
 import { attempt } from "@/lib/api/refusal";
 import { useErrorText } from "@/lib/use-error-text";
 import { useSend } from "@/lib/use-send";
-import { PasswordField } from "./password-field";
 
 /** `destination` vient de l'adresse de la page : l'API vérifie qu'elle reste sur ce site. */
 export function SignInForm({ destination }: { destination?: string }) {
