@@ -153,13 +153,14 @@ export async function attempt<Data>(
   return { refusal: toRefusal(answer.error, answer.response?.status) };
 }
 
-/** Pour un appel qui ne renvoie rien quand il réussit. */
+/** Pour un appel qui ne renvoie rien quand il réussit. Le statut décide : une erreur sans contenu
+ * arrive ici sans `error`. */
 export const refused = async (
-  call: Promise<{ error?: Answer<never>["error"]; response?: Answer<never>["response"] }>,
+  call: Promise<{ error?: Answer<never>["error"]; response: Pick<Response, "ok" | "status"> }>,
 ) =>
   (
     await attempt(
-      call.then(({ error, response }) => (error ? { error, response } : { data: true })),
+      call.then(({ error, response }) => (response.ok ? { data: true } : { error, response })),
     )
   ).refusal;
 

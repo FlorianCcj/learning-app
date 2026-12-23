@@ -30,7 +30,8 @@ Changer son mot de passe dans son compte, et déconnecter ses autres appareils. 
 | Codes | `current_password_wrong` (422), `current_password_blocked` (429, `limit` = minutes, `Retry-After`), `account_without_password` (422) | `fieldOf` lie les deux premiers au bon champ. `password_wrong` irait au nouveau |
 | Ce que le site sait | `Profile` et `ProfileAnswer` gagnent `has_password`. Dans `Profile`, il vaut **`True` par défaut** | Deux tests gelés de s46 comparent le profil d'un compte à mot de passe sans ce champ. En production, tout compte en a un (D-159) |
 | Champs du formulaire | `current_password` et `password` | `password_too_short` va au champ nommé `password` |
-| Notes en attente | `ratings.retry()` avant l'envoi. Si elles ne partent pas, le changement a lieu quand même | L'appareil garde son compte : elles partiront après. Une note bloquée ne doit pas empêcher de se protéger |
+| Notes en attente (changé après la revue) | `ratings.hold()` autour de l'envoi : le changement attend seulement la note déjà en route, 8 secondes au plus. Les autres sont retenues, puis partent avec la session neuve, que le changement ait réussi ou non | D'abord prévu : `ratings.retry()` avant l'envoi. Une longue file retardait le changement, ou épuisait la limite d'écritures et le faisait refuser. Un simple délai maximal aurait perdu une note partie avec l'ancienne session et arrivée après |
+| Erreur sans contenu (ajouté après la revue) | `refused` juge sur le statut de la réponse | La bibliothèque rend alors une erreur vide, prise pour une réussite |
 
 ## Tasks (ordered)
 
@@ -48,7 +49,7 @@ Changer son mot de passe dans son compte, et déconnecter ses autres appareils. 
 - Aucune migration, aucun nouveau paquet, aucun nouveau réglage.
 - Ne pas modifier les tests gelés de s46 : `test_password_mode.py`, `test_password_routes.py`, `test_passwords.py`, `whole_database.py`. Leur diff reste vide.
 - Ne pas changer ce que répond la connexion : `sign_in_with_password`, ses codes et son compteur gardent leur comportement. `test_sign_in_rules.py` et les tests existants de `test_password_door.py` restent verts sans être assouplis.
-- Ne pas toucher `web/lib/review/` : la perte des notes en attente (F14 de s46) se traite à part.
+- Ne pas toucher `web/lib/review/` (levé après la revue pour une seule chose : retenir l'envoi des notes pendant le changement) : la perte des notes en attente (F14 de s46) se traite à part.
 - Rien de s48 à s53 : ni codes de secours, ni questions, ni annonce à l'écran.
 - `hash_password` et `matches` jamais dans `database.write()`.
 - Aucun mot de passe dans un journal, une erreur, une adresse ou une réponse.
@@ -78,6 +79,7 @@ Risque accepté : une personne qui tient une session ouverte du compte peut bloq
 - Site : `web/components/account/password-field.tsx` (déplacé), `web/app/sign-in/sign-in-form.tsx`, `web/app/sign-in/new/sign-up-form.tsx`, `web/app/me/profile/page.tsx`, `web/app/me/profile/password/`, `web/lib/api/{refusal.ts,openapi.json,schema.ts}`, `web/messages/{fr,en}.json`
 - Tests : les fichiers des deux tableaux, `api/tests/test_contract.py`, `api/tests/services/test_accounts.py`
 - Documents : `docs/{architecture,stories}.md`, `.env.example` (commentaire)
+- Correction après la revue : `web/lib/api/refusal.ts`, `web/lib/review/outbox.ts`, leurs deux fichiers de tests, `web/app/me/profile/password/password-form.tsx`
 
 ## Acceptance tests
 
@@ -101,7 +103,7 @@ Ce qu'ils doivent contenir pour ne pas être creux :
 
 ## Test strategy
 
-Six tests de plus, soit **12 sur 25**. Ils ne vont pas dans les fichiers gelés.
+Huit tests de plus, soit **14 sur 25**, dont deux ajoutés après la revue. Ils ne vont pas dans les fichiers gelés.
 
 | Règle | Fichier |
 |---|---|
@@ -111,6 +113,8 @@ Six tests de plus, soit **12 sur 25**. Ils ne vont pas dans les fichiers gelés.
 | Un compte Google est refusé (`account_without_password`), et son profil dit qu'il n'a pas de mot de passe | `services/test_password_checks.py` |
 | L'ancien jeton de l'appareil utilisé ne marche plus après le changement | `routes/test_password_door.py` |
 | Dans un navigateur : changer son mot de passe, voir l'autre navigateur déconnecté, puis s'y reconnecter avec le nouveau | `e2e/tests/change-password.spec.ts` |
+| Revue : une erreur sans contenu est un refus, avec son code | `web/lib/api/refusal.test.ts` |
+| Revue : seule la note en route est attendue ; les autres partent après le changement, réussi ou non | `web/lib/review/outbox.test.ts` |
 
 Le test existant qui vérifie les 404 des modes `google` et `off` (`test_password_door.py`) reçoit la nouvelle route : une ligne de plus, pas un test de plus.
 

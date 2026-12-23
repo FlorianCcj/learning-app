@@ -51,6 +51,9 @@ export function createOutbox(memory: () => Memory | undefined, send: (entry: Ent
   let unsaved: Entry[] = [];
   let state = NOTHING;
   let sending: Promise<void> | undefined;
+  // La dernière note partie, et ce qui retient les suivantes : voir `hold`.
+  let onItsWay: Promise<Sent> | undefined;
+  let held: Promise<void> | undefined;
   const results = new Map<string, Sent>();
   const listeners = new Set<() => void>();
 
@@ -82,8 +85,12 @@ export function createOutbox(memory: () => Memory | undefined, send: (entry: Ent
   /** Dans l'ordre : l'API refait les mêmes calculs que si elles étaient parties tout de suite. */
   async function sendAll(awaited: string | undefined) {
     let waited = state.waiting > 0;
-    for (let entry; (entry = read()[0]); ) {
-      const sent = await send(entry);
+    for (;;) {
+      while (held) await held;
+      const [entry] = read();
+      if (!entry) break;
+      onItsWay = send(entry);
+      const sent = await onItsWay;
       if (sent.refusal && TRY_AGAIN.includes(sent.refusal.code)) {
         tell({ waiting: countWaiting(read()), recovered: false });
         return;
@@ -107,6 +114,13 @@ export function createOutbox(memory: () => Memory | undefined, send: (entry: Ent
     return sent || undefined;
   }
 
+  async function retry() {
+    const entries = read();
+    if (entries.length === 0) return;
+    tell({ waiting: countWaiting(entries) });
+    await flush();
+  }
+
   return {
     /** Garde la note, puis essaie de l'envoyer. Sans réponse : elle partira plus tard. */
     deliver(entry: Entry) {
@@ -114,11 +128,22 @@ export function createOutbox(memory: () => Memory | undefined, send: (entry: Ent
       return flush(keyOf(entry));
     },
     /** Réessaie, s'il reste quelque chose. */
-    async retry() {
-      const entries = read();
-      if (entries.length === 0) return;
-      tell({ waiting: countWaiting(entries) });
-      await flush();
+    retry,
+    /** Fait `action` sans qu'aucune note parte en même temps, pour ce qui change la session : partie
+     * avec l'ancienne, une note serait refusée, donc perdue. Seule celle déjà en route est attendue.
+     * Les autres partent ensuite, même après un échec. Ne retient que les notes de cette page. */
+    async hold<Result>(action: () => Promise<Result>) {
+      while (held) await held;
+      let release = () => {};
+      held = new Promise((resolve) => (release = resolve));
+      try {
+        await onItsWay?.catch(() => undefined);
+        return await action();
+      } finally {
+        held = undefined;
+        release();
+        void retry();
+      }
     },
     dismiss: () => tell({ leftOut: 0, recovered: false }),
     subscribe(listener: () => void) {
