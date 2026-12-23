@@ -4,6 +4,7 @@
 - Date: 2026-12-22
 - Scope: framing
 - Number in the code and the docs: D-161
+- Completed or changed by: ADR 166
 
 ## Context
 D-14 désigne les administrateurs par une liste d'identifiants Google dans la configuration. Sans Google (D-159), ces identifiants n'existent pas.

@@ -35,6 +35,8 @@ class DeletionPreviewAnswer(BaseModel):
     erase_at: datetime | None
     days: int
     objects: list[HeirsAnswer]
+    # Nobody else would deal with the reports: warned, not held back (D-161).
+    last_admin: bool
 
 
 class NewDeletion(BaseModel):

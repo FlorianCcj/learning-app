@@ -1,5 +1,5 @@
-"""Reports on public decks, and the catalog's moderation (D-14, D-73). Administrators are named
-by the configuration; it is the only role of the instance and gives no right on private decks.
+"""Reports on public decks, and the catalog's moderation (D-14, D-73). Being an administrator is the
+only role of the instance (D-161) and gives no right on private decks.
 The creator of a reported deck never learns who reported it, nor reads what was written."""
 
 from dataclasses import dataclass
@@ -13,6 +13,7 @@ from learning_app_api.domain.access.right import Right
 from learning_app_api.domain.cards.text import clean_text
 from learning_app_api.domain.notifications.kinds import NotificationKind
 from learning_app_api.services.access import reached_deck, require_account
+from learning_app_api.services.administrators import is_admin
 from learning_app_api.services.context import Conflict, Context, Forbidden, NotFound, Refused
 from learning_app_api.services.notifications import named, notify, opens
 from learning_app_api.services.text import accepted
@@ -76,10 +77,6 @@ class Removal:
     republish_allowed: bool
 
 
-def is_admin(context: Context, user: User | None) -> bool:
-    return bool(user and user.google_id and user.google_id in context.settings.admins)
-
-
 def report_deck(
     context: Context,
     person: UUID | None,
@@ -113,7 +110,7 @@ def comment(
     with context.database.write() as session:
         me = require_account(session, person)
         report = store.find_report(session, report_id)
-        admin = is_admin(context, me)
+        admin = is_admin(session, me)
         if report is None or (report.reporter_id != me.id and not admin):
             raise NotFound("report_not_found")
         if report.reporter_id != me.id:
@@ -128,7 +125,7 @@ def comment(
 def list_reports(context: Context, person: UUID | None, *, open_only: bool) -> list[SentReport]:
     """Administrators only (CA-98)."""
     with context.database.read() as session:
-        admin = _admin(context, session, person)
+        admin = _admin(session, person)
         names = {user.id: user.pseudonym or "" for user in store.reporters(session)}
         return [
             _sent(session, report, names.get(report.reporter_id))
@@ -146,7 +143,7 @@ def set_state(
 ) -> None:
     """In progress, done and kept, or open again. Removing goes through `remove_deck`."""
     with context.database.write() as session:
-        admin = _admin(context, session, person)
+        admin = _admin(session, person)
         report = store.find_report(session, report_id)
         if report is None:
             raise NotFound("report_not_found")
@@ -163,7 +160,7 @@ def remove_deck(
     """Private at once; those who added it lose it. The creator gets the reason (D-73)."""
     reason = accepted(clean_text, "reason", reason, TEXT_MAX_CHARS)
     with context.database.write() as session:
-        admin = _admin(context, session, person)
+        admin = _admin(session, person)
         deck = deck_store.find_deck(session, deck_id)
         if deck is None or catalog_store.find_publication(session, deck.id) is None:
             raise NotFound("deck_not_found")
@@ -196,7 +193,7 @@ def read_removal(context: Context, person: UUID | None, deck_id: UUID) -> Remova
     """To who manages the deck, and to administrators: never the reports themselves."""
     with context.database.read() as session:
         me = require_account(session, person)
-        if not is_admin(context, me):
+        if not is_admin(session, me):
             reached_deck(session, me.id, deck_id, at_least=Right.MANAGE)
         found = store.find_removal(session, deck_id)
         return found and _removal(session, found)
@@ -220,13 +217,13 @@ def contest(
 
 def list_removals(context: Context, person: UUID | None) -> list[Removal]:
     with context.database.read() as session:
-        _admin(context, session, person)
+        _admin(session, person)
         return [_removal(session, found) for found in store.removals(session)]
 
 
 def allow_republish(context: Context, person: UUID | None, deck_id: UUID, *, now: datetime) -> None:
     with context.database.write() as session:
-        admin = _admin(context, session, person)
+        admin = _admin(session, person)
         removal = store.find_removal(session, deck_id)
         deck = deck_store.find_deck(session, deck_id)
         if removal is None or deck is None:
@@ -248,9 +245,9 @@ def delete_old_reports(context: Context, now: datetime) -> int:
         )
 
 
-def _admin(context: Context, session: Session, person: UUID | None) -> User:
+def _admin(session: Session, person: UUID | None) -> User:
     me = require_account(session, person)
-    if not is_admin(context, me):
+    if not is_admin(session, me):
         raise Forbidden
     return me
 

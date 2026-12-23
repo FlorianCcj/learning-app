@@ -1,8 +1,17 @@
+# Made up for this test.
+CODE = "an-install-code-for-the-tests-only"
+
+
 def test_reports_and_moderation(join) -> None:
     """CA-50, CA-51, CA-97, CA-98 through the API: the creator never sees who nor what."""
-    alice, sam, admin = join("alice"), join("sam"), join("admin")
+    alice, sam, admin = join("alice"), join("sam"), join("admin", install_code=CODE)
+    asked = {"pseudonym": "admin", "install_code": CODE}
+    assert admin.post("/api/me/administrator", json=asked).status_code == 204
     assert admin.get("/api/me").json()["profile"]["admin"] is True
     assert alice.get("/api/me").json()["profile"]["admin"] is False
+    # Before they delete their account: nobody else would deal with the reports.
+    assert admin.get("/api/me/deletion").json()["last_admin"] is True
+    assert alice.get("/api/me/deletion").json()["last_admin"] is False
     deck = alice.post("/api/decks", json={"name": "Analyse"}).json()["id"]
     alice.put(f"/api/decks/{deck}/publication", json={})
     sent = sam.post(

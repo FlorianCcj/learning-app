@@ -6,13 +6,16 @@ import { useRouter } from "next/navigation";
 import { Card } from "@/components/ui/card";
 import { ConfirmButton } from "@/components/ui/confirm";
 import { SelectField } from "@/components/ui/field";
+import { Message } from "@/components/ui/message";
 import { browserApi } from "@/lib/api/browser";
 import { refused } from "@/lib/api/refusal";
 import type { components } from "@/lib/api/schema";
 
 type Heirs = components["schemas"]["HeirsAnswer"];
 
-export function DeleteForm({ objects }: { objects: Heirs[] }) {
+type Props = { objects: Heirs[]; lastAdmin: boolean };
+
+export function DeleteForm({ objects, lastAdmin }: Props) {
   const t = useTranslations("Deletion");
   const router = useRouter();
   const form = useRef<HTMLFormElement>(null);
@@ -37,6 +40,8 @@ export function DeleteForm({ objects }: { objects: Heirs[] }) {
       onSubmit={(event) => event.preventDefault()}
       className="flex flex-col gap-6"
     >
+      {/* Prévenu, pas retenu : la suppression est acceptée (D-161). */}
+      {lastAdmin && <Message kind="warning">{t("lastAdmin")}</Message>}
       {handed.length > 0 && (
         <section className="flex flex-col gap-3">
           <h2 className="text-xl">{t("handed")}</h2>
@@ -76,7 +81,14 @@ export function DeleteForm({ objects }: { objects: Heirs[] }) {
       )}
       <div>
         <ConfirmButton label={t("confirm")} variant="danger" onConfirm={remove}>
-          {t("warning")}
+          {lastAdmin ? (
+            <div className="flex flex-col gap-3">
+              <p>{t("warning")}</p>
+              <p>{t("lastAdmin")}</p>
+            </div>
+          ) : (
+            t("warning")
+          )}
         </ConfirmButton>
       </div>
     </form>

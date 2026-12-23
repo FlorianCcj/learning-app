@@ -7,7 +7,7 @@ in production (D-85), or with two settings that contradict each other (TAD, sect
 from typing import Literal, Self
 from urllib.parse import urlsplit
 
-from pydantic import Field, HttpUrl, SecretStr, model_validator
+from pydantic import Field, HttpUrl, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 SECRET_MIN_CHARS = 32
@@ -50,11 +50,8 @@ class Settings(DatabaseSettings):
     cron_secret: SecretStr | None = None
     google_client_id: str | None = None
     google_client_secret: SecretStr | None = None
-    # Administrators of the instance, by Google id, separated by commas (D-14). The only role of
-    # the instance: it moderates the catalog and gives no right on private decks.
-    admin_google_ids: str = ""
     # Whoever types it becomes an administrator, once (D-161). Empty: nobody.
-    install_code: SecretStr | None = None
+    install_code: SecretStr | None = Field(default=None, max_length=INSTALL_CODE_MAX_CHARS)
 
     # Where the address of the visitor is, when a proxy stands in front of the API. Only name
     # a header that this proxy always writes itself: a visitor could send any other one.
@@ -153,9 +150,12 @@ class Settings(DatabaseSettings):
         """The fake Google offers both, to try them on the same stack."""
         return self.auth_mode in ("password", "mock")
 
-    @property
-    def admins(self) -> frozenset[str]:
-        return frozenset(filter(None, (one.strip() for one in self.admin_google_ids.split(","))))
+    @field_validator("install_code", mode="before")
+    @classmethod
+    def trim_install_code(cls, given: object) -> object:
+        """A line break pasted with it does not count. Nothing left: no code, rather than one that
+        an empty field would match."""
+        return (given.strip() or None) if isinstance(given, str) else given
 
     @model_validator(mode="after")
     def refuse_unsafe_settings(self) -> Self:
@@ -206,9 +206,16 @@ class Settings(DatabaseSettings):
                 )
         if self.session_secret and self.session_secret == self.cron_secret:
             problems.append("CRON_SECRET must differ from SESSION_SECRET")
-        if not all(one.isascii() and one.isdigit() for one in self.admins):
-            # An address or a pseudonym would name nobody, without a word (#56).
-            problems.append("ADMIN_GOOGLE_IDS must hold Google ids: digits, separated by commas")
+        # Without one, nobody can become an administrator: nothing to refuse.
+        if self.install_code:
+            if _is_weak(self.install_code):
+                problems.append(
+                    f"INSTALL_CODE must be a private value of at least {SECRET_MIN_CHARS}"
+                    " characters in production"
+                )
+            if self.install_code in (self.session_secret, self.cron_secret):
+                # Typed in a page: whoever learns it would have the other one too.
+                problems.append("INSTALL_CODE must differ from SESSION_SECRET and CRON_SECRET")
         return problems
 
 

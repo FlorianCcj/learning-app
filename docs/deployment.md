@@ -33,6 +33,7 @@ What a rollback does NOT undo :
 
 Bloquent la première mise en ligne :
 - [ ] Comptes Vercel et Turso à créer, variables à saisir (guide, étapes 2 à 4).
+- [ ] Story s52 : avant elle, un administrateur seul ne voit pas les signalements de ses propres decks (D-151, D-162).
 
 Bloquent l'ouverture à de vraies personnes, pas les comptes de test :
 - [ ] Avis juridique sur le lien de lecture sans compte (D-97).
@@ -44,13 +45,13 @@ Bloquent l'ouverture à de vraies personnes, pas les comptes de test :
 - [ ] Installer l'app sur un vrai iPhone et un vrai Android (CA-99).
 - [ ] `CLIENT_IP_HEADER` : un visiteur ne peut pas le forger (guide, étape 4).
 - [ ] `VERCEL=1` présent à l'exécution : le refus du mode développement en dépend, avec `PUBLIC_URL` (D-152).
-- [ ] Deux administrateurs nommés (guide, étape 6). Pas possible avant s49.
+- [ ] Premier administrateur nommé, code d'installation retiré (guide, étape 6).
 - [ ] S'inscrire, puis se connecter ailleurs : le calcul de l'empreinte du mot de passe (D-164) est essayé dans Docker, pas chez Vercel.
 - [ ] Version affichée : le site montre « dev » tant que `VERCEL_GIT_COMMIT_SHA` n'est pas lu (guide, étape 6).
 
 ## Guide pas à pas
 
-> **`docker-compose.yml` ne sert pas à déployer.** Il lance l'app pour cette machine, en développement, avec le faux Google et un administrateur de test, ports ouverts sur `127.0.0.1` seulement (`BIND_ADDRESS`, #30). Le déploiement passe par Vercel et Turso, comme ci-dessous.
+> **`docker-compose.yml` ne sert pas à déployer.** Il lance l'app pour cette machine, en développement, avec le faux Google et un code d'installation public, ports ouverts sur `127.0.0.1` seulement (`BIND_ADDRESS`, #30). Le déploiement passe par Vercel et Turso, comme ci-dessous.
 
 > **Comptes de test seulement.** Les offres gratuites de Vercel et de Turso n'ont pas de contrat de traitement des données, et celle de Vercel exclut l'usage commercial. Avant d'accueillir une vraie personne, voir [architecture.md](architecture.md), section 8.
 
@@ -194,7 +195,7 @@ Variables de l'environnement **Production** :
 | `SESSION_SECRET` | Aléatoire, 32 caractères au moins | Secret |
 | `CRON_SECRET` | Aléatoire, 32 caractères au moins, différent du précédent | Secret |
 | `CLIENT_IP_HEADER` | `x-vercel-forwarded-for` | Config |
-| `ADMIN_GOOGLE_IDS` | Pas maintenant : à ajouter à l'étape 6, « Nommer les administrateurs ». Identifiants Google, séparés par des virgules | Config |
+| `INSTALL_CODE` | Aléatoire, 32 caractères au moins, différent des deux précédents. Nomme le premier administrateur (étape 6), puis se retire | Secret |
 
 `CLIENT_IP_HEADER` sert à limiter les requêtes par adresse ; sans lui, l'app refuse de démarrer en production (#32), et une écriture qui arrive sans cet en-tête est comptée avec toutes celles qui n'en ont pas. La documentation de Vercel ne garantit pas qu'un visiteur ne puisse pas écrire lui-même cet en-tête. À vérifier une fois en ligne : l'envoyer soi-même avec `curl`, 3 001 écritures avec des valeurs différentes doivent quand même être refusées.
 
@@ -215,6 +216,20 @@ openssl rand -hex 32 | tr -d '\n' | vercel env add SESSION_SECRET --environment 
 ```bash
 openssl rand -hex 32 | tr -d '\n' | vercel env add CRON_SECRET --environment production --type secret
 ```
+
+**Le code d'installation se crée autrement** : il faudra le saisir dans l'app, et Vercel ne le remontre plus. L'afficher, et **le ranger dans son gestionnaire de mots de passe** :
+
+```bash
+openssl rand -hex 32
+```
+
+Puis le coller quand cette commande le demande :
+
+```bash
+vercel env add INSTALL_CODE --environment production --type secret
+```
+
+L'enregistrer dès maintenant, avant le premier déploiement, évite d'en refaire un à l'étape 6.
 
 Les autres se saisissent de la même façon, ou dans l'interface de Vercel :
 
@@ -255,25 +270,33 @@ curl -i https://mon-projet.vercel.app/api/health
 | Vercel, détail du déploiement | Les fonctions sont dans la région `dub1` |
 | `vercel crons run /api/internal/deadlines`, puis les journaux de l'API | Un appel, réponse `200` |
 
-#### Nommer les administrateurs
+#### Nommer le premier administrateur
 
-**Pas possible pour l'instant.** Un administrateur se nomme par son identifiant Google, et un compte à mot de passe n'en a pas. La story s49 remplace cette étape par un code d'installation (D-161). Ce qui suit vaudra pour des comptes Google.
+Sans administrateur, personne ne traite les signalements des decks publics (D-14, D-73). Un seul suffit (D-161).
 
-Sans `ADMIN_GOOGLE_IDS`, personne ne traite les signalements des decks publics (D-14, D-73). Il en faut **deux** : un administrateur ne voit pas les signalements des decks qu'il a créés, l'autre s'en charge (D-151). L'identifiant est celui que Google donne à un compte (`sub`), pas l'adresse e-mail. L'app ne le montre pas ; il se lit dans la base une fois la personne inscrite, en remplaçant le pseudonyme :
-
-```bash
-turso db shell learning-app "SELECT google_id FROM users WHERE pseudonym = 'mon_pseudo'"
-```
-
-Puis enregistrer la liste :
+1. S'inscrire dans l'app, avec le compte qui aura le rôle.
+2. Ouvrir `/me/administrator`. Aucun lien n'y mène dans l'app.
+3. Vérifier le nom affiché, puis saisir le code d'installation de l'étape 4.
+4. Vérifier que « Moi » montre « Modération », et que `/moderation` reste introuvable avec un autre compte.
+5. Retirer la variable. Le code a servi, il ne nomme plus personne :
 
 ```bash
-vercel env add ADMIN_GOOGLE_IDS --environment production --type config
+vercel env rm INSTALL_CODE production
 ```
 
-Une variable n'est lue qu'au déploiement : redéployer la version en ligne depuis Vercel (« Redeploy » sur le dernier déploiement de production ; le chemin exact est à vérifier dans l'interface), plutôt que `vercel --prod`, qui enverrait les fichiers locaux sans passer par `main`.
+**Nommer quelqu'un d'autre**, ou retrouver un administrateur si le seul a perdu son compte : créer un nouveau code comme à l'étape 4, puis redéployer. Une variable n'est lue qu'au déploiement : passer par Vercel (« Redeploy » sur le dernier déploiement de production ; le chemin exact, et le fait qu'il prenne la nouvelle valeur, sont à vérifier dans l'interface), plutôt que `vercel --prod`, qui enverrait les fichiers locaux sans passer par `main`. L'administrateur déjà là garde son rôle.
 
-À vérifier : la page de modération s'ouvre pour l'un, et reste introuvable pour une personne qui n'est pas dans la liste.
+**Un code tout neuf est refusé ?** Quelqu'un l'a peut-être utilisé avant : l'app répond comme pour un code faux. Lister les administrateurs, à lancer soi-même :
+
+```bash
+turso db shell learning-app "SELECT users.pseudonym FROM administrators JOIN users ON users.id = administrators.user_id"
+```
+
+Retirer le rôle à l'un d'eux, en remplaçant le pseudonyme. L'effet est immédiat :
+
+```bash
+turso db shell learning-app "DELETE FROM administrators WHERE user_id = (SELECT id FROM users WHERE pseudonym = 'son_pseudo')"
+```
 
 **Manque connu** : le site et `/api/version` affichent « dev ». La version vient de `APP_VERSION` et `APP_COMMIT`, que Vercel ne remplit pas ; il fournit `VERCEL_GIT_COMMIT_SHA`. D-122 demande donc un petit changement de code. En attendant, le commit en ligne se lit dans Vercel.
 
@@ -281,10 +304,10 @@ Une variable n'est lue qu'au déploiement : redéployer la version en ligne depu
 
 **L'app d'abord.** Dans Vercel, « Instant Rollback » sur le déploiement en production. Le site et l'API reviennent ensemble ; la base reste telle quelle et rien n'est perdu (D-145). À savoir :
 - l'offre gratuite ne permet de revenir qu'à la version juste avant ;
-- les variables d'environnement reviennent à leur valeur de l'époque ;
+- les variables d'environnement reviennent à leur valeur de l'époque. Un code d'installation déjà utilisé reste refusé, mais un code jamais utilisé remarcherait ;
 - les fusions suivantes ne sont plus mises en ligne, jusqu'à ce qu'une version soit choisie à la main (« Manage », ou `vercel promote`).
 
-**La base, seulement si la migration est fautive.** Cela efface ce que la migration a ajouté, données comprises. À faire avec la version du code qui contient cette migration, avant de remettre l'ancienne version de l'app.
+**La base, seulement si la migration est fautive.** Cela efface ce que la migration a ajouté, données comprises. Défaire la migration `0029` retire tous les administrateurs et oublie les codes d'installation utilisés : mettre un nouveau code, ou aucun. À faire avec la version du code qui contient cette migration, avant de remettre l'ancienne version de l'app.
 
 Créer d'abord un fichier `.env.turso` à la racine, avec `DATABASE_URL` (étape 2) et `DATABASE_AUTH_TOKEN`. Vercel ne montre plus le jeton enregistré à l'étape 4 : en créer un autre avec `turso db tokens create learning-app`. Git ignore ce fichier ; le supprimer ensuite. Puis, dans un même terminal :
 
@@ -308,7 +331,7 @@ La première ligne est nécessaire sur un Mac : le pilote de Turso n'existe que 
 turso db create learning-app-restored --from-db learning-app --timestamp 2026-12-20T10:00:00Z --wait
 ```
 
-Il faut ensuite un nouveau jeton, changer `DATABASE_URL` et `DATABASE_AUTH_TOKEN` dans Vercel, puis redéployer. Garder l'ancienne base jusqu'à la vérification.
+Il faut ensuite un nouveau jeton, changer `DATABASE_URL` et `DATABASE_AUTH_TOKEN` dans Vercel, puis redéployer. Garder l'ancienne base jusqu'à la vérification. Une base restaurée oublie les codes d'installation utilisés depuis : mettre un nouveau code, ou aucun.
 
 ### 8. Changer un secret
 
@@ -316,6 +339,7 @@ Une variable modifiée ne compte qu'au déploiement suivant.
 
 - **`SESSION_SECRET`, `CRON_SECRET`** : même commande qu'à l'étape 4 avec `--force`, puis redéployer.
 - **Changer `SESSION_SECRET` rend tous les codes de secours illisibles** (D-165) : aucun ne marche plus. Une personne qui a aussi oublié son mot de passe perd son compte. Si le secret n'a pas fuité, ne pas le changer sans raison. Sinon, prévenir les personnes avant, et leur dire d'en demander de nouveaux après, dans « Mon profil », « Mes codes de secours ».
+- **Les codes d'installation déjà utilisés**, eux, restent refusés quand `SESSION_SECRET` change (D-166).
 - **Jeton de la base** : créer et enregistrer le nouveau avec `--force`, redéployer, vérifier `/api/health`. En cas de fuite, annuler d'abord les anciens avec `turso db tokens invalidate learning-app` : l'app est coupée jusqu'au redéploiement.
 
 ### 9. Dépannage
@@ -326,6 +350,7 @@ Une variable modifiée ne compte qu'au déploiement suivant.
 | La construction de l'API s'arrête sur une erreur de `Settings` | Une variable manque ou est refusée. Le message la nomme, sans afficher sa valeur |
 | `/api/health` répond `database_unavailable` | Adresse ou jeton de la base |
 | `/api/health` répond `database_outdated` | La migration n'a pas tourné : lire le journal de construction de l'API |
+| « Ce code ne marche pas » sur `/me/administrator` | `INSTALL_CODE` absente de Production, pas redéployée depuis, ou code déjà utilisé (étape 6) |
 | Le passage quotidien répond `401` | `CRON_SECRET` absent de Production, ou changé sans redéployer |
 | L'installation du site échoue sur la version de `pnpm` | Ajouter `ENABLE_EXPERIMENTAL_COREPACK=1` pour imposer celle de `package.json` |
 | Une branche n'est pas mise en ligne | Voulu : seule `main` l'est |

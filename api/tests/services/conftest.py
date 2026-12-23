@@ -12,6 +12,7 @@ from learning_app_api.services.accounts import create_account
 from learning_app_api.services.context import Context
 from learning_app_api.services.decks import create_deck
 from learning_app_api.services.sessions import identify
+from learning_app_api.store import administrators
 
 NOW = datetime(2026, 12, 20, 12, tzinfo=UTC)
 
@@ -52,6 +53,14 @@ def account(context: Context, pseudonym: str) -> UUID:
     found = identify(context, token, now=NOW)
     assert found
     return found
+
+
+def administrator(context: Context, pseudonym: str) -> UUID:
+    """An account with the role, without an install code: as many as a test needs."""
+    person = account(context, pseudonym)
+    with context.database.write() as session:
+        administrators.add(session, person)
+    return person
 
 
 @pytest.fixture

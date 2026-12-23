@@ -10,6 +10,7 @@ from uuid import UUID
 from sqlalchemy.orm import Session
 
 from learning_app_api.services.access import require_account
+from learning_app_api.services.administrators import is_last_admin
 from learning_app_api.services.context import Context, NotFound, Refused
 from learning_app_api.services.notifications import named
 from learning_app_api.services.sharing import TargetKind
@@ -58,7 +59,7 @@ def preview(context: Context, person: UUID | None, *, now: datetime) -> Deletion
             pending.erase_at if pending else None,
             context.settings.account_deletion_days,
             objects,
-            last_admin=False,
+            last_admin=is_last_admin(session, me),
         )
 
 

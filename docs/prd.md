@@ -65,7 +65,7 @@ Docker d'abord : toute la stack démarre avec une commande, en local comme en CI
 Configuration par variables d'environnement, dont la taille maximale d'un fichier importé, les formats d'image et de son acceptés et la taille maximale d'un média.
 Connexion par un mot de passe, en production, pour tout ce qui dépasse l'usage anonyme ; Google viendra s'y ajouter plus tard (D-159).
 L'usage anonyme s'active et se désactive par la configuration, et les liens de lecture avec lui ; les objets créés sans compte sont rattachés à la session, et effacés après une durée d'inactivité de la session paramétrable.
-Les administrateurs de l'instance sont désignés par la configuration.
+Le premier administrateur de l'instance saisit dans l'app un code d'installation, mis dans la configuration et qui ne sert qu'une fois (D-161).
 Un mock remplace Google et permet de tester hors ligne, en local et en CI. On peut activer et désactiver le mock ou l'authentification, hors production seulement : l'app refuse de démarrer en production autrement qu'avec la connexion par mot de passe. Sans authentification, un seul utilisateur de test est connecté d'office.
 Hébergement dans l'Union européenne, conforme au RGPD.
 

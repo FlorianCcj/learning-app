@@ -24,7 +24,7 @@ class ProfileAnswer(BaseModel):
     first_name: str | None
     last_name: str | None
     unread_notifications: int
-    # Opens the moderation of the catalog: the API refuses anyone else (D-14).
+    # Opens the moderation of the catalog: the API refuses anyone else (D-14, D-161).
     admin: bool
     # Being deleted: everything else is refused until it is cancelled (D-80).
     erase_at: datetime | None

@@ -144,9 +144,27 @@ export async function share(page: Page, to: string, right?: string) {
 export const access = (page: Page, name: string) =>
   page.getByRole("listitem").filter({ hasText: name });
 
-/** L'administrateur de l'instance de test : `ADMIN_GOOGLE_IDS` de docker-compose.yml. Les tests
- * qui tournent en même temps se partagent ce compte : le premier le crée. */
+/** Le code d'installation de docker-compose.yml. Il ne sert qu'une fois par stack : aucun autre test
+ * ne le saisit, sinon ce compte n'aurait pas le rôle. */
+const INSTALL_CODE = process.env.INSTALL_CODE ?? "local-only-install-code";
+
+/** L'administrateur de l'instance de test. Les tests qui tournent en même temps se partagent ce
+ * compte : le premier le crée, et le premier saisit le code. */
 export async function signInAsAdmin(page: Page) {
+  await signInAsModeration(page);
+  await page.goto("/me/administrator");
+  const code = page.getByLabel("Code d'installation");
+  const moderation = page.getByRole("link", { name: "Ouvrir la modération" });
+  await expect(code.or(moderation)).toBeVisible();
+  if (await code.isVisible()) {
+    await code.fill(INSTALL_CODE);
+    // Déjà nommé par un autre test entre-temps : le même écran.
+    await page.getByRole("button", { name: "Devenir administrateur" }).click();
+  }
+  await expect(moderation).toBeVisible();
+}
+
+async function signInAsModeration(page: Page) {
   for (let attempt = 0; attempt < 3; attempt++) {
     await page.goto("/api/auth/start");
     await page.getByLabel("Adresse e-mail").fill("admin@example.com");
