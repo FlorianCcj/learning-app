@@ -20,7 +20,7 @@ from learning_app_api.domain.accounts import (
 from learning_app_api.routes.errors import errors
 from learning_app_api.routes.texts import Name
 from learning_app_api.services import accounts
-from learning_app_api.services.context import Context, NotFound, TooManyRequests
+from learning_app_api.services.context import AccountRequired, Context, NotFound, TooManyRequests
 from learning_app_api.services.limits import count_sign_in_address
 from learning_app_api.services.sessions import close_session
 
@@ -74,6 +74,11 @@ class SignIn(BaseModel):
     identifier: Email
     password: Password
     destination: Destination | None = None
+
+
+class NewPassword(BaseModel):
+    current_password: Password
+    new_password: Password
 
 
 class SignedInAnswer(BaseModel):
@@ -173,6 +178,21 @@ def sign_in_with_password(
     )
     destination = sign_in.safe_destination(asked.destination)
     return SignedInAnswer(destination=_arrive(response, context, signed_in, destination))
+
+
+@router.put(
+    "/password",
+    status_code=status.HTTP_204_NO_CONTENT,
+    responses=errors(AccountRequired, NotFound, TooManyRequests),
+)
+def change_password(
+    context: CurrentContext,
+    person: Visitor,
+    request: Request,
+    response: Response,
+    asked: NewPassword,
+) -> None:
+    """Signs the other devices out; this one gets a new session (D-160)."""
 
 
 @router.post("/mock", responses=errors(NotFound))

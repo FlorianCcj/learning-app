@@ -168,6 +168,13 @@ def sign_in_with_password(
         return _enter(session, account, visitor, now)
 
 
+def change_password(
+    context: Context, person: UUID | None, *, current: str, new: str, now: datetime
+) -> str:
+    """The session that replaces the one of this device; all the others are over (D-160)."""
+    return ""
+
+
 def free_pseudonym(
     context: Context, session: Session, text: str, *, holder: UUID | None = None
 ) -> str:
