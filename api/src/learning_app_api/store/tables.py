@@ -91,6 +91,18 @@ class LoginSession(Table):
     last_seen_at: Mapped[datetime]
 
 
+class RecoveryCodes(Table):
+    """All the recovery codes of an account, encrypted together: one of them that is used replaces
+    them all (D-160, D-165)."""
+
+    __tablename__ = "recovery_codes"
+
+    user_id: Mapped[UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    sealed: Mapped[str]
+
+
 class Deck(Table):
     __tablename__ = "decks"
 

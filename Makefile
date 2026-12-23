@@ -17,7 +17,8 @@ STACK = $(STACK_ENV) docker compose -p $(STACK_PROJECT) --env-file .env.example
 # Same for the tests in a browser. Compose reads its project and settings from these variables.
 E2E_STACK = COMPOSE_PROJECT_NAME=learning-app-e2e COMPOSE_ENV_FILES=.env.example \
   API_PORT=$(STACK_API_PORT) WEB_PORT=$(STACK_WEB_PORT) \
-  RATE_LIMIT_SESSION=100000 RATE_LIMIT_ADDRESS=100000 SIGN_IN_RATE_LIMIT_ADDRESS=100000 # a test goes faster than a person
+  RATE_LIMIT_SESSION=100000 RATE_LIMIT_ADDRESS=100000 SIGN_IN_RATE_LIMIT_ADDRESS=100000 \
+  RECOVERY_RATE_LIMIT_ADDRESS=100000 # a test goes faster than a person
 # make test-e2e E2E_FLAGS="--project=desktop -g clavier"
 E2E_FLAGS ?=
 

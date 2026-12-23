@@ -21,7 +21,6 @@ export default async function PasswordPage() {
 
   return (
     <Screen title={t("change")} back={{ href: "/me/profile", label: profileTexts("title") }}>
-      <p>{t("about")}</p>
       <PasswordForm minChars={instance.password_min_chars} />
     </Screen>
   );

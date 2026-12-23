@@ -315,6 +315,7 @@ Il faut ensuite un nouveau jeton, changer `DATABASE_URL` et `DATABASE_AUTH_TOKEN
 Une variable modifiée ne compte qu'au déploiement suivant.
 
 - **`SESSION_SECRET`, `CRON_SECRET`** : même commande qu'à l'étape 4 avec `--force`, puis redéployer.
+- **Changer `SESSION_SECRET` rend tous les codes de secours illisibles** (D-165) : aucun ne marche plus. Une personne qui a aussi oublié son mot de passe perd son compte. Si le secret n'a pas fuité, ne pas le changer sans raison. Sinon, prévenir les personnes avant, et leur dire d'en demander de nouveaux après, dans « Mon profil », « Mes codes de secours ».
 - **Jeton de la base** : créer et enregistrer le nouveau avec `--force`, redéployer, vérifier `/api/health`. En cas de fuite, annuler d'abord les anciens avec `turso db tokens invalidate learning-app` : l'app est coupée jusqu'au redéploiement.
 
 ### 9. Dépannage

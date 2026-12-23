@@ -1,7 +1,7 @@
 from datetime import datetime
 from uuid import UUID
 
-from sqlalchemy import CursorResult, and_, delete, exists, func, or_, select, update
+from sqlalchemy import ColumnElement, CursorResult, and_, delete, exists, func, or_, select, update
 from sqlalchemy.orm import Session, aliased
 
 from learning_app_api.domain.accounts import pseudonym_key
@@ -17,6 +17,7 @@ from learning_app_api.store.tables import (
     LoginSession,
     Rating,
     ReadingLinkUse,
+    RecoveryCodes,
     User,
 )
 
@@ -59,12 +60,18 @@ def find_by_pseudonym(session: Session, pseudonym: str) -> User | None:
 
 
 def find_by_sign_in_key(session: Session, key: str) -> User | None:
-    """Among the accounts that open with a password. A pseudonym has no `@`, an address always has
-    one: a key names one or the other."""
-    named = or_(User.pseudonym_key == key, User.email == key)
-    return session.scalar(
-        select(User).where(named, User.kind == ACCOUNT, User.password_hash.is_not(None))
+    return session.scalar(select(User).where(_opens_with_password(key)))
+
+
+def find_with_codes(session: Session, key: str) -> tuple[User, str] | None:
+    """With its recovery codes, still encrypted. One query, whether or not the account exists."""
+    query = (
+        select(User, RecoveryCodes.sealed)
+        .join(RecoveryCodes, RecoveryCodes.user_id == User.id)
+        .where(_opens_with_password(key))
     )
+    found = session.execute(query).first()
+    return (found[0], found[1]) if found else None
 
 
 def add_account(
@@ -136,6 +143,13 @@ def delete_guests(session: Session, before: datetime) -> int:
         session.execute(delete(Deck).where(Deck.creator_id == person))
         session.execute(delete(User).where(User.id == person))
     return len(gone)
+
+
+def _opens_with_password(key: str) -> ColumnElement[bool]:
+    """Among the accounts that open with a password. A pseudonym has no `@`, an address always has
+    one: a key names one or the other."""
+    named = or_(User.pseudonym_key == key, User.email == key)
+    return and_(named, User.kind == ACCOUNT, User.password_hash.is_not(None))
 
 
 def _drop_known(session: Session, table, columns: tuple[str, ...], guest: UUID, account: UUID):
