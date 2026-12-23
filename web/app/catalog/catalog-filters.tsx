@@ -5,12 +5,19 @@ import { usePathname, useRouter } from "next/navigation";
 import { PublicTagsField } from "@/components/catalog/public-tags-field";
 import { Button } from "@/components/ui/button";
 import { SelectField, TextField } from "@/components/ui/field";
+import { Message } from "@/components/ui/message";
 import { LANGUAGES } from "@/components/catalog/languages";
+import type { Refusal } from "@/lib/api/refusal";
+import { useErrorText } from "@/lib/use-error-text";
 
 type Values = { text: string; tags: string; language: string };
 
-export function CatalogFilters({ values }: { values: Values }) {
+/** Longueur du texte cherché : `text`, dans routes/catalog.py. */
+const TEXT_MAX_CHARS = 100;
+
+export function CatalogFilters({ values, refusal }: { values: Values; refusal?: Refusal }) {
   const t = useTranslations("Catalog");
+  const errorText = useErrorText();
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
@@ -27,7 +34,13 @@ export function CatalogFilters({ values }: { values: Values }) {
 
   return (
     <form onSubmit={apply} role="search" className="flex flex-col items-start gap-3">
-      <TextField name="text" label={t("text")} defaultValue={values.text} />
+      {refusal && <Message kind="error">{errorText(refusal)}</Message>}
+      <TextField
+        name="text"
+        label={t("text")}
+        maxLength={TEXT_MAX_CHARS}
+        defaultValue={values.text}
+      />
       <PublicTagsField
         name="tags"
         label={t("publicTags")}

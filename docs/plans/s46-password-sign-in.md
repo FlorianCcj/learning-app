@@ -31,7 +31,8 @@ S'inscrire avec un pseudonyme, une adresse et un mot de passe, garder ses decks,
 | Réglages | `SIGN_IN_ATTEMPTS=5`, `SIGN_IN_WAIT_MINUTES=15` (1440 au plus : le ménage passe après un jour) | |
 | Ordre des refus | Âge, pseudonyme, adresse, mot de passe mal formés ; puis pseudonyme pris, adresse prise | Le calcul de l'empreinte se fait hors de la transaction d'écriture, donc avant de savoir ce qui est pris |
 | Codes | `sign_in_wrong` (422), `sign_in_blocked` (429, `limit` = minutes restantes), `email_invalid`, `email_taken`, `password_too_short`, `password_too_long` | `fieldOf` relie les quatre derniers à leur champ |
-| Taille des textes reçus (ajouté après la revue) | Identifiant et adresse : 254 ; mot de passe : 1024 ; page à retrouver : 2000 ; tout nom, étiquettes comprises : 200, plafond aussi des quatre réglages de longueur d'un nom. Au-delà : `invalid_request`, que le site traduit | Même règle que `NewAccess.to`. Un nom un peu trop long garde sa réponse, avec sa limite |
+| Taille des textes reçus (ajouté après la revue) | Identifiant et adresse : 254 ; mot de passe : 1024 ; page à retrouver : 2000 ; tout nom, étiquettes comprises : 200, plafond aussi des quatre réglages de longueur d'un nom (une seule constante, `NAME_MAX_CHARS`, dans `config.py`). Au-delà : `invalid_request`, que le site traduit, y compris dans la page du catalogue | Même règle que `NewAccess.to`. Un nom un peu trop long garde sa réponse, avec sa limite |
+| Note que l'API juge mal formée (ajouté après la seconde revue) | Laissée de côté et comptée, comme tout autre refus de la note. Son âge est plafonné à 366 jours, ce que l'API accepte | Gardée, elle bloquerait les suivantes. Le plafond donne la vraie réponse, `rating_too_old`, tant que `OFFLINE_RATING_MAX_DAYS` ne dépasse pas 365 (30 par défaut) |
 | Attendre (ajouté après la revue) | `Retry-After`, en secondes, sur les 429 des deux routes | Comme la limite qui existe déjà |
 | Adresse IP | `SIGN_IN_RATE_LIMIT_ADDRESS=300` par minute, connexions et inscriptions ensemble. Empreinte de l'adresse par `_key`, qui change chaque jour ; refus `too_many_requests` | Demandé par la story (D-134). Une école entière partage une adresse : 300 la laisse passer, 3000 calculs d'empreinte occuperaient le serveur. Valeur proposée |
 
@@ -75,12 +76,13 @@ Trois endroits où ce plan peut se tromper :
 - **Une réponse qui diffère** entre compte inconnu, compte Google sans mot de passe et mauvais mot de passe : code, statut, corps, en-têtes et calcul effectué.
 - **Un verrou tenu pendant le calcul** : `hash_password` et `matches` ne sont jamais appelés dans `database.write()`.
 
-Risque accepté : une personne peut bloquer l'identifiant d'une autre, et le blocage peut être renouvelé. L'autre identifiant, pseudonyme ou adresse, permet toujours d'entrer, et le message le conseille à tous. Les sessions déjà ouvertes ne sont pas touchées.
+Risque accepté : une personne peut bloquer l'identifiant d'une autre, et le blocage peut être renouvelé. L'autre identifiant, pseudonyme ou adresse, permet d'entrer s'il n'est pas bloqué lui aussi : chacun se bloque séparément. Le message conseille à tous de l'essayer. Les sessions déjà ouvertes ne sont pas touchées. Les codes de secours de s48 marcheront aussi pendant un blocage (D-160).
 
 ## Files touched
 
 - API : `config.py`, `domain/accounts.py`, `services/{accounts,passwords,limits,context,groups,notifications}.py`, `store/{accounts,access,limits,account_deletions,tables}.py`, `store/migrations/versions/0027_*.py`, `routes/{auth,instance}.py`
 - Correction après la revue : `routes/{texts,errors,labels,decks,cards,groups,exams,me,imports,catalog}.py`, `web/lib/review/outbox.ts`, `AGENTS.md` (par `install.sh`)
+- Correction après la seconde revue : `config.py`, `routes/texts.py`, `web/lib/review/{outbox,ratings}.ts`, `web/app/catalog/{page,catalog-filters}.tsx`, `web/app/decks/data.ts`, `docs/architecture.md`
 - Site : `web/app/sign-in/page.tsx` et son formulaire, `web/app/sign-in/new/`, `web/components/account/{sign-in-link,profile-fields}.tsx`, `web/lib/api/{refusal.ts,openapi.json,schema.ts}`, `web/messages/{fr,en}.json`
 - Tests : les fichiers du tableau, `api/tests/{test_config,test_contract}.py`, `e2e/tests/{password,sign-in,sharing}.spec.ts`, `tests/stack/test_stack.py`
 - Configuration et documents : `.env.example`, `docker-compose.yml`, `docs/{deployment,architecture,prd,stories}.md`, `AGENTS.local.md`, `docs/decisions/164-empreinte-du-mot-de-passe.md` et `docs/decisions/README.md`
@@ -129,6 +131,7 @@ Quatorze tests de plus, soit **25 sur 25**. Les deux qui parlent d'une adresse n
 | Revue : un refus 429 dit combien de secondes attendre, à un compte inconnu aussi | `routes/test_password_door.py` |
 | Revue : un mot de passe bien trop long est refusé sans être lu, même sans passer par les routes | `services/test_sign_in_rules.py` |
 | Revue : un nom reçu, étiquettes comprises, a une taille maximale ; un peu trop long, il garde sa réponse | `routes/test_labels.py` |
+| Seconde revue, dans deux tests qui existaient, sans fonction de plus : une note mal formée ne bloque pas les suivantes, et son âge ne dépasse pas celui du contrat ; un réglage de nom au-dessus de 200 empêche de démarrer | `web/lib/review/outbox.test.ts`, `test_config.py` |
 | Dans un navigateur : créer un deck sans compte, s'inscrire, puis se connecter avec son adresse dans un autre navigateur et rouvrir le deck | `e2e/tests/password.spec.ts` |
 
 - **Une fois, à la fin de l'exécution** : `make check`. `make test-turso`, car la base change. `make test-stack`, car la configuration change.

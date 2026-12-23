@@ -1,13 +1,15 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { createOutbox, type Entry, type Sent } from "./outbox.ts";
+import type { ErrorCode } from "@/lib/api/refusal";
+import { ageInSeconds, createOutbox, type Entry, type Sent } from "./outbox.ts";
 
 const rating = (id: string): Entry => ({ id, card_id: id, part: "front", grade: "good", at: 0 });
 
 /** Une API que l'on coupe et qui retient ce qu'elle reçoit. */
 function setUp(saved?: string) {
   const device = new Map(saved ? [["ratings-to-send", saved]] : []);
-  const api = { down: false, received: [] as string[], refuse: new Set<string>() };
+  const api = { down: false, received: [] as string[], refuse: new Map<string, ErrorCode>() };
   const memory = {
     getItem: (key: string) => device.get(key) ?? null,
     setItem: (key: string, value: string) => void device.set(key, value),
@@ -16,7 +18,8 @@ function setUp(saved?: string) {
     await Promise.resolve();
     if (api.down) return { refusal: { code: "network", limit: 0 } };
     api.received.push("undo" in entry ? `undo ${entry.id}` : entry.id);
-    if (api.refuse.has(entry.id)) return { refusal: { code: "card_not_found", limit: 0 } };
+    const code = api.refuse.get(entry.id);
+    if (code) return { refusal: { code, limit: 0 } };
     return { data: { id: entry.id } as Sent["data"] };
   };
   return { api, device, memory, outbox: createOutbox(() => memory, send) };
@@ -68,14 +71,22 @@ test("a rating undone without network does not count, whether it was received or
 test("a late rating that is refused is counted, and does not block the others", async () => {
   const { api, outbox } = setUp();
   api.down = true;
-  await outbox.deliver(rating("a"));
-  await outbox.deliver(rating("b"));
+  for (const id of ["a", "malformed", "b"]) await outbox.deliver(rating(id));
   api.down = false;
-  api.refuse.add("a");
+  api.refuse.set("a", "card_not_found").set("malformed", "invalid_request");
   await outbox.retry();
 
-  assert.deepEqual(api.received, ["a", "b"]);
-  assert.equal(outbox.state().leftOut, 1);
+  assert.deepEqual(api.received, ["a", "malformed", "b"]);
+  assert.deepEqual(outbox.state(), { waiting: 0, leftOut: 2, recovered: true });
+
+  // Trop vieille pour le contrat : envoyée à l'âge le plus grand, l'API dit alors pourquoi.
+  const contract = JSON.parse(
+    readFileSync(new URL("../api/openapi.json", import.meta.url), "utf8"),
+  );
+  const { maximum } = contract.components.schemas.NewRating.properties.age_seconds;
+  assert.equal(ageInSeconds(0, (maximum + 1) * 1000), maximum);
+  assert.equal(ageInSeconds(0, 90_000), 90);
+  assert.equal(ageInSeconds(90_000, 0), 0);
 });
 
 test("a device that refuses to store anything still sends", async () => {
