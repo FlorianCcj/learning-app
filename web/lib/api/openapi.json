@@ -10539,6 +10539,10 @@
             "type": "boolean",
             "title": "Google Sign In"
           },
+          "share_by_address": {
+            "type": "boolean",
+            "title": "Share By Address"
+          },
           "password_min_chars": {
             "type": "integer",
             "title": "Password Min Chars"
@@ -10604,6 +10608,7 @@
           "fake_sign_in",
           "password_sign_in",
           "google_sign_in",
+          "share_by_address",
           "password_min_chars",
           "min_age",
           "min_age_law",
@@ -11210,7 +11215,7 @@
           "right"
         ],
         "title": "NewAccess",
-        "description": "`to`: an exact pseudonym or an exact address."
+        "description": "`to`: an exact pseudonym. An exact address too, only if the instance says\n`share_by_address`."
       },
       "NewAccount": {
         "properties": {
@@ -11389,7 +11394,7 @@
           "name"
         ],
         "title": "NewGroup",
-        "description": "`invitees`: pseudonyms and addresses, one per line, or separated by commas."
+        "description": "`invitees`: pseudonyms, one per line, or separated by commas. Addresses too, only if the\ninstance says `share_by_address`: elsewhere they are skipped."
       },
       "NewGroupAccess": {
         "properties": {

@@ -108,13 +108,16 @@ def share(
     *,
     now: datetime,
 ) -> None:
-    """To a pseudonym, or to an address, with or without an account: the answer is the same, so
-    that it does not tell who has one (D-62)."""
+    """To a pseudonym. Where the addresses are proven, also to an address (D-163), with or without
+    an account: the answer is the same, so that it does not tell who has one (D-62)."""
     with context.database.write() as session:
         me = require_account(session, person)
         target, mine = reached(session, person, kind, target_id, Right.MANAGE)
         if not can_give(mine.right, right):
             raise Forbidden
+        # Before anyone is looked for: the answer cannot depend on whose address it is.
+        if looks_like_email(to) and not context.settings.share_by_address:
+            raise Refused("share_needs_pseudonym")
         if isinstance(target, Label) and not store.is_shared(session, target, now):
             check_content(session, person, target)
         if looks_like_email(to):

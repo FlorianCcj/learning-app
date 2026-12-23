@@ -42,6 +42,7 @@ Bloquent l'ouverture à de vraies personnes, pas les comptes de test :
 
 À vérifier une fois en ligne :
 - [ ] Installer l'app sur un vrai iPhone et un vrai Android (CA-99).
+- [ ] Partager un deck avec une adresse e-mail est refusé, et l'app demande un pseudonyme (D-163).
 - [ ] `CLIENT_IP_HEADER` : un visiteur ne peut pas le forger (guide, étape 4).
 - [ ] `VERCEL=1` présent à l'exécution : le refus du mode développement en dépend, avec `PUBLIC_URL` (D-152).
 - [ ] Premier administrateur nommé, code d'installation retiré (guide, étape 6).
@@ -200,7 +201,7 @@ Variables de l'environnement **Production** :
 
 En-têtes de sécurité (#29) : sur Vercel, `/api` va droit à l'API, qui envoie elle-même `Content-Security-Policy`, `X-Content-Type-Options`, `Referrer-Policy` et, en production, `Strict-Transport-Security`. Le site envoie aussi `Strict-Transport-Security`. À vérifier une fois en ligne : `curl -sI https://<adresse>/api/version` et `curl -sI https://<adresse>/` montrent ces en-têtes.
 
-Ne pas définir `APP_ENV` ni `AUTH_MODE` : leurs valeurs par défaut, `production` et `password`, sont les seules acceptées en ligne (D-85, D-159). Rien n'est à régler chez Google. Sur Vercel, ou avec une `PUBLIC_URL` qui n'est pas sur la machine, l'app refuse de démarrer en développement (#34). Les autres réglages de [`.env.example`](../.env.example) sont facultatifs ; les ports n'y servent pas.
+Ne pas définir `APP_ENV` ni `AUTH_MODE` : leurs valeurs par défaut, `production` et `password`, sont les seules acceptées en ligne (D-85, D-159). On n'y partage donc que par pseudonyme : aucune adresse n'est vérifiée (D-163). Rien n'est à régler chez Google. Sur Vercel, ou avec une `PUBLIC_URL` qui n'est pas sur la machine, l'app refuse de démarrer en développement (#34). Les autres réglages de [`.env.example`](../.env.example) sont facultatifs ; les ports n'y servent pas.
 
 Ces trois commandes créent un secret et l'enregistrent sans l'afficher :
 

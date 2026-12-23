@@ -104,6 +104,7 @@ export const ERROR_CODES = [
   "republish_needs_admin",
   "right_too_low",
   "separator_invalid",
+  "share_needs_pseudonym",
   "share_with_creator",
   "share_with_self",
   "show_name_missing",

@@ -288,7 +288,7 @@ Une échéance dépassée compte tout de suite, même avant ce passage : les ser
 - **Retaper son mot de passe** : une seule fonction, `confirm_password` (`services/accounts.py`), avec `confirmed_account` au moment d'écrire. Ses essais sont comptés par personne, à part de la connexion, avec les mêmes réglages : un tiers qui bloque la connexion n'empêche pas de changer de mot de passe, et changer ne lève pas ce blocage. Une personne qui tient une session ouverte du compte peut, elle, bloquer le changement, et recommencer (risque accepté, s47).
 - **Codes de secours** (D-160, D-165) : donnés à l'inscription, relus ou renouvelés en retapant son mot de passe. Un code ouvre le compte avec un nouveau mot de passe. Toute la série est remplacée quand un code sert, quand le mot de passe change ou à la demande. Ils sont chiffrés avec une clé par compte, tirée de `SESSION_SECRET` : changer ce secret les rend illisibles, et l'app le dit à qui veut les revoir. Le code est vérifié et remplacé dans une seule transaction, après le calcul de l'empreinte : envoyé deux fois au même instant, il ne sert qu'une fois. Tous les refus sont les mêmes, après le même calcul et le même nombre de requêtes. Ses essais sont comptés par adresse IP, à part de la connexion, et jamais par compte : un tiers bloquerait la personne. Qui trouve un code et connaît le pseudonyme prend le compte sans délai (risque accepté, D-160). Les réponses qui portent des codes interdisent le cache.
 - **Administrateurs** (D-161, D-162, D-166) : le rôle est une ligne de `administrators`, relue à chaque demande par une seule fonction, `is_admin` (`services/administrators.py`). Il suit le compte, pas le pseudonyme. Le premier s'obtient en saisissant `INSTALL_CODE` à l'adresse `/me/administrator`, vers laquelle l'app ne mène pas. Le code est vérifié, marqué comme utilisé et échangé contre le rôle dans une seule transaction : il ne sert qu'une fois, même envoyé par deux personnes au même instant. L'empreinte des codes utilisés est un SHA-256 sans clé, pour que changer `SESSION_SECRET` ne les fasse pas oublier. Un code faux, déjà utilisé ou absent de la configuration donne la même réponse. Les essais sont comptés par compte, à part, avec les réglages de la connexion. Qui tient une session ouverte du compte peut le bloquer, qui crée plusieurs comptes a cinq essais avec chacun, et qui vole le code avant son usage devient administrateur (risques acceptés, s49). Un administrateur traite aussi les signalements de ses propres decks (D-162). Pour les autres créateurs, le seul contrôle est `is_admin`. `deck_creator_id` et `former_creator_ids` restent écrites pour la version précédente (D-145), mais plus aucune règle ne les lit. Il est donc juge de ses decks, sans trace de sa décision (risque accepté, s52).
-- **Adresse e-mail** : elle ne sert qu'à un compte. L'app n'envoie pas d'e-mail, donc une adresse tapée à l'inscription n'est pas vérifiée : elle n'ouvre ni partage, ni invitation, ni notification (D-163). Seule compte l'adresse d'un compte qui a un identifiant Google (`verified_email`).
+- **Adresse e-mail** : elle ne sert qu'à un compte. L'app n'envoie pas d'e-mail, donc une adresse tapée à l'inscription n'est pas vérifiée : elle n'ouvre ni partage, ni invitation, ni notification (D-163). Seule compte l'adresse d'un compte qui a un identifiant Google (`verified_email`). On ne partage et on n'invite avec une adresse que si `share_by_address` est vrai. L'API le tire de `AUTH_MODE` (`google` ou `mock`) et le dit au site. Sinon, un partage est refusé par `share_needs_pseudonym`, après les droits et avant toute lecture d'une personne ; dans une liste, l'adresse est une ligne non reconnue. Les invitations par adresse déjà en base restent annulables et s'effacent seules, à leur date.
 - **Google**, hors production pour l'instant, par OpenID Connect (`httpx` et `joserfc`), avec PKCE, et les seules portées `openid email`. Nom et photo ne sont pas demandés (D-63). Une adresse non vérifiée par Google est refusée.
 - **Première connexion avec Google** : rien n'est écrit en base avant l'âge déclaré et le pseudonyme choisi (D-89). D'ici là, l'identité tient dans un cookie chiffré de 15 minutes.
 - **Session** : un identifiant aléatoire de 256 bits dans un cookie `HttpOnly`, `Secure`, `SameSite=Lax`. La base n'en garde que l'empreinte. Se déconnecter la supprime ; changer son mot de passe, avec ou sans code de secours, les supprime toutes.
@@ -306,7 +306,7 @@ Essai du 2026-12-20 sur une copie du site : les 14 scripts de la page portent le
 | Risque | Réponse |
 |--------|---------|
 | Deviner un code d'invitation | 8 caractères sans ambiguïté (plus de 800 milliards de combinaisons) et nombre d'essais limité |
-| Savoir si une adresse a un compte | Même réponse, même statut dans tous les cas (D-62, D-116), à la connexion aussi. Seule l'inscription dit qu'une adresse est prise (D-159) |
+| Savoir si une adresse a un compte | Même réponse, même statut dans tous les cas (D-62, D-116), à la connexion aussi. Sans Google, partager avec une adresse est refusé avant de la chercher (D-163). Seule l'inscription dit qu'une adresse est prise (D-159) |
 | Deviner un mot de passe | 16 caractères au moins, essais limités par identifiant saisi, ou par personne quand elle est connectée ; connexions, inscriptions, changements de mot de passe et demandes de codes de secours limités par adresse IP |
 | Deviner un code de secours | 16 caractères, environ 79 bits, et essais limités par adresse IP |
 | Deviner le code d'installation | 32 caractères au moins en production, tiré au hasard, et essais limités par compte |
@@ -321,14 +321,14 @@ Les jetons des liens de lecture et d'invitation sont gardés en clair en base, p
 
 | Donnée | Pourquoi | Durée |
 |--------|----------|-------|
-| Identifiant Google, e-mail | Se connecter, recevoir un partage | Jusqu'à l'effacement du compte |
+| Identifiant Google, e-mail | Se connecter ; avec Google seulement, recevoir un partage | Jusqu'à l'effacement du compte |
 | Empreinte du mot de passe | Se connecter | Idem |
 | Codes de secours, chiffrés | Retrouver son compte sans mot de passe | Idem, ou jusqu'à la série suivante |
 | Rôle d'administrateur | Traiter les signalements | Idem |
 | Pseudonyme | Être reconnu des autres | Idem |
 | Nom, prénom (facultatifs) | Être reconnu dans un groupe, si la personne le choisit | Idem |
 | Date de la déclaration d'âge | Prouver qu'elle a été faite | Idem |
-| Adresse d'une personne invitée sans compte | Activer le partage | 30 jours (défaut) |
+| Adresse d'une personne invitée sans compte, avec Google seulement | Activer le partage | 30 jours (défaut) |
 | Progression | Réviser | Jusqu'à l'effacement, ou la remise à zéro |
 | Historique des notes | Annuler, ne pas compter deux fois, montrer l'évolution, à soi et à qui enseigne au groupe (D-139) | 365 jours (défaut, D-138) |
 | Signalements | Traiter et justifier | 1 an après la décision (défaut) |

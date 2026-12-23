@@ -59,7 +59,8 @@ class AccessesAnswer(BaseModel):
 
 
 class NewAccess(BaseModel):
-    """`to`: an exact pseudonym or an exact address."""
+    """`to`: an exact pseudonym. An exact address too, only if the instance says
+    `share_by_address`."""
 
     to: str = Field(max_length=EMAIL_MAX_CHARS)
     right: RightName
