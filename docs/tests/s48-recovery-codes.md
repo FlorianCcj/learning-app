@@ -1,5 +1,5 @@
 ---
-validated: no
+validated: yes
 validated by: reviewer
 ---
 # Acceptance tests — s48-recovery-codes
@@ -25,7 +25,7 @@ logic. With a trial implementation of the plan, outside the repository, the ten 
 the Turso server: none forbids what the plan asks. Forty-one faults were put in it one at a time:
 thirty-nine turned a test red, two did not (1 and 2 below).
 
-1. **major, open, blocks the freeze** — `api/tests/routes/test_recovery_routes.py:143` (AC3), the case
+1. **major, closed by a421ff8** (see the second review below) — `api/tests/routes/test_recovery_routes.py:143` (AC3), the case
    "code of someone else" does not test what it says. Its code belongs to lou, whose codes are kept
    under another secret: they are unreadable here, so they are refused for that, whoever types them.
    With the rule "a code only opens its own account" removed from the trial implementation, the ten
@@ -38,7 +38,7 @@ thirty-nine turned a test red, two did not (1 and 2 below).
 3. **note, nothing to do here** — `api/tests/test_contract.py`, not frozen, is red at this commit: the
    skeletons bring new secret fields, which task 6 of the plan declares.
 
-### Correction by the implementer, 2026-12-23 — to be reviewed
+### Correction by the implementer, 2026-12-23
 
 Finding 1: the case "code of someone else" now takes the code of zoe, a fourth person who signs up
 under the same secret. At the end of the refusals, the same code opens her own account: it was
@@ -48,3 +48,18 @@ readable, and good. No test more, and nothing else changed.
   server. When the code of any account opens every account that has codes, AC3 turns red, on that case
   alone; before the correction, the ten stayed green.
 - Red run on the skeletons: 10 failed, each on its assertion.
+
+### Second review, a421ff8, 2026-12-23
+
+Judged: `git diff cb02c4b a421ff8 -- api/`, and its effect on AC3. Finding 1 is **closed**, and the ten
+tests can be frozen.
+
+- The fault of finding 1, replayed: AC3 turns red, on "code of someone else" alone, which gets a 200.
+  The ten faults on the refusals and the limit replayed with it still turn AC3 red.
+- The correct trial implementation passes the ten tests, on SQLite and on the Turso server.
+- The last assertion, zoe with her own code, only asks what AC2 asks. It comes after the comparison of
+  the refusals and shows that her code was good; the limit is counted on other addresses.
+- Red run in the worktree: 10 failed, each on its assertion.
+
+**The frozen version is the one of a421ff8**, not of cb02c4b: later checks of the freeze compare with
+a421ff8.
