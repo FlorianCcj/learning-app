@@ -405,6 +405,7 @@
     "sign_in_expired": "La connexion a pris trop de temps. Recommencez.",
     "sign_in_failed": "La connexion avec Google n'a pas abouti. Réessayez.",
     "sign_in_wrong": "Aucun compte ne correspond à cet identifiant et à ce mot de passe. Vérifiez les deux.",
+    "sign_up_unanswered": "La réponse n'est pas arrivée. Votre compte est peut-être déjà créé : essayez de vous connecter.",
     "too_many_cards": "Ce fichier a trop de cartes : {limit, number} au plus. Découpez-le et importez-le en plusieurs fois.",
     "too_many_labels": "Trop d'étiquettes à la fois : {limit, number} au plus, en comptant celles de chaque carte. Importez le fichier en plusieurs parties, ou retirez des étiquettes.",
     "too_many_public_tags": "Trop d'étiquettes publiques : {limit, number} au plus.",
