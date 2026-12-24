@@ -565,6 +565,8 @@
     "about": "If you forget your password, one of these codes lets you choose another one.",
     "copy": "Copy the codes",
     "copied": "Codes copied",
+    "copyTitle": "{app}, recovery codes",
+    "pasteNow": "Paste them now where you will find them again: a password manager, a locked note, or paper.",
     "keep": "A single code is enough to enter your account, right away: keep them like a password.",
     "several": "As soon as one code is used, the whole set is replaced. Having several lets you keep them in several places.",
     "lost": "Without your password or one of these codes, your account and your decks are lost: nobody can give them back to you.",

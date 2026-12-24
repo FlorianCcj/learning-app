@@ -23,7 +23,8 @@ test("mot de passe oublié : un code de secours me rend mon compte, ailleurs", a
   await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.getByRole("button", { name: "Copier les codes" }).click();
   await expect(page.getByRole("button", { name: "Codes copiés" })).toBeVisible();
-  const copied = (await page.evaluate(() => navigator.clipboard.readText())).split("\n");
+  // Sans la première ligne, qui nomme l'app.
+  const [, ...copied] = (await page.evaluate(() => navigator.clipboard.readText())).split("\n");
   expect(copied).toEqual(await codesOf(page).allTextContents());
   await page.getByRole("button", { name: "Continuer" }).click();
   await expect(page).toHaveURL(/\/me\/profile$/);
