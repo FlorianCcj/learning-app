@@ -10,10 +10,20 @@ import { Button } from "@/components/ui/button";
 import { TextField } from "@/components/ui/field";
 import { Message } from "@/components/ui/message";
 import { browserApi } from "@/lib/api/browser";
-import { attempt, fieldOf, unanswered } from "@/lib/api/refusal";
+import { attempt, fieldOf, unanswered, type Refusal } from "@/lib/api/refusal";
 import type { components } from "@/lib/api/schema";
+import { isOneRecoveryCode } from "@/lib/recovery-code";
 import { useErrorText } from "@/lib/use-error-text";
 import { useSend } from "@/lib/use-send";
+
+const NAMES = ["recovery_code", "password"] as const;
+
+/** Montre ce qu'il faut corriger : le champ, ou le haut du formulaire, où s'affiche le reste. */
+function showRefusal(form: HTMLFormElement, refusal: Refusal) {
+  const field = fieldOf(refusal, NAMES);
+  if (field) (form.elements.namedItem(field) as HTMLInputElement).focus();
+  else form.scrollIntoView();
+}
 
 type Recovered = components["schemas"]["SignedInWithCodes"];
 type FormProps = { minChars: number; destination?: string };
@@ -62,25 +72,30 @@ function RecoveryForm({
   const errorText = useErrorText();
   const { onSubmit, refusal } = useSend(async ({ currentTarget: form }) => {
     const typed = new FormData(form);
+    const code = String(typed.get("recovery_code"));
+    if (!isOneRecoveryCode(code)) {
+      // Toute la série collée, par exemple : la réponse de l'API ne dirait pas quoi corriger.
+      const refusal: Refusal = { code: "recovery_code_invalid", limit: 0 };
+      showRefusal(form, refusal);
+      return refusal;
+    }
     const { data, refusal } = await attempt(
       browserApi.POST("/api/auth/recovery", {
         body: {
           identifier: String(typed.get("identifier")),
-          recovery_code: String(typed.get("recovery_code")),
+          recovery_code: code,
           new_password: String(typed.get("password")),
           destination,
         },
       }),
     );
     if (refusal) {
-      const field = fieldOf(refusal, ["password"]);
-      if (field) (form.elements.namedItem(field) as HTMLInputElement).focus();
-      else form.scrollIntoView();
+      showRefusal(form, refusal);
       return unanswered(refusal, "recovery_unanswered");
     }
     onRecovered(data);
   });
-  const field = fieldOf(refusal, ["password"]);
+  const field = fieldOf(refusal, NAMES);
   const error = refusal && errorText(refusal);
 
   return (
@@ -99,6 +114,7 @@ function RecoveryForm({
         name="recovery_code"
         label={t("code")}
         hint={t("aboutCode")}
+        error={field === "recovery_code" && error}
         autoComplete="off"
         autoCapitalize="none"
         autoCorrect="off"
@@ -109,7 +125,7 @@ function RecoveryForm({
         showLabel={password("showNew")}
         autoComplete="new-password"
         hint={account("aboutPassword", { min: minChars })}
-        error={field && error}
+        error={field === "password" && error}
       />
       <div>
         <Button type="submit">{t("recover")}</Button>

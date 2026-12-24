@@ -388,6 +388,7 @@
     "reading_link_used_up": "This link was already opened by as many people as planned.",
     "reading_link_uses": "Between 1 and {limit} people.",
     "reading_links_disabled": "Reading links are turned off: use without an account is closed.",
+    "recovery_code_invalid": "One code at a time: 16 letters and digits.",
     "recovery_unanswered": "The answer did not arrive. Your password may already be changed: try to sign in with the new one. If that fails, start again here.",
     "recovery_wrong": "No account matches this username or address and this code. Check both. A code that was used or replaced no longer works.",
     "removal_not_found": "This deck was not taken out.",

@@ -96,6 +96,7 @@ export const ERROR_CODES = [
   "reading_link_used_up",
   "reading_link_uses",
   "reading_links_disabled",
+  "recovery_code_invalid",
   "recovery_unanswered",
   "recovery_wrong",
   "removal_not_found",

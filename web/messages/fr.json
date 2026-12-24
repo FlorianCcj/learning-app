@@ -388,6 +388,7 @@
     "reading_link_used_up": "Ce lien a déjà été ouvert par le nombre de personnes prévu.",
     "reading_link_uses": "Entre 1 et {limit} personnes.",
     "reading_links_disabled": "Les liens de lecture sont désactivés : l'usage sans compte est fermé.",
+    "recovery_code_invalid": "Un seul code à la fois : 16 lettres et chiffres.",
     "recovery_unanswered": "La réponse n'est pas arrivée. Votre mot de passe est peut-être déjà changé : essayez de vous connecter avec le nouveau. Sinon, recommencez ici.",
     "recovery_wrong": "Aucun compte ne correspond à cet identifiant et à ce code. Vérifiez les deux. Un code déjà utilisé ou remplacé ne marche plus.",
     "removal_not_found": "Ce deck n'a pas été retiré.",
