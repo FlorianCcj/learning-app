@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { CheckboxField, TextField } from "@/components/ui/field";
 import { Message } from "@/components/ui/message";
 import { browserApi } from "@/lib/api/browser";
-import { attempt, fieldOf, type Refusal } from "@/lib/api/refusal";
+import { attempt, fieldOf, unanswered, type Refusal } from "@/lib/api/refusal";
 import type { components } from "@/lib/api/schema";
 import { useErrorText } from "@/lib/use-error-text";
 import { useSend } from "@/lib/use-send";
@@ -45,7 +45,7 @@ export function SignUpForm({ instance, destination, onCreated }: Props) {
     );
     if (refusal) {
       showRefusal(form, refusal);
-      return refusal;
+      return unanswered(refusal, "sign_up_unanswered");
     }
     onCreated(data);
   });
