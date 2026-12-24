@@ -1,6 +1,6 @@
 ---
-validated: no
-validated by:
+validated: yes
+validated by: reviewer
 ---
 # Acceptance tests — s54-fix-recovery-messages
 
@@ -55,3 +55,36 @@ correct trial only.
   answer that the page never receives: without this, the person would already be signed in.
 - The tests read a short part of each text, and only the French one. The English texts and the full
   wording are left to the `UI check`.
+
+## Findings
+
+Review of b7d867c, 2026-12-24, in tests mode. `ztp-gate` is not installed: its check was done by hand.
+One row per criterion AC1 to AC5, one test for each of AC1, AC2, AC3 and AC5, a `UI check` for AC4, none
+beyond the plan; 5 tests planned for a budget of 25. The commit holds this record and the spec only.
+
+- **Red run replayed** on the unchanged product code, desktop size: 4 failed, each on the assertion
+  of the table above.
+- **Nothing forbids the plan**: with a trial of tasks 2, 3, 4 and 6 outside the repository, deleted
+  since, the four tests pass six times in a row at both sizes (48 of 48), run in parallel. Each one
+  makes its own accounts: neither the order nor the other tests matter.
+- **Sixteen faults** put in this trial, all red, each on the test of its criterion:
+
+| Test | Faults |
+|---|---|
+| AC1 | The message on one screen only; the form hidden; a link to the profile; shown to an account without a password |
+| AC2 | No focus; the error at the top; the request sent all the same; an empty field let through; several whole codes accepted; 15 characters accepted |
+| AC3 | The text shown before the copy; no first line; an empty line after it |
+| AC5 | The old text; the code `network` no longer shown; a link that forgets the page asked for |
+
+No critical, no major. Two notes and a minor, nothing to change in the frozen file:
+
+1. **note** — read, not tried: no test here sees that the text of #76 leaves when a second copy fails,
+   nor that `recovery_wrong` stays at the top of the form (`recovery-messages.spec.ts:119` and `:67`).
+   Both are decisions of the plan, not criteria: to look at in the `UI check`.
+2. **note** — AC2 types a good code in lower case with spaces only. The typographic dash and the
+   non-breaking space belong to `web/lib/recovery-code.test.ts`, still to write with task 3. The final review
+   must find it: it carries the point everything turns on.
+3. **minor** — four browser scenarios where the doctrine asks for one per story. The plan gives the
+   reason (independent defects, no other layer shows these screens) and it holds.
+
+**The frozen version is the one of b7d867c.**
