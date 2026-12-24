@@ -4,6 +4,13 @@ validated: yes
 
 # Design — s48-recovery-codes
 
+> **Changé le 2026-12-24 par `s54-fix-recovery-messages`.** Le texte plus bas garde l'état d'origine. Les textes et les raisons sont dans `docs/plans/s54-fix-recovery-messages.md`.
+>
+> - **Copier les codes** : la copie commence par une ligne qui nomme l'app, jamais le compte. Sous le bouton, un texte dit alors de les coller tout de suite, et où.
+> - **Mot de passe oublié** : le début dit d'où viennent les codes. Le texte du bas dit que l'app n'envoie pas d'e-mail, en taille ordinaire. Autre chose qu'un seul code de 16 caractères est refusé sous le champ, avant l'envoi.
+> - **Créer un compte, Mot de passe oublié** : un message en haut le dit à qui est déjà connecté avec un mot de passe, avec un lien vers ses codes.
+> - **Créer un compte** : sans réponse de l'API, l'erreur dit que le compte existe peut-être déjà.
+
 Maquette : `mockup.html`, 28 états, à ouvrir dans un navigateur. On passe d'un état à l'autre en cliquant dans l'écran, ou par le menu « État ». D'autres menus changent le style, le mode, la largeur et la langue.
 C'est une référence, pas du code à copier : les écrans se construisent avec les composants de `web/components`. Tous les codes y sont faux.
 
