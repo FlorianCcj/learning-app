@@ -17,12 +17,14 @@ type Props = {
 /** Les codes de secours, à copier, et ce qu'il faut savoir pour les garder (D-160). */
 export function RecoveryCodes({ codes, seeAgain }: Props) {
   const t = useTranslations("RecoveryCodes");
+  const app = useTranslations("App");
   const errorText = useErrorText();
   const [copied, setCopied] = useState(false);
   const { run: copy, refusal } = useAction(async () => {
     try {
-      // Les codes seuls : un papier perdu ne dit pas à qui est le compte.
-      await navigator.clipboard.writeText(codes.join("\n"));
+      // L'app, pour s'y retrouver plus tard. Pas le compte : un papier perdu ne dit pas à qui il est.
+      const title = t("copyTitle", { app: app("name") });
+      await navigator.clipboard.writeText([title, ...codes].join("\n"));
     } catch {
       setCopied(false);
       return { code: "copy_failed", limit: 0 };
@@ -41,13 +43,21 @@ export function RecoveryCodes({ codes, seeAgain }: Props) {
             </li>
           ))}
         </ul>
-        <Button variant="secondary" onClick={copy}>
-          {copied ? t("copied") : t("copy")}
-        </Button>
-        {/* Le bouton change de texte sans que les lecteurs d'écran le disent. */}
-        <span role="status" className="sr-only">
-          {copied && t("copied")}
-        </span>
+        <div>
+          <Button variant="secondary" onClick={copy}>
+            {copied ? t("copied") : t("copy")}
+          </Button>
+          {/* Toujours là : un lecteur d'écran n'annonce que ce qui y change. Il ne dit pas que le
+              bouton a changé de texte. */}
+          <div role="status">
+            {copied && (
+              <>
+                <span className="sr-only">{t("copied")}</span>
+                <p className="mt-4">{t("pasteNow")}</p>
+              </>
+            )}
+          </div>
+        </div>
         {refusal && <Message kind="error">{errorText(refusal)}</Message>}
       </Card>
       <div className="flex flex-col gap-2">

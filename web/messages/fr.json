@@ -565,6 +565,8 @@
     "about": "Si vous oubliez votre mot de passe, un de ces codes permet d'en choisir un autre.",
     "copy": "Copier les codes",
     "copied": "Codes copiés",
+    "copyTitle": "{app}, codes de secours",
+    "pasteNow": "Collez-les maintenant là où vous les retrouverez : gestionnaire de mots de passe, note protégée, ou papier.",
     "keep": "Un seul code suffit pour entrer dans votre compte, tout de suite : gardez-les comme un mot de passe.",
     "several": "Dès qu'un code a servi, toute la série est remplacée. En avoir plusieurs permet de les ranger à plusieurs endroits.",
     "lost": "Sans votre mot de passe ni un de ces codes, votre compte et vos decks sont perdus : personne ne peut vous les rendre.",
