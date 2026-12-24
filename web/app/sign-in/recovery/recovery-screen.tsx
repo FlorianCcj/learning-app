@@ -56,7 +56,7 @@ export function RecoveryScreen({ minChars, signedIn, destination }: Props) {
       {signedIn && <SignedInNotice />}
       <p>{t("aboutForgotten")}</p>
       <RecoveryForm minChars={minChars} destination={destination} onRecovered={setRecovered} />
-      <p className="text-sm text-muted">{t("noCode")}</p>
+      <p>{t("noCode")}</p>
     </Screen>
   );
 }
