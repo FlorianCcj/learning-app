@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { CodesScreen } from "@/components/account/codes-screen";
 import { PasswordField } from "@/components/account/password-field";
+import { SignedInNotice } from "@/components/account/signed-in-notice";
 import { Screen } from "@/components/screen";
 import { Button } from "@/components/ui/button";
 import { TextField } from "@/components/ui/field";
@@ -15,10 +16,14 @@ import { useErrorText } from "@/lib/use-error-text";
 import { useSend } from "@/lib/use-send";
 
 type Recovered = components["schemas"]["SignedInWithCodes"];
-type Props = { minChars: number; destination?: string };
+type FormProps = { minChars: number; destination?: string };
+type Props = FormProps & {
+  /** Avec un compte qui a un mot de passe, donc des codes à revoir. */
+  signedIn: boolean;
+};
 
 /** Un code de secours et un nouveau mot de passe, puis la nouvelle série de codes (D-160). */
-export function RecoveryScreen({ minChars, destination }: Props) {
+export function RecoveryScreen({ minChars, signedIn, destination }: Props) {
   const t = useTranslations("RecoveryCodes");
   const account = useTranslations("Account");
   const [recovered, setRecovered] = useState<Recovered>();
@@ -38,6 +43,7 @@ export function RecoveryScreen({ minChars, destination }: Props) {
       title={t("forgotten")}
       back={{ href: `/sign-in${wanted}`, label: account("signInTitle") }}
     >
+      {signedIn && <SignedInNotice />}
       <p>{t("aboutForgotten")}</p>
       <RecoveryForm minChars={minChars} destination={destination} onRecovered={setRecovered} />
       <p className="text-sm text-muted">{t("noCode")}</p>
@@ -49,7 +55,7 @@ function RecoveryForm({
   minChars,
   destination,
   onRecovered,
-}: Props & { onRecovered: (recovered: Recovered) => void }) {
+}: FormProps & { onRecovered: (recovered: Recovered) => void }) {
   const t = useTranslations("RecoveryCodes");
   const account = useTranslations("Account");
   const password = useTranslations("Password");
