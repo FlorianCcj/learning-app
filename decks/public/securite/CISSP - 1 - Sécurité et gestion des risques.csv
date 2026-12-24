@@ -1,0 +1,140 @@
+#separator:Semicolon
+#html:false
+#deck:CISSP - 1 - Sécurité et gestion des risques
+#public tags:Sécurité SI, CISSP
+#deck labels:couverture à vérifier
+#tags column:3
+Cite les 4 règles du code d'éthique ISC2, dans l'ordre.;"1. Protéger la société
+2. Agir avec honneur et dans la loi
+3. Servir avec compétence
+4. Faire avancer la profession";cissp
+Deux règles d'éthique se contredisent : laquelle suivre ?;La première dans l'ordre : la société d'abord.;cissp
+Cite les 5 piliers de la sécurité de l'information.;Confidentialité, intégrité, disponibilité, authenticité, non-répudiation.;cissp
+Quel est le contraire de CIA ?;DAD : divulgation, altération, destruction.;cissp
+Que veut dire AAA ?;Authentification, autorisation, traçabilité (accounting).;cissp
+Due care ou due diligence : quelle différence ?;"Due diligence : s'informer et vérifier
+Due care : agir comme une personne prudente";cissp
+Plan stratégique, tactique, opérationnel : quelle durée ?;"Stratégique : environ 5 ans
+Tactique : environ 1 an
+Opérationnel : court terme";cissp
+Cite 4 types d'enquêtes.;Administrative, pénale, civile, réglementaire.;cissp
+Enquête pénale ou civile : quel niveau de preuve ?;"Pénale : au-delà du doute raisonnable
+Civile : le plus probable";cissp
+Droit d'auteur, brevet, marque, secret : que protègent-ils ?;"Auteur : une œuvre
+Brevet : une invention
+Marque : un nom ou logo
+Secret : une information gardée";cissp
+Combien de temps dure un brevet en général ?;20 ans;cissp
+Que limitent les règles d'import et d'export ?;Le transfert de technologies sensibles, comme le chiffrement.;cissp
+Politique, standard, baseline, procédure, guide : lequel n'est pas obligatoire ?;Le guide (guideline).;cissp
+Continuité : quelle est la première étape ?;Définir le périmètre, puis l'analyse d'impact (BIA).;cissp
+Que donne une BIA ?;Les activités critiques, le MTD, le RTO et le RPO.;cissp
+Cite 4 mesures liées au personnel.;Vérification à l'embauche, accord de confidentialité, congés obligatoires, rotation des postes.;cissp
+À quoi servent les congés obligatoires ?;À découvrir une fraude pendant l'absence.;cissp
+Que faire d'abord lors d'un licenciement ?;Couper les accès au bon moment.;cissp
+Menace, vulnérabilité, risque : quelle différence ?;"Menace : ce qui peut nuire
+Vulnérabilité : la faiblesse
+Risque : la chance que l'une exploite l'autre";cissp
+Comment calcule-t-on l'ALE ?;ALE = SLE × ARO;cissp
+Comment calcule-t-on la SLE ?;Valeur de l'actif × facteur d'exposition;cissp
+Actif 100 000 €, exposition 30 %, 1 fois tous les 2 ans : quelle ALE ?;15 000 € par an (30 000 × 0,5);cissp
+Comment calculer la valeur d'une mesure ?;ALE avant − ALE après − coût annuel de la mesure;cissp
+Cite les 4 réponses au risque.;Réduire, transférer, éviter, accepter.;cissp
+Cite 7 types de contrôles.;Préventif, dissuasif, détectif, correctif, de reprise, compensatoire, directif.;cissp
+Cite les étapes du NIST RMF.;Préparer, catégoriser, choisir, mettre en œuvre, évaluer, autoriser, surveiller.;cissp
+Que veut dire STRIDE ?;Usurpation, altération, répudiation, divulgation, déni de service, élévation de privilège.;cissp
+À quoi sert STRIDE ?;À trouver les menaces d'un système.;cissp
+Que veut dire PASTA ?;Une méthode de modélisation des menaces en 7 étapes, centrée sur le risque.;cissp
+Que veut dire DREAD ?;Un barème de menace : dommage, reproductibilité, exploitabilité, utilisateurs touchés, facilité de découverte.;cissp
+Risque de la chaîne d'approvisionnement : cite 3 exemples.;Produit contrefait, implant caché, fournisseur piraté.;cissp
+Qu'est-ce qu'un SBOM ?;La liste des composants d'un logiciel.;cissp
+Qu'est-ce que l'ingénierie sociale ?;Manipuler une personne pour obtenir un accès ou une information.;cissp
+Phishing, spear phishing, whaling : quelle différence ?;"Phishing : en masse
+Spear : personne ciblée
+Whaling : dirigeant";cissp
+Qu'est-ce que le prétexte (pretexting) ?;Inventer une histoire crédible pour tromper.;cissp
+Comment mesurer l'efficacité d'une sensibilisation ?;Par les comportements, comme avec un faux phishing.;cissp
+Que faire si un employeur demande un acte contraire à l'éthique ISC2 ?;Refuser. La société et l'intérêt commun passent avant l'employeur.;cissp
+Qui peut porter plainte pour la règle d'éthique sur l'employeur (principals) ?;Seulement un employeur ou un client de la personne.;cissp
+Cite 4 questions d'éthique liées à l'IA.;Biais, transparence, vie privée, responsabilité humaine.;cissp
+Authenticité ou non-répudiation : quelle différence ?;"Authenticité : la source est vraie
+Non-répudiation : elle ne peut pas nier";cissp
+Fusion ou rachat d'entreprise : que faire en sécurité ?;Évaluer les risques de l'autre société avant de relier les réseaux.;cissp
+Cession d'une activité : quel est le risque principal ?;Laisser partir des données ou garder des accès ouverts.;cissp
+Que fait un comité de gouvernance ?;Il fixe les priorités et vérifie que la sécurité sert l'activité.;cissp
+Responsable final (accountable) ou chargé de faire (responsible) ?;"Accountable : répond du résultat, une seule personne
+Responsible : fait le travail";cissp
+ISO 27001 ou ISO 27002 : quelle différence ?;"27001 : exigences certifiables
+27002 : conseils sur les mesures";cissp
+NIST SP 800-53 : que contient-il ?;Un catalogue de mesures de sécurité et de vie privée.;cissp
+NIST SP 800-37 : que décrit-il ?;Le cadre de gestion des risques (RMF).;cissp
+NIST SP 800-30 : que décrit-il ?;La conduite d'une analyse de risque.;cissp
+COBIT : sur quoi porte-t-il ?;La gouvernance de l'informatique.;cissp
+SABSA : sur quoi porte-t-il ?;L'architecture de sécurité, à partir des besoins métier.;cissp
+FedRAMP : à quoi sert-il ?;À autoriser des services cloud pour l'administration américaine.;cissp
+HIPAA : que protège-t-elle ?;Les données de santé aux États-Unis.;cissp
+GLBA : qui vise-t-elle ?;Les institutions financières américaines.;cissp
+SOX : que protège-t-elle ?;La fiabilité des comptes des sociétés cotées aux États-Unis.;cissp
+FERPA et COPPA : que protègent-elles ?;"FERPA : dossiers scolaires
+COPPA : enfants de moins de 13 ans en ligne";cissp
+CCPA : que donne-t-elle ?;Des droits sur leurs données aux habitants de Californie.;cissp
+PIPL et POPIA : quels pays ?;"PIPL : Chine
+POPIA : Afrique du Sud";cissp
+RGPD : quel délai pour notifier une violation à l'autorité ?;72 heures après en avoir eu connaissance.;cissp
+RGPD : quelle est l'amende maximale ?;20 millions d'euros ou 4 % du chiffre d'affaires mondial, le plus élevé.;cissp
+Flux de données hors de l'Union européenne : cite 3 bases possibles.;Décision d'adéquation, clauses contractuelles types, règles d'entreprise (BCR).;cissp
+CFAA : que punit-elle ?;L'accès non autorisé à un ordinateur, aux États-Unis.;cissp
+DMCA : que protège-t-elle ?;Le droit d'auteur numérique. Elle interdit de contourner une protection.;cissp
+Arrangement de Wassenaar : que contrôle-t-il ?;L'export d'armes et de biens à double usage, dont le chiffrement.;cissp
+Cite 4 types de licences logicielles.;Contrat signé, à l'ouverture (shrink-wrap), par clic, cloud.;cissp
+Secret commercial : comment le garder protégé ?;Le garder secret, avec accès limité et accords de confidentialité.;cissp
+Marque : combien de temps dure sa protection ?;10 ans, renouvelable sans limite.;cissp
+Enquête administrative : quel est son but ?;Régler un problème interne, comme le non-respect d'une règle.;cissp
+Enquête réglementaire : qui la mène ?;Une autorité publique ou un régulateur.;cissp
+Preuve au pénal ou au civil : quel niveau ?;"Pénal : au-delà du doute raisonnable
+Civil : plus probable que non";cissp
+Quels documents de sécurité sont obligatoires ?;Politiques, standards, baselines et procédures. Les guides sont des conseils.;cissp
+Quelles sont les étapes d'un plan de continuité ?;Cadrage, BIA, stratégie, approbation et mise en œuvre, tests et mise à jour.;cissp
+Première étape du plan de continuité ?;Obtenir le soutien de la direction et fixer le périmètre.;cissp
+MTD, RTO, WRT : quel lien ?;RTO + WRT ne doit pas dépasser le MTD.;cissp
+Que veut dire WRT ?;Work Recovery Time : le temps pour vérifier et reprendre après la remise en route.;cissp
+Dépendance externe dans un plan de continuité : donne un exemple.;L'électricité, l'opérateur télécom, un fournisseur cloud.;cissp
+Vérification des antécédents : quand la faire ?;Avant l'embauche, selon la loi et le poste.;cissp
+NDA et NCA : quelle différence ?;"NDA : ne pas divulguer
+NCA : ne pas travailler pour un concurrent";cissp
+Changement de poste : que faire des accès ?;Retirer les anciens avant ou en donnant les nouveaux.;cissp
+Licenciement hostile : quand couper les accès ?;Au moment de l'annonce, ou juste avant.;cissp
+SLA, MOU, ISA : quelle différence ?;"SLA : niveau de service
+MOU : intention commune
+ISA : règles d'interconnexion";cissp
+Analyse qualitative ou quantitative : quelle différence ?;"Qualitative : jugement, échelles
+Quantitative : chiffres et argent";cissp
+Méthode Delphi : en quoi consiste-t-elle ?;Des experts répondent de façon anonyme, en plusieurs tours, jusqu'à l'accord.;cissp
+Risque total et risque résiduel : quelles formules ?;"Total = menace × vulnérabilité × valeur
+Résiduel = total − effet des mesures";cissp
+ALE avant 50 000 €, après 10 000 €, mesure 15 000 € par an : quel gain ?;25 000 € par an;cissp
+Assurance cyber : quelle réponse au risque ?;Le transfert.;cissp
+Ignorer un risque : est-ce l'accepter ?;Non. L'acceptation est une décision écrite et informée.;cissp
+Préventif, détectif, correctif, dissuasif : un exemple de chaque ?;Serrure, caméra, restauration, panneau d'avertissement.;cissp
+Directif, compensatoire, récupération : un exemple de chaque ?;Politique, surveillance renforcée, site de secours.;cissp
+Contrôle compensatoire : quand l'utiliser ?;Quand la mesure normale est impossible.;cissp
+NIST SP 800-53A : à quoi sert-il ?;À évaluer les mesures de sécurité.;cissp
+Cite les 3 méthodes d'évaluation d'une mesure.;Examiner, interroger, tester.;cissp
+Cite les 5 niveaux d'un modèle de maturité du risque (RMM).;Ad hoc, préliminaire, défini, intégré, optimisé.;cissp
+ISCM : que veut-il dire ?;Surveillance continue de la sécurité de l'information.;cissp
+STRIDE : quelle propriété attaque chaque lettre ?;"S authenticité
+T intégrité
+R non-répudiation
+I confidentialité
+D disponibilité
+E autorisation";cissp
+Modélisation des menaces : cite ses étapes.;Décomposer le système, trouver les menaces, les classer, les traiter.;cissp
+VAST : quel est son but ?;Intégrer la modélisation des menaces au travail agile, à grande échelle.;cissp
+Arbre d'attaque : que montre-t-il ?;Le but de l'attaquant en haut, les chemins pour y arriver en dessous.;cissp
+Cite 3 risques matériels de la chaîne d'approvisionnement.;Contrefaçon, modification, composant espion.;cissp
+Silicon root of trust : qu'est-ce ?;Une base de confiance gravée dans la puce, qui vérifie le démarrage.;cissp
+PUF (physically unclonable function) : qu'est-ce ?;Une empreinte unique de la puce, impossible à copier.;cissp
+Cite 4 façons de contrôler un fournisseur.;Questionnaire, audit, rapport SOC 2, exigences dans le contrat.;cissp
+Security champion : qui est-ce ?;Un relais de la sécurité dans une équipe métier ou technique.;cissp
+Ludification (gamification) : à quoi sert-elle ?;À motiver par le jeu pendant la sensibilisation.;cissp
+Sensibilisation, formation, éducation : quelle différence ?;Quoi (réflexe), comment (compétence), pourquoi (compréhension);cissp

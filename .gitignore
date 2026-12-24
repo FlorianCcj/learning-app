@@ -1,11 +1,38 @@
 .DS_Store
 
-# env files
+# env files and secrets (#28)
 .env
 .env.*
 !.env.example
+*secrets*.env
+*.pwd
+.vercel/
+.claude/settings.local.json
+
+# local database
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sqlite-*
 
 # python
 .venv/
 __pycache__/
 *.pyc
+.pytest_cache/
+.ruff_cache/
+
+# command-line tools installed by `make deploy-tools`
+/tools/node_modules/
+/tools/bin/
+
+# decks from protected works: only the empty folder is committed
+/decks/private-not-commit/*
+!/decks/private-not-commit/.gitkeep
+/docs/verif/
+/.ztp/evidence/
+
+# zero-to-prod: one worktree per story
+/.worktrees/

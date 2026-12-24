@@ -1,0 +1,1271 @@
+#separator:Semicolon
+#html:false
+#deck:ISO 42001
+#public tags:Sécurité SI
+#deck labels:couverture à vérifier
+#tags column:3
+Que définit ISO/IEC 42001 ?;Les exigences d'un système de management de l'intelligence artificielle.;iso-42001 bases
+De quand date ISO/IEC 42001 ?;De décembre 2023.;iso-42001 bases
+Que veut dire SMIA (AIMS en anglais) ?;Système de management de l'intelligence artificielle.;iso-42001 bases
+Peut-on être certifié ISO 42001 ?;Oui.;iso-42001 bases
+Qui peut appliquer ISO 42001 ?;Toute organisation qui développe, fournit ou utilise de l'IA.;iso-42001 bases
+Cite les 6 rôles donnés en exemple par ISO 42001.;Fournisseur, producteur, client, partenaire, personne concernée, autorité. On peut en avoir plusieurs.;iso-42001 bases
+ISO 42001 et AI Act : quelle différence ?;"ISO 42001 : norme volontaire
+AI Act : loi européenne obligatoire";iso-42001 bases
+ISO 42001 suffit-elle pour respecter l'AI Act ?;Non. Elle aide à s'organiser, sans prouver la conformité.;iso-42001 bases
+ISO 42001 et ISO 27001 : quel point commun ?;La même structure de clauses. On peut les gérer ensemble.;iso-42001 bases
+ISO 42001 juge-t-elle la qualité d'un modèle d'IA ?;Non. Elle juge la façon de gérer l'IA.;iso-42001 bases
+Quelles clauses d'ISO 42001 sont auditées ?;Les clauses 4 à 10.;iso-42001 clauses
+Cite les clauses 4 à 10 d'ISO 42001.;"4 Contexte
+5 Leadership
+6 Planification
+7 Support
+8 Fonctionnement
+9 Évaluation
+10 Amélioration";iso-42001 clauses
+Clause 4 : que faut-il préciser sur l'IA ?;Son rôle, l'usage prévu et le périmètre.;iso-42001 clauses
+Clause 5 : quel document la direction fixe-t-elle ?;La politique d'IA.;iso-42001 clauses
+Clause 6 : quelles sont les 3 analyses à prévoir ?;Appréciation des risques, traitement des risques, évaluation d'impact.;iso-42001 clauses
+Risque ou impact dans ISO 42001 : quelle différence ?;"Risque (6.1.2) : ce qui aide ou gêne les objectifs d'IA, avec ses effets sur l'organisation, les personnes et la société.
+Impact (6.1.4) : les effets d'un système d'IA sur les personnes et la société.";iso-42001 clauses
+Que contient la déclaration d'applicabilité ?;Les mesures retenues et exclues, avec la raison, et tous les risques identifiés avec leurs mesures.;iso-42001 clauses
+Clause 7 : que faut-il assurer ?;Ressources, compétences, sensibilisation, communication, documentation.;iso-42001 clauses
+Clause 8 : que fait-on ?;On applique les processus, et on refait les analyses de risques et d'impact.;iso-42001 clauses
+Quand refaire une évaluation d'impact ?;À intervalles prévus, et quand un changement important est proposé.;iso-42001 clauses
+Clause 9 : quels sont les 3 moyens ?;Mesures, audit interne, revue de direction.;iso-42001 clauses
+Clause 10 : que fait-on ?;On corrige les écarts et on s'améliore.;iso-42001 clauses
+Annexe A : que contient-elle ?;La liste des mesures de référence.;iso-42001 annexes
+Annexe B : que contient-elle ?;Des conseils pour appliquer chaque mesure de l'annexe A.;iso-42001 annexes
+Annexe C : que contient-elle ?;Des objectifs possibles et des sources de risque liées à l'IA.;iso-42001 annexes
+Annexe D : que contient-elle ?;L'usage par secteur, et avec d'autres systèmes de management.;iso-42001 annexes
+Combien de mesures dans l'annexe A d'ISO 42001 ?;38;iso-42001 annexes
+Combien de domaines dans l'annexe A ?;9, de A.2 à A.10. Et 10 objectifs, car A.6 en a deux.;iso-42001 annexes
+Cite les 9 domaines de l'annexe A.;"A.2 Politiques
+A.3 Organisation
+A.4 Ressources
+A.5 Impacts
+A.6 Cycle de vie
+A.7 Données
+A.8 Information
+A.9 Utilisation
+A.10 Tiers";iso-42001 annexes
+A.2 Politiques : quelles sont les 3 mesures ?;Avoir une politique d'IA, l'accorder aux autres politiques, la revoir.;iso-42001 mesures
+A.3 Organisation : quelles sont les 2 mesures ?;Définir les rôles, et permettre de signaler une inquiétude.;iso-42001 mesures
+A.4 Ressources : quelles ressources documenter ?;Données, outils, systèmes et calcul, compétences humaines.;iso-42001 mesures
+A.5 Impacts : sur qui évaluer les impacts ?;Les personnes, les groupes et la société.;iso-42001 mesures
+A.5 Impacts : quelles sont les 4 mesures ?;Un processus, sa documentation, l'impact sur les personnes, l'impact sur la société.;iso-42001 mesures
+A.6 Cycle de vie : que couvre-t-il ?;De la conception à l'exploitation du système d'IA.;iso-42001 mesures
+A.6 Cycle de vie : cite 5 sujets.;Exigences, documentation, vérification et validation, déploiement, surveillance.;iso-42001 mesures
+Vérification ou validation : quelle différence ?;"Vérification : conforme aux exigences
+Validation : adapté à l'usage réel";iso-42001 mesures
+Pourquoi garder des journaux d'un système d'IA ?;Pour retracer ce qu'il a fait.;iso-42001 mesures
+A.7 Données : quels sont les 5 sujets ?;Usage, acquisition, qualité, provenance, préparation.;iso-42001 mesures
+Qu'est-ce que la provenance des données ?;Leur origine et leurs transformations.;iso-42001 mesures
+A.8 Information : à qui la donner ?;Aux utilisateurs et aux autres parties intéressées.;iso-42001 mesures
+A.8 Information : cite les 4 mesures.;Documentation pour l'utilisateur, signalement externe, incidents, information des parties intéressées.;iso-42001 mesures
+A.9 Utilisation : quelles sont les 3 mesures ?;Un processus d'usage responsable, des objectifs, le respect de l'usage prévu.;iso-42001 mesures
+A.10 Tiers : quelles sont les 3 mesures ?;Répartir les responsabilités, gérer les fournisseurs, gérer les clients.;iso-42001 mesures
+Cite 5 objectifs d'une IA responsable.;Équité, sécurité, transparence, vie privée, fiabilité.;iso-42001 risques-ia
+Qu'est-ce qu'un biais ?;Une erreur systématique qui favorise ou pénalise un groupe.;iso-42001 risques-ia
+Qu'est-ce que l'explicabilité ?;Pouvoir dire pourquoi l'IA a donné ce résultat.;iso-42001 risques-ia
+Qu'est-ce que la robustesse ?;L'IA marche encore quand les conditions changent.;iso-42001 risques-ia
+Qu'est-ce que la dérive d'un modèle ?;Ses résultats se dégradent quand les données réelles changent.;iso-42001 risques-ia
+Qu'est-ce que la supervision humaine ?;Une personne peut contrôler, corriger ou arrêter l'IA.;iso-42001 risques-ia
+Cite 4 sources de risque propres à l'IA.;Environnement complexe, manque de transparence, degré d'automatisation, apprentissage automatique.;iso-42001 risques-ia
+Que traite ISO/IEC 42005 ?;L'évaluation d'impact d'un système d'IA (2025).;iso-42001 normes-liées
+Que traite ISO/IEC 42006 ?;Les règles pour les organismes qui certifient ISO 42001 (2025).;iso-42001 normes-liées
+Que traite ISO/IEC 22989 ?;Le vocabulaire et les concepts de l'IA.;iso-42001 normes-liées
+Que traite ISO/IEC 23894 ?;La gestion des risques de l'IA.;iso-42001 normes-liées
+A.2.2 : que demande-t-elle ?;Écrire une politique d'IA.;iso-42001 mesures-détail
+A.2.3 : que demande-t-elle ?;Accorder les autres politiques avec l'IA.;iso-42001 mesures-détail
+A.2.4 : que demande-t-elle ?;Revoir la politique d'IA à intervalles prévus.;iso-42001 mesures-détail
+A.3.2 : que demande-t-elle ?;Définir les rôles et responsabilités sur l'IA.;iso-42001 mesures-détail
+A.3.3 : que demande-t-elle ?;Un moyen de signaler une inquiétude sur l'IA.;iso-42001 mesures-détail
+A.4.2 : que demande-t-elle ?;Documenter les ressources à chaque étape du cycle de vie.;iso-42001 mesures-détail
+A.4.3 à A.4.6 : quelles ressources couvrent-elles ?;Données, outils, systèmes et calcul, personnes.;iso-42001 mesures-détail
+A.5.2 : que demande-t-elle ?;Un processus d'évaluation d'impact.;iso-42001 mesures-détail
+A.5.3 : que demande-t-elle ?;Documenter les évaluations d'impact et les conserver.;iso-42001 mesures-détail
+A.5.4 : que demande-t-elle ?;Évaluer l'impact sur les personnes et les groupes.;iso-42001 mesures-détail
+A.5.5 : que demande-t-elle ?;Évaluer l'impact sur la société.;iso-42001 mesures-détail
+A.6.1.2 : que demande-t-elle ?;Fixer des objectifs de développement responsable.;iso-42001 mesures-détail
+A.6.1.3 : que demande-t-elle ?;Définir les processus de conception et de développement responsables.;iso-42001 mesures-détail
+A.6.2.2 : que demande-t-elle ?;Spécifier les exigences du système d'IA.;iso-42001 mesures-détail
+A.6.2.3 : que demande-t-elle ?;Documenter la conception et le développement.;iso-42001 mesures-détail
+A.6.2.4 : que demande-t-elle ?;Définir la vérification et la validation.;iso-42001 mesures-détail
+A.6.2.5 : que demande-t-elle ?;Prévoir un plan de déploiement.;iso-42001 mesures-détail
+A.6.2.6 : que demande-t-elle ?;Surveiller le système en exploitation.;iso-42001 mesures-détail
+A.6.2.7 : que demande-t-elle ?;Donner la documentation technique à chaque public.;iso-42001 mesures-détail
+A.6.2.8 : que demande-t-elle ?;Enregistrer les événements dans des journaux.;iso-42001 mesures-détail
+A.7.2 : que demande-t-elle ?;Gérer les données de développement.;iso-42001 mesures-détail
+A.7.3 : que demande-t-elle ?;Documenter l'acquisition et le choix des données.;iso-42001 mesures-détail
+A.7.4 : que demande-t-elle ?;Fixer des exigences de qualité des données.;iso-42001 mesures-détail
+A.7.5 : que demande-t-elle ?;Enregistrer la provenance des données.;iso-42001 mesures-détail
+A.7.6 : que demande-t-elle ?;Choisir et documenter la préparation des données.;iso-42001 mesures-détail
+A.8.2 : que demande-t-elle ?;Donner aux utilisateurs les informations nécessaires.;iso-42001 mesures-détail
+A.8.3 : que demande-t-elle ?;Permettre aux personnes extérieures de signaler un effet négatif.;iso-42001 mesures-détail
+A.8.4 : que demande-t-elle ?;Un plan pour annoncer les incidents aux utilisateurs.;iso-42001 mesures-détail
+A.8.5 : que demande-t-elle ?;Savoir quelles informations on doit aux parties intéressées.;iso-42001 mesures-détail
+A.9.2 : que demande-t-elle ?;Des processus pour un usage responsable.;iso-42001 mesures-détail
+A.9.3 : que demande-t-elle ?;Des objectifs pour un usage responsable.;iso-42001 mesures-détail
+A.9.4 : que demande-t-elle ?;Utiliser l'IA selon son usage prévu.;iso-42001 mesures-détail
+A.10.2 : que demande-t-elle ?;Répartir les responsabilités avec les tiers.;iso-42001 mesures-détail
+A.10.3 : que demande-t-elle ?;S'assurer que les fournisseurs suivent la même approche responsable.;iso-42001 mesures-détail
+A.10.4 : que demande-t-elle ?;Tenir compte des attentes des clients.;iso-42001 mesures-détail
+L'annexe A parle-t-elle de l'arrêt définitif d'un système d'IA ?;Non, aucune mesure ne porte ce nom.;iso-42001 mesures-détail
+Combien d'objectifs possibles dans l'annexe C ?;11;iso-42001 annexe-c
+Cite les 11 objectifs de l'annexe C.;Responsabilité, expertise, données, environnement, équité, maintenabilité, vie privée, robustesse, sûreté, sécurité, transparence.;iso-42001 annexe-c
+Combien de sources de risque dans l'annexe C ?;7;iso-42001 annexe-c
+Cite les 7 sources de risque de l'annexe C.;Environnement complexe, opacité, automatisation, apprentissage, matériel, cycle de vie, maturité technique.;iso-42001 annexe-c
+Quelles annexes d'ISO 42001 sont normatives ?;A et B. Les annexes C et D informent seulement.;iso-42001 annexe-c
+AI Act, article 17 : quel lien avec ISO 42001 ?;Il impose un système de gestion de la qualité aux fournisseurs d'IA à haut risque.;iso-42001 norme-et-loi
+Qu'est-ce qu'une norme harmonisée européenne ?;La suivre donne une présomption de conformité à la loi.;iso-42001 norme-et-loi
+Évaluation d'impact ISO 42001 ou AIPD du RGPD : quelle différence ?;"ISO 42001 : effets de l'IA sur les personnes et la société
+AIPD : risques liés aux données personnelles";iso-42001 norme-et-loi
+Faut-il appliquer les 38 mesures de l'annexe A ?;Non. On retient celles utiles aux risques, et on justifie les exclusions.;iso-42001 compléments
+Pourquoi faut-il déterminer son rôle pour chaque système d'IA ?;Il change les exigences et les mesures qui s'appliquent.;iso-42001 rôles
+Fournisseur d'IA (AI provider) : donne un exemple.;Une entreprise qui propose une plateforme d'IA.;iso-42001 rôles
+Producteur d'IA (AI producer) : donne 2 exemples.;Celui qui développe le système, et celui qui le déploie.;iso-42001 rôles
+Client d'IA (AI customer) : qui est-ce ?;Celui qui utilise un système d'IA fourni par un autre.;iso-42001 rôles
+Partenaire d'IA : donne 2 exemples.;Un fournisseur de données, un intégrateur.;iso-42001 rôles
+Personne concernée (AI subject) : qui est-ce ?;Celle sur qui le système a un effet, comme un candidat à l'embauche.;iso-42001 rôles
+Quelle norme détaille les rôles de l'IA ?;ISO/IEC 22989;iso-42001 rôles
+« Déployeur » : même sens dans ISO 42001 et dans l'AI Act ?;"Non. ISO : un producteur d'IA
+AI Act : celui qui utilise le système sous son autorité";iso-42001 rôles
+Que faut-il connaître de chaque système d'IA dès la clause 4.1 ?;Son usage prévu (intended purpose).;iso-42001 rôles
+ISO 42001 parle-t-elle du climat ?;Oui. Il faut décider si le changement climatique est un enjeu, dès l'édition 2023.;iso-42001 clause-4-contexte
+Cite 4 enjeux externes possibles pour un SMIA.;Lois, usages interdits de l'IA, contrats, attentes de la société.;iso-42001 clause-4-contexte
+4.2 : que décide-t-on sur les parties intéressées ?;Lesquelles comptent, ce qu'elles demandent, et ce que le SMIA va traiter.;iso-42001 clause-4-contexte
+4.3 : la norme dit-elle quoi écrire dans le périmètre ?;Non. On choisit : services, systèmes d'IA, étapes du cycle de vie.;iso-42001 clause-4-contexte
+Un même SMIA peut-il couvrir plusieurs systèmes d'IA ?;Oui.;iso-42001 clause-4-contexte
+Politique d'IA : quels sont les 2 engagements obligatoires ?;Respecter les exigences applicables et s'améliorer en continu.;iso-42001 clause-5-direction
+Politique d'IA : à quoi sert-elle pour les objectifs ?;Elle donne un cadre pour les fixer.;iso-42001 clause-5-direction
+5.3 : quelles sont les 2 tâches à confier à quelqu'un ?;Vérifier la conformité du SMIA, et rendre compte à la direction.;iso-42001 clause-5-direction
+La norme impose-t-elle un « responsable IA » ?;Non. Elle impose des responsabilités claires, pas un titre.;iso-42001 clause-5-direction
+Cite les étapes pour planifier les risques d'IA.;Évaluer l'impact, apprécier les risques, traiter, comparer à l'annexe A, déclarer l'applicabilité, faire approuver.;iso-42001 clause-6-risques
+6.1.1 : à quoi servent les critères de risque ?;À dire quels risques sont acceptables.;iso-42001 clause-6-risques
+6.1.1 : sur quoi s'appuie-t-on pour trouver les risques ?;Le domaine du système, son usage prévu et le contexte.;iso-42001 clause-6-risques
+6.1.2 : comment doivent être les résultats quand on refait l'analyse ?;Cohérents, valides et comparables.;iso-42001 clause-6-risques
+6.1.2 : sur qui évalue-t-on les conséquences ?;L'organisation, les personnes et la société.;iso-42001 clause-6-risques
+6.1.3 : pourquoi comparer ses mesures à l'annexe A ?;Pour ne pas oublier une mesure nécessaire.;iso-42001 clause-6-risques
+6.1.3 : quels sont les 2 documents produits par le traitement ?;La déclaration d'applicabilité et le plan de traitement.;iso-42001 clause-6-risques
+Qui approuve le plan de traitement et les risques résiduels d'IA ?;La direction désignée pour cela.;iso-42001 clause-6-risques
+6.1.4 : quels usages faut-il évaluer ?;Le déploiement, l'usage prévu et le mauvais usage prévisible.;iso-42001 clause-6-risques
+6.1.4 : quel contexte faut-il prendre en compte ?;Technique, social, et les lois des pays concernés.;iso-42001 clause-6-risques
+Où va le résultat de l'évaluation d'impact ?;Dans l'appréciation des risques. On peut aussi le partager avec les personnes intéressées.;iso-42001 clause-6-risques
+Quelles clauses d'ISO 42001 n'existent pas dans ISO 27001 ?;6.1.4 et 8.4 : l'évaluation d'impact.;iso-42001 clause-6-risques
+6.2 : comment doit être un objectif d'IA ?;Accordé à la politique, mesurable si possible, suivi, communiqué, à jour et écrit.;iso-42001 clause-6-risques
+6.3 : que demande-t-elle ?;Faire les changements du SMIA de façon planifiée.;iso-42001 clause-6-risques
+7.2 : quelles preuves de compétence garder ?;Diplômes, formations ou expérience, pour ceux dont le travail touche l'IA.;iso-42001 clause-7-et-8
+7.3 : que doit savoir chaque personne ?;La politique d'IA, son rôle, et les effets d'un manquement.;iso-42001 clause-7-et-8
+8.1 : que faire d'un changement non voulu ?;Regarder ses effets et limiter les dégâts.;iso-42001 clause-7-et-8
+8.1 : que faire des services fournis par un tiers ?;Les maîtriser aussi, s'ils comptent pour le SMIA.;iso-42001 clause-7-et-8
+8.2 : quand refaire l'appréciation des risques ?;À intervalles prévus, et quand un changement important est proposé ou arrive.;iso-42001 clause-7-et-8
+8.3 : le traitement ne marche pas, que faire ?;Le revoir, le valider à nouveau et changer le plan.;iso-42001 clause-7-et-8
+La norme fixe-t-elle une fréquence pour les analyses et les audits ?;Non. L'organisation choisit ses intervalles.;iso-42001 clause-7-et-8
+9.1 : quelles sont les 4 questions à trancher ?;Quoi mesurer, comment, quand mesurer, quand analyser.;iso-42001 clause-9-et-10
+Cite 4 indicateurs utiles pour un SMIA.;Incidents d'IA, dérive des modèles, évaluations d'impact à jour, plaintes traitées.;iso-42001 clause-9-et-10
+9.2 : sur quoi porte l'audit interne ?;Le respect de ses propres règles et de la norme, et l'efficacité.;iso-42001 clause-9-et-10
+9.3 : cite 4 sujets de la revue de direction.;Actions passées, changements, attentes des parties intéressées, tendances des résultats.;iso-42001 clause-9-et-10
+10.2 : cite les étapes face à une non-conformité.;Corriger, chercher la cause, voir si elle existe ailleurs, agir, vérifier l'effet.;iso-42001 clause-9-et-10
+Cite 6 documents ou preuves demandés par les clauses 4 à 6.;Périmètre, politique, processus de risque, déclaration d'applicabilité, évaluations d'impact, objectifs.;iso-42001 documents
+Cite 5 preuves demandées par les clauses 7 à 10.;Compétences, résultats des analyses, mesures, audits, revues et actions correctives.;iso-42001 documents
+Déclaration d'applicabilité : quelle différence entre 42001 et 27001 ?;"27001 : dit si chaque mesure est en place
+42001 : montre tous les risques identifiés";iso-42001 documents
+Cite 2 bonnes raisons d'exclure une mesure.;L'analyse de risque n'en a pas besoin, ou aucune exigence externe ne la demande.;iso-42001 documents
+« Cela ne nous concerne pas » : est-ce une justification suffisante ?;Non. Il faut un lien avec l'analyse de risque.;iso-42001 documents
+Faut-il justifier l'annexe B dans la déclaration d'applicabilité ?;Non. Il faut seulement l'avoir prise en compte.;iso-42001 documents
+Peut-on ajouter ses propres mesures ?;Oui, si un risque le demande et si l'annexe A ne le couvre pas.;iso-42001 documents
+A.3.3 ou A.8.3 : quelle différence ?;"A.3.3 : signalement par le personnel
+A.8.3 : signalement par l'extérieur";iso-42001 mesures-en-pratique
+A.4 : quel outil simple répond à ce domaine ?;Un registre : une ligne par système, avec but, responsable, données, outils, personnes.;iso-42001 mesures-en-pratique
+Faut-il mettre les outils SaaS avec IA dans le registre ?;Oui, si l'organisation les utilise.;iso-42001 mesures-en-pratique
+A.5.3 : que fixer avant la première évaluation d'impact ?;La durée de conservation des résultats.;iso-42001 mesures-en-pratique
+A.5.4 : cite 4 effets possibles sur une personne.;Discrimination, atteinte à la vie privée, perte d'une chance, danger physique.;iso-42001 mesures-en-pratique
+A.5.5 : cite 4 effets possibles sur la société.;Environnement, emploi, démocratie, accès aux services.;iso-42001 mesures-en-pratique
+A.6.2.4 : quelle preuve montrer à l'auditeur ?;Un plan de test, des critères de réussite et les résultats.;iso-42001 mesures-en-pratique
+A.6.2.6 : que couvre l'exploitation d'un système d'IA ?;Surveillance, réparations, mises à jour et support.;iso-42001 mesures-en-pratique
+A.6.2.8 : pendant quelle phase garder au moins des journaux ?;Pendant l'utilisation du système.;iso-42001 mesures-en-pratique
+A.7.4 : par quoi commencer pour la qualité des données ?;Écrire ses critères, selon l'usage prévu.;iso-42001 mesures-en-pratique
+Que veut dire « données de qualité » dans ISO 42001 ?;Des données qui répondent aux exigences de l'organisation pour un usage précis.;iso-42001 mesures-en-pratique
+Documents reliés à un chatbot (RAG) : sont-ils des données du système ?;Oui. Les mesures A.7 peuvent s'appliquer.;iso-42001 mesures-en-pratique
+A.7.5 : que noter sur un jeu de données ?;Sa source, ses changements et qui l'a transmis.;iso-42001 mesures-en-pratique
+A.8.4 : un modèle discrimine, sans fuite de données. Est-ce un incident d'IA ?;Oui. Il faut un plan pour prévenir les utilisateurs.;iso-42001 mesures-en-pratique
+A.9.4 : quel problème courant révèle-t-elle ?;L'IA fantôme : du personnel qui utilise un outil non autorisé.;iso-42001 mesures-en-pratique
+A.10.2 : quel document aide ?;Un tableau « qui fait quoi » entre fournisseurs, partenaires et clients.;iso-42001 mesures-en-pratique
+A.10.3 : cite 4 clauses utiles dans un contrat d'IA.;Annonce des changements de modèle, alerte d'incident, limites sur les données, droit d'audit.;iso-42001 mesures-en-pratique
+Une mesure porte-t-elle le nom « supervision humaine » ?;Non. Le sujet apparaît dans les conseils de l'annexe B, dont B.9.3.;iso-42001 mesures-en-pratique
+ISO 42001 demande-t-elle d'avoir ISO 27001 ?;Non.;iso-42001 intégration
+Déjà certifié ISO 27001 : que peut-on réutiliser ?;Documents, audit interne, revue de direction, suivi des fournisseurs.;iso-42001 intégration
+Où sont les conseils d'application des mesures ?;"ISO 27001 : dans ISO 27002
+ISO 42001 : dans son annexe B";iso-42001 intégration
+Annexe D : avec quelles normes peut-on combiner ISO 42001 ?;ISO 27001 (sécurité), ISO 27701 (vie privée), ISO 9001 (qualité), et des normes de secteur.;iso-42001 intégration
+Annexe D : sécurité ou vie privée, faut-il traiter l'IA à part ?;Non. On traite le système entier, IA et reste.;iso-42001 intégration
+NIST AI RMF : quelles sont ses 4 fonctions ?;Gouverner, cartographier, mesurer, gérer.;iso-42001 intégration
+NIST AI RMF ou ISO 42001 : quelle différence ?;"NIST : cadre volontaire, sans certification
+ISO : exigences certifiables";iso-42001 intégration
+Qualité des données pour l'IA : quelle série de normes ?;ISO/IEC 5259;iso-42001 intégration
+Cite les étapes du cycle de certification.;Audit étape 1, audit étape 2, surveillance chaque année, renouvellement à 3 ans.;iso-42001 certification
+Étape 1 ou étape 2 de l'audit : que regarde l'auditeur ?;"Étape 1 : les documents et la déclaration d'applicabilité
+Étape 2 : des preuves que cela marche";iso-42001 certification
+Que vérifier avant de choisir un organisme de certification ?;Que son accréditation couvre ISO 42001.;iso-42001 certification
+Le certificat de mon fournisseur d'IA me couvre-t-il ?;Non. Il couvre son périmètre, pas mon usage.;iso-42001 certification
+Quelle trace montrer à un auditeur ?;Un risque, la mesure choisie, son responsable et des preuves récentes.;iso-42001 certification
+Un certificat ISO 42001 donne-t-il une présomption de conformité à l'AI Act ?;Non.;iso-42001 ai-act
+Quelle norme européenne traite du système qualité de l'article 17 de l'AI Act ?;EN 18286, de 2026.;iso-42001 ai-act
+EN 18286 : depuis quand donne-t-elle une présomption de conformité ?;Depuis sa publication au Journal officiel de l'UE, le 14 octobre 2026.;iso-42001 ai-act
+EN 18286 couvre-t-elle tout l'AI Act ?;Non. Surtout l'article 17, pour les fournisseurs d'IA à haut risque.;iso-42001 ai-act
+Évaluation d'impact ISO 42001 ou article 27 de l'AI Act : quelle différence ?;"ISO : démarche volontaire
+Article 27 : obligation légale de certains déployeurs, sur les droits fondamentaux";iso-42001 ai-act
+On achète un assistant d'IA sans rien développer. Quels domaines comptent le plus ?;A.5 impacts, A.9 utilisation et A.10 tiers.;iso-42001 mises-en-situation
+On commence à affiner un modèle avec nos données. Que faut-il revoir ?;Son rôle, les risques, et les mesures A.6 et A.7 exclues avant.;iso-42001 mises-en-situation
+Le fournisseur change de modèle sans prévenir. Que fais-tu en premier ?;Évaluer les effets du changement sur l'usage et les risques.;iso-42001 mises-en-situation
+Un métier veut lancer un tri automatique de CV. Par quoi commencer ?;L'usage prévu, la loi, puis l'évaluation d'impact sur les candidats.;iso-42001 mises-en-situation
+Un agent d'IA peut envoyer des e-mails seul. Quelles mesures ajouter ?;Droits limités, accord humain pour certaines actions, bouton d'arrêt testé.;iso-42001 mises-en-situation
+La précision du modèle baisse depuis un mois. Quelle mesure est en jeu ?;A.6.2.6 : surveiller et corriger en exploitation.;iso-42001 mises-en-situation
+Un salarié colle un contrat client dans un chatbot public. Que faire ?;Traiter l'incident, puis fixer les outils permis et former.;iso-42001 mises-en-situation
+Un auditeur voit une mesure sans risque associé. Quel est le problème ?;On est parti de l'annexe A au lieu de partir des risques.;iso-42001 mises-en-situation
+Deux systèmes d'IA ont des usages très différents. Une seule évaluation d'impact suffit-elle ?;En général non. Les effets dépendent de l'usage et du contexte.;iso-42001 mises-en-situation
+La direction signe la politique d'IA, puis plus rien. Quel est l'écart ?;Pas d'objectifs, de moyens ni de revue : le leadership n'est pas prouvé.;iso-42001 mises-en-situation
+Qu'est-ce qu'un système d'IA ?;Un système conçu par des humains qui produit des contenus, prévisions, recommandations ou décisions pour des objectifs donnés.;iso-42001 ia-bases
+Système d'IA ou modèle d'IA : quelle différence ?;"Modèle : la partie qui calcule
+Système : le modèle, plus les données, l'interface, les outils et l'infrastructure";iso-42001 ia-bases
+IA, apprentissage automatique, apprentissage profond : lequel contient les autres ?;L'IA contient l'apprentissage automatique, qui contient l'apprentissage profond.;iso-42001 ia-bases
+Qu'est-ce que l'apprentissage automatique (machine learning) ?;Un modèle apprend des règles à partir de données, au lieu de les recevoir d'un humain.;iso-42001 ia-bases
+Qu'est-ce qu'un système à base de règles ?;Un système où des humains écrivent les règles (si… alors…).;iso-42001 ia-bases
+IA symbolique ou IA statistique : quelle différence ?;"Symbolique : règles et logique écrites
+Statistique : régularités apprises dans les données";iso-42001 ia-bases
+Qu'est-ce qu'un système expert ?;Un système qui imite le raisonnement d'un spécialiste avec une base de règles.;iso-42001 ia-bases
+IA étroite ou IA générale : quelle différence ?;"Étroite : faite pour des tâches précises
+Générale : saurait tout faire comme un humain, elle n'existe pas encore";iso-42001 ia-bases
+Qu'est-ce que l'informatique cognitive ?;Des systèmes qui imitent des capacités humaines comme comprendre, raisonner et apprendre.;iso-42001 ia-bases
+Qu'est-ce que l'informatique sémantique ?;Le traitement du sens des données, et pas seulement de leur forme.;iso-42001 ia-bases
+Qu'est-ce que le calcul souple (soft computing) ?;Des méthodes qui acceptent l'imprécision, comme la logique floue ou les algorithmes génétiques.;iso-42001 ia-bases
+Qu'est-ce que la logique floue ?;Une logique où une chose peut être vraie en partie, entre 0 et 1.;iso-42001 ia-bases
+Qu'est-ce qu'un algorithme génétique ?;Une méthode qui fait évoluer des solutions par sélection, mélange et mutation.;iso-42001 ia-bases
+Qu'est-ce qu'une ontologie en informatique ?;Une carte des concepts d'un domaine et de leurs liens.;iso-42001 ia-bases
+Qu'est-ce que la vision par ordinateur ?;L'IA qui comprend des images et des vidéos.;iso-42001 ia-bases
+Qu'est-ce que le traitement du langage naturel (NLP) ?;L'IA qui comprend ou produit du texte et de la parole.;iso-42001 ia-bases
+Cite 4 usages courants du traitement du langage.;Traduction, résumé, classement de textes, assistant de discussion.;iso-42001 ia-bases
+Qu'est-ce qu'un agent d'IA ?;Un système qui perçoit, décide et agit pour atteindre un but.;iso-42001 ia-bases
+Automatique ou autonome : quelle différence ?;"Automatique : suit des étapes prévues
+Autonome : peut changer son but ou son domaine d'usage sans aide extérieure";iso-42001 ia-bases
+Que veut dire « hétéronome » pour un système ?;Il dépend d'un contrôle extérieur.;iso-42001 ia-bases
+Qu'est-ce que la contrôlabilité ?;La possibilité pour un humain ou un autre agent d'intervenir dans le fonctionnement.;iso-42001 ia-bases
+Humain dans la boucle (human in the loop) : que veut dire cette expression ?;Un humain valide chaque décision avant son effet.;iso-42001 ia-bases
+Humain sur la boucle (human on the loop) : que veut dire cette expression ?;Un humain surveille le système et peut intervenir.;iso-42001 ia-bases
+Qu'est-ce que l'inférence ?;L'utilisation du modèle entraîné pour produire un résultat.;iso-42001 ia-bases
+Entraînement ou inférence : quelle différence ?;"Entraînement : le modèle apprend
+Inférence : le modèle est utilisé";iso-42001 ia-bases
+Qu'est-ce qu'un paramètre d'un modèle ?;Une valeur interne que le modèle apprend, comme un poids.;iso-42001 ia-bases
+Paramètre ou hyperparamètre : quelle différence ?;"Paramètre : appris par le modèle
+Hyperparamètre : choisi par l'équipe avant l'entraînement";iso-42001 ia-bases
+Cite 3 choses qui rendent l'IA différente d'un logiciel classique.;Elle apprend des données, son résultat est incertain, son comportement peut changer avec le temps.;iso-42001 ia-bases
+Pourquoi un modèle d'IA est-il difficile à tester ?;On ne peut pas prévoir toutes les entrées, et ses résultats sont des probabilités.;iso-42001 ia-bases
+Pourquoi parle-t-on de « boîte noire » ?;On voit l'entrée et la sortie, mais pas la raison du résultat.;iso-42001 ia-bases
+Qu'est-ce que le test de Turing ?;Une machine le réussit si l'on ne peut pas distinguer ses réponses de celles d'un humain.;iso-42001 ia-bases
+Quelles sont les 3 grandes raisons du progrès récent de l'IA ?;Plus de données, plus de puissance de calcul, de meilleurs algorithmes.;iso-42001 ia-bases
+Qu'est-ce qu'un « hiver de l'IA » ?;Une période où l'intérêt et l'argent pour l'IA ont chuté.;iso-42001 ia-bases
+Un tableur avec des formules écrites à la main est-il un système d'IA ?;En général non : il n'apprend rien et ne déduit rien.;iso-42001 ia-bases
+Quels sont les 3 grands types d'apprentissage automatique ?;Supervisé, non supervisé, par renforcement.;iso-42001 apprentissage
+Qu'est-ce que l'apprentissage supervisé ?;Le modèle apprend avec des exemples dont on connaît la bonne réponse.;iso-42001 apprentissage
+Qu'est-ce que l'apprentissage non supervisé ?;Le modèle cherche des groupes ou des structures dans des données sans réponse.;iso-42001 apprentissage
+Qu'est-ce que l'apprentissage semi-supervisé ?;Il utilise peu de données étiquetées et beaucoup de données sans étiquette.;iso-42001 apprentissage
+Qu'est-ce que l'apprentissage auto-supervisé ?;Le modèle crée ses propres exercices, par exemple deviner un mot caché.;iso-42001 apprentissage
+Qu'est-ce que l'apprentissage par renforcement ?;L'agent essaie, reçoit une récompense ou une pénalité, et s'améliore.;iso-42001 apprentissage
+Qu'est-ce que l'apprentissage par transfert ?;Réutiliser un modèle déjà entraîné pour une nouvelle tâche.;iso-42001 apprentissage
+Qu'est-ce que l'apprentissage fédéré ?;Le modèle s'entraîne sur plusieurs sites sans réunir les données au même endroit.;iso-42001 apprentissage
+Qu'est-ce que l'apprentissage continu ?;Le modèle continue d'apprendre pendant son utilisation.;iso-42001 apprentissage
+Quel risque pose l'apprentissage continu ?;Le comportement change après la validation. Il faut revalider.;iso-42001 apprentissage
+Classification ou régression : quelle différence ?;"Classification : choisir une catégorie
+Régression : prédire un nombre";iso-42001 apprentissage
+Qu'est-ce que le clustering ?;Regrouper des éléments qui se ressemblent, sans catégorie donnée à l'avance.;iso-42001 apprentissage
+Prévoir si un e-mail est un spam : quel type de tâche ?;Une classification.;iso-42001 apprentissage
+Prévoir le prix d'une maison : quel type de tâche ?;Une régression.;iso-42001 apprentissage
+Grouper des clients sans catégories connues : quel type d'apprentissage ?;Non supervisé.;iso-42001 apprentissage
+Un robot apprend à marcher par essais et récompenses : quel apprentissage ?;Par renforcement.;iso-42001 apprentissage
+Qu'est-ce qu'une étiquette (label) dans des données d'apprentissage ?;La bonne réponse associée à un exemple.;iso-42001 apprentissage
+Qu'est-ce qu'une caractéristique (feature) ?;Une information d'entrée utilisée par le modèle, comme l'âge ou le montant.;iso-42001 apprentissage
+À quoi servent les données d'entraînement ?;À faire apprendre le modèle.;iso-42001 apprentissage
+À quoi servent les données de validation ?;À régler et comparer les modèles pendant le développement.;iso-42001 apprentissage
+À quoi servent les données de test ?;À mesurer le modèle final sur des exemples jamais vus.;iso-42001 apprentissage
+Pourquoi séparer les données de test ?;Sinon, on mesure la mémoire du modèle et non sa capacité à généraliser.;iso-42001 apprentissage
+Qu'est-ce que le surapprentissage (overfitting) ?;Le modèle connaît trop bien ses exemples et se trompe sur des cas nouveaux.;iso-42001 apprentissage
+Qu'est-ce que le sous-apprentissage (underfitting) ?;Le modèle est trop simple et se trompe partout.;iso-42001 apprentissage
+Très bon en entraînement, mauvais en test : quel problème ?;Le surapprentissage.;iso-42001 apprentissage
+Cite 3 moyens de réduire le surapprentissage.;Plus de données, un modèle plus simple, arrêter l'entraînement plus tôt.;iso-42001 apprentissage
+Qu'est-ce qu'une fuite de données d'entraînement (data leakage) ?;Le modèle voit pendant l'apprentissage une information qu'il n'aura pas en réalité.;iso-42001 apprentissage
+Qu'est-ce qu'une matrice de confusion ?;Un tableau des bonnes et mauvaises réponses, catégorie par catégorie.;iso-42001 apprentissage
+Qu'est-ce qu'un faux positif ?;Le modèle dit oui, mais la réalité est non.;iso-42001 apprentissage
+Qu'est-ce qu'un faux négatif ?;Le modèle dit non, mais la réalité est oui.;iso-42001 apprentissage
+Que mesure la précision (precision) ?;Parmi les « oui » du modèle, la part qui est juste.;iso-42001 apprentissage
+Que mesure le rappel (recall) ?;Parmi les vrais « oui », la part que le modèle a trouvée.;iso-42001 apprentissage
+Que mesure l'exactitude (accuracy) ?;La part de toutes les réponses qui sont justes.;iso-42001 apprentissage
+Pourquoi l'exactitude peut-elle tromper ?;Si 99 % des cas sont « non », un modèle qui dit toujours « non » a 99 %.;iso-42001 apprentissage
+Que mesure le score F1 ?;Un équilibre entre précision et rappel.;iso-42001 apprentissage
+Dépistage d'une maladie grave : précision ou rappel d'abord ?;Le rappel, pour manquer le moins de malades possible.;iso-42001 apprentissage
+Qu'est-ce que la validation croisée ?;Tester plusieurs fois en changeant la part de données gardée pour le test.;iso-42001 apprentissage
+Qu'est-ce qu'un arbre de décision ?;Un modèle qui pose une suite de questions oui/non. Il est facile à expliquer.;iso-42001 apprentissage
+Qu'est-ce qu'un réseau de neurones artificiels ?;Un modèle fait de petites unités de calcul reliées, rangées en couches.;iso-42001 réseaux-et-ia-générative
+Quels sont les 3 types de couches d'un réseau de neurones ?;Entrée, couches cachées, sortie.;iso-42001 réseaux-et-ia-générative
+Qu'est-ce qui rend un apprentissage « profond » ?;Le réseau a plusieurs couches cachées.;iso-42001 réseaux-et-ia-générative
+À quoi servent les poids dans un réseau ?;À donner plus ou moins d'importance à chaque entrée.;iso-42001 réseaux-et-ia-générative
+À quoi sert la fonction d'activation ?;À décider du signal qu'un neurone envoie, et à traiter des cas non linéaires.;iso-42001 réseaux-et-ia-générative
+Que fait la rétropropagation ?;Elle corrige les poids à partir de l'erreur, de la sortie vers l'entrée.;iso-42001 réseaux-et-ia-générative
+Réseau convolutif (CNN) : pour quel usage surtout ?;Les images.;iso-42001 réseaux-et-ia-générative
+Réseau récurrent (RNN) : pour quel usage surtout ?;Les suites, comme le texte ou les séries dans le temps.;iso-42001 réseaux-et-ia-générative
+Qu'est-ce qu'un transformeur (transformer) ?;Un réseau qui repère les liens entre tous les mots d'un texte. Il est à la base des grands modèles de langage.;iso-42001 réseaux-et-ia-générative
+Qu'est-ce que l'IA générative ?;Une IA qui crée du contenu : texte, image, son, vidéo ou code.;iso-42001 réseaux-et-ia-générative
+Qu'est-ce qu'un grand modèle de langage (LLM) ?;Un modèle entraîné sur beaucoup de textes, qui produit la suite la plus probable.;iso-42001 réseaux-et-ia-générative
+Qu'est-ce qu'un modèle de fondation ?;Un grand modèle général que l'on adapte à de nombreuses tâches.;iso-42001 réseaux-et-ia-générative
+Qu'est-ce qu'un token ?;Un morceau de texte traité par le modèle, souvent une partie de mot.;iso-42001 réseaux-et-ia-générative
+Qu'est-ce qu'un prompt ?;L'instruction donnée à une IA générative.;iso-42001 réseaux-et-ia-générative
+Qu'est-ce que l'affinage (fine-tuning) ?;Entraîner un peu plus un modèle existant sur ses propres données.;iso-42001 réseaux-et-ia-générative
+Que veut dire RAG ?;Génération augmentée par la recherche : l'IA cherche dans des documents avant de répondre.;iso-42001 réseaux-et-ia-générative
+RAG ou affinage : quelle différence ?;"RAG : on donne des documents au moment de la question
+Affinage : on change le modèle";iso-42001 réseaux-et-ia-générative
+Qu'est-ce qu'une hallucination d'IA ?;Une réponse fausse, dite avec assurance.;iso-42001 réseaux-et-ia-générative
+Pourquoi un LLM peut-il inventer une source ?;Il produit un texte probable. Il ne vérifie pas les faits.;iso-42001 réseaux-et-ia-générative
+Cite 3 moyens de réduire les hallucinations.;Lui donner des sources fiables, demander de les citer, faire vérifier par un humain.;iso-42001 réseaux-et-ia-générative
+Qu'est-ce qu'un hypertrucage (deepfake) ?;Une image, une voix ou une vidéo fausse mais crédible, créée par IA.;iso-42001 réseaux-et-ia-générative
+Que veut dire multimodal ?;Qui traite plusieurs formes : texte, image, son.;iso-42001 réseaux-et-ia-générative
+Que règle la « température » d'un LLM ?;La part de hasard. Basse : réponses stables. Haute : réponses variées.;iso-42001 réseaux-et-ia-générative
+Qu'est-ce que la distillation d'un modèle ?;Entraîner un petit modèle à imiter un grand.;iso-42001 réseaux-et-ia-générative
+Cite 4 risques propres à l'IA générative.;Fausses informations, fuite de données, atteinte au droit d'auteur, contenu dangereux.;iso-42001 réseaux-et-ia-générative
+IA générative : que veut dire « homogénéisation » ?;Tout le monde utilise les mêmes modèles, et les résultats se ressemblent.;iso-42001 réseaux-et-ia-générative
+Qu'est-ce qu'une carte de modèle (model card) ?;Une fiche : usage prévu, données, performances et limites du modèle.;iso-42001 réseaux-et-ia-générative
+Qu'est-ce qu'une fiche de données (datasheet) ?;Une fiche : origine, contenu, usages et limites d'un jeu de données.;iso-42001 réseaux-et-ia-générative
+Qu'est-ce que le filigrane (watermark) d'un contenu d'IA ?;Une marque, souvent invisible, qui montre qu'il vient d'une IA.;iso-42001 réseaux-et-ia-générative
+Qu'est-ce que le biais d'automatisation ?;Faire trop confiance à la machine et ne plus vérifier.;iso-42001 réseaux-et-ia-générative
+Qu'est-ce que l'anthropomorphisme face à une IA ?;Lui prêter des sentiments ou une pensée humaine.;iso-42001 réseaux-et-ia-générative
+Modèle à poids ouverts : est-ce la même chose qu'open source ?;Non. On peut télécharger les poids, mais pas toujours les données ni le code d'entraînement.;iso-42001 réseaux-et-ia-générative
+Cite les étapes du cycle de vie d'un système d'IA (ISO 22989).;Lancement, conception et développement, vérification et validation, déploiement, exploitation et suivi, validation continue, réévaluation, retrait.;iso-42001 cycle-de-vie
+Que fait-on à l'étape de lancement (inception) ?;On décide du besoin, des objectifs, des exigences et de la faisabilité.;iso-42001 cycle-de-vie
+Que fait-on à l'étape de conception et développement ?;On prépare les données, on choisit l'approche et on construit le modèle.;iso-42001 cycle-de-vie
+Que fait-on au déploiement ?;On installe le système dans son environnement réel et on l'ouvre aux utilisateurs.;iso-42001 cycle-de-vie
+Que fait-on en exploitation et suivi ?;On utilise, on surveille, on répare et on met à jour.;iso-42001 cycle-de-vie
+À quoi sert la validation continue ?;À vérifier qu'un système qui apprend encore reste correct.;iso-42001 cycle-de-vie
+Que fait-on à la réévaluation ?;On vérifie que le système répond encore au besoin et que ses risques restent acceptables.;iso-42001 cycle-de-vie
+Que fait-on au retrait d'un système d'IA ?;On l'arrête, on traite ses données et son modèle, et on prévient les utilisateurs.;iso-42001 cycle-de-vie
+Pourquoi dit-on que le cycle de vie est itératif ?;On revient souvent en arrière, par exemple pour réentraîner le modèle.;iso-42001 cycle-de-vie
+À quelle étape coûte-t-il le moins cher de corriger un risque ?;Au début, pendant la conception.;iso-42001 cycle-de-vie
+Qu'est-ce que le MLOps ?;Des pratiques pour livrer et exploiter les modèles de façon fiable et répétable.;iso-42001 cycle-de-vie
+Qu'est-ce qu'un registre de modèles ?;Un endroit qui garde chaque version d'un modèle, avec ses tests et son statut.;iso-42001 cycle-de-vie
+Pourquoi versionner les données et pas seulement le code ?;Pour pouvoir refaire et expliquer un entraînement.;iso-42001 cycle-de-vie
+Que veut dire reproductibilité ?;Obtenir le même résultat avec les mêmes données, le même code et les mêmes réglages.;iso-42001 cycle-de-vie
+Qu'est-ce qu'un déploiement progressif (canary) ?;Ouvrir la nouvelle version à peu d'utilisateurs d'abord.;iso-42001 cycle-de-vie
+Qu'est-ce qu'un test en parallèle (shadow) ?;Le nouveau modèle tourne sans effet réel, et on compare ses réponses.;iso-42001 cycle-de-vie
+Pourquoi prévoir un retour en arrière ?;Pour remettre vite l'ancienne version si la nouvelle pose problème.;iso-42001 cycle-de-vie
+Dérive des données ou dérive du concept : quelle différence ?;"Données : les entrées changent
+Concept : le lien entre entrée et bonne réponse change";iso-42001 cycle-de-vie
+Un modèle de fraude rate une arnaque nouvelle : quelle dérive ?;La dérive du concept.;iso-42001 cycle-de-vie
+Cite 4 événements qui doivent déclencher une nouvelle vérification.;Nouveau modèle, nouvelles données, nouvel usage, incident.;iso-42001 cycle-de-vie
+Que veut dire TEVV ?;Test, évaluation, vérification et validation.;iso-42001 cycle-de-vie
+Qu'est-ce que le red teaming d'une IA ?;Une équipe attaque ou piège le système pour trouver ses failles avant les autres.;iso-42001 cycle-de-vie
+Quelle norme décrit les processus du cycle de vie d'un système d'IA ?;ISO/IEC 5338;iso-42001 cycle-de-vie
+Pourquoi choisir les critères de réussite avant les tests ?;Pour ne pas adapter les critères au résultat obtenu.;iso-42001 cycle-de-vie
+Qui devrait valider un système avant sa mise en service ?;Une personne qui a l'autorité, et qui n'est pas seule à l'avoir construit.;iso-42001 cycle-de-vie
+Qu'est-ce qu'un système de management ?;Des politiques, objectifs et processus liés entre eux pour diriger une organisation sur un sujet.;iso-42001 vocabulaire-management
+Qu'est-ce qu'un processus ?;Des activités liées qui transforment des entrées en résultats.;iso-42001 vocabulaire-management
+Politique, procédure, enregistrement : quelle différence ?;"Politique : ce que l'on veut
+Procédure : comment on fait
+Enregistrement : la preuve que c'est fait";iso-42001 vocabulaire-management
+Qu'est-ce qu'une exigence ?;Un besoin ou une attente écrit, implicite ou obligatoire.;iso-42001 vocabulaire-management
+Qu'est-ce qu'une partie intéressée ?;Une personne ou une organisation qui a un effet sur une décision, qui la subit, ou qui pense la subir.;iso-42001 vocabulaire-management
+Qui est la « direction » (top management) ?;La personne ou le groupe qui dirige l'organisation au plus haut niveau.;iso-42001 vocabulaire-management
+Organe de gouvernance ou direction : quelle différence ?;L'organe de gouvernance oriente et contrôle. La direction dirige et lui rend compte.;iso-42001 vocabulaire-management
+Efficacité ou efficience : quelle différence ?;"Efficacité : atteindre le résultat prévu
+Efficience : l'atteindre avec peu de moyens";iso-42001 vocabulaire-management
+Qu'est-ce que la performance ?;Un résultat que l'on peut mesurer.;iso-42001 vocabulaire-management
+Qu'est-ce que la compétence ?;La capacité d'utiliser ses connaissances pour obtenir le résultat voulu.;iso-42001 vocabulaire-management
+Qu'est-ce qu'une information documentée ?;Une information que l'organisation doit tenir à jour ou conserver, avec son support.;iso-42001 vocabulaire-management
+« Tenir à jour » ou « conserver » un document : quelle différence ?;"Tenir à jour : un document qui évolue
+Conserver : une preuve qui ne change plus";iso-42001 vocabulaire-management
+Conformité ou non-conformité : quelle différence ?;"Conformité : l'exigence est respectée
+Non-conformité : elle ne l'est pas";iso-42001 vocabulaire-management
+Qu'est-ce que l'amélioration continue ?;Une activité répétée pour faire progresser les résultats.;iso-42001 vocabulaire-management
+Que veut dire PDCA ?;Planifier, faire, vérifier, agir (Plan, Do, Check, Act).;iso-42001 vocabulaire-management
+PDCA : quelles clauses vont avec « Planifier » ?;4, 5, 6 et 7.;iso-42001 vocabulaire-management
+PDCA : quelle clause va avec « Faire » ?;8;iso-42001 vocabulaire-management
+PDCA : quelle clause va avec « Vérifier » ?;9;iso-42001 vocabulaire-management
+PDCA : quelle clause va avec « Agir » ?;10;iso-42001 vocabulaire-management
+Qu'est-ce que la structure harmonisée (annexe SL) ?;Le même plan et les mêmes termes de base pour toutes les normes de systèmes de management ISO.;iso-42001 vocabulaire-management
+Quel est l'avantage de la structure harmonisée ?;On peut gérer plusieurs normes avec un seul système.;iso-42001 vocabulaire-management
+« Doit » (shall) ou « devrait » (should) dans une norme : quelle différence ?;"Doit : une exigence
+Devrait : une recommandation";iso-42001 vocabulaire-management
+« Peut » dans une norme : « may » ou « can » ?;"May : c'est permis
+Can : c'est possible";iso-42001 vocabulaire-management
+Une NOTE dans une norme est-elle une exigence ?;Non. Elle aide à comprendre.;iso-42001 vocabulaire-management
+Normatif ou informatif : quelle différence ?;"Normatif : fait partie des règles de la norme
+Informatif : donne des explications en plus";iso-42001 vocabulaire-management
+Cite les clauses 1 à 3 d'ISO 42001.;"1 Domaine d'application
+2 Références normatives
+3 Termes et définitions";iso-42001 vocabulaire-management
+Les clauses 1 à 3 contiennent-elles des exigences à auditer ?;Non.;iso-42001 vocabulaire-management
+Quelle est la référence normative d'ISO 42001 ?;ISO/IEC 22989, le vocabulaire de l'IA.;iso-42001 vocabulaire-management
+Quel comité a écrit ISO 42001 ?;ISO/IEC JTC 1/SC 42, le comité de l'intelligence artificielle.;iso-42001 vocabulaire-management
+Que veulent dire ISO et IEC ?;"ISO : Organisation internationale de normalisation
+IEC : Commission électrotechnique internationale";iso-42001 vocabulaire-management
+L'ISO délivre-t-elle des certificats ?;Non. Elle écrit les normes. Des organismes de certification indépendants certifient.;iso-42001 vocabulaire-management
+Une norme de type « exigences » ou « lignes directrices » : laquelle est certifiable ?;Celle de type exigences, comme ISO 42001.;iso-42001 vocabulaire-management
+L'ordre des clauses donne-t-il l'ordre de mise en œuvre ?;Non. Il ne dit pas non plus quelle exigence compte le plus.;iso-42001 vocabulaire-management
+Cite 4 bénéfices d'un SMIA.;Confiance des clients, risques maîtrisés, rôles clairs, préparation aux lois.;iso-42001 vocabulaire-management
+Cite 3 limites d'un SMIA.;Il ne garantit ni un bon modèle, ni zéro incident, ni la conformité à la loi.;iso-42001 vocabulaire-management
+Une petite entreprise peut-elle appliquer ISO 42001 ?;Oui. On adapte l'effort à sa taille et à ses risques.;iso-42001 vocabulaire-management
+Enjeu interne ou externe : quelle différence ?;"Interne : dépend de l'organisation
+Externe : vient de son environnement";iso-42001 clause-4-détail
+Cite 5 enjeux internes d'un SMIA.;Culture, compétences en IA, qualité des données, budget, organisation.;iso-42001 clause-4-détail
+Cite 5 enjeux externes d'un SMIA.;Lois sur l'IA, concurrence, attentes du public, fournisseurs de modèles, climat.;iso-42001 clause-4-détail
+Cite 6 parties intéressées d'un SMIA.;Clients, salariés, personnes concernées, autorités, fournisseurs, actionnaires.;iso-42001 clause-4-détail
+Quel outil sert à lister forces, faiblesses, opportunités et menaces ?;Le SWOT.;iso-42001 clause-4-détail
+Que veut dire PESTEL ?;Politique, économique, social, technologique, environnemental, légal : 6 angles pour l'externe.;iso-42001 clause-4-détail
+Une organisation peut-elle avoir des rôles différents selon le système d'IA ?;Oui. Par exemple, client pour un outil et producteur pour un autre.;iso-42001 clause-4-détail
+Une banque affine un modèle acheté. Quels sont ses rôles ?;Cliente du fournisseur, et productrice du système adapté.;iso-42001 clause-4-détail
+Un intégrateur branche un modèle sur le logiciel d'un client. Quel est son rôle ?;Partenaire d'IA.;iso-42001 clause-4-détail
+Un candidat est trié par une IA. Quel est son rôle ?;Personne concernée (AI subject).;iso-42001 clause-4-détail
+Une autorité de contrôle des données : quel rôle dans ISO 42001 ?;Autorité concernée (relevant authority).;iso-42001 clause-4-détail
+Sur quoi s'appuie-t-on pour fixer le périmètre ?;Les enjeux (4.1) et les exigences des parties intéressées (4.2).;iso-42001 clause-4-détail
+Quel est le risque d'un périmètre trop étroit ?;Des systèmes d'IA à risque restent sans contrôle.;iso-42001 clause-4-détail
+Quel est le risque d'un périmètre trop large au début ?;Trop de travail, et un projet qui n'aboutit pas.;iso-42001 clause-4-détail
+Peut-on certifier seulement un service de l'entreprise ?;Oui, si le périmètre est clair et ne trompe pas.;iso-42001 clause-4-détail
+Donne un exemple de phrase de périmètre.;« Conception et exploitation des assistants d'IA du service client, sites de Lyon et Lille. »;iso-42001 clause-4-détail
+Un outil d'IA acheté est oublié dans le périmètre. Quelle clause est en cause ?;4.3;iso-42001 clause-4-détail
+Que demande la clause 4.4 ?;Créer, appliquer, tenir à jour, améliorer et documenter le SMIA, avec ses processus et leurs liens.;iso-42001 clause-4-détail
+Faut-il une liste écrite de toutes les parties intéressées ?;La clause 4.2 ne l'impose pas, mais c'est une bonne preuve.;iso-42001 clause-4-détail
+Qui porte les exigences de la clause 5 ?;La direction.;iso-42001 clause-5-détail
+Cite 5 preuves de l'engagement de la direction.;Politique signée, budget, objectifs suivis, participation aux revues, messages au personnel.;iso-42001 clause-5-détail
+La direction peut-elle déléguer son engagement ?;Elle délègue des tâches, mais reste responsable du résultat.;iso-42001 clause-5-détail
+Avec quoi la politique et les objectifs d'IA doivent-ils s'accorder ?;Avec la stratégie de l'organisation.;iso-42001 clause-5-détail
+Où les exigences du SMIA doivent-elles entrer ?;Dans les processus métier de l'organisation, pas à côté.;iso-42001 clause-5-détail
+Que doit contenir la politique d'IA ?;Un cadre pour les objectifs, l'engagement de respecter les exigences et celui de s'améliorer.;iso-42001 clause-5-détail
+À qui la politique d'IA est-elle communiquée ?;À toute l'organisation, et aux parties intéressées si c'est utile.;iso-42001 clause-5-détail
+La politique d'IA doit-elle être publique ?;Pas forcément. Elle est donnée aux parties intéressées quand c'est approprié.;iso-42001 clause-5-détail
+La politique d'IA doit-elle citer d'autres politiques ?;Oui, quand c'est utile : sécurité, vie privée, achats.;iso-42001 clause-5-détail
+Cite 5 principes souvent écrits dans une politique d'IA.;Équité, transparence, sécurité, vie privée, contrôle humain.;iso-42001 clause-5-détail
+« Nous voulons une IA éthique » : pourquoi cette politique est-elle faible ?;Rien n'est vérifiable : ni processus, ni responsable, ni preuve.;iso-42001 clause-5-détail
+Responsabilité ou autorité : quelle différence ?;"Responsabilité : devoir faire
+Autorité : avoir le droit de décider";iso-42001 clause-5-détail
+Que veut dire RACI ?;Réalise, Approuve, Consulté, Informé.;iso-42001 clause-5-détail
+Dans un RACI, combien de personnes approuvent une tâche ?;Une seule.;iso-42001 clause-5-détail
+Qu'est-ce qu'un comité d'IA ?;Un groupe de métiers différents qui décide des usages et des risques de l'IA.;iso-42001 clause-5-détail
+Cite 5 métiers utiles dans un comité d'IA.;Métier, données, sécurité, juridique, ressources humaines.;iso-42001 clause-5-détail
+Qui est le propriétaire d'un système d'IA ?;La personne du métier qui répond de ce système.;iso-42001 clause-5-détail
+Quelle norme guide la gouvernance de l'IA par les dirigeants ?;ISO/IEC 38507;iso-42001 clause-5-détail
+Cite les 3 buts des actions face aux risques et opportunités (6.1.1).;Atteindre les résultats prévus, éviter les effets non voulus, s'améliorer.;iso-42001 clause-6-détail
+Une opportunité liée à l'IA : donne un exemple.;Réduire les erreurs de saisie ou le délai de réponse.;iso-42001 clause-6-détail
+Les 4 sous-clauses de 6.1 : quel est leur sujet ?;"6.1.1 Général
+6.1.2 Appréciation du risque
+6.1.3 Traitement
+6.1.4 Évaluation d'impact";iso-42001 clause-6-détail
+À quoi l'appréciation des risques d'IA doit-elle être accordée ?;À la politique et aux objectifs d'IA.;iso-42001 clause-6-détail
+Quels critères écrire avant d'apprécier les risques ?;Les critères de risque : ce qui est acceptable et ce qui ne l'est pas.;iso-42001 clause-6-détail
+Dans quel ordre traite-t-on les risques ?;Du plus important au moins important.;iso-42001 clause-6-détail
+Le plan de traitement des risques : que contient-il ?;Les actions, les responsables, les moyens, les délais et la façon de vérifier.;iso-42001 clause-6-détail
+Qui accepte les risques résiduels ?;La direction désignée, pas l'équipe technique seule.;iso-42001 clause-6-détail
+Une mesure nécessaire est absente de l'annexe A. Que faire ?;L'ajouter quand même à la déclaration d'applicabilité.;iso-42001 clause-6-détail
+Faut-il un lien entre les mesures et les objectifs d'IA ?;Oui. Les mesures retenues doivent s'accorder avec les objectifs.;iso-42001 clause-6-détail
+Que doit-on prévoir pour chaque objectif d'IA ?;Quoi faire, avec quels moyens, qui, pour quand, et comment évaluer.;iso-42001 clause-6-détail
+« Réduire les biais » : pourquoi est-ce un mauvais objectif ?;On ne peut pas le mesurer. Il manque un chiffre et une date.;iso-42001 clause-6-détail
+Transforme « réduire les biais » en bon objectif.;« Écart de taux d'accord entre groupes sous 5 points d'ici juin, mesuré chaque mois. »;iso-42001 clause-6-détail
+Que veut dire SMART ?;Spécifique, mesurable, atteignable, réaliste, daté.;iso-42001 clause-6-détail
+Que faut-il prévoir avant de changer le SMIA ?;Le but, les effets, les moyens et les responsables du changement.;iso-42001 clause-6-détail
+Un simple changement de logo sur l'outil d'IA : faut-il refaire l'évaluation d'impact ?;En général non. Ce n'est pas un changement important.;iso-42001 clause-6-détail
+Cite 4 changements importants pour un système d'IA.;Nouvel usage, nouveau public, nouveau modèle, nouvelles données.;iso-42001 clause-6-détail
+Que veut dire SoA ?;Statement of Applicability : déclaration d'applicabilité.;iso-42001 déclaration-applicabilité
+Qui utilise la déclaration d'applicabilité pendant l'audit ?;L'auditeur : elle lui montre quelles mesures vérifier.;iso-42001 déclaration-applicabilité
+Quelles colonnes mettre dans une déclaration d'applicabilité ?;Mesure, retenue ou non, raison, risque lié, responsable, preuve.;iso-42001 déclaration-applicabilité
+La colonne « en place ou non » est-elle exigée par ISO 42001 ?;Non, contrairement à ISO 27001. Elle reste une bonne pratique.;iso-42001 déclaration-applicabilité
+Peut-on exclure un objectif de l'annexe A pour un seul système d'IA ?;Oui, en justifiant l'exclusion.;iso-42001 déclaration-applicabilité
+On n'entraîne aucun modèle. Quelles mesures peut-on souvent exclure ?;Une partie de A.6 et A.7, avec une raison écrite.;iso-42001 déclaration-applicabilité
+On n'entraîne aucun modèle. Peut-on exclure A.5 ?;Difficilement : l'évaluation d'impact est exigée par les clauses 6.1.4 et 8.4.;iso-42001 déclaration-applicabilité
+Le logiciel d'IA vient d'un fournisseur et A.10.3 est exclue. Quel est le problème ?;L'exclusion contredit la réalité. C'est une non-conformité à 6.1.3.;iso-42001 déclaration-applicabilité
+Quand mettre à jour la déclaration d'applicabilité ?;Quand les risques, les systèmes, les rôles ou les mesures changent.;iso-42001 déclaration-applicabilité
+Faut-il partir de l'annexe A ou des risques ?;Des risques. L'annexe A sert ensuite à vérifier qu'on n'oublie rien.;iso-42001 déclaration-applicabilité
+Peut-on retenir une mesure sans la mettre en place tout de suite ?;Oui, si le plan de traitement donne un responsable et une date.;iso-42001 déclaration-applicabilité
+Cite 2 mesures à ajouter soi-même pour un agent d'IA.;Limiter ses droits sur les outils, et demander un accord humain pour les actions graves.;iso-42001 déclaration-applicabilité
+Cite les 5 sous-clauses de la clause 7.;Ressources, compétences, sensibilisation, communication, informations documentées.;iso-42001 clause-7-détail
+Cite 4 types de ressources pour un SMIA.;Personnes, argent, outils, temps.;iso-42001 clause-7-détail
+Compétence ou sensibilisation : quelle différence ?;"Compétence : savoir faire son travail
+Sensibilisation : savoir pourquoi c'est important";iso-42001 clause-7-détail
+Quelles sont les étapes pour gérer les compétences ?;Définir le besoin, mesurer l'écart, former ou recruter, vérifier l'effet.;iso-42001 clause-7-détail
+Une feuille de présence prouve-t-elle la compétence ?;Pas à elle seule. Elle prouve la présence, pas l'acquis.;iso-42001 clause-7-détail
+Les sous-traitants sont-ils concernés par la sensibilisation ?;Oui, s'ils travaillent sous le contrôle de l'organisation.;iso-42001 clause-7-détail
+Cite 5 publics à former à l'IA.;Direction, développeurs, utilisateurs, acheteurs, auditeurs internes.;iso-42001 clause-7-détail
+Que doit apprendre un utilisateur d'assistant d'IA ?;Les usages permis, les données interdites, la vérification des réponses, le signalement.;iso-42001 clause-7-détail
+7.4 : quelles sont les 4 questions sur la communication ?;Quoi, quand, à qui, comment.;iso-42001 clause-7-détail
+Cite 3 messages à communiquer à l'extérieur sur l'IA.;Usage d'une IA, limites du système, moyen de signaler un problème.;iso-42001 clause-7-détail
+Que vérifier quand on crée un document ?;Titre, date, auteur, format, relecture et approbation.;iso-42001 clause-7-détail
+Que faut-il maîtriser pour les documents ?;Accès, stockage, versions, durée de conservation, destruction.;iso-42001 clause-7-détail
+Un document vient de l'extérieur, comme une notice de fournisseur. Faut-il le maîtriser ?;Oui, s'il est nécessaire au SMIA.;iso-42001 clause-7-détail
+La norme impose-t-elle un manuel du SMIA ?;Non. Elle impose certaines informations documentées, pas un manuel.;iso-42001 clause-7-détail
+La norme impose-t-elle un outil ou un format pour les documents ?;Non.;iso-42001 clause-7-détail
+Deux versions de la politique circulent. Quelle clause est en cause ?;7.5.3, la maîtrise des documents.;iso-42001 clause-7-détail
+Clause 6 ou clause 8 : quelle différence ?;"6 : on définit les processus
+8 : on les applique et on garde les résultats";iso-42001 clause-8-détail
+8.1 : que fixer pour chaque processus ?;Des critères, puis un contrôle par rapport à ces critères.;iso-42001 clause-8-détail
+8.1 : que faire si une mesure ne donne pas le résultat voulu ?;Envisager une action corrective.;iso-42001 clause-8-détail
+8.1 : combien de documents garder ?;Assez pour être sûr que les processus se sont passés comme prévu.;iso-42001 clause-8-détail
+Changement prévu ou non prévu : que demande 8.1 ?;"Prévu : le maîtriser
+Non prévu : examiner ses effets et les limiter";iso-42001 clause-8-détail
+8.3 : que faire si l'analyse montre un nouveau risque ?;Le traiter avec le processus de 6.1.3.;iso-42001 clause-8-détail
+8.2 et 8.4 : quelle différence sur le moment ?;"8.2 : changement proposé ou arrivé
+8.4 : changement proposé";iso-42001 clause-8-détail
+Le modèle a été réentraîné sans nouvelle évaluation d'impact. Quelle clause regarder ?;8.4;iso-42001 clause-8-détail
+Où garder la preuve du traitement des risques ?;Dans les résultats conservés au titre de 8.3.;iso-42001 clause-8-détail
+Surveillance ou mesure : quelle différence ?;"Surveillance : suivre un état dans le temps
+Mesure : obtenir une valeur";iso-42001 clause-9-détail
+Analyse ou évaluation : quelle différence ?;"Analyse : comprendre les résultats
+Évaluation : juger s'ils sont suffisants";iso-42001 clause-9-détail
+Qu'est-ce qu'un KPI ?;Un indicateur qui montre si l'on atteint un objectif.;iso-42001 clause-9-détail
+KPI ou KRI : quelle différence ?;"KPI : performance
+KRI : signal qu'un risque augmente";iso-42001 clause-9-détail
+Cite 4 qualités d'un bon indicateur.;Utile, simple, fiable, suivi dans le temps.;iso-42001 clause-9-détail
+Donne un indicateur pour la formation à l'IA.;Part des personnes formées parmi celles qui utilisent l'IA.;iso-42001 clause-9-détail
+Donne un indicateur pour les évaluations d'impact.;Part des systèmes d'IA avec une évaluation à jour.;iso-42001 clause-9-détail
+Donne un indicateur pour les fournisseurs d'IA.;Part des fournisseurs évalués parmi ceux qui comptent.;iso-42001 clause-9-détail
+Donne un indicateur pour les incidents d'IA.;Délai moyen entre détection et correction.;iso-42001 clause-9-détail
+Que contient un programme d'audit interne ?;Fréquence, méthodes, responsables, sujets et rapports.;iso-42001 clause-9-détail
+Sur quoi base-t-on la fréquence des audits internes ?;L'importance des processus et les résultats des audits précédents.;iso-42001 clause-9-détail
+Peut-on auditer son propre travail ?;Non. L'auditeur doit être objectif et impartial.;iso-42001 clause-9-détail
+Une petite entreprise n'a pas d'auditeur indépendant. Que faire ?;Croiser les rôles, ou faire appel à une personne extérieure.;iso-42001 clause-9-détail
+À qui donner les résultats d'un audit interne ?;Aux responsables concernés.;iso-42001 clause-9-détail
+Audit interne ou revue de direction : quelle différence ?;"Audit : vérifie le respect des règles
+Revue : la direction décide des suites";iso-42001 clause-9-détail
+Que doit produire la revue de direction ?;Des décisions sur les améliorations et les changements du SMIA.;iso-42001 clause-9-détail
+Cite les 5 entrées de la revue de direction.;Actions passées, changements des enjeux, changements des attentes, performance du SMIA, pistes d'amélioration.;iso-42001 clause-9-détail
+Quelles tendances montrer en revue de direction ?;Non-conformités, mesures et résultats d'audits.;iso-42001 clause-9-détail
+Un compte rendu de revue sans décision : quel est le problème ?;La clause 9.3.3 demande des décisions.;iso-42001 clause-9-détail
+Correction ou action corrective : quelle différence ?;"Correction : réparer le cas
+Action corrective : supprimer la cause";iso-42001 clause-10-détail
+Donne un exemple de correction et d'action corrective.;"Correction : refaire l'évaluation manquante
+Corrective : bloquer toute livraison sans évaluation";iso-42001 clause-10-détail
+Qu'est-ce que la méthode des 5 pourquoi ?;Demander « pourquoi ? » plusieurs fois pour trouver la cause profonde.;iso-42001 clause-10-détail
+Qu'est-ce qu'un diagramme d'Ishikawa ?;Un schéma en arête de poisson qui classe les causes possibles.;iso-42001 clause-10-détail
+« Erreur humaine » : pourquoi est-ce une cause faible ?;Elle n'explique pas ce qui a permis l'erreur.;iso-42001 clause-10-détail
+Quelle doit être la taille d'une action corrective ?;En rapport avec les effets du problème.;iso-42001 clause-10-détail
+Comment savoir si une action corrective a marché ?;On vérifie après un délai que le problème ne revient pas.;iso-42001 clause-10-détail
+Quelles preuves garder sur une non-conformité ?;Sa nature, les actions menées et leurs résultats.;iso-42001 clause-10-détail
+Cite 4 sources d'amélioration d'un SMIA.;Audits, incidents, retours des utilisateurs, nouvelles techniques.;iso-42001 clause-10-détail
+ISO 42001 a-t-elle une clause « action préventive » ?;Non. La prévention passe par les risques et opportunités (6.1).;iso-42001 clause-10-détail
+Quel est le but du domaine A.2 ?;Donner une direction et un soutien à l'IA, selon les besoins du métier.;iso-42001 annexe-a-objectifs
+Quel est le but du domaine A.3 ?;Rendre chacun responsable de l'IA dans l'organisation.;iso-42001 annexe-a-objectifs
+Quel est le but du domaine A.4 ?;Connaître les ressources des systèmes d'IA pour comprendre leurs risques.;iso-42001 annexe-a-objectifs
+Quel est le but du domaine A.5 ?;Évaluer les effets de l'IA sur les personnes et la société.;iso-42001 annexe-a-objectifs
+Quel est le but de A.6.1 ?;Fixer des objectifs et des processus pour concevoir l'IA de façon responsable.;iso-42001 annexe-a-objectifs
+Quel est le but de A.6.2 ?;Définir ce qu'il faut faire à chaque étape du cycle de vie.;iso-42001 annexe-a-objectifs
+Quel est le but du domaine A.7 ?;Comprendre le rôle et les effets des données dans l'IA.;iso-42001 annexe-a-objectifs
+Quel est le but du domaine A.8 ?;Donner aux parties intéressées les informations dont elles ont besoin.;iso-42001 annexe-a-objectifs
+Quel est le but du domaine A.9 ?;Utiliser l'IA de façon responsable, selon ses règles.;iso-42001 annexe-a-objectifs
+Quel est le but du domaine A.10 ?;Répartir les responsabilités et les risques avec les tiers.;iso-42001 annexe-a-objectifs
+Quel domaine de l'annexe A a le plus de mesures ?;A.6, le cycle de vie, avec 9 mesures.;iso-42001 annexe-a-objectifs
+Quel domaine de l'annexe A a le moins de mesures ?;A.3, l'organisation, avec 2 mesures.;iso-42001 annexe-a-objectifs
+Pourquoi les mesures commencent-elles à A.2 et non A.1 ?;A.1 est une introduction qui explique le tableau.;iso-42001 annexe-a-objectifs
+Pourquoi la première mesure d'un domaine finit-elle par .2 ?;Le .1 porte l'objectif du domaine.;iso-42001 annexe-a-objectifs
+Comment trouver les conseils de la mesure A.7.4 ?;Dans l'annexe B, à la section du même numéro : B.7.4.;iso-42001 annexe-a-objectifs
+ISO 42001 et ISO 27001 : combien de mesures dans chaque annexe A ?;"ISO 42001 : 38
+ISO 27001 : 93";iso-42001 annexe-a-objectifs
+L'annexe A d'ISO 42001 a-t-elle une mesure sur le contrôle d'accès ?;Non. ISO 27001 en a une.;iso-42001 annexe-a-objectifs
+La direction signe un texte sur l'usage de l'IA. Quelle mesure ?;A.2.2 Politique d'IA;iso-42001 quelle-mesure
+La politique d'achat est modifiée pour parler de l'IA. Quelle mesure ?;A.2.3 Alignement avec les autres politiques;iso-42001 quelle-mesure
+On relit la politique d'IA chaque année. Quelle mesure ?;A.2.4 Revue de la politique d'IA;iso-42001 quelle-mesure
+Un tableau dit qui valide chaque modèle. Quelle mesure ?;A.3.2 Rôles et responsabilités;iso-42001 quelle-mesure
+Un salarié signale un modèle injuste sans craindre de sanction. Quelle mesure ?;A.3.3 Signalement des préoccupations;iso-42001 quelle-mesure
+Un registre liste ce dont chaque système d'IA a besoin. Quelle mesure ?;A.4.2 Documentation des ressources;iso-42001 quelle-mesure
+On note la source et la durée de conservation de chaque jeu de données. Quelle mesure ?;A.4.3 Ressources en données;iso-42001 quelle-mesure
+On liste les bibliothèques et plateformes utilisées. Quelle mesure ?;A.4.4 Outils;iso-42001 quelle-mesure
+On note les serveurs, les GPU et le cloud utilisés. Quelle mesure ?;A.4.5 Systèmes et calcul;iso-42001 quelle-mesure
+On note les compétences nécessaires pour exploiter un modèle. Quelle mesure ?;A.4.6 Ressources humaines;iso-42001 quelle-mesure
+Une procédure dit quand faire une évaluation d'impact. Quelle mesure ?;A.5.2 Processus d'évaluation d'impact;iso-42001 quelle-mesure
+On garde les évaluations d'impact pendant 5 ans. Quelle mesure ?;A.5.3 Documentation des évaluations d'impact;iso-42001 quelle-mesure
+On étudie l'effet d'un score de crédit sur les familles monoparentales. Quelle mesure ?;A.5.4 Impact sur les personnes et les groupes;iso-42001 quelle-mesure
+On étudie l'effet d'un modèle sur l'emploi local et l'énergie. Quelle mesure ?;A.5.5 Impact sur la société;iso-42001 quelle-mesure
+On fixe un objectif d'équité pour l'équipe de développement. Quelle mesure ?;A.6.1.2 Objectifs de développement responsable;iso-42001 quelle-mesure
+Chaque projet passe des points de contrôle avant de continuer. Quelle mesure ?;A.6.1.3 Processus de conception et développement;iso-42001 quelle-mesure
+On écrit ce que le système doit faire et ses limites. Quelle mesure ?;A.6.2.2 Exigences et spécification;iso-42001 quelle-mesure
+On garde les choix d'architecture et leurs raisons. Quelle mesure ?;A.6.2.3 Documentation de conception et développement;iso-42001 quelle-mesure
+On fixe un taux d'erreur maximal avant la mise en service. Quelle mesure ?;A.6.2.4 Vérification et validation;iso-42001 quelle-mesure
+On prépare un plan de mise en service et de retour en arrière. Quelle mesure ?;A.6.2.5 Déploiement;iso-42001 quelle-mesure
+Une alerte prévient quand les résultats baissent. Quelle mesure ?;A.6.2.6 Exploitation et surveillance;iso-42001 quelle-mesure
+On remet un dossier technique à l'autorité. Quelle mesure ?;A.6.2.7 Documentation technique;iso-42001 quelle-mesure
+On enregistre chaque décision du système avec sa date. Quelle mesure ?;A.6.2.8 Journaux d'événements;iso-42001 quelle-mesure
+Une procédure dit comment gérer les données de développement. Quelle mesure ?;A.7.2 Données pour développer et améliorer;iso-42001 quelle-mesure
+On vérifie la licence d'un jeu de données avant de l'acheter. Quelle mesure ?;A.7.3 Acquisition des données;iso-42001 quelle-mesure
+On refuse un jeu de données avec trop de valeurs manquantes. Quelle mesure ?;A.7.4 Qualité des données;iso-42001 quelle-mesure
+On peut remonter à la source de chaque donnée. Quelle mesure ?;A.7.5 Provenance des données;iso-42001 quelle-mesure
+On écrit comment on nettoie et étiquette les données. Quelle mesure ?;A.7.6 Préparation des données;iso-42001 quelle-mesure
+Un guide explique aux utilisateurs les limites du système. Quelle mesure ?;A.8.2 Documentation pour les utilisateurs;iso-42001 quelle-mesure
+Un formulaire public permet de signaler un effet négatif. Quelle mesure ?;A.8.3 Signalement externe;iso-42001 quelle-mesure
+Un plan dit comment prévenir les utilisateurs d'une panne de l'IA. Quelle mesure ?;A.8.4 Communication des incidents;iso-42001 quelle-mesure
+Un registre liste les rapports dus aux autorités et aux clients. Quelle mesure ?;A.8.5 Informations aux parties intéressées;iso-42001 quelle-mesure
+Un nouvel outil d'IA doit être approuvé avant usage. Quelle mesure ?;A.9.2 Processus d'usage responsable;iso-42001 quelle-mesure
+On vise 100 % de décisions sensibles relues par un humain. Quelle mesure ?;A.9.3 Objectifs d'usage responsable;iso-42001 quelle-mesure
+On vérifie que l'outil de résumé ne sert pas à noter les salariés. Quelle mesure ?;A.9.4 Usage prévu;iso-42001 quelle-mesure
+Un contrat dit qui corrige le modèle en cas de défaut. Quelle mesure ?;A.10.2 Répartition des responsabilités;iso-42001 quelle-mesure
+On évalue l'éditeur d'un modèle avant d'acheter. Quelle mesure ?;A.10.3 Fournisseurs;iso-42001 quelle-mesure
+On demande aux clients leurs attentes avant une nouvelle version. Quelle mesure ?;A.10.4 Clients;iso-42001 quelle-mesure
+A.2.3 : quelle preuve montrer ?;Un tableau des politiques touchées par l'IA et de leurs mises à jour.;iso-42001 preuves-des-mesures
+A.2.4 : quelle preuve montrer ?;Le compte rendu de la revue et l'historique des versions.;iso-42001 preuves-des-mesures
+A.3.2 : quelle preuve montrer ?;Un RACI et des fiches de poste à jour.;iso-42001 preuves-des-mesures
+A.3.3 : quelle preuve montrer ?;La procédure de signalement et le registre des cas traités.;iso-42001 preuves-des-mesures
+A.4.2 : quelle preuve montrer ?;Le registre des systèmes d'IA avec leurs ressources.;iso-42001 preuves-des-mesures
+A.4.6 : quelle preuve montrer ?;Une matrice des compétences par système.;iso-42001 preuves-des-mesures
+A.5.2 : quelle preuve montrer ?;Une procédure avec déclencheurs, seuils et approbation.;iso-42001 preuves-des-mesures
+A.5.4 : quelle preuve montrer ?;Une évaluation qui nomme les groupes touchés et les effets.;iso-42001 preuves-des-mesures
+A.6.1.3 : quelle preuve montrer ?;Un processus écrit, avec des points de passage signés.;iso-42001 preuves-des-mesures
+A.6.2.2 : quelle preuve montrer ?;Un cahier des exigences avec des critères d'acceptation.;iso-42001 preuves-des-mesures
+A.6.2.3 : quelle preuve montrer ?;Des fiches de modèle et des décisions d'architecture.;iso-42001 preuves-des-mesures
+A.6.2.5 : quelle preuve montrer ?;Le plan de déploiement et l'accord de mise en service.;iso-42001 preuves-des-mesures
+A.6.2.6 : quelle preuve montrer ?;Des tableaux de suivi, des alertes traitées, des tickets de changement.;iso-42001 preuves-des-mesures
+A.6.2.8 : quelle preuve montrer ?;Des réglages de journaux, une durée de conservation et un extrait.;iso-42001 preuves-des-mesures
+A.7.3 : quelle preuve montrer ?;La source, la licence et la base légale des données.;iso-42001 preuves-des-mesures
+A.7.4 : quelle preuve montrer ?;Des critères de qualité et un rapport de contrôle.;iso-42001 preuves-des-mesures
+A.7.6 : quelle preuve montrer ?;Les règles d'étiquetage, de nettoyage et de découpage.;iso-42001 preuves-des-mesures
+A.8.2 : quelle preuve montrer ?;Un guide utilisateur qui cite les limites connues.;iso-42001 preuves-des-mesures
+A.8.4 : quelle preuve montrer ?;Un plan de communication et des avis envoyés.;iso-42001 preuves-des-mesures
+A.9.2 : quelle preuve montrer ?;Une charte d'usage et des demandes approuvées ou refusées.;iso-42001 preuves-des-mesures
+A.9.4 : quelle preuve montrer ?;L'usage prévu écrit, et un suivi des usages réels.;iso-42001 preuves-des-mesures
+A.10.3 : quelle preuve montrer ?;Des évaluations de fournisseurs et des clauses de contrat.;iso-42001 preuves-des-mesures
+Cite 3 sujets à couvrir dans une politique d'IA selon l'annexe B.;Principes qui guident l'IA, gestion des exceptions, lien avec les autres politiques.;iso-42001 annexe-b-conseils
+Politique d'IA : sur quoi l'appuyer ?;Stratégie, valeurs, niveau de risque accepté, lois, effets sur les personnes.;iso-42001 annexe-b-conseils
+Cite 5 domaines de responsabilité liés à l'IA.;Risques, impacts, sécurité, qualité des données, supervision humaine.;iso-42001 annexe-b-conseils
+Cite 4 qualités d'un bon canal de signalement.;Confidentiel ou anonyme, connu de tous, traité vite, sans représailles.;iso-42001 annexe-b-conseils
+Quelle norme aide à créer un dispositif de lanceur d'alerte ?;ISO 37002;iso-42001 annexe-b-conseils
+Cite 5 informations à noter sur un jeu de données.;Source, date de mise à jour, catégorie, étiquetage, usage prévu.;iso-42001 annexe-b-conseils
+Cite 4 outils à documenter pour un système d'IA.;Algorithmes, outils de préparation des données, outils d'évaluation, outils de déploiement.;iso-42001 annexe-b-conseils
+Cite 3 informations à noter sur le calcul.;Lieu (cloud, site, appareil), puissance utilisée, effet sur l'environnement.;iso-42001 annexe-b-conseils
+Cite 4 profils humains à documenter pour l'IA.;Data scientists, experts de la supervision humaine, spécialistes de la sécurité, experts du domaine.;iso-42001 annexe-b-conseils
+Pourquoi réunir des profils variés autour d'un système d'IA ?;Pour mieux voir les biais et les effets sur différents groupes.;iso-42001 annexe-b-conseils
+Cite 4 effets à examiner pour une personne.;Ses droits, sa santé, ses chances dans la vie, son argent.;iso-42001 annexe-b-conseils
+Quels groupes demandent une attention spéciale ?;Enfants, personnes âgées, personnes handicapées, salariés.;iso-42001 annexe-b-conseils
+Cite 5 thèmes d'impact sur la société.;Environnement, économie, démocratie, santé publique, culture.;iso-42001 annexe-b-conseils
+Une IA peut-elle avoir un effet positif à noter dans l'évaluation ?;Oui. On note les bénéfices et les dommages.;iso-42001 annexe-b-conseils
+Cite 4 éléments d'un bon processus de développement.;Étapes du cycle de vie, tests, supervision humaine, critères de mise en service.;iso-42001 annexe-b-conseils
+Cite 4 éléments à écrire dans les exigences d'un système d'IA.;Le besoin, les données, la performance attendue, les limites.;iso-42001 annexe-b-conseils
+Cite 3 exemples de critères de validation.;Taux d'erreur, écart entre groupes, résistance à des entrées inattendues.;iso-42001 annexe-b-conseils
+Pourquoi tester avec des personnes proches des vrais utilisateurs ?;Pour voir des erreurs que l'équipe ne voit pas.;iso-42001 annexe-b-conseils
+Environnement de test différent de la production : pourquoi s'en méfier ?;Le système peut se comporter autrement en réel.;iso-42001 annexe-b-conseils
+Cite 5 points à surveiller en exploitation.;Performance, dérive, erreurs, attaques, usages détournés.;iso-42001 annexe-b-conseils
+Cite 4 éléments d'une documentation technique d'IA.;But, architecture, données utilisées, limites et risques.;iso-42001 annexe-b-conseils
+Cite 4 éléments à enregistrer dans un journal d'IA.;Date, entrée, sortie, version du modèle.;iso-42001 annexe-b-conseils
+Pourquoi limiter les données personnelles dans les journaux ?;Les journaux sont aussi soumis à la protection des données.;iso-42001 annexe-b-conseils
+Cite 5 informations utiles à un utilisateur d'IA.;Qu'il parle à une IA, son but, ses limites, comment l'arrêter, qui contacter.;iso-42001 annexe-b-conseils
+Cite 4 cas où il faut prévenir les utilisateurs.;Panne, résultat faux à grande échelle, fuite de données, biais découvert.;iso-42001 annexe-b-conseils
+Cite 4 questions avant d'utiliser un nouvel outil d'IA.;Pour quoi faire, avec quelles données, quels risques, qui surveille ?;iso-42001 annexe-b-conseils
+Usage responsable : pourquoi comparer avec une solution sans IA ?;L'IA n'est pas toujours utile ni le choix le moins risqué.;iso-42001 annexe-b-conseils
+Cite 3 moments où un humain doit pouvoir agir.;Avant une décision grave, en cas d'erreur, en cas d'alerte.;iso-42001 annexe-b-conseils
+Cite 5 questions à poser à un fournisseur d'IA.;Données d'entraînement, tests de biais, sécurité, changements de modèle, incidents.;iso-42001 annexe-b-conseils
+Que faire si le fournisseur refuse de répondre sur ses données ?;Le noter comme un risque, puis le traiter ou changer de fournisseur.;iso-42001 annexe-b-conseils
+Que devoir à un client quand on lui vend une IA ?;Des informations sur l'usage prévu, les limites et les risques.;iso-42001 annexe-b-conseils
+Annexe C : que veut dire « responsabilité » (accountability) ?;Quelqu'un répond des décisions, même quand une IA y participe.;iso-42001 annexe-c-objectifs
+Annexe C : que veut dire « expertise en IA » ?;Avoir des personnes qui savent développer et évaluer l'IA.;iso-42001 annexe-c-objectifs
+Annexe C : pourquoi les données de test sont-elles un objectif ?;Sans bonnes données, le système apprend et se mesure mal.;iso-42001 annexe-c-objectifs
+Annexe C : quel effet de l'IA sur l'environnement ?;Positif ou négatif : énergie, eau, matériel, mais aussi économies possibles.;iso-42001 annexe-c-objectifs
+Annexe C : que veut dire « équité » ?;Ne pas traiter des personnes ou des groupes de façon injuste.;iso-42001 annexe-c-objectifs
+Annexe C : que veut dire « maintenabilité » ?;Pouvoir corriger ou adapter le système facilement.;iso-42001 annexe-c-objectifs
+Annexe C : que veut dire « robustesse » ?;Garder de bons résultats dans des conditions variées.;iso-42001 annexe-c-objectifs
+Sûreté (safety) ou sécurité (security) : quelle différence ?;"Sûreté : ne pas blesser ni causer de dommage
+Sécurité : résister aux attaques";iso-42001 annexe-c-objectifs
+Transparence ou explicabilité : quelle différence ?;"Transparence : informer sur le système
+Explicabilité : expliquer un résultat";iso-42001 annexe-c-objectifs
+Source de risque « environnement complexe » : donne un exemple.;Une voiture autonome dans une rue pleine d'imprévus.;iso-42001 annexe-c-objectifs
+Source de risque « niveau d'automatisation » : donne un exemple.;Une décision appliquée sans aucun contrôle humain.;iso-42001 annexe-c-objectifs
+Source de risque « apprentissage automatique » : donne un exemple.;Des données de mauvaise qualité ou empoisonnées.;iso-42001 annexe-c-objectifs
+Source de risque « matériel » : donne un exemple.;Un capteur en panne, ou un modèle déplacé sur un matériel moins puissant.;iso-42001 annexe-c-objectifs
+Source de risque « cycle de vie » : donne un exemple.;Une conception défaillante, un entretien insuffisant ou un retrait mal géré.;iso-42001 annexe-c-objectifs
+Source de risque « maturité technique » : donne un exemple.;Une technique trop récente, ou si connue qu'on ne la surveille plus.;iso-42001 annexe-c-objectifs
+Objectifs ou sources de risque de l'annexe C : faut-il tous les traiter ?;Non. On choisit ceux qui concernent l'organisation.;iso-42001 annexe-c-objectifs
+Les listes de l'annexe C sont-elles complètes ?;Non. Ce sont des exemples.;iso-42001 annexe-c-objectifs
+Qu'est-ce qu'un risque selon l'ISO ?;L'effet de l'incertitude sur les objectifs. Il peut être positif ou négatif.;iso-42001 risques-méthode
+Danger, risque, dommage : quelle différence ?;"Danger : ce qui peut nuire
+Risque : la chance et la gravité
+Dommage : le mal causé";iso-42001 risques-méthode
+Cite les étapes de l'appréciation des risques.;Identifier, analyser, évaluer.;iso-42001 risques-méthode
+Identifier, analyser, évaluer un risque : que fait-on à chaque étape ?;"Identifier : le trouver
+Analyser : chance et gravité
+Évaluer : comparer aux critères";iso-42001 risques-méthode
+Comment calcule-t-on souvent un niveau de risque ?;Vraisemblance × gravité.;iso-42001 risques-méthode
+Analyse qualitative ou quantitative : quelle différence ?;"Qualitative : échelles comme faible, moyen, fort
+Quantitative : chiffres";iso-42001 risques-méthode
+Cite les 4 grandes options de traitement d'un risque.;Réduire, éviter, partager, accepter.;iso-42001 risques-méthode
+On renonce à un système de reconnaissance d'émotions trop risqué. Quelle option ?;Éviter le risque.;iso-42001 risques-méthode
+On prend une assurance pour les erreurs de l'IA. Quelle option ?;Partager le risque.;iso-42001 risques-méthode
+On ajoute une relecture humaine. Quelle option ?;Réduire le risque.;iso-42001 risques-méthode
+Partager un risque supprime-t-il sa responsabilité ?;Non.;iso-42001 risques-méthode
+Risque brut ou risque résiduel : quelle différence ?;"Brut : avant les mesures
+Résiduel : ce qui reste après";iso-42001 risques-méthode
+Appétence ou tolérance au risque : quelle différence ?;"Appétence : le risque que l'on veut bien prendre
+Tolérance : l'écart que l'on accepte";iso-42001 risques-méthode
+Après le plan de traitement, que fait-on du risque résiduel ?;On le compare aux critères, puis la direction désignée l'accepte ou non.;iso-42001 risques-méthode
+Qu'est-ce qu'un registre des risques ?;Une liste des risques, avec niveau, traitement, responsable et suivi.;iso-42001 risques-méthode
+Qui est le propriétaire d'un risque ?;La personne qui a la responsabilité et le pouvoir de le gérer.;iso-42001 risques-méthode
+Quelle norme générale guide la gestion des risques ?;ISO 31000;iso-42001 risques-méthode
+ISO 23894 ou ISO 31000 : quel lien ?;ISO 23894 adapte ISO 31000 à l'IA.;iso-42001 risques-méthode
+Peut-on être certifié ISO 31000 ou ISO 23894 ?;Une organisation, non : ce sont des lignes directrices.;iso-42001 risques-méthode
+Cite les étapes du processus de risque d'ISO 31000.;Contexte et critères, appréciation, traitement, suivi et revue, communication, enregistrement.;iso-42001 risques-méthode
+Que montre l'annexe C d'ISO 23894 ?;Un exemple de lien entre gestion des risques et cycle de vie de l'IA.;iso-42001 risques-méthode
+Pourquoi impliquer des métiers variés dans l'analyse de risque ?;Chacun voit des risques différents.;iso-42001 risques-méthode
+Deux équipes trouvent des niveaux très différents pour le même risque. Quel est le problème ?;La méthode ne donne pas des résultats cohérents et comparables (6.1.2).;iso-42001 risques-méthode
+Cite 4 moments où revoir les risques d'un système d'IA.;À date prévue, après un incident, avant un changement, quand la loi change.;iso-42001 risques-méthode
+Cite 5 catégories de risques d'IA.;Équité, sécurité, vie privée, sûreté, réputation.;iso-42001 risques-méthode
+Cite 3 techniques pour trouver des risques.;Atelier, liste de contrôle, scénarios « et si… ».;iso-42001 risques-méthode
+Ne pas utiliser l'IA : est-ce aussi un risque à examiner ?;Oui. On peut perdre un bénéfice ou prendre du retard.;iso-42001 risques-méthode
+Qu'est-ce que l'empoisonnement de données ?;Un attaquant met de fausses données dans l'entraînement pour fausser le modèle.;iso-42001 attaques-sur-l-ia
+Qu'est-ce qu'un exemple adverse (adversarial example) ?;Une entrée légèrement modifiée pour tromper le modèle.;iso-42001 attaques-sur-l-ia
+Qu'est-ce que l'inversion de modèle ?;Retrouver des données d'entraînement à partir des réponses du modèle.;iso-42001 attaques-sur-l-ia
+Qu'est-ce que l'inférence d'appartenance ?;Deviner si une personne était dans les données d'entraînement.;iso-42001 attaques-sur-l-ia
+Qu'est-ce que le vol de modèle ?;Copier un modèle en l'interrogeant beaucoup ou en prenant ses fichiers.;iso-42001 attaques-sur-l-ia
+Qu'est-ce que l'injection de prompt ?;Un texte piégé fait suivre à l'IA d'autres instructions que les siennes.;iso-42001 attaques-sur-l-ia
+Injection directe ou indirecte : quelle différence ?;"Directe : écrite par l'utilisateur
+Indirecte : cachée dans un document ou une page lus par l'IA";iso-42001 attaques-sur-l-ia
+Qu'est-ce qu'un jailbreak d'IA ?;Une façon de contourner les règles de sécurité du modèle.;iso-42001 attaques-sur-l-ia
+Cite 4 protections contre l'injection de prompt.;Droits limités, filtrage des entrées, accord humain, contrôle des sorties.;iso-42001 attaques-sur-l-ia
+Moindre privilège ou moindre autonomie pour un agent : quelle différence ?;"Privilège : limiter ses droits
+Autonomie : limiter ce qu'il décide seul";iso-42001 attaques-sur-l-ia
+Agent d'IA : qu'est-ce que le détournement d'objectif ?;Un attaquant change le but de l'agent, par exemple avec un document piégé.;iso-42001 attaques-sur-l-ia
+Agent d'IA : qu'est-ce que l'empoisonnement de la mémoire ?;De fausses informations restent dans sa mémoire et faussent ses actions futures.;iso-42001 attaques-sur-l-ia
+Agents d'IA : qu'est-ce qu'une défaillance en cascade ?;L'erreur d'un agent se propage aux autres systèmes.;iso-42001 attaques-sur-l-ia
+Cite 3 risques de chaîne d'approvisionnement en IA.;Modèle piégé, données douteuses, bibliothèque vulnérable.;iso-42001 attaques-sur-l-ia
+Que risque-t-on à coller un secret dans un chatbot public ?;Qu'il soit conservé, réutilisé ou exposé.;iso-42001 attaques-sur-l-ia
+Quel est le but d'une évaluation d'impact d'un système d'IA ?;Trouver ses effets sur les personnes, les groupes et la société avant qu'ils n'arrivent.;iso-42001 impact-méthode
+L'évaluation d'impact concerne-t-elle seulement les dommages ?;Non. Elle note aussi les bénéfices.;iso-42001 impact-méthode
+ISO 42005 : est-elle certifiable ?;Non. Elle donne des conseils.;iso-42001 impact-méthode
+ISO 42001 exige-t-elle de suivre ISO 42005 ?;Non. C'est une aide possible.;iso-42001 impact-méthode
+Cite les étapes d'une évaluation d'impact.;Décrire le système, trouver les personnes touchées, lister les effets, les évaluer, décider, approuver, suivre.;iso-42001 impact-méthode
+Qu'est-ce qu'un tri (triage) avant l'évaluation d'impact ?;Un questionnaire court qui dit si une évaluation complète est nécessaire.;iso-42001 impact-méthode
+Que décrire au début d'une évaluation d'impact ?;But, données, algorithme, environnement, utilisateurs, personnes touchées.;iso-42001 impact-méthode
+Usage prévu ou mauvais usage prévisible : donne un exemple.;"Prévu : aider à rédiger
+Mauvais usage : s'en servir pour noter des salariés";iso-42001 impact-méthode
+Pourquoi étudier le mauvais usage prévisible ?;Les gens n'utilisent pas toujours l'outil comme prévu.;iso-42001 impact-méthode
+Utilisateur ou personne concernée : quelle différence ?;"Utilisateur : se sert du système
+Personne concernée : en subit les effets";iso-42001 impact-méthode
+Cite 5 critères pour juger la gravité d'un effet.;Ampleur, nombre de personnes, durée, possibilité de réparer, vulnérabilité.;iso-42001 impact-méthode
+Un effet rare mais irréversible : faut-il le garder ?;Oui. La gravité compte autant que la fréquence.;iso-42001 impact-méthode
+Qui devrait participer à une évaluation d'impact ?;Métier, technique, juridique, et si possible des personnes concernées.;iso-42001 impact-méthode
+Quand faire la première évaluation d'impact ?;Tôt, avant le développement ou l'achat, puis avant la mise en service.;iso-42001 impact-méthode
+Cite 4 déclencheurs d'une nouvelle évaluation d'impact.;Nouvel usage, nouveau public, nouvelles données, nouvelle loi.;iso-42001 impact-méthode
+Qui approuve une évaluation d'impact ?;Une personne avec l'autorité nécessaire, définie dans la procédure.;iso-42001 impact-méthode
+L'évaluation montre un dommage grave impossible à réduire. Que faire ?;Ne pas déployer, ou changer l'usage.;iso-42001 impact-méthode
+L'impact est évalué, mais le registre des risques ne change pas. Quel est le problème ?;6.1.4 demande d'utiliser le résultat dans l'appréciation des risques.;iso-42001 impact-méthode
+« Risque = interne, impact = externe » : est-ce exact ?;Non. L'appréciation des risques regarde aussi les effets sur les personnes et la société.;iso-42001 impact-méthode
+Un outil corrige l'orthographe, un autre trie des patients. Même profondeur d'évaluation ?;Non. L'effort dépend des effets possibles.;iso-42001 impact-méthode
+Peut-on réutiliser une AIPD pour l'évaluation d'impact d'IA ?;En partie. Il faut ajouter les effets hors données personnelles.;iso-42001 impact-méthode
+Dis en une phrase ce que contient la conclusion d'une évaluation d'impact.;Les effets gardés, les mesures, la décision et la date de la prochaine revue.;iso-42001 impact-méthode
+Pourquoi dit-on « mauvaises données, mauvais modèle » ?;Le modèle apprend les erreurs et les biais de ses données.;iso-42001 données-pour-l-ia
+Que veut dire « données exactes » ?;Elles correspondent à la réalité.;iso-42001 données-pour-l-ia
+Que veut dire « données complètes » ?;Il ne manque pas de valeur importante.;iso-42001 données-pour-l-ia
+Que veut dire « données cohérentes » ?;Elles ne se contredisent pas.;iso-42001 données-pour-l-ia
+Que veut dire « données actuelles » ?;Elles sont assez récentes pour l'usage.;iso-42001 données-pour-l-ia
+Que veut dire « données représentatives » ?;Elles ressemblent à la population réelle visée.;iso-42001 données-pour-l-ia
+Que veut dire « données équilibrées » ?;Chaque catégorie a assez d'exemples.;iso-42001 données-pour-l-ia
+Pourquoi des données exactes peuvent-elles être injustes ?;Elles peuvent reproduire une discrimination du passé.;iso-42001 données-pour-l-ia
+Cite 5 étapes de la préparation des données.;Collecter, nettoyer, étiqueter, transformer, découper.;iso-42001 données-pour-l-ia
+Qu'est-ce que la normalisation des données ?;Mettre les valeurs sur la même échelle.;iso-42001 données-pour-l-ia
+Qu'est-ce que l'imputation ?;Remplacer une valeur manquante par une valeur estimée.;iso-42001 données-pour-l-ia
+Qu'est-ce que l'augmentation de données ?;Créer des variantes d'exemples, comme une image tournée.;iso-42001 données-pour-l-ia
+Qu'est-ce qu'une donnée synthétique ?;Une donnée créée par un programme, qui imite des données réelles.;iso-42001 données-pour-l-ia
+Les données synthétiques suppriment-elles tout risque ?;Non. Elles peuvent garder des biais ou révéler des personnes.;iso-42001 données-pour-l-ia
+Anonymisation ou pseudonymisation : quelle différence ?;"Anonymisation : on ne peut plus retrouver la personne
+Pseudonymisation : on peut, avec une clé";iso-42001 données-pour-l-ia
+Des données pseudonymisées sont-elles encore des données personnelles ?;Oui.;iso-42001 données-pour-l-ia
+Qu'est-ce que la confidentialité différentielle ?;Ajouter un bruit calculé pour que personne ne soit reconnaissable.;iso-42001 données-pour-l-ia
+Comment vérifier la qualité de l'étiquetage ?;Faire étiqueter les mêmes exemples par plusieurs personnes et comparer.;iso-42001 données-pour-l-ia
+Qu'est-ce que le lignage des données (data lineage) ?;Le chemin d'une donnée : source, changements, utilisations.;iso-42001 données-pour-l-ia
+Données trouvées sur le web : sont-elles libres d'usage ?;Pas forcément : droit d'auteur, conditions du site, données personnelles.;iso-42001 données-pour-l-ia
+Cite 4 questions avant d'acheter un jeu de données.;Origine, licence, qualité, présence de données personnelles.;iso-42001 données-pour-l-ia
+ISO/IEC 5259-1 ou 5259-2 : quel sujet ?;"5259-1 : vue d'ensemble et vocabulaire
+5259-2 : mesures de la qualité des données";iso-42001 données-pour-l-ia
+On change la source d'une donnée sans le noter. Quelle mesure est touchée ?;A.7.5 Provenance des données;iso-42001 données-pour-l-ia
+Biais des données, de l'algorithme, humain : donne un exemple de chaque.;"Données : groupe absent
+Algorithme : mauvais critère choisi
+Humain : préjugé de celui qui étiquette";iso-42001 biais-et-équité
+Qu'est-ce que le biais historique ?;Les données reflètent une injustice du passé.;iso-42001 biais-et-équité
+Qu'est-ce que le biais d'échantillonnage ?;Les exemples ne représentent pas la population réelle.;iso-42001 biais-et-équité
+Qu'est-ce que le biais de confirmation ?;Chercher surtout ce qui confirme ce que l'on croit déjà.;iso-42001 biais-et-équité
+Qu'est-ce qu'une variable de substitution (proxy) ?;Une donnée qui remplace une donnée sensible, comme le code postal pour l'origine.;iso-42001 biais-et-équité
+On enlève le sexe des données : le biais disparaît-il ?;Pas sûr. D'autres données peuvent le révéler.;iso-42001 biais-et-équité
+Qu'est-ce que la parité démographique ?;Chaque groupe reçoit la même part de décisions favorables.;iso-42001 biais-et-équité
+Qu'est-ce que l'égalité des chances (equal opportunity) d'un modèle ?;Parmi les personnes qui méritent un « oui », chaque groupe en reçoit la même part.;iso-42001 biais-et-équité
+Peut-on respecter toutes les mesures d'équité à la fois ?;En général non. Il faut choisir et justifier.;iso-42001 biais-et-équité
+À quels moments peut-on corriger un biais ?;Avant (données), pendant (entraînement), après (résultats).;iso-42001 biais-et-équité
+Quel document technique ISO traite des biais de l'IA ?;ISO/IEC TR 24027;iso-42001 biais-et-équité
+Qu'est-ce qu'une boucle de rétroaction ?;Les sorties du modèle deviennent ses futures données, et l'erreur grandit.;iso-42001 biais-et-équité
+Donne un exemple de boucle de rétroaction.;On envoie plus de police là où le modèle l'a prévu, donc on y trouve plus de délits.;iso-42001 biais-et-équité
+Explication globale ou locale : quelle différence ?;"Globale : comment marche le modèle
+Locale : pourquoi cette décision";iso-42001 biais-et-équité
+À quoi servent SHAP et LIME ?;À estimer quelles données ont pesé dans un résultat.;iso-42001 biais-et-équité
+Modèle plus précis ou plus explicable : comment choisir ?;Selon l'effet de la décision. Pour un crédit ou un soin, l'explication compte beaucoup.;iso-42001 biais-et-équité
+Que veut dire redevabilité sur une décision d'IA ?;Une personne doit pouvoir en répondre et la justifier.;iso-42001 biais-et-équité
+Cite 4 conditions d'une vraie supervision humaine.;Compétence, temps, information, pouvoir de dire non.;iso-42001 supervision-humaine
+Un agent valide 300 décisions d'IA par heure. Quel est le problème ?;La supervision est seulement de façade.;iso-42001 supervision-humaine
+Comment mesurer le biais d'automatisation ?;Glisser des erreurs connues et regarder si l'humain les voit.;iso-42001 supervision-humaine
+Qu'est-ce qu'un bouton d'arrêt pour une IA ?;Un moyen simple et testé de stopper le système.;iso-42001 supervision-humaine
+Pourquoi garder la part de décisions changées par l'humain ?;Si elle est proche de 0, la relecture ne sert peut-être à rien.;iso-42001 supervision-humaine
+Que faire quand l'IA n'est pas assez sûre d'elle ?;Envoyer le cas à un humain, avec un seuil fixé à l'avance.;iso-42001 supervision-humaine
+Cite les grandes étapes pour mettre en place un SMIA.;Accord de la direction, analyse des écarts, périmètre, risques, mesures, audit interne, revue, certification.;iso-42001 projet-smia
+Qu'est-ce qu'une analyse des écarts (gap analysis) ?;Comparer la situation actuelle aux exigences de la norme.;iso-42001 projet-smia
+Quel est le résultat d'une analyse des écarts ?;Une liste des manques, avec priorités et actions.;iso-42001 projet-smia
+Quelle est la première chose à obtenir avant un projet SMIA ?;L'engagement de la direction.;iso-42001 projet-smia
+Qu'est-ce qu'un business case pour un SMIA ?;Un document qui compare bénéfices, coûts et risques du projet.;iso-42001 projet-smia
+Que contient un plan de projet SMIA ?;Objectifs, périmètre, tâches, délais, budget, rôles, risques du projet.;iso-42001 projet-smia
+Cite 4 causes d'échec d'un projet SMIA.;Direction absente, périmètre trop large, trop de papier, métiers oubliés.;iso-42001 projet-smia
+Qu'est-ce que l'IA fantôme (shadow AI) ?;Des outils d'IA utilisés sans accord ni contrôle.;iso-42001 projet-smia
+Comment trouver l'IA fantôme dans une entreprise ?;Questionnaires, factures, journaux réseau, entretiens avec les équipes.;iso-42001 projet-smia
+Interdire toute IA : est-ce une bonne réponse à l'IA fantôme ?;Rarement. Mieux vaut offrir un outil approuvé et des règles claires.;iso-42001 projet-smia
+Pourquoi commencer par un inventaire des systèmes d'IA ?;On ne peut pas gérer ce que l'on ne connaît pas.;iso-42001 projet-smia
+Faut-il tout écrire avant de commencer ?;Non. On avance par étapes, en commençant par les systèmes les plus risqués.;iso-42001 projet-smia
+Comment convaincre une équipe qui voit le SMIA comme une contrainte ?;Partir de ses problèmes réels, et intégrer les contrôles à ses outils.;iso-42001 projet-smia
+Quand peut-on demander l'audit de certification ?;Quand le SMIA a fonctionné assez longtemps pour avoir des preuves, un audit interne et une revue.;iso-42001 projet-smia
+Cite 4 critères pour choisir un organisme de certification.;Accréditation, expérience en IA, réputation, coût.;iso-42001 projet-smia
+Qu'est-ce qu'un pilote avant un déploiement complet ?;Un essai sur un petit périmètre pour apprendre et corriger.;iso-42001 projet-smia
+Qu'est-ce qu'un audit ?;Un examen méthodique, indépendant et documenté, qui compare des preuves à des critères.;iso-42001 audit-principes
+Audit de première, deuxième, tierce partie : quelle différence ?;"Première : interne
+Deuxième : par un client chez son fournisseur
+Tierce : par un organisme indépendant";iso-42001 audit-principes
+Un client audite son fournisseur d'IA. Quel type d'audit ?;Deuxième partie.;iso-42001 audit-principes
+Un audit de certification : quel type d'audit ?;Tierce partie.;iso-42001 audit-principes
+Qu'est-ce qu'un audit combiné ?;Un audit de plusieurs systèmes de management en même temps.;iso-42001 audit-principes
+Audit combiné ou conjoint : quelle différence ?;"Combiné : plusieurs normes
+Conjoint : plusieurs organismes auditent le même audité";iso-42001 audit-principes
+Quelle norme guide les audits de systèmes de management ?;ISO 19011;iso-42001 audit-principes
+Quelle norme fixe les exigences des organismes de certification ?;ISO/IEC 17021-1;iso-42001 audit-principes
+Cite les 7 principes de l'audit.;Déontologie (intégrité), restitution impartiale, conscience professionnelle, confidentialité, indépendance, preuve, approche par les risques.;iso-42001 audit-principes
+Critères, preuves, constatations d'audit : quelle différence ?;"Critères : les règles
+Preuves : les faits vérifiables
+Constatations : la comparaison des deux";iso-42001 audit-principes
+Qu'est-ce que la conclusion d'un audit ?;Le résultat global, après étude de toutes les constatations.;iso-42001 audit-principes
+Accréditation ou certification : quelle différence ?;"Accréditation : reconnaît l'organisme de certification
+Certification : reconnaît l'organisation";iso-42001 audit-principes
+Quel est l'organisme d'accréditation en France ?;Le Cofrac.;iso-42001 audit-principes
+Client de l'audit ou audité : quelle différence ?;"Client : demande l'audit
+Audité : est examiné";iso-42001 audit-principes
+Un auditeur a conseillé l'entreprise l'an dernier. Quel est le risque ?;Un conflit d'intérêts : son impartialité est menacée.;iso-42001 audit-principes
+Un audité offre un week-end à l'auditeur. Que doit faire l'auditeur ?;Refuser et prévenir son responsable.;iso-42001 audit-principes
+Qu'est-ce que l'assurance raisonnable ?;Un niveau de confiance élevé, mais pas absolu : l'audit travaille par échantillon.;iso-42001 audit-principes
+Qu'est-ce que la matérialité en audit ?;L'importance d'un fait : pourrait-il changer la conclusion ?;iso-42001 audit-principes
+Risque inhérent, de contrôle, de non-détection : quelle différence ?;"Inhérent : lié à l'activité
+Contrôle : les mesures échouent
+Non-détection : l'auditeur ne voit pas l'erreur";iso-42001 audit-principes
+Qu'est-ce que le bénéfice du doute en audit ?;Sans preuve suffisante d'un écart, on ne déclare pas de non-conformité.;iso-42001 audit-principes
+Objectifs, périmètre, critères de l'audit : quelle différence ?;"Objectifs : pourquoi
+Périmètre : où et quoi
+Critères : par rapport à quelles règles";iso-42001 audit-préparation
+Périmètre du SMIA ou périmètre de l'audit : est-ce pareil ?;Non. Un audit peut ne couvrir qu'une partie du SMIA.;iso-42001 audit-préparation
+Que vérifie-t-on pour savoir si un audit est faisable ?;Informations, coopération de l'audité, temps et moyens suffisants.;iso-42001 audit-préparation
+Que fait le responsable de l'équipe d'audit ?;Il planifie, répartit le travail, dirige les réunions et conclut.;iso-42001 audit-préparation
+Que fait un expert technique dans un audit ?;Il apporte ses connaissances, sous la direction d'un auditeur. Il n'audite pas seul.;iso-42001 audit-préparation
+Que fait un guide pendant un audit ?;Il aide et accompagne l'équipe d'audit. Il ne répond pas à la place des autres.;iso-42001 audit-préparation
+Que fait un observateur pendant un audit ?;Il regarde, sans intervenir.;iso-42001 audit-préparation
+Programme d'audit ou plan d'audit : quelle différence ?;"Programme : tous les audits d'une période
+Plan : le détail d'un audit";iso-42001 audit-préparation
+Que contient un plan d'audit ?;Objectifs, périmètre, critères, dates, lieux, équipe, sujets.;iso-42001 audit-préparation
+À quoi sert une liste de contrôle (checklist) d'audit ?;À ne rien oublier. Elle ne doit pas empêcher de creuser.;iso-42001 audit-préparation
+L'audité refuse un membre de l'équipe d'audit. Est-ce possible ?;Oui, avec une bonne raison, comme un conflit d'intérêts.;iso-42001 audit-préparation
+Quel est le but de l'étape 1 d'un audit de certification ?;Voir si l'organisation est prête : documents, périmètre, audit interne, revue.;iso-42001 audit-réalisation
+Quel est le but de l'étape 2 ?;Vérifier que le SMIA est appliqué et efficace.;iso-42001 audit-réalisation
+Que fait-on à la réunion d'ouverture ?;On présente l'équipe, on confirme le plan, les méthodes et la confidentialité.;iso-42001 audit-réalisation
+Cite 4 façons de recueillir des preuves.;Entretien, lecture de documents, observation, test technique.;iso-42001 audit-réalisation
+Question ouverte ou fermée : laquelle préférer en entretien ?;Ouverte : « Comment faites-vous quand… ? » Elle apprend plus.;iso-42001 audit-réalisation
+Un responsable dit « on le fait toujours ». Est-ce une preuve suffisante ?;Non. Il faut la confirmer par un document, un test ou une autre source.;iso-42001 audit-réalisation
+Que veut dire corroborer une preuve ?;La confirmer avec une autre source.;iso-42001 audit-réalisation
+Preuve donnée par l'audité ou vue par l'auditeur : laquelle est la plus fiable ?;En général, celle que l'auditeur voit lui-même.;iso-42001 audit-réalisation
+Échantillonnage statistique ou par jugement : quelle différence ?;"Statistique : choix au hasard, calculé
+Jugement : choix selon l'expérience et le risque";iso-42001 audit-réalisation
+Quel est le risque de l'échantillonnage ?;L'échantillon ne représente pas l'ensemble.;iso-42001 audit-réalisation
+Qui choisit l'échantillon, l'auditeur ou l'audité ?;L'auditeur.;iso-42001 audit-réalisation
+Que vérifier en suivant un système d'IA de bout en bout ?;L'exigence, le test, l'accord de mise en service, puis la surveillance.;iso-42001 audit-réalisation
+Comment auditer A.6.2.8 sur le terrain ?;Demander un journal réel et vérifier date, version, accès et durée de conservation.;iso-42001 audit-réalisation
+Comment auditer la clause 7.3 sur le terrain ?;Demander à des salariés ce que dit la politique d'IA et quel est leur rôle.;iso-42001 audit-réalisation
+Comment auditer la clause 5.1 ?;Interroger la direction, et voir les budgets et décisions.;iso-42001 audit-réalisation
+L'auditeur voit un danger immédiat pendant l'audit. Que fait-il ?;Il prévient tout de suite l'audité et, si besoin, le client de l'audit.;iso-42001 audit-réalisation
+Les notes de l'auditeur : pourquoi les protéger ?;Elles contiennent des informations confidentielles de l'audité.;iso-42001 audit-réalisation
+Non-conformité majeure ou mineure : quelle différence ?;"Majeure : le SMIA risque de ne pas atteindre ses résultats
+Mineure : écart limité qui ne remet pas tout en cause";iso-42001 audit-constats
+Plusieurs écarts mineurs sur la même exigence : que peuvent-ils devenir ?;Un écart majeur, car le problème est général.;iso-42001 audit-constats
+Cite les 3 parties d'une non-conformité bien écrite.;L'exigence, la preuve, l'écart.;iso-42001 audit-constats
+« Les analyses semblent vieilles » : pourquoi est-ce un mauvais constat ?;C'est une impression. Il faut des faits : quels systèmes, quelles dates.;iso-42001 audit-constats
+Un auditeur de certification peut-il proposer la solution ?;Non. Il resterait moins impartial.;iso-42001 audit-constats
+Faut-il nommer une personne fautive dans un constat ?;Non. Le constat porte sur le système.;iso-42001 audit-constats
+Observation ou non-conformité : quelle différence ?;"Observation : faiblesse qui peut devenir un écart
+Non-conformité : une exigence n'est pas respectée";iso-42001 audit-constats
+Peut-on noter un vrai écart comme simple piste d'amélioration ?;Non. Un écart doit être écrit comme un écart.;iso-42001 audit-constats
+Que se passe-t-il à la réunion de clôture ?;L'équipe présente constats, conclusion, délais et moyens de recours.;iso-42001 audit-constats
+L'audité n'est pas d'accord avec un constat. Que fait l'équipe ?;Elle revoit les preuves. Si le désaccord reste, elle l'écrit dans le rapport.;iso-42001 audit-constats
+Qui décide de délivrer le certificat ?;L'organisme de certification, avec des personnes qui n'ont pas fait l'audit.;iso-42001 audit-constats
+Un écart majeur à l'étape 2 : peut-on délivrer le certificat ?;Pas avant d'avoir vérifié la correction et l'action corrective.;iso-42001 audit-constats
+Quel délai maximal pour vérifier la correction d'un écart majeur après l'étape 2 ?;6 mois. Sinon, on refait une étape 2.;iso-42001 audit-constats
+Un écart mineur à l'étape 2 : que faut-il avant le certificat ?;Un plan d'action accepté.;iso-42001 audit-constats
+Cite 5 éléments d'un rapport d'audit.;Objectifs, périmètre, critères, constats avec preuves, conclusion.;iso-42001 audit-constats
+Pourquoi le rapport dit-il que l'audit s'appuie sur un échantillon ?;Des écarts peuvent exister ailleurs sans avoir été vus.;iso-42001 audit-constats
+À quoi sert un audit de surveillance ?;À vérifier entre deux certifications que le SMIA fonctionne toujours.;iso-42001 audit-suites
+À quoi sert l'audit de renouvellement ?;À vérifier tout le SMIA avant la fin du certificat.;iso-42001 audit-suites
+Que peut faire l'organisme si les écarts ne sont pas corrigés ?;Suspendre, réduire ou retirer le certificat.;iso-42001 audit-suites
+Peut-on mettre la marque de certification sur un produit d'IA ?;Non. Le certificat porte sur le système de management, pas sur le produit.;iso-42001 audit-suites
+« Notre IA est certifiée ISO 42001 » : cette phrase est-elle correcte ?;Non. On certifie le système de management de l'organisation, pas l'IA.;iso-42001 audit-suites
+Évaluer un plan d'action : que regarde l'auditeur ?;La cause trouvée, les actions, les délais et la preuve d'efficacité.;iso-42001 audit-suites
+Que fait-on quand le périmètre certifié grandit ?;On demande une extension, que l'organisme audite.;iso-42001 audit-suites
+Combien de temps dure en général un certificat de système de management ?;3 ans.;iso-42001 audit-suites
+AI Act : cite 4 pratiques interdites.;Manipulation nuisible, exploitation de la vulnérabilité, notation sociale, reconnaissance des émotions au travail ou à l'école (sauf soin ou sécurité).;iso-42001 lois-et-cadres
+AI Act : cite les 8 domaines à haut risque de l'annexe III.;Biométrie, infrastructures critiques, éducation, emploi, services essentiels, police, migration, justice et démocratie.;iso-42001 lois-et-cadres
+AI Act : le tri de CV par IA est-il à haut risque ?;Oui, il figure à l'annexe III (emploi).;iso-42001 lois-et-cadres
+AI Act : un chatbot doit-il dire qu'il est une IA ?;Oui, sauf si c'est évident (article 50).;iso-42001 lois-et-cadres
+AI Act : amende maximale pour une pratique interdite ?;35 millions d'euros ou 7 % du chiffre d'affaires mondial, le plus élevé des deux.;iso-42001 lois-et-cadres
+Être à haut risque dans l'AI Act : qu'est-ce que cela change dans le SMIA ?;C'est une exigence à intégrer : contexte, risques, documents, surveillance.;iso-42001 lois-et-cadres
+Article 14 de l'AI Act : quel sujet ?;Le contrôle humain des systèmes à haut risque.;iso-42001 lois-et-cadres
+Article 10 de l'AI Act : quel sujet ?;Les données et leur gouvernance.;iso-42001 lois-et-cadres
+Article 12 de l'AI Act : quel sujet ?;L'enregistrement automatique des événements (journaux).;iso-42001 lois-et-cadres
+Article 9 de l'AI Act : quel sujet ?;La gestion des risques pendant tout le cycle de vie.;iso-42001 lois-et-cadres
+ISO 42001 prévoit-elle des délais de déclaration d'incident aux autorités ?;Non. Ces délais viennent de la loi.;iso-42001 lois-et-cadres
+ISO 42001 prévoit-elle des amendes ?;Non. C'est une norme volontaire.;iso-42001 lois-et-cadres
+RGPD, article 22 : quel lien avec l'IA ?;Une personne a le droit de ne pas subir une décision importante entièrement automatique, sauf exceptions.;iso-42001 lois-et-cadres
+RGPD et données d'entraînement : cite 4 points à vérifier.;Base légale, finalité, minimisation, durée de conservation.;iso-42001 lois-et-cadres
+NIST AI RMF : que fait la fonction « Gouverner » ?;Elle installe culture, rôles et règles. Elle soutient les trois autres.;iso-42001 lois-et-cadres
+NIST AI RMF : que fait la fonction « Cartographier » ?;Elle décrit le contexte et trouve les risques.;iso-42001 lois-et-cadres
+NIST AI RMF : que fait la fonction « Mesurer » ?;Elle évalue et suit les risques avec des tests et des indicateurs.;iso-42001 lois-et-cadres
+NIST AI RMF : que fait la fonction « Gérer » ?;Elle classe et traite les risques.;iso-42001 lois-et-cadres
+NIST : cite les 7 qualités d'une IA digne de confiance.;Fiable, sûre, sécurisée, responsable et transparente, explicable, respectueuse de la vie privée, équitable.;iso-42001 lois-et-cadres
+NIST : quelle qualité sert de base aux autres ?;Être valide et fiable.;iso-42001 lois-et-cadres
+NIST : peut-on avoir toutes les qualités au maximum ?;Rarement. Il faut faire des compromis et les justifier.;iso-42001 lois-et-cadres
+Cite les 5 principes de l'OCDE pour l'IA.;Bien-être et croissance durable, droits humains et équité, transparence, robustesse et sécurité, responsabilité.;iso-42001 lois-et-cadres
+ISO/IEC 23053 : quel sujet ?;Un cadre pour décrire les systèmes d'IA à base d'apprentissage automatique.;iso-42001 lois-et-cadres
+ISO/IEC 27701 ou ISO 42001 : quel sujet ?;"27701 : vie privée
+42001 : intelligence artificielle";iso-42001 lois-et-cadres
+ISO/IEC 25059 : quel sujet ?;Un modèle de qualité pour les systèmes d'IA.;iso-42001 lois-et-cadres
+OWASP : quel classement concerne les risques des LLM ?;Le Top 10 for LLM Applications.;iso-42001 lois-et-cadres
+Clause 4.1 : quel est son sujet ?;L'organisation et son contexte;iso-42001 examen-par-cœur
+Clause 4.2 : quel est son sujet ?;Les besoins et attentes des parties intéressées;iso-42001 examen-par-cœur
+Clause 4.3 : quel est son sujet ?;Le périmètre du SMIA;iso-42001 examen-par-cœur
+Clause 4.4 : quel est son sujet ?;Le système de management de l'IA;iso-42001 examen-par-cœur
+Clause 5.1 : quel est son sujet ?;Leadership et engagement;iso-42001 examen-par-cœur
+Clause 5.2 : quel est son sujet ?;La politique d'IA;iso-42001 examen-par-cœur
+Clause 5.3 : quel est son sujet ?;Rôles, responsabilités et autorités;iso-42001 examen-par-cœur
+Clause 6.1 : quel est son sujet ?;Les actions face aux risques et opportunités;iso-42001 examen-par-cœur
+Clause 6.1.1 : quel est son sujet ?;Les généralités sur les risques et opportunités, dont les critères de risque;iso-42001 examen-par-cœur
+Clause 6.1.2 : quel est son sujet ?;L'appréciation des risques d'IA;iso-42001 examen-par-cœur
+Clause 6.1.3 : quel est son sujet ?;Le traitement des risques d'IA;iso-42001 examen-par-cœur
+Clause 6.1.4 : quel est son sujet ?;L'évaluation d'impact des systèmes d'IA;iso-42001 examen-par-cœur
+Clause 6.2 : quel est son sujet ?;Les objectifs d'IA et comment les atteindre;iso-42001 examen-par-cœur
+Clause 6.3 : quel est son sujet ?;La planification des changements;iso-42001 examen-par-cœur
+Clause 7.1 : quel est son sujet ?;Les ressources;iso-42001 examen-par-cœur
+Clause 7.2 : quel est son sujet ?;Les compétences;iso-42001 examen-par-cœur
+Clause 7.3 : quel est son sujet ?;La sensibilisation;iso-42001 examen-par-cœur
+Clause 7.4 : quel est son sujet ?;La communication;iso-42001 examen-par-cœur
+Clause 7.5 : quel est son sujet ?;Les informations documentées;iso-42001 examen-par-cœur
+Clause 8.1 : quel est son sujet ?;La planification et la maîtrise opérationnelles;iso-42001 examen-par-cœur
+Clause 8.2 : quel est son sujet ?;Faire l'appréciation des risques d'IA;iso-42001 examen-par-cœur
+Clause 8.3 : quel est son sujet ?;Appliquer le traitement des risques d'IA;iso-42001 examen-par-cœur
+Clause 8.4 : quel est son sujet ?;Faire l'évaluation d'impact des systèmes d'IA;iso-42001 examen-par-cœur
+Clause 9.1 : quel est son sujet ?;Surveillance, mesure, analyse et évaluation;iso-42001 examen-par-cœur
+Clause 9.2 : quel est son sujet ?;L'audit interne;iso-42001 examen-par-cœur
+Clause 9.3 : quel est son sujet ?;La revue de direction;iso-42001 examen-par-cœur
+Clause 10.1 : quel est son sujet ?;L'amélioration continue;iso-42001 examen-par-cœur
+Clause 10.2 : quel est son sujet ?;Non-conformité et action corrective;iso-42001 examen-par-cœur
+Cite les 4 sous-clauses de la clause 4.;Contexte, parties intéressées, périmètre, SMIA.;iso-42001 examen-par-cœur
+Cite les 3 sous-clauses de la clause 5.;Engagement, politique, rôles et responsabilités.;iso-42001 examen-par-cœur
+Cite les 3 sous-clauses de la clause 6.;Risques et opportunités, objectifs, changements.;iso-42001 examen-par-cœur
+Cite les 4 sous-clauses de la clause 8.;Maîtrise opérationnelle, appréciation des risques, traitement, évaluation d'impact.;iso-42001 examen-par-cœur
+Cite les 2 sous-clauses de la clause 10.;Amélioration continue, non-conformité et action corrective.;iso-42001 examen-par-cœur
+Quelle clause exige la politique d'IA ?;5.2;iso-42001 examen-quelle-clause
+Quelle clause demande de connaître ses rôles liés à l'IA ?;4.1;iso-42001 examen-quelle-clause
+Quelle clause exige la déclaration d'applicabilité ?;6.1.3;iso-42001 examen-quelle-clause
+Quelle clause exige l'approbation des risques résiduels ?;6.1.3;iso-42001 examen-quelle-clause
+Quelle clause demande de fixer les critères de risque ?;6.1.1;iso-42001 examen-quelle-clause
+Quelle clause définit le processus d'évaluation d'impact ? Laquelle demande de le réaliser ?;6.1.4 le définit, 8.4 le fait réaliser.;iso-42001 examen-quelle-clause
+Quelle clause exige des preuves de compétence ?;7.2;iso-42001 examen-quelle-clause
+Le personnel ne connaît pas la politique d'IA. Quelle clause n'est pas respectée ?;7.3;iso-42001 examen-quelle-clause
+Aucun audit interne depuis le lancement. Quelle clause n'est pas respectée ?;9.2;iso-42001 examen-quelle-clause
+La direction n'a jamais examiné le SMIA. Quelle clause n'est pas respectée ?;9.3;iso-42001 examen-quelle-clause
+Les objectifs d'IA n'ont ni responsable ni délai. Quelle clause n'est pas respectée ?;6.2;iso-42001 examen-quelle-clause
+Un changement du SMIA est fait sans préparation. Quelle clause n'est pas respectée ?;6.3;iso-42001 examen-quelle-clause
+Personne n'a l'autorité pour rendre compte du SMIA. Quelle clause n'est pas respectée ?;5.3;iso-42001 examen-quelle-clause
+Le SMIA n'a pas de budget. Quelles clauses sont en cause ?;5.1 et 7.1;iso-42001 examen-quelle-clause
+Un service d'IA externe n'est pas contrôlé. Quelle clause regarder d'abord ?;8.1;iso-42001 examen-quelle-clause
+On corrige les écarts sans chercher la cause. Quelle clause n'est pas respectée ?;10.2;iso-42001 examen-quelle-clause
+On collecte des chiffres sans jamais les analyser. Quelle clause n'est pas respectée ?;9.1;iso-42001 examen-quelle-clause
+On n'a pas décidé si le climat est un enjeu. Quelle clause n'est pas respectée ?;4.1;iso-42001 examen-quelle-clause
+Un ancien document est utilisé par erreur. Quelle clause regarder ?;7.5;iso-42001 examen-quelle-clause
+Le plan de traitement est approuvé mais jamais appliqué. Quelle clause n'est pas respectée ?;8.3;iso-42001 examen-quelle-clause
+On ne sait pas qui parle à la presse d'un incident d'IA. Quelle clause regarder ?;7.4;iso-42001 examen-quelle-clause
+L'auteur de la méthode de risque l'audite lui-même. Quelle clause n'est pas respectée ?;9.2 : l'audit doit être objectif et impartial.;iso-42001 examen-quelle-clause
+"Quel est le but principal d'ISO 42001 ?
+A. Certifier des modèles d'IA
+B. Encadrer la gestion de l'IA dans une organisation
+C. Remplacer l'AI Act";B. Elle porte sur le système de management, pas sur un modèle ni sur la loi.;iso-42001 examen-qcm
+"À qui s'applique ISO 42001 ?
+A. Aux seuls éditeurs d'IA
+B. Aux entreprises de plus de 250 personnes
+C. À toute organisation qui fournit ou utilise de l'IA";C. La taille et le secteur ne comptent pas.;iso-42001 examen-qcm
+"Que faut-il faire de l'annexe A ?
+A. La comparer aux mesures choisies
+B. Appliquer ses 38 mesures
+C. L'ignorer, car elle est informative";A. Elle est normative, mais ses mesures ne sont pas toutes obligatoires.;iso-42001 examen-qcm
+"Qu'est-ce qui distingue le plus ISO 42001 d'ISO 27001 ?
+A. L'audit interne
+B. L'évaluation d'impact
+C. La revue de direction";B. Les clauses 6.1.4 et 8.4 n'existent pas dans ISO 27001.;iso-42001 examen-qcm
+"Qui établit la politique d'IA ?
+A. La direction
+B. L'équipe technique
+C. L'organisme de certification";A. Clause 5.2. D'autres peuvent la rédiger, la direction l'établit.;iso-42001 examen-qcm
+"Quel document justifie les mesures exclues ?
+A. Le plan d'audit
+B. La politique d'IA
+C. La déclaration d'applicabilité";C. Clause 6.1.3.;iso-42001 examen-qcm
+"Sur qui porte l'évaluation d'impact ?
+A. Les actionnaires
+B. Les personnes, les groupes et la société
+C. Le service informatique";B. Clause 6.1.4.;iso-42001 examen-qcm
+"Quel est le meilleur moment pour la première évaluation d'impact ?
+A. Après la première plainte
+B. Pendant l'audit de certification
+C. Avant la mise en service";C. On doit connaître les effets avant qu'ils n'arrivent.;iso-42001 examen-qcm
+"Quelle phrase sur l'annexe B est juste ?
+A. Elle est normative, mais ses conseils s'adaptent
+B. Elle est informative
+C. Chaque conseil exclu doit être justifié";A. Il faut la prendre en compte, sans devoir justifier chaque choix.;iso-42001 examen-qcm
+"Que faire en premier face à une non-conformité ?
+A. Chercher un responsable
+B. Réagir et corriger
+C. Changer la politique";B. Puis on cherche la cause (10.2).;iso-42001 examen-qcm
+"Quelle action supprime la cause d'un écart ?
+A. La correction
+B. L'observation
+C. L'action corrective";C. La correction répare seulement le cas.;iso-42001 examen-qcm
+"Que fait l'auditeur à l'étape 1 ?
+A. Il vérifie que l'organisation est prête
+B. Il délivre le certificat
+C. Il corrige les documents";A. L'étape 2 vérifie ensuite l'application réelle.;iso-42001 examen-qcm
+"Quelle norme donne le vocabulaire de l'IA ?
+A. ISO 31000
+B. ISO/IEC 22989
+C. ISO 19011";B. C'est la référence normative d'ISO 42001.;iso-42001 examen-qcm
+"Quelle norme aide à gérer les risques d'IA ?
+A. ISO/IEC 42006
+B. ISO/IEC 5338
+C. ISO/IEC 23894";C. 42006 : certification. 5338 : cycle de vie.;iso-42001 examen-qcm
+"Quelle norme aide à faire une évaluation d'impact d'IA ?
+A. ISO/IEC 42005
+B. ISO/IEC 42006
+C. ISO/IEC 27005";A. 42006 : organismes de certification. 27005 : risques de sécurité.;iso-42001 examen-qcm
+"Un SMIA certifié prouve que…
+A. l'IA ne fait pas d'erreur
+B. le système de management respecte la norme
+C. la loi est respectée";B. Ni la qualité d'un modèle, ni la conformité à la loi ne sont certifiées.;iso-42001 examen-qcm
+"Quel objectif est le mieux écrit ?
+A. Améliorer l'IA
+B. Être éthique
+C. Former 90 % des utilisateurs avant le 30 juin";C. Il est mesurable et daté.;iso-42001 examen-qcm
+"Que fait-on du résultat de l'évaluation d'impact ?
+A. On l'utilise dans l'appréciation des risques
+B. On le publie toujours
+C. On le détruit après l'audit";A. Le partage avec les parties intéressées dépend du cas.;iso-42001 examen-qcm
+"Quand refaire l'appréciation des risques d'IA ?
+A. Tous les 3 ans
+B. À intervalles prévus et lors de changements importants
+C. Seulement après un incident";B. Clause 8.2. La norme ne fixe pas de durée.;iso-42001 examen-qcm
+"Qu'est-ce qui prouve le mieux l'engagement de la direction ?
+A. Une affiche
+B. Un e-mail de bienvenue
+C. Des moyens accordés et des décisions suivies";C. Les actes comptent plus que les déclarations.;iso-42001 examen-qcm
+"Quelle mesure traite de la provenance des données ?
+A. A.7.5
+B. A.5.3
+C. A.9.4";A. A.5.3 : documents d'impact. A.9.4 : usage prévu.;iso-42001 examen-qcm
+"Quelle mesure traite des fournisseurs ?
+A. A.8.3
+B. A.10.3
+C. A.6.2.3";B. A.8.3 : signalement externe. A.6.2.3 : documentation de conception.;iso-42001 examen-qcm
+"Quelle mesure permet à un citoyen de signaler un effet négatif ?
+A. A.3.3
+B. A.8.5
+C. A.8.3";C. A.3.3 vise le personnel.;iso-42001 examen-qcm
+"Quel thème n'est pas un domaine de l'annexe A ?
+A. Contrôle d'accès physique
+B. Données pour l'IA
+C. Utilisation de l'IA";A. Ce thème relève d'ISO 27001.;iso-42001 examen-qcm
+"Quel document décrit tous les audits de l'année ?
+A. Le plan d'audit
+B. Le programme d'audit
+C. Le rapport d'audit";B. Le plan décrit un seul audit.;iso-42001 examen-qcm
+"Quelle preuve est la plus solide ?
+A. Un avis oral
+B. Une promesse écrite
+C. Un journal consulté par l'auditeur lui-même";C. Elle est directe et vérifiable.;iso-42001 examen-qcm
+"Quelle option choisit-on quand on abandonne un usage trop dangereux ?
+A. Éviter le risque
+B. Partager le risque
+C. Accepter le risque";A. L'activité à risque disparaît.;iso-42001 examen-qcm
+"Que veut dire « risque résiduel » ?
+A. Un risque oublié
+B. Le risque qui reste après traitement
+C. Un risque sans gravité";B. Il doit être accepté par la direction désignée.;iso-42001 examen-qcm
+"Un modèle est excellent en entraînement et mauvais en réel. Pourquoi ?
+A. Sous-apprentissage
+B. Trop de données de test
+C. Surapprentissage";C. Il a appris ses exemples par cœur.;iso-42001 examen-qcm
+"Grouper des clients sans étiquettes : quel apprentissage ?
+A. Non supervisé
+B. Supervisé
+C. Par renforcement";A. Il n'y a pas de bonne réponse donnée.;iso-42001 examen-qcm
+"Les données réelles changent et le modèle devient moins bon. Comment appelle-t-on cela ?
+A. Une injection
+B. Une dérive
+C. Une inversion";B. La surveillance (A.6.2.6) sert à la voir.;iso-42001 examen-qcm
+"Un auditeur peut-il…
+A. rédiger l'action corrective de l'audité
+B. auditer son propre service
+C. choisir l'échantillon";C. Les deux autres menacent son impartialité.;iso-42001 examen-qcm
+"Que contient forcément une non-conformité ?
+A. L'exigence, la preuve et l'écart
+B. Le nom du fautif
+C. La solution";A. Ni coupable ni solution.;iso-42001 examen-qcm
+"Combien de mesures l'annexe A contient-elle ?
+A. 93
+B. 38
+C. 11";B. 93 : ISO 27001. 11 : objectifs de l'annexe C.;iso-42001 examen-qcm
+"Quelles annexes d'ISO 42001 sont informatives ?
+A. A et B
+B. B et C
+C. C et D";C. A et B sont normatives.;iso-42001 examen-qcm
+"Quel rôle a l'entreprise qui utilise un outil d'IA acheté ?
+A. Cliente d'IA
+B. Personne concernée
+C. Autorité";A. Elle peut aussi avoir d'autres rôles.;iso-42001 examen-qcm
+"Que demande la norme sur la fréquence des audits internes ?
+A. Tous les mois
+B. Des intervalles prévus par l'organisation
+C. Tous les ans, sans exception";B. Clause 9.2.;iso-42001 examen-qcm
+"Que doit produire la revue de direction ?
+A. Un nouveau modèle
+B. Un certificat
+C. Des décisions d'amélioration";C. Clause 9.3.3.;iso-42001 examen-qcm
+"Quel est le premier pas pour fixer le périmètre ?
+A. Comprendre contexte et parties intéressées
+B. Choisir l'organisme de certification
+C. Écrire la déclaration d'applicabilité";A. Clause 4.3, qui s'appuie sur 4.1 et 4.2.;iso-42001 examen-qcm
+"Quel ordre est correct ?
+A. Traiter, identifier, évaluer
+B. Identifier, analyser, évaluer, traiter
+C. Accepter, analyser, identifier";B. On connaît le risque avant de le traiter.;iso-42001 examen-qcm
+Vrai ou faux : les 38 mesures sont obligatoires.;Faux. On retient celles qui sont nécessaires.;iso-42001 examen-vrai-faux
+Vrai ou faux : l'annexe A d'ISO 42001 est informative.;Faux. Elle est normative.;iso-42001 examen-vrai-faux
+Vrai ou faux : une organisation peut ajouter ses propres mesures.;Vrai.;iso-42001 examen-vrai-faux
+Vrai ou faux : ISO 42001 impose un délégué à l'IA.;Faux. Elle impose des responsabilités attribuées.;iso-42001 examen-vrai-faux
+Vrai ou faux : un SMIA peut partager des processus avec un SMSI.;Vrai, si chaque norme est respectée.;iso-42001 examen-vrai-faux
+Vrai ou faux : la certification ISO 42001 est obligatoire en Europe.;Faux. Elle est volontaire.;iso-42001 examen-vrai-faux
+Vrai ou faux : une entreprise qui utilise seulement de l'IA achetée ne peut pas être certifiée.;Faux. La norme concerne aussi les utilisateurs.;iso-42001 examen-vrai-faux
+Vrai ou faux : l'évaluation d'impact ne concerne que les systèmes à haut risque.;Faux. Elle vise les systèmes du périmètre, avec une profondeur adaptée.;iso-42001 examen-vrai-faux
+Vrai ou faux : la direction peut accepter un risque résiduel.;Vrai, si cette direction est désignée pour le faire.;iso-42001 examen-vrai-faux
+Vrai ou faux : il suffit d'écrire une politique d'IA pour respecter la clause 5.;Faux. Il faut aussi montrer l'engagement et attribuer les rôles.;iso-42001 examen-vrai-faux
+Vrai ou faux : un incident d'IA est toujours un incident de sécurité.;Faux. Un résultat discriminant est un incident d'IA sans attaque.;iso-42001 examen-vrai-faux
+Vrai ou faux : l'auditeur interne doit être extérieur à l'entreprise.;Faux. Il doit être impartial, donc ne pas auditer son propre travail.;iso-42001 examen-vrai-faux
+Vrai ou faux : la norme exige un registre nommé « inventaire des IA ».;Faux. Mais un registre est la façon la plus simple de répondre à A.4.;iso-42001 examen-vrai-faux
+Vrai ou faux : un certificat dure sans limite si rien ne change.;Faux. Le cycle est en général de 3 ans, avec une surveillance chaque année.;iso-42001 examen-vrai-faux
+Vrai ou faux : supprimer une colonne sensible suffit à éviter la discrimination.;Faux. D'autres données peuvent la remplacer.;iso-42001 examen-vrai-faux
+Vrai ou faux : un modèle plus précis est toujours un meilleur choix.;Faux. Équité, explication, sécurité et coût comptent aussi.;iso-42001 examen-vrai-faux
+Vrai ou faux : les objectifs d'IA doivent être mesurables.;Vrai, quand c'est possible.;iso-42001 examen-vrai-faux
+Vrai ou faux : un écart mineur empêche toujours la certification.;Faux. Un plan d'action accepté suffit, mais l'écart doit être corrigé.;iso-42001 examen-vrai-faux
+Une banque achète un score de crédit par IA. Quel est son rôle ?;Cliente d'IA.;iso-42001 examen-scénario-banque
+La banque exclut A.10.3 car « le fournisseur est connu ». Est-ce valable ?;Non. La raison doit venir de l'analyse de risque.;iso-42001 examen-scénario-banque
+Le fournisseur est certifié ISO 42001. La banque doit-elle encore évaluer l'impact ?;Oui, pour son propre usage et ses propres clients.;iso-42001 examen-scénario-banque
+Les femmes obtiennent moins de crédits avec le score. Que faire en premier ?;Limiter l'effet : suspendre ou faire relire par un humain, puis analyser.;iso-42001 examen-scénario-banque
+La banque refuse un crédit et répond « c'est l'ordinateur ». Quels principes manquent ?;Explicabilité et redevabilité.;iso-42001 examen-scénario-banque
+La banque utilise ce score pour fixer des loyers. Quel est le problème ?;Un usage hors de l'usage prévu (A.9.4), sans évaluation d'impact.;iso-42001 examen-scénario-banque
+Le fournisseur réentraîne le score chaque mois. Que prévoir au contrat ?;L'annonce des changements, les résultats des tests et un droit de refus.;iso-42001 examen-scénario-banque
+Un hôpital teste une IA qui lit des radios. Quel effet évaluer d'abord ?;L'effet sur la santé des patients en cas d'erreur.;iso-42001 examen-scénario-hôpital
+L'IA de radiologie marche mal chez les enfants et avec un type d'appareil. Quelle cause probable ?;Des données d'entraînement peu représentatives.;iso-42001 examen-scénario-hôpital
+Les médecins suivent l'IA sans regarder l'image. Quel biais ?;Le biais d'automatisation.;iso-42001 examen-scénario-hôpital
+L'hôpital change d'appareil de radio. Faut-il revalider l'IA ?;Oui. Les données d'entrée changent.;iso-42001 examen-scénario-hôpital
+L'IA de l'hôpital tombe en panne. Que devait prévoir le plan ?;Une façon de travailler sans IA, et comment prévenir les équipes.;iso-42001 examen-scénario-hôpital
+Quelle preuve montrer que les médecins savent utiliser l'IA ?;Des formations évaluées et un suivi de leurs pratiques (7.2).;iso-42001 examen-scénario-hôpital
+Une entreprise trie les CV avec une IA formée sur ses anciens recrutements. Quel est le risque ?;Reproduire les discriminations du passé.;iso-42001 examen-scénario-recrutement
+Un candidat refusé demande une explication. Que doit avoir prévu l'entreprise ?;Une information claire, un contact et un examen par un humain.;iso-42001 examen-scénario-recrutement
+La direction veut un tri 100 % automatique. Que répondre ?;C'est risqué : effet fort sur les personnes et limites de l'article 22 du RGPD.;iso-42001 examen-scénario-recrutement
+L'auditeur demande comment les biais sont testés. Quels documents montrer ?;Le plan de test, les écarts entre groupes et les décisions prises.;iso-42001 examen-scénario-recrutement
+Les CV sont gardés « au cas où » pour entraîner l'IA. Quel problème ?;Finalité et durée de conservation des données personnelles.;iso-42001 examen-scénario-recrutement
+Un chatbot invente une règle de remboursement. Quel nom donner à ce défaut ?;Une hallucination.;iso-42001 examen-scénario-chatbot
+Le chatbot a promis un remboursement qui n'existe pas. Que faire ?;Traiter le client, corriger la source, ajouter un contrôle et chercher la cause.;iso-42001 examen-scénario-chatbot
+Un client colle un texte qui fait dire au chatbot des secrets. Quelle attaque ?;Une injection de prompt.;iso-42001 examen-scénario-chatbot
+Le chatbot lit un document fourni par un inconnu, puis envoie un e-mail. Quel risque ?;Une injection indirecte qui pousse l'outil à agir.;iso-42001 examen-scénario-chatbot
+Le chatbot ne dit pas qu'il est une IA. Quelle mesure et quelle loi regarder ?;A.8.2 et l'article 50 de l'AI Act.;iso-42001 examen-scénario-chatbot
+Le chatbot répond bien en français et mal en créole. Que noter ?;Une limite et un écart entre groupes, à traiter et à annoncer.;iso-42001 examen-scénario-chatbot
+Quels indicateurs suivre pour ce chatbot ?;Réponses fausses, transferts à un humain, plaintes, incidents.;iso-42001 examen-scénario-chatbot
+L'auditeur trouve une évaluation d'impact datée d'avant le dernier réentraînement. Que vérifie-t-il ensuite ?;Si la procédure classe le réentraînement comme changement important, et si d'autres systèmes sont touchés.;iso-42001 examen-scénario-auditeur
+Sur 5 mises en service, 2 n'ont pas de résultat de validation. Quelle mesure citer ?;A.6.2.4;iso-42001 examen-scénario-auditeur
+Aucune revue de direction en 15 mois, alors que 2 par an étaient prévues. Quelle gravité probable ?;Majeure : la direction n'a pas évalué le SMIA depuis plus d'un an.;iso-42001 examen-scénario-auditeur
+Un seul compte rendu de formation manque sur 40. Quelle gravité probable ?;Mineure, si le processus fonctionne par ailleurs.;iso-42001 examen-scénario-auditeur
+L'audité demande à l'auditeur « que feriez-vous ? ». Que répondre ?;Expliquer l'exigence et l'écart, sans donner la solution.;iso-42001 examen-scénario-auditeur
+L'audité montre seulement des dossiers parfaits. Que fait l'auditeur ?;Il choisit lui-même d'autres dossiers.;iso-42001 examen-scénario-auditeur
+Un salarié dit qu'un modèle non déclaré est utilisé. Que fait l'auditeur ?;Il cherche une preuve : factures, accès, démonstration.;iso-42001 examen-scénario-auditeur
+Toutes les analyses de risque sont identiques pour 12 systèmes. Que soupçonner ?;Un copier-coller sans analyse réelle du contexte et de l'usage.;iso-42001 examen-scénario-auditeur
+Le responsable du SMIA est absent le jour de l'audit. Que se passe-t-il ?;Le système doit marcher sans lui : d'autres personnes répondent avec des preuves.;iso-42001 examen-scénario-auditeur
+Tu prends un poste de responsable SMIA. Quelles sont tes 3 premières actions ?;Voir la direction, recenser les systèmes d'IA, faire l'analyse des écarts.;iso-42001 examen-scénario-responsable-smia
+Deux services se renvoient la responsabilité d'un modèle. Que fais-tu ?;Faire nommer un propriétaire par la direction et mettre à jour le RACI.;iso-42001 examen-scénario-responsable-smia
+Tu as 30 systèmes d'IA et peu de temps. Par où commencer ?;Un tri rapide, puis les systèmes avec le plus d'effet sur les personnes.;iso-42001 examen-scénario-responsable-smia
+La direction demande « sommes-nous conformes à l'AI Act grâce à ISO 42001 ? » Que réponds-tu ?;Non. Le SMIA aide, mais il faut vérifier la loi point par point.;iso-42001 examen-scénario-responsable-smia
+Une équipe veut lancer lundi sans évaluation d'impact. Que fais-tu ?;Bloquer la mise en service, ou faire décider la direction par écrit avec les risques connus.;iso-42001 examen-scénario-responsable-smia
+Les incidents d'IA sont à zéro depuis un an. Faut-il se réjouir ?;Pas tout de suite. Il faut vérifier que les gens savent les voir et les signaler.;iso-42001 examen-scénario-responsable-smia
+Un modèle n'est plus utilisé depuis 6 mois. Que fais-tu ?;Le retirer : accès coupés, données traitées, registre mis à jour.;iso-42001 examen-scénario-responsable-smia
+L'audit de certification est dans un mois et il n'y a pas eu d'audit interne. Que fais-tu ?;Le faire avant, avec la revue de direction, ou reporter la certification.;iso-42001 examen-scénario-responsable-smia
+Un outil de bureautique ajoute une fonction d'IA sans prévenir. Que fais-tu ?;L'ajouter au registre, évaluer ses risques, puis l'autoriser ou la couper.;iso-42001 examen-scénario-responsable-smia
+« AI policy » : quelle mesure ?;A.2.2 Politique d'IA;iso-42001 anglais-mesures
+« Alignment with other organizational policies » : quelle mesure ?;A.2.3 Alignement avec les autres politiques;iso-42001 anglais-mesures
+« Review of the AI policy » : quelle mesure ?;A.2.4 Revue de la politique d'IA;iso-42001 anglais-mesures
+« AI roles and responsibilities » : quelle mesure ?;A.3.2 Rôles et responsabilités;iso-42001 anglais-mesures
+« Reporting of concerns » : quelle mesure ?;A.3.3 Signalement des préoccupations;iso-42001 anglais-mesures
+« Resource documentation » : quelle mesure ?;A.4.2 Documentation des ressources;iso-42001 anglais-mesures
+« Data resources » : quelle mesure ?;A.4.3 Ressources en données;iso-42001 anglais-mesures
+« Tooling resources » : quelle mesure ?;A.4.4 Outils;iso-42001 anglais-mesures
+« System and computing resources » : quelle mesure ?;A.4.5 Systèmes et calcul;iso-42001 anglais-mesures
+« Human resources » : quelle mesure ?;A.4.6 Ressources humaines;iso-42001 anglais-mesures
+« AI system impact assessment process » : quelle mesure ?;A.5.2 Processus d'évaluation d'impact;iso-42001 anglais-mesures
+« Documentation of AI system impact assessments » : quelle mesure ?;A.5.3 Documentation des évaluations d'impact;iso-42001 anglais-mesures
+« Assessing AI system impact on individuals or groups » : quelle mesure ?;A.5.4 Impact sur les personnes et les groupes;iso-42001 anglais-mesures
+« Assessing societal impacts of AI systems » : quelle mesure ?;A.5.5 Impact sur la société;iso-42001 anglais-mesures
+« Objectives for responsible development of AI system » : quelle mesure ?;A.6.1.2 Objectifs de développement responsable;iso-42001 anglais-mesures
+« Processes for responsible AI system design and development » : quelle mesure ?;A.6.1.3 Processus de conception et développement;iso-42001 anglais-mesures
+« AI system requirements and specification » : quelle mesure ?;A.6.2.2 Exigences et spécification;iso-42001 anglais-mesures
+« Documentation of AI system design and development » : quelle mesure ?;A.6.2.3 Documentation de conception et développement;iso-42001 anglais-mesures
+« AI system verification and validation » : quelle mesure ?;A.6.2.4 Vérification et validation;iso-42001 anglais-mesures
+« AI system deployment » : quelle mesure ?;A.6.2.5 Déploiement;iso-42001 anglais-mesures
+« AI system operation and monitoring » : quelle mesure ?;A.6.2.6 Exploitation et surveillance;iso-42001 anglais-mesures
+« AI system technical documentation » : quelle mesure ?;A.6.2.7 Documentation technique;iso-42001 anglais-mesures
+« AI system recording of event logs » : quelle mesure ?;A.6.2.8 Journaux d'événements;iso-42001 anglais-mesures
+« Data for development and enhancement of AI system » : quelle mesure ?;A.7.2 Données pour développer et améliorer;iso-42001 anglais-mesures
+« Acquisition of data » : quelle mesure ?;A.7.3 Acquisition des données;iso-42001 anglais-mesures
+« Quality of data for AI systems » : quelle mesure ?;A.7.4 Qualité des données;iso-42001 anglais-mesures
+« Data provenance » : quelle mesure ?;A.7.5 Provenance des données;iso-42001 anglais-mesures
+« Data preparation » : quelle mesure ?;A.7.6 Préparation des données;iso-42001 anglais-mesures
+« System documentation and information for users » : quelle mesure ?;A.8.2 Documentation pour les utilisateurs;iso-42001 anglais-mesures
+« External reporting » : quelle mesure ?;A.8.3 Signalement externe;iso-42001 anglais-mesures
+« Communication of incidents » : quelle mesure ?;A.8.4 Communication des incidents;iso-42001 anglais-mesures
+« Information for interested parties » : quelle mesure ?;A.8.5 Informations aux parties intéressées;iso-42001 anglais-mesures
+« Processes for responsible use of AI systems » : quelle mesure ?;A.9.2 Processus d'usage responsable;iso-42001 anglais-mesures
+« Objectives for responsible use of AI system » : quelle mesure ?;A.9.3 Objectifs d'usage responsable;iso-42001 anglais-mesures
+« Intended use of the AI system » : quelle mesure ?;A.9.4 Usage prévu;iso-42001 anglais-mesures
+« Allocating responsibilities » : quelle mesure ?;A.10.2 Répartition des responsabilités;iso-42001 anglais-mesures
+« Suppliers » : quelle mesure ?;A.10.3 Fournisseurs;iso-42001 anglais-mesures
+« Customers » : quelle mesure ?;A.10.4 Clients;iso-42001 anglais-mesures
+Que veut dire « interested party » ?;Partie intéressée;iso-42001 anglais-vocabulaire
+Que veut dire « top management » ?;La direction, au plus haut niveau;iso-42001 anglais-vocabulaire
+Que veut dire « nonconformity » ?;Non-conformité;iso-42001 anglais-vocabulaire
+Que veut dire « corrective action » ?;Action corrective;iso-42001 anglais-vocabulaire
+Que veut dire « risk treatment » ?;Traitement du risque;iso-42001 anglais-vocabulaire
+Que veut dire « risk assessment » ?;Appréciation du risque;iso-42001 anglais-vocabulaire
+Que veut dire « likelihood » ?;Vraisemblance : la chance qu'un événement arrive;iso-42001 anglais-vocabulaire
+Que veut dire « documented information » ?;Information documentée;iso-42001 anglais-vocabulaire
+Que veut dire « awareness » ?;Sensibilisation;iso-42001 anglais-vocabulaire
+Que veut dire « management review » ?;Revue de direction;iso-42001 anglais-vocabulaire
+Que veut dire « foreseeable misuse » ?;Mauvais usage prévisible;iso-42001 anglais-vocabulaire
+Que veut dire « accountability » ?;Devoir de répondre de ses décisions et de leurs effets;iso-42001 anglais-vocabulaire
+Que veut dire « audit finding » ?;Constatation d'audit;iso-42001 anglais-vocabulaire
+Que veut dire « auditee » ?;L'audité, celui que l'on examine;iso-42001 anglais-vocabulaire
+Que veut dire « surveillance audit » ?;Audit de suivi entre deux certifications;iso-42001 anglais-vocabulaire
+Que veut dire « readiness » avant un audit ?;Le fait d'être prêt;iso-42001 anglais-vocabulaire
+Examen PECB Foundation ISO 42001 : combien de questions, et quel format ?;40 questions à choix multiples, sans document (guide 2026).;iso-42001 examen-format
+Examens PECB Lead Implementer et Lead Auditor : combien de questions ?;80 questions à choix multiples (guides 2026).;iso-42001 examen-format
+Quel score faut-il aux examens PECB ISO 42001 ?;70 % (guides 2026).;iso-42001 examen-format
+Examens PECB Lead Implementer et Lead Auditor : a-t-on droit à ses documents ?;Oui, ce sont des examens à livre ouvert (guides 2026).;iso-42001 examen-format
+Examens Lead : quels sont les 2 types de questions ?;Des questions seules, et des questions liées à un scénario.;iso-42001 examen-format
+Lead Implementer ou Lead Auditor : quelle différence ?;"Implementer : mettre en place le SMIA
+Auditor : l'auditer";iso-42001 examen-format
+Une question d'examen donne 2 réponses justes. Comment choisir ?;Prendre celle qui répond à l'exigence de la norme, au bon moment et au bon niveau de responsabilité.;iso-42001 examen-format
+« Que faire en premier ? » : quel réflexe à l'examen ?;Protéger les personnes, puis comprendre et évaluer, avant de changer la solution.;iso-42001 examen-format

@@ -1,0 +1,12 @@
+# Shared by api/ and tests/.
+target-version = "py314"
+line-length = 100
+src = ["api/src"]
+
+[lint]
+# S = security rules (bandit), B = likely bugs, I = imports, UP = modern syntax.
+select = ["E", "F", "I", "B", "UP", "S"]
+
+[lint.per-file-ignores]
+# assert is how pytest works; it is never used as a guard in src/.
+"**/tests/**" = ["S101"]

@@ -1,0 +1,313 @@
+/*
+ * Design tokens des trois styles d'apparence (D-48), en clair et en sombre.
+ * Référence visuelle : docs/design-options.html (A1 Fiche, A2 Cahier, A3 Jeu).
+ *
+ * <html> porte deux attributs, posés avant le premier affichage par le script
+ * de app/appearance.ts :
+ *   data-style = fiche | cahier | jeu
+ *   data-theme = light | dark (mode résolu, « Système » compris)
+ * Sans attribut, c'est Fiche en clair. Un élément de la page peut porter les deux attributs
+ * pour montrer un autre thème (D-78) : chaque style définit donc tous les tokens.
+ *
+ * Le reste de l'app ne lit que ces tokens --ui-*, via les utilitaires Tailwind
+ * déclarés dans globals.css (bg-surface, text-muted, rounded-card, font-head…).
+ */
+
+/* ---------- Fiche (par défaut) ---------- */
+:root,
+[data-style="fiche"] {
+  --ui-font-head: var(--font-fraunces), Georgia, serif;
+  --ui-font-body: var(--font-source-sans), system-ui, sans-serif;
+  --ui-font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --ui-head-weight: 650;
+  --ui-head-tracking: -0.01em;
+  --ui-radius: 6px;
+  --ui-radius-btn: 6px;
+  --ui-radius-card: 8px;
+  --ui-radius-avatar: 6px;
+
+  --ui-bg: #fbf8f1;
+  --ui-surface: #fffdf8;
+  --ui-surface-2: #f3ede0;
+  --ui-fg: #1f1b16;
+  --ui-muted: #6b6257;
+  --ui-border: #e4dccb;
+  --ui-border-strong: #8c8173;
+  --ui-input-bg: #fffdf8;
+  --ui-primary: #b4472b;
+  --ui-primary-fg: #ffffff;
+  --ui-primary-hover: #963a22;
+  --ui-secondary-bg: transparent;
+  --ui-secondary-fg: #1f1b16;
+  --ui-secondary-border: #8c8173;
+  --ui-danger: #b42318;
+  --ui-danger-fg: #ffffff;
+  --ui-success: #2f7d4f;
+  --ui-warning: #9a5806;
+  --ui-info: #2563a8;
+  --ui-grade-again: #b42318;
+  --ui-grade-hard: #9a5806;
+  --ui-grade-good: #2f7d4f;
+  --ui-grade-easy: #2563a8;
+  --ui-on-grade: #ffffff;
+  --ui-badge-bg: #f3ede0;
+  --ui-badge-fg: #963a22;
+  --ui-ring: rgb(180 71 43 / 0.28);
+  --ui-focus: #b4472b;
+  --ui-shadow-card: 0 1px 0 rgb(31 27 22 / 0.06), 0 6px 18px -10px rgb(31 27 22 / 0.25);
+  --ui-rule: #e9e2d3;
+  --ui-rule-strong: transparent;
+  --ui-margin: transparent;
+
+  /* Lignes de fiche. */
+  --ui-paper: repeating-linear-gradient(to bottom, transparent 0 25px, var(--ui-rule) 25px 26px);
+  --ui-paper-size: auto;
+  --ui-paper-inset: 1.25rem;
+  --ui-page-decoration: none;
+  --ui-title-line: none;
+  --ui-border-width: 1px;
+  --ui-btn-weight: 600;
+  --ui-btn-depth: 0px;
+  --ui-btn-lift: 0px;
+  --ui-btn-press: 0px;
+  --ui-primary-depth: transparent;
+  --ui-secondary-depth: transparent;
+}
+
+[data-style="fiche"][data-theme="dark"] {
+  --ui-bg: #1a1714;
+  --ui-surface: #24201b;
+  --ui-surface-2: #2e2923;
+  --ui-fg: #ede6da;
+  --ui-muted: #b3a898;
+  --ui-border: #3a342c;
+  --ui-border-strong: #857a6b;
+  --ui-input-bg: #1f1b17;
+  --ui-primary: #e07a5f;
+  --ui-primary-fg: #1a1714;
+  --ui-primary-hover: #ea957d;
+  --ui-secondary-fg: #ede6da;
+  --ui-secondary-border: #857a6b;
+  --ui-danger: #f07167;
+  --ui-danger-fg: #1a1714;
+  --ui-success: #6fc28f;
+  --ui-warning: #e8b04b;
+  --ui-info: #7fb2e5;
+  --ui-grade-again: #f07167;
+  --ui-grade-hard: #e8b04b;
+  --ui-grade-good: #6fc28f;
+  --ui-grade-easy: #7fb2e5;
+  --ui-on-grade: #1a1714;
+  --ui-badge-bg: #2e2923;
+  --ui-badge-fg: #e07a5f;
+  --ui-ring: rgb(224 122 95 / 0.35);
+  --ui-focus: #e07a5f;
+  --ui-shadow-card: 0 0 0 1px rgb(0 0 0 / 0.2), 0 8px 20px -12px rgb(0 0 0 / 0.7);
+  --ui-rule: #312b24;
+}
+
+/* ---------- Cahier : cahier Seyès en clair, tableau noir en sombre ---------- */
+[data-style="cahier"] {
+  --ui-font-head: var(--font-kalam), "Comic Sans MS", cursive;
+  --ui-font-body: var(--font-atkinson), system-ui, sans-serif;
+  --ui-font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --ui-head-weight: 700;
+  --ui-head-tracking: 0;
+  --ui-radius: 6px;
+  --ui-radius-btn: 6px;
+  --ui-radius-card: 6px;
+  --ui-radius-avatar: 999px;
+
+  --ui-bg: #fdfcf7;
+  --ui-surface: #ffffff;
+  --ui-surface-2: #eef3fb;
+  --ui-fg: #1b2333;
+  --ui-muted: #4f5b70;
+  --ui-border: #d6dfec;
+  --ui-border-strong: #6f7c93;
+  --ui-input-bg: #ffffff;
+  --ui-primary: #1e3a8a;
+  --ui-primary-fg: #ffffff;
+  --ui-primary-hover: #172e6e;
+  --ui-secondary-bg: transparent;
+  --ui-secondary-fg: #1e3a8a;
+  --ui-secondary-border: #1e3a8a;
+  --ui-danger: #c8102e;
+  --ui-danger-fg: #ffffff;
+  --ui-success: #1f7a3a;
+  --ui-warning: #9a5806;
+  --ui-info: #1e5aa8;
+  --ui-grade-again: #c8102e;
+  --ui-grade-hard: #9a5806;
+  --ui-grade-good: #1f7a3a;
+  --ui-grade-easy: #1e5aa8;
+  --ui-on-grade: #ffffff;
+  --ui-badge-bg: #ffe45c;
+  --ui-badge-fg: #1b2333;
+  --ui-ring: rgb(30 58 138 / 0.25);
+  --ui-focus: #1e3a8a;
+  --ui-shadow-card: 0 1px 0 rgb(27 35 51 / 0.05), 0 6px 16px -10px rgb(27 35 51 / 0.3);
+  --ui-rule: #dce8f7;
+  --ui-rule-strong: #a9c4ea;
+  --ui-margin: #e58a96;
+
+  /* Grille Seyès, marge rouge à gauche de la page, titres soulignés au stylo rouge. */
+  --ui-paper:
+    linear-gradient(to right, transparent 26px, var(--ui-margin) 26px 27px, transparent 27px),
+    repeating-linear-gradient(to bottom, transparent 0 31px, var(--ui-rule-strong) 31px 32px),
+    repeating-linear-gradient(to bottom, transparent 0 7px, var(--ui-rule) 7px 8px),
+    repeating-linear-gradient(to right, transparent 0 31px, var(--ui-rule) 31px 32px);
+  --ui-paper-size: auto;
+  --ui-paper-inset: 2.5rem;
+  --ui-page-decoration: linear-gradient(
+    to right,
+    transparent 20px,
+    var(--ui-margin) 20px 21px,
+    transparent 21px
+  );
+  --ui-title-line: underline;
+  --ui-border-width: 1px;
+  --ui-btn-weight: 600;
+  --ui-btn-depth: 0px;
+  --ui-btn-lift: 0px;
+  --ui-btn-press: 0px;
+  --ui-primary-depth: transparent;
+  --ui-secondary-depth: transparent;
+}
+
+[data-style="cahier"][data-theme="dark"] {
+  --ui-bg: #1e2622;
+  --ui-surface: #26302b;
+  --ui-surface-2: #2f3a34;
+  --ui-fg: #eef0e8;
+  --ui-muted: #b5bfb4;
+  --ui-border: #3a4640;
+  --ui-border-strong: #7f8d84;
+  --ui-input-bg: #222b27;
+  --ui-primary: #f4d35e;
+  --ui-primary-fg: #1e2622;
+  --ui-primary-hover: #f8e08a;
+  --ui-secondary-fg: #eef0e8;
+  --ui-secondary-border: #b5bfb4;
+  --ui-danger: #f28b95;
+  --ui-danger-fg: #1e2622;
+  --ui-success: #8fd6a3;
+  --ui-warning: #f4b860;
+  --ui-info: #9cc3f0;
+  --ui-grade-again: #f28b95;
+  --ui-grade-hard: #f4b860;
+  --ui-grade-good: #8fd6a3;
+  --ui-grade-easy: #9cc3f0;
+  --ui-on-grade: #1e2622;
+  --ui-badge-bg: #f4d35e;
+  --ui-badge-fg: #1e2622;
+  --ui-ring: rgb(244 211 94 / 0.35);
+  --ui-focus: #f4d35e;
+  --ui-shadow-card: 0 10px 24px -14px rgb(0 0 0 / 0.7);
+  --ui-rule: rgb(238 240 232 / 0.05);
+  --ui-rule-strong: rgb(238 240 232 / 0.13);
+  --ui-margin: rgb(242 139 149 / 0.55);
+}
+
+/* ---------- Jeu : cartes à jouer, boutons en relief ---------- */
+[data-style="jeu"] {
+  --ui-font-head: var(--font-fredoka), system-ui, sans-serif;
+  --ui-font-body: var(--font-nunito), system-ui, sans-serif;
+  --ui-font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --ui-head-weight: 600;
+  --ui-head-tracking: 0;
+  --ui-radius: 12px;
+  --ui-radius-btn: 14px;
+  --ui-radius-card: 18px;
+  --ui-radius-avatar: 14px;
+
+  --ui-bg: #fff6e5;
+  --ui-surface: #ffffff;
+  --ui-surface-2: #fef0db;
+  --ui-fg: #2a1e16;
+  --ui-muted: #6e5a49;
+  --ui-border: #ebd9bf;
+  --ui-border-strong: #8f7a64;
+  --ui-input-bg: #ffffff;
+  --ui-primary: #c2410c;
+  --ui-primary-fg: #ffffff;
+  --ui-primary-hover: #ad3a0b;
+  --ui-primary-depth: #7c2d12;
+  --ui-secondary-bg: #ffffff;
+  --ui-secondary-fg: #2a1e16;
+  --ui-secondary-border: #8f7a64;
+  --ui-secondary-depth: #d9c3a5;
+  --ui-danger: #be123c;
+  --ui-danger-fg: #ffffff;
+  --ui-success: #15803d;
+  --ui-warning: #b45309;
+  --ui-info: #1d4ed8;
+  --ui-grade-again: #dc2626;
+  --ui-grade-hard: #b45309;
+  --ui-grade-good: #15803d;
+  --ui-grade-easy: #1d4ed8;
+  --ui-on-grade: #ffffff;
+  --ui-badge-bg: #c2410c;
+  --ui-badge-fg: #ffffff;
+  --ui-ring: rgb(194 65 12 / 0.3);
+  --ui-focus: #c2410c;
+  --ui-shadow-card: 0 6px 0 #ebd9bf, 0 14px 24px -12px rgb(42 30 22 / 0.35);
+  --ui-rule: #ebd9bf;
+  --ui-rule-strong: transparent;
+  --ui-margin: transparent;
+
+  /* Points ; boutons en relief, dont la tranche s'écrase au clic. */
+  --ui-paper: radial-gradient(circle at 1px 1px, var(--ui-rule) 1.5px, transparent 1.6px);
+  --ui-paper-size: 12px 12px;
+  --ui-paper-inset: 1.25rem;
+  --ui-page-decoration: none;
+  --ui-title-line: none;
+  --ui-border-width: 2px;
+  --ui-btn-weight: 800;
+  --ui-btn-depth: 4px;
+  --ui-btn-lift: 2px;
+  --ui-btn-press: 3px;
+}
+
+[data-style="jeu"][data-theme="dark"] {
+  --ui-bg: #1a1410;
+  --ui-surface: #271e17;
+  --ui-surface-2: #33281f;
+  --ui-fg: #f6ebdd;
+  --ui-muted: #c2ae98;
+  --ui-border: #3e3126;
+  --ui-border-strong: #8f7a64;
+  --ui-input-bg: #211912;
+  --ui-primary: #fb923c;
+  --ui-primary-fg: #1a1410;
+  --ui-primary-hover: #fdba74;
+  --ui-primary-depth: #9a3412;
+  --ui-secondary-bg: #271e17;
+  --ui-secondary-fg: #f6ebdd;
+  --ui-secondary-border: #8f7a64;
+  --ui-secondary-depth: #0f0b08;
+  --ui-danger: #fb7185;
+  --ui-danger-fg: #1a1410;
+  --ui-success: #4ade80;
+  --ui-warning: #fbbf24;
+  --ui-info: #60a5fa;
+  --ui-grade-again: #f87171;
+  --ui-grade-hard: #fbbf24;
+  --ui-grade-good: #4ade80;
+  --ui-grade-easy: #60a5fa;
+  --ui-on-grade: #1a1410;
+  --ui-badge-bg: #fb923c;
+  --ui-badge-fg: #1a1410;
+  --ui-ring: rgb(251 146 60 / 0.35);
+  --ui-focus: #fb923c;
+  --ui-shadow-card: 0 6px 0 #0f0b08, 0 16px 28px -14px rgb(0 0 0 / 0.8);
+  --ui-rule: #3e3126;
+}
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+}

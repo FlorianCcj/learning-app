@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="fr" data-style="fiche" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette s48 — Codes de secours</title>
+<!-- Référence, pas du code à copier. Le style vient de web/app/globals.css et web/app/themes.css,
+     compilés tels quels par Tailwind. Le HTML est celui des composants de web/components.
+     Tous les codes sont des exemples inventés. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,400..700&family=Fredoka:wght@400..700&family=Geist+Mono:wght@400..700&family=Kalam:wght@400;700&family=Nunito:wght@400..900&family=Source+Sans+3:wght@400..700&display=swap">
+<style>/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+:root, :host {
+--spacing: 0.25rem;
+--container-3xl: 48rem;
+--text-sm: 0.875rem;
+--text-sm--line-height: calc(1.25 / 0.875);
+--text-lg: 1.125rem;
+--text-lg--line-height: calc(1.75 / 1.125);
+--text-xl: 1.25rem;
+--text-xl--line-height: calc(1.75 / 1.25);
+--text-2xl: 1.5rem;
+--text-2xl--line-height: calc(2 / 1.5);
+--text-3xl: 1.875rem;
+--text-3xl--line-height: calc(2.25 / 1.875);
+--font-weight-semibold: 600;
+--default-font-family: var(--ui-font-body);
+--default-mono-font-family: var(--ui-font-mono);
+}
+}
+@layer base {
+*, ::after, ::before, ::backdrop, ::file-selector-button {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+border: 0 solid;
+}
+html, :host {
+line-height: 1.5;
+-webkit-text-size-adjust: 100%;
+tab-size: 4;
+font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+font-feature-settings: var(--default-font-feature-settings, normal);
+font-variation-settings: var(--default-font-variation-settings, normal);
+-webkit-tap-highlight-color: transparent;
+}
+hr {
+height: 0;
+color: inherit;
+border-top-width: 1px;
+}
+abbr:where([title]) {
+-webkit-text-decoration: underline dotted;
+text-decoration: underline dotted;
+}
+h1, h2, h3, h4, h5, h6 {
+font-size: inherit;
+font-weight: inherit;
+}
+a {
+color: inherit;
+-webkit-text-decoration: inherit;
+text-decoration: inherit;
+}
+b, strong {
+font-weight: bolder;
+}
+code, kbd, samp, pre {
+font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+font-feature-settings: var(--default-mono-font-feature-settings, normal);
+font-variation-settings: var(--default-mono-font-variation-settings, normal);
+font-size: 1em;
+}
+small {
+font-size: 80%;
+}
+sub, sup {
+font-size: 75%;
+line-height: 0;
+position: relative;
+vertical-align: baseline;
+}
+sub {
+bottom: -0.25em;
+}
+sup {
+top: -0.5em;
+}
+table {
+text-indent: 0;
+border-color: inherit;
+border-collapse: collapse;
+}
+:-moz-focusring:where(:not(iframe)) {
+outline: auto;
+}
+progress {
+vertical-align: baseline;
+}
+summary {
+display: list-item;
+}
+ol, ul, menu {
+list-style: none;
+}
+img, svg, video, canvas, audio, iframe, embed, object {
+display: block;
+vertical-align: middle;
+}
+img, video {
+max-width: 100%;
+height: auto;
+}
+button, input, select, optgroup, textarea, ::file-selector-button {
+font: inherit;
+font-feature-settings: inherit;
+font-variation-settings: inherit;
+letter-spacing: inherit;
+color: inherit;
+border-radius: 0;
+background-color: transparent;
+opacity: 1;
+}
+:where(select:is([multiple], [size])) optgroup {
+font-weight: bolder;
+}
+:where(select:is([multiple], [size])) optgroup option {
+padding-inline-start: 20px;
+}
+::file-selector-button {
+margin-inline-end: 4px;
+}
+::placeholder {
+opacity: 1;
+}
+@supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+::placeholder {
+color: currentcolor;
+@supports (color: color-mix(in lab, red, red)) {
+color: color-mix(in oklab, currentcolor 50%, transparent);
+}
+}
+}
+textarea {
+resize: vertical;
+}
+::-webkit-search-decoration {
+-webkit-appearance: none;
+}
+::-webkit-date-and-time-value {
+min-height: 1lh;
+text-align: inherit;
+}
+::-webkit-datetime-edit {
+display: inline-flex;
+}
+::-webkit-datetime-edit-fields-wrapper {
+padding: 0;
+}
+::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+padding-block: 0;
+}
+::-webkit-calendar-picker-indicator {
+line-height: 1;
+}
+:-moz-ui-invalid {
+box-shadow: none;
+}
+button, input:where([type="button"], [type="reset"], [type="submit"]), ::file-selector-button {
+appearance: button;
+}
+::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+height: auto;
+}
+[hidden]:where(:not([hidden="until-found"])) {
+display: none !important;
+}
+}
+@layer utilities {
+.mx-auto {
+margin-inline: auto;
+}
+.flex {
+display: flex;
+}
+.grid {
+display: grid;
+}
+.inline-block {
+display: inline-block;
+}
+.inline-flex {
+display: inline-flex;
+}
+.size-5 {
+width: calc(var(--spacing) * 5);
+height: calc(var(--spacing) * 5);
+}
+.size-\[1\.15em\] {
+width: 1.15em;
+height: 1.15em;
+}
+.h-full {
+height: 100%;
+}
+.min-h-11 {
+min-height: calc(var(--spacing) * 11);
+}
+.min-h-full {
+min-height: 100%;
+}
+.w-full {
+width: 100%;
+}
+.max-w-3xl {
+max-width: var(--container-3xl);
+}
+.flex-1 {
+flex: 1;
+}
+.flex-none {
+flex: none;
+}
+.shrink-0 {
+flex-shrink: 0;
+}
+.flex-col {
+flex-direction: column;
+}
+.flex-wrap {
+flex-wrap: wrap;
+}
+.items-center {
+align-items: center;
+}
+.items-start {
+align-items: flex-start;
+}
+.justify-between {
+justify-content: space-between;
+}
+.gap-1 {
+gap: var(--spacing);
+}
+.gap-2 {
+gap: calc(var(--spacing) * 2);
+}
+.gap-3 {
+gap: calc(var(--spacing) * 3);
+}
+.gap-4 {
+gap: calc(var(--spacing) * 4);
+}
+.gap-5 {
+gap: calc(var(--spacing) * 5);
+}
+.gap-6 {
+gap: calc(var(--spacing) * 6);
+}
+.gap-x-5 {
+column-gap: calc(var(--spacing) * 5);
+}
+.gap-x-6 {
+column-gap: calc(var(--spacing) * 6);
+}
+.gap-y-2 {
+row-gap: calc(var(--spacing) * 2);
+}
+.rounded-field {
+border-radius: var(--ui-radius);
+}
+.border {
+border-style: var(--tw-border-style);
+border-width: 1px;
+}
+.border-b {
+border-bottom-style: var(--tw-border-style);
+border-bottom-width: 1px;
+}
+.border-border {
+border-color: var(--ui-border);
+}
+.border-border-strong {
+border-color: var(--ui-border-strong);
+}
+.border-danger {
+border-color: var(--ui-danger);
+}
+.bg-surface {
+background-color: var(--ui-surface);
+}
+.bg-surface-2 {
+background-color: var(--ui-surface-2);
+}
+.p-5 {
+padding: calc(var(--spacing) * 5);
+}
+.px-4 {
+padding-inline: calc(var(--spacing) * 4);
+}
+.px-6 {
+padding-inline: calc(var(--spacing) * 6);
+}
+.py-3 {
+padding-block: calc(var(--spacing) * 3);
+}
+.py-8 {
+padding-block: calc(var(--spacing) * 8);
+}
+.align-\[-0\.2em\] {
+vertical-align: -0.2em;
+}
+.font-head {
+font-family: var(--ui-font-head);
+}
+.font-mono {
+font-family: var(--ui-font-mono);
+}
+.text-2xl {
+font-size: var(--text-2xl);
+line-height: var(--tw-leading, var(--text-2xl--line-height));
+}
+.text-3xl {
+font-size: var(--text-3xl);
+line-height: var(--tw-leading, var(--text-3xl--line-height));
+}
+.text-lg {
+font-size: var(--text-lg);
+line-height: var(--tw-leading, var(--text-lg--line-height));
+}
+.text-sm {
+font-size: var(--text-sm);
+line-height: var(--tw-leading, var(--text-sm--line-height));
+}
+.text-xl {
+font-size: var(--text-xl);
+line-height: var(--tw-leading, var(--text-xl--line-height));
+}
+.font-semibold {
+--tw-font-weight: var(--font-weight-semibold);
+font-weight: var(--font-weight-semibold);
+}
+.wrap-anywhere {
+overflow-wrap: anywhere;
+}
+.whitespace-nowrap {
+white-space: nowrap;
+}
+.text-danger {
+color: var(--ui-danger);
+}
+.text-muted {
+color: var(--ui-muted);
+}
+.underline {
+text-decoration-line: underline;
+}
+.accent-primary {
+accent-color: var(--ui-primary);
+}
+@media (width >= 40rem) {
+.sm\:grid-cols-2 {
+grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.sm\:px-6 {
+padding-inline: calc(var(--spacing) * 6);
+}
+}
+@media (width >= 64rem) {
+.lg\:flex-row {
+flex-direction: row;
+}
+}
+}
+:root, [data-style="fiche"] {
+--ui-font-head: var(--font-fraunces), Georgia, serif;
+--ui-font-body: var(--font-source-sans), system-ui, sans-serif;
+--ui-font-mono: var(--font-geist-mono), ui-monospace, monospace;
+--ui-head-weight: 650;
+--ui-head-tracking: -0.01em;
+--ui-radius: 6px;
+--ui-radius-btn: 6px;
+--ui-radius-card: 8px;
+--ui-radius-avatar: 6px;
+--ui-bg: #fbf8f1;
+--ui-surface: #fffdf8;
+--ui-surface-2: #f3ede0;
+--ui-fg: #1f1b16;
+--ui-muted: #6b6257;
+--ui-border: #e4dccb;
+--ui-border-strong: #8c8173;
+--ui-input-bg: #fffdf8;
+--ui-primary: #b4472b;
+--ui-primary-fg: #ffffff;
+--ui-primary-hover: #963a22;
+--ui-secondary-bg: transparent;
+--ui-secondary-fg: #1f1b16;
+--ui-secondary-border: #8c8173;
+--ui-danger: #b42318;
+--ui-danger-fg: #ffffff;
+--ui-success: #2f7d4f;
+--ui-warning: #9a5806;
+--ui-info: #2563a8;
+--ui-grade-again: #b42318;
+--ui-grade-hard: #9a5806;
+--ui-grade-good: #2f7d4f;
+--ui-grade-easy: #2563a8;
+--ui-on-grade: #ffffff;
+--ui-badge-bg: #f3ede0;
+--ui-badge-fg: #963a22;
+--ui-ring: rgb(180 71 43 / 0.28);
+--ui-focus: #b4472b;
+--ui-shadow-card: 0 1px 0 rgb(31 27 22 / 0.06), 0 6px 18px -10px rgb(31 27 22 / 0.25);
+--ui-rule: #e9e2d3;
+--ui-rule-strong: transparent;
+--ui-margin: transparent;
+--ui-paper: repeating-linear-gradient(to bottom, transparent 0 25px, var(--ui-rule) 25px 26px);
+--ui-paper-size: auto;
+--ui-paper-inset: 1.25rem;
+--ui-page-decoration: none;
+--ui-title-line: none;
+--ui-border-width: 1px;
+--ui-btn-weight: 600;
+--ui-btn-depth: 0px;
+--ui-btn-lift: 0px;
+--ui-btn-press: 0px;
+--ui-primary-depth: transparent;
+--ui-secondary-depth: transparent;
+}
+[data-style="fiche"][data-theme="dark"] {
+--ui-bg: #1a1714;
+--ui-surface: #24201b;
+--ui-surface-2: #2e2923;
+--ui-fg: #ede6da;
+--ui-muted: #b3a898;
+--ui-border: #3a342c;
+--ui-border-strong: #857a6b;
+--ui-input-bg: #1f1b17;
+--ui-primary: #e07a5f;
+--ui-primary-fg: #1a1714;
+--ui-primary-hover: #ea957d;
+--ui-secondary-fg: #ede6da;
+--ui-secondary-border: #857a6b;
+--ui-danger: #f07167;
+--ui-danger-fg: #1a1714;
+--ui-success: #6fc28f;
+--ui-warning: #e8b04b;
+--ui-info: #7fb2e5;
+--ui-grade-again: #f07167;
+--ui-grade-hard: #e8b04b;
+--ui-grade-good: #6fc28f;
+--ui-grade-easy: #7fb2e5;
+--ui-on-grade: #1a1714;
+--ui-badge-bg: #2e2923;
+--ui-badge-fg: #e07a5f;
+--ui-ring: rgb(224 122 95 / 0.35);
+--ui-focus: #e07a5f;
+--ui-shadow-card: 0 0 0 1px rgb(0 0 0 / 0.2), 0 8px 20px -12px rgb(0 0 0 / 0.7);
+--ui-rule: #312b24;
+}
+[data-style="cahier"] {
+--ui-font-head: var(--font-kalam), "Comic Sans MS", cursive;
+--ui-font-body: var(--font-atkinson), system-ui, sans-serif;
+--ui-font-mono: var(--font-geist-mono), ui-monospace, monospace;
+--ui-head-weight: 700;
+--ui-head-tracking: 0;
+--ui-radius: 6px;
+--ui-radius-btn: 6px;
+--ui-radius-card: 6px;
+--ui-radius-avatar: 999px;
+--ui-bg: #fdfcf7;
+--ui-surface: #ffffff;
+--ui-surface-2: #eef3fb;
+--ui-fg: #1b2333;
+--ui-muted: #4f5b70;
+--ui-border: #d6dfec;
+--ui-border-strong: #6f7c93;
+--ui-input-bg: #ffffff;
+--ui-primary: #1e3a8a;
+--ui-primary-fg: #ffffff;
+--ui-primary-hover: #172e6e;
+--ui-secondary-bg: transparent;
+--ui-secondary-fg: #1e3a8a;
+--ui-secondary-border: #1e3a8a;
+--ui-danger: #c8102e;
+--ui-danger-fg: #ffffff;
+--ui-success: #1f7a3a;
+--ui-warning: #9a5806;
+--ui-info: #1e5aa8;
+--ui-grade-again: #c8102e;
+--ui-grade-hard: #9a5806;
+--ui-grade-good: #1f7a3a;
+--ui-grade-easy: #1e5aa8;
+--ui-on-grade: #ffffff;
+--ui-badge-bg: #ffe45c;
+--ui-badge-fg: #1b2333;
+--ui-ring: rgb(30 58 138 / 0.25);
+--ui-focus: #1e3a8a;
+--ui-shadow-card: 0 1px 0 rgb(27 35 51 / 0.05), 0 6px 16px -10px rgb(27 35 51 / 0.3);
+--ui-rule: #dce8f7;
+--ui-rule-strong: #a9c4ea;
+--ui-margin: #e58a96;
+--ui-paper: linear-gradient(to right, transparent 26px, var(--ui-margin) 26px 27px, transparent 27px),
+repeating-linear-gradient(to bottom, transparent 0 31px, var(--ui-rule-strong) 31px 32px),
+repeating-linear-gradient(to bottom, transparent 0 7px, var(--ui-rule) 7px 8px),
+repeating-linear-gradient(to right, transparent 0 31px, var(--ui-rule) 31px 32px);
+--ui-paper-size: auto;
+--ui-paper-inset: 2.5rem;
+--ui-page-decoration: linear-gradient(
+to right,
+transparent 20px,
+var(--ui-margin) 20px 21px,
+transparent 21px
+);
+--ui-title-line: underline;
+--ui-border-width: 1px;
+--ui-btn-weight: 600;
+--ui-btn-depth: 0px;
+--ui-btn-lift: 0px;
+--ui-btn-press: 0px;
+--ui-primary-depth: transparent;
+--ui-secondary-depth: transparent;
+}
+[data-style="cahier"][data-theme="dark"] {
+--ui-bg: #1e2622;
+--ui-surface: #26302b;
+--ui-surface-2: #2f3a34;
+--ui-fg: #eef0e8;
+--ui-muted: #b5bfb4;
+--ui-border: #3a4640;
+--ui-border-strong: #7f8d84;
+--ui-input-bg: #222b27;
+--ui-primary: #f4d35e;
+--ui-primary-fg: #1e2622;
+--ui-primary-hover: #f8e08a;
+--ui-secondary-fg: #eef0e8;
+--ui-secondary-border: #b5bfb4;
+--ui-danger: #f28b95;
+--ui-danger-fg: #1e2622;
+--ui-success: #8fd6a3;
+--ui-warning: #f4b860;
+--ui-info: #9cc3f0;
+--ui-grade-again: #f28b95;
+--ui-grade-hard: #f4b860;
+--ui-grade-good: #8fd6a3;
+--ui-grade-easy: #9cc3f0;
+--ui-on-grade: #1e2622;
+--ui-badge-bg: #f4d35e;
+--ui-badge-fg: #1e2622;
+--ui-ring: rgb(244 211 94 / 0.35);
+--ui-focus: #f4d35e;
+--ui-shadow-card: 0 10px 24px -14px rgb(0 0 0 / 0.7);
+--ui-rule: rgb(238 240 232 / 0.05);
+--ui-rule-strong: rgb(238 240 232 / 0.13);
+--ui-margin: rgb(242 139 149 / 0.55);
+}
+[data-style="jeu"] {
+--ui-font-head: var(--font-fredoka), system-ui, sans-serif;
+--ui-font-body: var(--font-nunito), system-ui, sans-serif;
+--ui-font-mono: var(--font-geist-mono), ui-monospace, monospace;
+--ui-head-weight: 600;
+--ui-head-tracking: 0;
+--ui-radius: 12px;
+--ui-radius-btn: 14px;
+--ui-radius-card: 18px;
+--ui-radius-avatar: 14px;
+--ui-bg: #fff6e5;
+--ui-surface: #ffffff;
+--ui-surface-2: #fef0db;
+--ui-fg: #2a1e16;
+--ui-muted: #6e5a49;
+--ui-border: #ebd9bf;
+--ui-border-strong: #8f7a64;
+--ui-input-bg: #ffffff;
+--ui-primary: #c2410c;
+--ui-primary-fg: #ffffff;
+--ui-primary-hover: #ad3a0b;
+--ui-primary-depth: #7c2d12;
+--ui-secondary-bg: #ffffff;
+--ui-secondary-fg: #2a1e16;
+--ui-secondary-border: #8f7a64;
+--ui-secondary-depth: #d9c3a5;
+--ui-danger: #be123c;
+--ui-danger-fg: #ffffff;
+--ui-success: #15803d;
+--ui-warning: #b45309;
+--ui-info: #1d4ed8;
+--ui-grade-again: #dc2626;
+--ui-grade-hard: #b45309;
+--ui-grade-good: #15803d;
+--ui-grade-easy: #1d4ed8;
+--ui-on-grade: #ffffff;
+--ui-badge-bg: #c2410c;
+--ui-badge-fg: #ffffff;
+--ui-ring: rgb(194 65 12 / 0.3);
+--ui-focus: #c2410c;
+--ui-shadow-card: 0 6px 0 #ebd9bf, 0 14px 24px -12px rgb(42 30 22 / 0.35);
+--ui-rule: #ebd9bf;
+--ui-rule-strong: transparent;
+--ui-margin: transparent;
+--ui-paper: radial-gradient(circle at 1px 1px, var(--ui-rule) 1.5px, transparent 1.6px);
+--ui-paper-size: 12px 12px;
+--ui-paper-inset: 1.25rem;
+--ui-page-decoration: none;
+--ui-title-line: none;
+--ui-border-width: 2px;
+--ui-btn-weight: 800;
+--ui-btn-depth: 4px;
+--ui-btn-lift: 2px;
+--ui-btn-press: 3px;
+}
+[data-style="jeu"][data-theme="dark"] {
+--ui-bg: #1a1410;
+--ui-surface: #271e17;
+--ui-surface-2: #33281f;
+--ui-fg: #f6ebdd;
+--ui-muted: #c2ae98;
+--ui-border: #3e3126;
+--ui-border-strong: #8f7a64;
+--ui-input-bg: #211912;
+--ui-primary: #fb923c;
+--ui-primary-fg: #1a1410;
+--ui-primary-hover: #fdba74;
+--ui-primary-depth: #9a3412;
+--ui-secondary-bg: #271e17;
+--ui-secondary-fg: #f6ebdd;
+--ui-secondary-border: #8f7a64;
+--ui-secondary-depth: #0f0b08;
+--ui-danger: #fb7185;
+--ui-danger-fg: #1a1410;
+--ui-success: #4ade80;
+--ui-warning: #fbbf24;
+--ui-info: #60a5fa;
+--ui-grade-again: #f87171;
+--ui-grade-hard: #fbbf24;
+--ui-grade-good: #4ade80;
+--ui-grade-easy: #60a5fa;
+--ui-on-grade: #1a1410;
+--ui-badge-bg: #fb923c;
+--ui-badge-fg: #1a1410;
+--ui-ring: rgb(251 146 60 / 0.35);
+--ui-focus: #fb923c;
+--ui-shadow-card: 0 6px 0 #0f0b08, 0 16px 28px -14px rgb(0 0 0 / 0.8);
+--ui-rule: #3e3126;
+}
+:root, [data-theme="light"] {
+color-scheme: light;
+}
+[data-theme="dark"] {
+color-scheme: dark;
+}
+@layer base {
+body {
+background: var(--ui-page-decoration) var(--ui-bg);
+color: var(--ui-fg);
+font-family: var(--ui-font-body);
+}
+h1, h2, h3 {
+font-family: var(--ui-font-head);
+font-weight: var(--ui-head-weight);
+letter-spacing: var(--ui-head-tracking);
+}
+:focus-visible {
+outline: 2px solid var(--ui-focus);
+outline-offset: 3px;
+}
+h1 {
+text-decoration: var(--ui-title-line) 2px var(--ui-danger);
+text-underline-offset: 7px;
+}
+}
+@layer components {
+.btn {
+--depth-color: transparent;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 0.5rem;
+min-height: 44px;
+padding: 0.6rem 1rem;
+border: var(--ui-border-width) solid transparent;
+border-radius: var(--ui-radius-btn);
+box-shadow: 0 var(--ui-btn-depth) 0 var(--depth-color);
+font: var(--ui-btn-weight) 0.95rem/1.2 var(--ui-font-body);
+cursor: pointer;
+transition: background-color 0.15s, box-shadow 0.15s, transform 0.1s, border-color 0.15s;
+}
+.btn:disabled {
+opacity: 0.45;
+cursor: not-allowed;
+}
+.btn-primary {
+--depth-color: var(--ui-primary-depth);
+background: var(--ui-primary);
+color: var(--ui-primary-fg);
+}
+.btn-primary:not(:disabled):hover {
+background: var(--ui-primary-hover);
+}
+.btn-secondary {
+--depth-color: var(--ui-secondary-depth);
+background: var(--ui-secondary-bg);
+color: var(--ui-secondary-fg);
+border-color: var(--ui-secondary-border);
+}
+.btn-ghost {
+background: transparent;
+color: var(--ui-fg);
+}
+.btn-danger {
+background: transparent;
+color: var(--ui-danger);
+border-color: var(--ui-danger);
+}
+:is(.btn-secondary, .btn-ghost, .btn-danger):not(:disabled):hover {
+background: var(--ui-surface-2);
+}
+:is(.btn-primary, .btn-secondary):not(:disabled):hover {
+transform: translateY(calc(-1 * var(--ui-btn-lift)));
+box-shadow: 0 calc(var(--ui-btn-depth) + var(--ui-btn-lift)) 0 var(--depth-color);
+}
+:is(.btn-primary, .btn-secondary):not(:disabled):active {
+transform: translateY(var(--ui-btn-press));
+box-shadow: 0 calc(var(--ui-btn-depth) - var(--ui-btn-press)) 0 var(--depth-color);
+}
+.field {
+width: 100%;
+min-height: 44px;
+padding: 0.6rem 0.75rem;
+border: var(--ui-border-width) solid var(--ui-border-strong);
+border-radius: var(--ui-radius);
+background: var(--ui-input-bg);
+color: var(--ui-fg);
+font: 0.95rem/1.3 var(--ui-font-body);
+}
+.field:focus {
+outline: 2px solid transparent;
+border-color: var(--ui-primary);
+box-shadow: 0 0 0 3px var(--ui-ring);
+}
+.field::placeholder {
+color: var(--ui-muted);
+opacity: 1;
+}
+.field[aria-invalid="true"] {
+border-color: var(--ui-danger);
+}
+.card {
+background: var(--ui-surface);
+border: var(--ui-border-width) solid var(--ui-border);
+border-radius: var(--ui-radius-card);
+box-shadow: var(--ui-shadow-card);
+}
+.dialog {
+width: min(40rem, calc(100vw - 2rem));
+max-height: calc(100dvh - 2rem);
+margin: auto;
+padding: 1.25rem;
+overflow-y: auto;
+border: var(--ui-border-width) solid var(--ui-border-strong);
+border-radius: var(--ui-radius-card);
+background: var(--ui-surface);
+color: var(--ui-fg);
+}
+.dialog::backdrop {
+background: var(--ui-fg);
+opacity: 0.4;
+}
+.markdown {
+display: flex;
+flex-direction: column;
+gap: 0.6rem;
+overflow-wrap: anywhere;
+}
+.markdown ul {
+padding-left: 1.25rem;
+list-style: disc;
+}
+.markdown ol {
+padding-left: 1.5rem;
+list-style: decimal;
+}
+.markdown pre {
+overflow-x: auto;
+white-space: pre-wrap;
+}
+.markdown :is(pre, code) {
+font-family: ui-monospace, monospace;
+font-size: 0.92em;
+}
+.markdown mark {
+padding: 0 0.2em;
+border-radius: 0.2em;
+outline: 2px solid var(--ui-primary);
+background: transparent;
+color: inherit;
+font-weight: 700;
+}
+.badge {
+display: inline-flex;
+align-items: center;
+gap: 0.3rem;
+padding: 0.25rem 0.6rem;
+border-radius: 999px;
+background: var(--ui-badge-bg);
+color: var(--ui-badge-fg);
+font: 700 0.75rem/1 var(--ui-font-body);
+}
+.paper {
+background-image: var(--ui-paper);
+background-size: var(--ui-paper-size);
+}
+}
+@property --tw-border-style {
+syntax: "*";
+inherits: false;
+initial-value: solid;
+}
+@property --tw-font-weight {
+syntax: "*";
+inherits: false;
+}
+@layer properties {
+@supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+*, ::before, ::after, ::backdrop {
+--tw-border-style: solid;
+--tw-font-weight: initial;
+}
+}
+}
+</style>
+<style>
+  :root { --font-fraunces: "Fraunces"; --font-source-sans: "Source Sans 3"; --font-kalam: "Kalam"; --font-geist-mono: "Geist Mono";
+    --font-atkinson: "Atkinson Hyperlegible"; --font-fredoka: "Fredoka"; --font-nunito: "Nunito"; }
+  /* Présentation de la maquette seulement : la barre du haut et le cadre. L'écran est dans un
+     vrai cadre de navigateur, à sa vraie largeur. */
+  .tools { display: flex; flex-wrap: wrap; align-items: end; gap: .5rem 1rem; padding: .75rem 1rem;
+    background: var(--ui-surface-2); border-bottom: 1px solid var(--ui-border-strong); }
+  .tools label { display: flex; flex-direction: column; font-size: .875rem; max-width: 100%; }
+  .tools .field { width: auto; max-width: 100%; }
+  .about { max-width: 60rem; padding: 1rem; min-height: 5.5rem; }
+  .stage { overflow-x: auto; padding: 0 1rem 1rem; }
+  .stage iframe { display: block; border: 1px solid var(--ui-border-strong); background: var(--ui-bg); }
+</style>
+</head>
+<body>
+<script>
+const TEXT = {
+  fr: {
+    app: "Learning App", settings: "Réglages", bell: "Notifications", cancel: "Annuler",
+    code: (t, c) => `${t} (code : ${c})`,
+    decks: "Decks", signIn: "Se connecter", profile: "Mon profil",
+    identifier: "Pseudonyme ou adresse e-mail", aboutPassword: "16 caractères au moins. Une phrase facile à retenir convient très bien.",
+    current: "Mot de passe actuel", showCurrent: "Afficher le mot de passe actuel",
+    next: "Nouveau mot de passe", showNext: "Afficher le nouveau mot de passe",
+    // Nouveaux
+    title: "Mes codes de secours",
+    about: "Si vous oubliez votre mot de passe, un de ces codes permet d'en choisir un autre.",
+    copy: "Copier les codes", copied: "Codes copiés",
+    keep: "Un seul code suffit pour entrer dans votre compte, tout de suite : gardez-les comme un mot de passe.",
+    once: "Dès qu'un code a servi, toute la série est remplacée. En avoir plusieurs permet de les ranger à plusieurs endroits.",
+    lose: "Sans votre mot de passe ni un de ces codes, votre compte et vos decks sont perdus : personne ne peut vous les rendre.",
+    again: "Vous pourrez les revoir dans « Mon profil », avec votre mot de passe.",
+    goOn: "Continuer",
+    created: "Votre compte est créé. Rangez ces codes avant de continuer.",
+    forgotten: "Mot de passe oublié",
+    aboutForgotten: "Donnez un de vos codes de secours et choisissez un nouveau mot de passe. Vos autres appareils seront déconnectés.",
+    recoveryCode: "Code de secours", aboutCode: "16 lettres et chiffres. Vous pouvez l'écrire sans tirets et en minuscules.",
+    recover: "Retrouver mon compte",
+    noCode: "Vous n'avez plus de code ? Sans code ni mot de passe, personne ne peut rouvrir votre compte.",
+    recovered: "Votre mot de passe est changé et vous êtes connecté. Vos autres appareils sont déconnectés. Voici vos nouveaux codes : les anciens ne marchent plus.",
+    askPassword: "Retapez votre mot de passe pour voir vos codes, ou pour en demander de nouveaux.",
+    see: "Voir mes codes",
+    none: "Vous n'avez pas encore de codes de secours.",
+    ask: "Demander des codes",
+    unreadable: "Un réglage de l'app a changé : vos codes ne peuvent plus être lus et ne marchent plus. Demandez-en de nouveaux.",
+    renew: "Demander de nouveaux codes",
+    renewWarning: "Vos codes actuels ne marcheront plus. Les nouveaux s'affichent tout de suite : rangez-les à la place des anciens.",
+    renewed: "Voici vos nouveaux codes. Les anciens ne marchent plus.",
+    change: "Changer mon mot de passe",
+    aboutChange: "Vos autres appareils seront déconnectés, et vos codes de secours remplacés. Vous restez connecté sur celui-ci.",
+    changed: "Votre mot de passe est changé. Vos autres appareils sont déconnectés.",
+    newCodes: "Mes nouveaux codes de secours",
+    replaced: "Les anciens ne marchent plus.",
+    waiting: "Vos nouveaux codes de secours arrivent…",
+    showNew: "Afficher mes nouveaux codes",
+    // Erreurs
+    copy_failed: "La copie n'a pas marché. Sélectionnez les codes pour les copier.",
+    recovery_wrong: "Aucun compte ne correspond à cet identifiant et à ce code. Vérifiez les deux. Un code déjà utilisé ou remplacé ne marche plus.",
+    recovery_unanswered: "La réponse n'est pas arrivée. Votre mot de passe est peut-être déjà changé : essayez de vous connecter avec le nouveau. Sinon, recommencez ici.",
+    renewal_unanswered: "La réponse n'est pas arrivée. Vos codes ont peut-être déjà changé : retapez votre mot de passe pour les revoir.",
+    codes_not_received: "Vos nouveaux codes de secours ne sont pas arrivés, et les anciens ne marchent plus. Affichez-les maintenant pour les ranger.",
+    too_many_requests: "Trop de demandes en peu de temps. Réessayez dans une minute.",
+    password_too_short: "16 caractères au moins.",
+    current_password_wrong: "Ce n'est pas votre mot de passe actuel.",
+    current_password_blocked: "Trop d'essais. Réessayez dans 15 minutes : d'ici là, même le bon mot de passe est refusé.",
+  },
+  en: {
+    app: "Learning App", settings: "Settings", bell: "Notifications", cancel: "Cancel",
+    code: (t, c) => `${t} (code: ${c})`,
+    decks: "Decks", signIn: "Sign in", profile: "My profile",
+    identifier: "Username or email address", aboutPassword: "At least 16 characters. A sentence that is easy to remember works very well.",
+    current: "Current password", showCurrent: "Show current password",
+    next: "New password", showNext: "Show new password",
+    title: "My recovery codes",
+    about: "If you forget your password, one of these codes lets you choose another one.",
+    copy: "Copy the codes", copied: "Codes copied",
+    keep: "A single code is enough to enter your account, right away: keep them like a password.",
+    once: "As soon as one code is used, the whole set is replaced. Having several lets you keep them in several places.",
+    lose: "Without your password or one of these codes, your account and your decks are lost: nobody can give them back to you.",
+    again: "You can see them again in “My profile”, with your password.",
+    goOn: "Continue",
+    created: "Your account is created. Put these codes away before you continue.",
+    forgotten: "Forgotten password",
+    aboutForgotten: "Give one of your recovery codes and choose a new password. Your other devices will be signed out.",
+    recoveryCode: "Recovery code", aboutCode: "16 letters and digits. You can type it without hyphens and in lower case.",
+    recover: "Recover my account",
+    noCode: "No code left? Without a code or your password, nobody can reopen your account.",
+    recovered: "Your password is changed and you are signed in. Your other devices are signed out. Here are your new codes: the old ones no longer work.",
+    askPassword: "Type your password again to see your codes, or to ask for new ones.",
+    see: "See my codes",
+    none: "You have no recovery codes yet.",
+    ask: "Ask for codes",
+    unreadable: "A setting of the app has changed: your codes can no longer be read and no longer work. Ask for new ones.",
+    renew: "Ask for new codes",
+    renewWarning: "Your current codes will stop working. The new ones appear right away: put them away in place of the old ones.",
+    renewed: "Here are your new codes. The old ones no longer work.",
+    change: "Change my password",
+    aboutChange: "Your other devices will be signed out, and your recovery codes replaced. You stay signed in on this one.",
+    changed: "Your password is changed. Your other devices are signed out.",
+    newCodes: "My new recovery codes",
+    replaced: "The old ones no longer work.",
+    waiting: "Your new recovery codes are on their way…",
+    showNew: "Show my new codes",
+    copy_failed: "The copy did not work. Select the codes to copy them.",
+    recovery_wrong: "No account matches this username or address and this code. Check both. A code that was used or replaced no longer works.",
+    recovery_unanswered: "The answer did not arrive. Your password may already be changed: try to sign in with the new one. If that fails, start again here.",
+    renewal_unanswered: "The answer did not arrive. Your codes may already have changed: type your password again to see them.",
+    codes_not_received: "Your new recovery codes did not arrive, and the old ones no longer work. Show them now to put them away.",
+    too_many_requests: "Too many requests in a short time. Try again in a minute.",
+    password_too_short: "At least 16 characters.",
+    current_password_wrong: "This is not your current password.",
+    current_password_blocked: "Too many attempts. Try again in 15 minutes: until then, even the right password is refused.",
+  },
+};
+const PATHS = {
+  bell: "M4 7a4 4 0 0 1 8 0c0 3.5 1.5 4.5 1.5 4.5h-11S4 10.5 4 7zM6.8 13.8h2.4",
+  decks: "M2 4.5h9v9H2zM5 4.5v-2.5h9v9h-3",
+  warning: "M8 2 14.5 13.5h-13zM8 6.5v3M8 11.5h.01",
+};
+// Des codes que personne ne prendra pour des vrais.
+const series = (start) => [..."ABCDEFGH"].map((letter, n) => `${start}-${letter.repeat(4)}-${String(n + 2).repeat(4)}`);
+const FIRST = series("FAUX-CADE"), SECOND = series("NEUF-FAUX");
+const GOOD = "quatre chats sur un toit", CHOSEN = "cinq chiens dans la cour";
+
+const asked = new URLSearchParams(location.search);
+const now = { style: asked.get("style") ?? "fiche", theme: asked.get("theme") ?? "light",
+  size: asked.get("size") ?? "375", lang: asked.get("lang") ?? "fr", state: asked.get("state") ?? "signup" };
+let t, count = 0;
+
+// Le même HTML que les composants de web/components/ui et web/components/account.
+const icon = (name) => `<svg viewBox="0 0 16 16" aria-hidden="true" class="inline-block size-[1.15em] flex-none align-[-0.2em]" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${PATHS[name]}"/></svg>`;
+const field = (label, { name = "", hint, error, value = "", type = "text" } = {}) => {
+  const id = `f${count++}`;
+  return `<div class="flex flex-col gap-1"><label for="${id}" class="font-semibold">${label}</label>
+    <input class="field" id="${id}" name="${name}" type="${type}" value="${value}" autocomplete="off" ${error ? 'aria-invalid="true"' : ""} aria-describedby="${id}-h ${id}-e">
+    ${hint ? `<p id="${id}-h" class="text-sm text-muted">${hint}</p>` : ""}
+    ${error ? `<p id="${id}-e" class="text-sm font-semibold text-danger">${icon("warning")} ${error}</p>` : ""}</div>`;
+};
+const passwordField = (label, show, { shown, ...rest } = {}) => `<div class="flex flex-col gap-1">${field(label, { ...rest, type: shown ? "text" : "password" })}
+  <label class="flex min-h-11 items-center gap-3"><input type="checkbox" data-show class="size-5 shrink-0 accent-primary" ${shown ? "checked" : ""}>${show}</label></div>`;
+const message = (kind, text) => `<p ${kind === "error" ? 'role="alert"' : ""} class="rounded-field border px-4 py-3 ${kind === "error" ? "border-danger font-semibold text-danger" : kind === "warning" ? "border-border-strong bg-surface-2" : "border-border bg-surface"}">${kind === "note" ? "" : icon("warning")} ${text}</p>`;
+// `go` : l'état suivant de la maquette. `out:…` : un écran qui existe déjà et n'est pas dessiné ici.
+const button = (label, go, variant = "primary") => `<button type="button" class="btn btn-${variant}" data-go="${go}">${label}</button>`;
+const refusal = (key, shown = key) => t.code(t[key], shown);
+const screen = (title, back, backTo, content, signedIn) => `<header class="flex flex-wrap items-center justify-between gap-4 border-b border-border px-6 py-3"><span class="font-head text-xl">${t.app}</span>
+    <div class="flex flex-wrap items-center gap-x-5">${signedIn ? `<a class="inline-flex min-h-11 items-center gap-2 underline">${icon("bell")}<span>${t.bell}</span></a>` : ""}<a class="inline-flex min-h-11 items-center underline">${t.settings}</a></div></header>
+  <div class="flex flex-1 flex-col lg:flex-row"><main class="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6">
+    <div class="flex flex-col items-start gap-2"><a href="#" data-go="${backTo}" class="inline-flex min-h-11 items-center gap-2 underline wrap-anywhere">${icon("decks")}${back}</a><h1 class="text-3xl wrap-anywhere">${title}</h1></div>${content}</main></div>`;
+
+/** Le bloc commun aux quatre cas : la liste, la copie, et ce qu'il faut savoir. */
+const codes = (list, { copied, failed, onCopy, actions = "", more = "" }) => `
+  <section class="flex flex-col gap-5">
+    <p>${t.about}</p>
+    <div class="card p-5 flex flex-col items-start gap-4">
+      <ul class="grid w-full gap-x-6 gap-y-2 font-mono text-lg sm:grid-cols-2">${list.map((code) => `<li class="whitespace-nowrap">${code}</li>`).join("")}</ul>
+      ${button(copied ? t.copied : t.copy, onCopy, "secondary")}
+      ${failed ? message("error", refusal("copy_failed")) : ""}
+    </div>
+    <div class="flex flex-col gap-2"><p>${t.keep}</p><p class="text-sm text-muted">${t.once}</p>${more ? `<p class="text-sm text-muted">${more}</p>` : ""}</div>
+    ${message("warning", t.lose)}
+    ${actions ? `<div class="flex flex-wrap gap-3">${actions}</div>` : ""}
+  </section>`;
+
+const signup = (options) => screen(t.title, t.decks, "out:decks", `${message("note", t.created)}${codes(FIRST, { onCopy: "signup-copied", more: t.again, actions: button(t.goOn, "out:wanted"), ...options })}`);
+
+const forgot = ({ who = "", code = "", password = "", shown, error, passwordError } = {}) => screen(t.forgotten, t.signIn, "out:signin", `
+  <p>${t.aboutForgotten}</p>
+  <form class="flex flex-col gap-5" data-form="forgot">
+    ${error ? message("error", error) : ""}
+    ${field(t.identifier, { name: "who", value: who })}
+    ${field(t.recoveryCode, { name: "code", value: code, hint: t.aboutCode })}
+    ${passwordField(t.next, t.showNext, { name: "password", value: password, hint: t.aboutPassword, error: passwordError, shown })}
+    <div><button type="submit" class="btn btn-primary">${t.recover}</button></div>
+  </form>
+  <p class="text-sm text-muted">${t.noCode}</p>`);
+const typed = { who: "nina_bio", code: "faux cade aaaa 2222", password: CHOSEN };
+
+const inAccount = (content) => screen(t.title, t.profile, "out:profile", content, true);
+const account = ({ password = "", error, lost } = {}) => inAccount(`
+  <p>${t.askPassword}</p>
+  <form class="flex flex-col gap-5" data-form="account">
+    ${lost ? message("error", lost) : ""}
+    ${passwordField(t.current, t.showCurrent, { name: "password", value: password, error })}
+    <div><button type="submit" class="btn btn-primary">${t.see}</button></div>
+  </form>`);
+const renewButton = () => button(t.renew, "account-confirm", "secondary");
+const shownCodes = (options) => codes(FIRST, { onCopy: "account-copied", actions: renewButton(), ...options });
+const confirmation = () => `<dialog class="dialog" aria-labelledby="d"><div class="flex flex-col gap-5"><h2 id="d" class="text-2xl wrap-anywhere">${t.renew}</h2><div>${t.renewWarning}</div>
+  <div class="flex flex-wrap gap-3">${button(t.renew, "account-renewed")}${button(t.cancel, "account-shown", "ghost")}</div></div></dialog>`;
+
+const changing = (content) => screen(t.change, t.profile, "out:profile", content, true);
+const change = ({ current = "", password = "", error, passwordError } = {}) => changing(`
+  <p>${t.aboutChange}</p>
+  <form class="flex flex-col gap-5" data-form="change">
+    ${passwordField(t.current, t.showCurrent, { name: "current", value: current, error })}
+    ${passwordField(t.next, t.showNext, { name: "password", value: password, hint: t.aboutPassword, error: passwordError })}
+    <div><button type="submit" class="btn btn-primary">${t.change}</button></div>
+  </form>`);
+
+const STATES = {
+  "Après l'inscription": {
+    signup: ["Les codes, juste après « Créer mon compte » (AC1). Ils prennent la place du formulaire.", () => signup()],
+    "signup-copied": ["Copiés. Le bouton le dit.", () => signup({ copied: true })],
+    "signup-copy-failed": ["Le navigateur refuse la copie : les codes restent là, à sélectionner.", () => signup({ failed: true })],
+  },
+  "Mot de passe oublié": {
+    forgot: ["À l'ouverture, depuis « Se connecter ». Dans la maquette : un code qui commence par FAUX-CADE est accepté, un mot de passe de moins de 16 caractères est refusé.", () => forgot()],
+    "forgot-filled": ["Rempli. Le code peut être écrit sans tirets et en minuscules.", () => forgot({ ...typed, shown: true })],
+    "forgot-refused": ["Refusé. Même réponse pour un code faux, déjà utilisé, illisible, ou un compte qui n'existe pas (AC3).", () => forgot({ ...typed, code: "FAUX-CADE-AAAA-2223", error: refusal("recovery_wrong") })],
+    "forgot-too-many": ["Trop d'essais depuis cette adresse IP (AC3). Même réponse pour tous. Trop d'essais à la connexion ne mènent pas ici (AC9).", () => forgot({ ...typed, error: refusal("too_many_requests") })],
+    "forgot-short": ["Nouveau mot de passe trop court : refusé avant de regarder le code, qui n'est pas perdu.", () => forgot({ ...typed, password: "cinq chiens", shown: true, passwordError: refusal("password_too_short") })],
+    "forgot-unanswered": ["La réponse s'est perdue : le mot de passe est peut-être déjà changé.", () => forgot({ ...typed, error: refusal("recovery_unanswered", "network") })],
+    recovered: ["Réussi : connecté, avec une nouvelle série (AC2).", () => screen(t.title, t.decks, "out:decks", `${message("note", t.recovered)}${codes(SECOND, { onCopy: "recovered-copied", more: t.again, actions: button(t.goOn, "out:wanted") })}`)],
+    "recovered-copied": ["Copiés, après un code de secours.", () => screen(t.title, t.decks, "out:decks", `${message("note", t.recovered)}${codes(SECOND, { copied: true, onCopy: "recovered-copied", more: t.again, actions: button(t.goOn, "out:wanted") })}`)],
+  },
+  "Dans le compte": {
+    account: [`Le mot de passe d'abord (AC4). Dans la maquette, le bon est « ${GOOD} ».`, () => account()],
+    "account-wrong": ["Mot de passe faux : aucun code (AC4).", () => account({ password: "quatre chats sur un", error: refusal("current_password_wrong") })],
+    "account-blocked": ["Trop de mots de passe faux.", () => account({ password: "quatre chats sur un", error: refusal("current_password_blocked") })],
+    "account-shown": ["Les codes (AC4). Le mot de passe tapé sert encore si on en demande de nouveaux.", () => inAccount(shownCodes())],
+    "account-copied": ["Copiés.", () => inAccount(shownCodes({ copied: true }))],
+    "account-none": ["Un compte créé avant cette story n'a pas de codes (AC6). Rien à confirmer : il n'y a rien à perdre.", () => inAccount(`${message("note", t.none)}<p>${t.about}</p><div>${button(t.ask, "account-first")}</div>`)],
+    "account-first": ["Les premiers codes d'un compte qui n'en avait pas (AC6).", () => inAccount(codes(FIRST, { onCopy: "account-copied", actions: renewButton() }))],
+    "account-unreadable": ["Codes illisibles, car le secret de l'app a changé (AC10).", () => inAccount(`${message("warning", t.unreadable)}<div>${button(t.renew, "account-renewed")}</div>`)],
+    "account-confirm": ["En demander de nouveaux se confirme (AC6).", () => inAccount(shownCodes()) + confirmation()],
+    "account-renewed": ["Nouvelle série (AC6).", () => inAccount(`${message("note", t.renewed)}${codes(SECOND, { onCopy: "account-renewed-copied", actions: renewButton() })}`)],
+    "account-renewed-copied": ["Nouvelle série, copiée.", () => inAccount(`${message("note", t.renewed)}${codes(SECOND, { copied: true, onCopy: "account-renewed-copied", actions: renewButton() })}`)],
+    "account-unanswered": ["La réponse s'est perdue pendant le renouvellement. Les codes affichés ne sont plus sûrs : on les retire, et on redemande le mot de passe.", () => account({ lost: refusal("renewal_unanswered", "network") })],
+  },
+  "Après un changement de mot de passe": {
+    change: [`Écran existant (s47), pour partir de lui. Seule la phrase du haut change. Dans la maquette, l'actuel est « ${GOOD} ».`, () => change()],
+    "change-waiting": ["Changé, les codes arrivent. Ne dure qu'un instant.", () => changing(`${message("note", t.changed)}<p>${t.waiting}</p>`)],
+    changed: ["Changé, avec les nouveaux codes (AC8). Le formulaire a disparu.", () => changing(`${message("note", t.changed)}<div class="flex flex-col gap-2"><h2 class="text-xl">${t.newCodes}</h2><p>${t.replaced}</p></div>${codes(SECOND, { onCopy: "changed-copied" })}`)],
+    "changed-copied": ["Copiés, après un changement de mot de passe.", () => changing(`${message("note", t.changed)}<div class="flex flex-col gap-2"><h2 class="text-xl">${t.newCodes}</h2><p>${t.replaced}</p></div>${codes(SECOND, { copied: true, onCopy: "changed-copied" })}`)],
+    "changed-no-codes": ["Changé, mais les codes ne sont pas arrivés. Rien n'est perdu : ils se redemandent, ici ou dans « Mon profil ».", () => changing(`${message("note", t.changed)}${message("error", refusal("codes_not_received", "network"))}<div>${button(t.showNew, "changed")}</div>`)],
+  },
+};
+const ALL = Object.assign({}, ...Object.values(STATES));
+const OUTSIDE = { decks: "Mène à « Decks ».", wanted: "Mène à la page demandée au départ, chargée en entier. Un compte en cours de suppression y trouve l'écran pour annuler.", signin: "Mène à « Se connecter ».", profile: "Mène à « Mon profil »." };
+const dress = () => Object.assign(document.documentElement.dataset, { style: now.style, theme: now.theme });
+
+if (asked.has("bare")) {
+  // L'écran seul, à la largeur de sa fenêtre.
+  document.documentElement.classList.add("h-full");
+  document.body.className = "min-h-full flex flex-col";
+  const root = document.createElement("div");
+  root.className = "flex flex-1 flex-col";
+  document.body.append(root);
+  const draw = (extra) => {
+    t = TEXT[now.lang]; count = 0;
+    document.documentElement.lang = now.lang;
+    dress();
+    root.innerHTML = extra ?? ALL[now.state][1]();
+    const dialog = root.querySelector("dialog");
+    dialog?.showModal();
+    dialog?.addEventListener("cancel", (event) => { event.preventDefault(); go("account-shown"); });
+  };
+  const go = (target, extra) => {
+    if (target.startsWith("out:")) return parent.postMessage({ outside: target.slice(4) }, "*");
+    now.state = target;
+    draw(extra?.());
+    scrollTo(0, 0);
+    parent.postMessage({ state: target }, "*");
+  };
+  document.addEventListener("click", (event) => {
+    const target = event.target.closest("[data-go]");
+    if (!target) return;
+    event.preventDefault();
+    go(target.dataset.go);
+  });
+  document.addEventListener("change", ({ target }) => {
+    if ("show" in target.dataset) target.closest(".flex-col").querySelector("input.field").type = target.checked ? "text" : "password";
+  });
+  document.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const { who, code, current, password } = Object.fromEntries(new FormData(event.target));
+    const safe = (text = "") => text.replace(/[&<>"]/g, "");
+    const kept = { who: safe(who), code: safe(code), current: safe(current), password: safe(password) };
+    const short = password.length < 16;
+    if (event.target.dataset.form === "forgot") {
+      if (short) go("forgot-short", () => forgot({ ...kept, passwordError: refusal("password_too_short") }));
+      else if (!code.replace(/[ -]/g, "").toUpperCase().startsWith("FAUXCADE") || !who) go("forgot-refused", () => forgot({ ...kept, error: refusal("recovery_wrong") }));
+      else go("recovered");
+    } else if (event.target.dataset.form === "account") {
+      if (password === GOOD) go("account-shown");
+      else go("account-wrong", () => account({ ...kept, error: refusal("current_password_wrong") }));
+    } else if (short) go("change", () => change({ ...kept, passwordError: refusal("password_too_short") }));
+    else if (current !== GOOD) go("change", () => change({ ...kept, error: refusal("current_password_wrong") }));
+    else { go("change-waiting"); setTimeout(() => now.state === "change-waiting" && go("changed"), 900); }
+  });
+  addEventListener("message", ({ source, data }) => {
+    if (source !== parent || !data.now) return;
+    Object.assign(now, data.now);
+    draw();
+  });
+  draw();
+} else {
+  const SIZES = { 320: ["Petit téléphone, 320 px", 568], 375: ["Téléphone, 375 px", 740], 1024: ["Ordinateur, 1024 px", 760] };
+  const TOOLS = { style: ["Style", { fiche: "Fiche", cahier: "Cahier", jeu: "Jeu" }], theme: ["Mode", { light: "Clair", dark: "Sombre" }],
+    size: ["Largeur", Object.fromEntries(Object.entries(SIZES).map(([width, [name]]) => [width, name]))], lang: ["Langue", { fr: "Français", en: "English" }] };
+  const option = (key) => ([value, name]) => `<option value="${value}" ${String(now[key]) === value ? "selected" : ""}>${name}</option>`;
+  const choice = (key, label, options) => `<label>${label}<select class="field" data-key="${key}">${options}</select></label>`;
+  const names = Object.keys(ALL);
+  document.body.innerHTML = `<div class="tools">
+      ${choice("state", "État", Object.entries(STATES).map(([group, states]) => `<optgroup label="${group}">${Object.entries(states).map(([key, [about]]) => option("state")([key, `${names.indexOf(key) + 1}. ${about.split(/[.:(]/)[0].trim()}`])).join("")}</optgroup>`).join(""))}
+      <button type="button" class="btn btn-secondary" data-step="-1">Précédent</button><button type="button" class="btn btn-secondary" data-step="1">Suivant</button>
+      ${Object.entries(TOOLS).map(([key, [label, options]]) => choice(key, label, Object.entries(options).map(option(key)).join(""))).join("")}
+    </div><p class="about" role="status"></p><div class="stage"><iframe title="Écran"></iframe></div>`;
+  const frame = document.querySelector("iframe"), about = document.querySelector(".about");
+  frame.src = `${location.pathname}?${new URLSearchParams({ ...now, bare: "" })}`;
+  const show = (tell) => {
+    dress();
+    [frame.style.width, frame.style.height] = [`${now.size}px`, `${SIZES[now.size][1]}px`];
+    frame.style.boxSizing = "content-box";
+    document.querySelector('[data-key="state"]').value = now.state;
+    about.textContent = `${names.indexOf(now.state) + 1}. ${ALL[now.state][0]}`;
+    if (tell) frame.contentWindow.postMessage({ now }, "*");
+  };
+  document.addEventListener("change", ({ target }) => { now[target.dataset.key] = target.value; show(true); });
+  document.addEventListener("click", ({ target }) => {
+    const step = Number(target.dataset.step);
+    if (!step) return;
+    now.state = names[(names.indexOf(now.state) + step + names.length) % names.length];
+    show(true);
+  });
+  addEventListener("message", ({ source, data }) => {
+    if (source !== frame.contentWindow) return;
+    if (data.outside) about.textContent = `${OUTSIDE[data.outside]} Cet écran existe déjà : il n'est pas dessiné ici.`;
+    else if (data.state) { now.state = data.state; show(); }
+  });
+  show();
+}
+</script>
+</body>
+</html>

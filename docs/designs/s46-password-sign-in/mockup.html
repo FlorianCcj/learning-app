@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="fr" data-style="fiche" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette s46 — S'inscrire et se connecter</title>
+<!-- Référence, pas du code à copier. Le style vient de web/app/themes.css et web/app/globals.css,
+     compilés tels quels. Les classes sont celles des composants de web/components. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,400..700&family=Fredoka:wght@400..700&family=Kalam:wght@400;700&family=Nunito:wght@400..900&family=Source+Sans+3:wght@400..700&display=swap">
+<style>/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+:root, :host {
+--spacing: 0.25rem;
+--container-3xl: 48rem;
+--text-sm: 0.875rem;
+--text-sm--line-height: calc(1.25 / 0.875);
+--text-xl: 1.25rem;
+--text-xl--line-height: calc(1.75 / 1.25);
+--text-2xl: 1.5rem;
+--text-2xl--line-height: calc(2 / 1.5);
+--text-3xl: 1.875rem;
+--text-3xl--line-height: calc(2.25 / 1.875);
+--font-weight-semibold: 600;
+--default-font-family: var(--ui-font-body);
+--default-mono-font-family: var(--ui-font-mono);
+}
+}
+@layer base {
+*, ::after, ::before, ::backdrop, ::file-selector-button {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+border: 0 solid;
+}
+html, :host {
+line-height: 1.5;
+-webkit-text-size-adjust: 100%;
+tab-size: 4;
+font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+font-feature-settings: var(--default-font-feature-settings, normal);
+font-variation-settings: var(--default-font-variation-settings, normal);
+-webkit-tap-highlight-color: transparent;
+}
+hr {
+height: 0;
+color: inherit;
+border-top-width: 1px;
+}
+abbr:where([title]) {
+-webkit-text-decoration: underline dotted;
+text-decoration: underline dotted;
+}
+h1, h2, h3, h4, h5, h6 {
+font-size: inherit;
+font-weight: inherit;
+}
+a {
+color: inherit;
+-webkit-text-decoration: inherit;
+text-decoration: inherit;
+}
+b, strong {
+font-weight: bolder;
+}
+code, kbd, samp, pre {
+font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+font-feature-settings: var(--default-mono-font-feature-settings, normal);
+font-variation-settings: var(--default-mono-font-variation-settings, normal);
+font-size: 1em;
+}
+small {
+font-size: 80%;
+}
+sub, sup {
+font-size: 75%;
+line-height: 0;
+position: relative;
+vertical-align: baseline;
+}
+sub {
+bottom: -0.25em;
+}
+sup {
+top: -0.5em;
+}
+table {
+text-indent: 0;
+border-color: inherit;
+border-collapse: collapse;
+}
+:-moz-focusring:where(:not(iframe)) {
+outline: auto;
+}
+progress {
+vertical-align: baseline;
+}
+summary {
+display: list-item;
+}
+ol, ul, menu {
+list-style: none;
+}
+img, svg, video, canvas, audio, iframe, embed, object {
+display: block;
+vertical-align: middle;
+}
+img, video {
+max-width: 100%;
+height: auto;
+}
+button, input, select, optgroup, textarea, ::file-selector-button {
+font: inherit;
+font-feature-settings: inherit;
+font-variation-settings: inherit;
+letter-spacing: inherit;
+color: inherit;
+border-radius: 0;
+background-color: transparent;
+opacity: 1;
+}
+:where(select:is([multiple], [size])) optgroup {
+font-weight: bolder;
+}
+:where(select:is([multiple], [size])) optgroup option {
+padding-inline-start: 20px;
+}
+::file-selector-button {
+margin-inline-end: 4px;
+}
+::placeholder {
+opacity: 1;
+}
+@supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+::placeholder {
+color: currentcolor;
+@supports (color: color-mix(in lab, red, red)) {
+color: color-mix(in oklab, currentcolor 50%, transparent);
+}
+}
+}
+textarea {
+resize: vertical;
+}
+::-webkit-search-decoration {
+-webkit-appearance: none;
+}
+::-webkit-date-and-time-value {
+min-height: 1lh;
+text-align: inherit;
+}
+::-webkit-datetime-edit {
+display: inline-flex;
+}
+::-webkit-datetime-edit-fields-wrapper {
+padding: 0;
+}
+::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+padding-block: 0;
+}
+::-webkit-calendar-picker-indicator {
+line-height: 1;
+}
+:-moz-ui-invalid {
+box-shadow: none;
+}
+button, input:where([type="button"], [type="reset"], [type="submit"]), ::file-selector-button {
+appearance: button;
+}
+::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+height: auto;
+}
+[hidden]:where(:not([hidden="until-found"])) {
+display: none !important;
+}
+}
+@layer utilities {
+.mx-auto {
+margin-inline: auto;
+}
+.flex {
+display: flex;
+}
+.inline-block {
+display: inline-block;
+}
+.inline-flex {
+display: inline-flex;
+}
+.size-5 {
+width: calc(var(--spacing) * 5);
+height: calc(var(--spacing) * 5);
+}
+.size-\[1\.15em\] {
+width: 1.15em;
+height: 1.15em;
+}
+.min-h-11 {
+min-height: calc(var(--spacing) * 11);
+}
+.w-full {
+width: 100%;
+}
+.max-w-3xl {
+max-width: var(--container-3xl);
+}
+.flex-1 {
+flex: 1;
+}
+.flex-none {
+flex: none;
+}
+.shrink-0 {
+flex-shrink: 0;
+}
+.flex-col {
+flex-direction: column;
+}
+.flex-wrap {
+flex-wrap: wrap;
+}
+.items-center {
+align-items: center;
+}
+.items-start {
+align-items: flex-start;
+}
+.justify-between {
+justify-content: space-between;
+}
+.gap-1 {
+gap: var(--spacing);
+}
+.gap-2 {
+gap: calc(var(--spacing) * 2);
+}
+.gap-3 {
+gap: calc(var(--spacing) * 3);
+}
+.gap-4 {
+gap: calc(var(--spacing) * 4);
+}
+.gap-5 {
+gap: calc(var(--spacing) * 5);
+}
+.gap-6 {
+gap: calc(var(--spacing) * 6);
+}
+.gap-x-3 {
+column-gap: calc(var(--spacing) * 3);
+}
+.rounded-field {
+border-radius: var(--ui-radius);
+}
+.border {
+border-style: var(--tw-border-style);
+border-width: 1px;
+}
+.border-b {
+border-bottom-style: var(--tw-border-style);
+border-bottom-width: 1px;
+}
+.border-border {
+border-color: var(--ui-border);
+}
+.border-border-strong {
+border-color: var(--ui-border-strong);
+}
+.border-danger {
+border-color: var(--ui-danger);
+}
+.bg-surface-2 {
+background-color: var(--ui-surface-2);
+}
+.p-5 {
+padding: calc(var(--spacing) * 5);
+}
+.px-4 {
+padding-inline: calc(var(--spacing) * 4);
+}
+.px-6 {
+padding-inline: calc(var(--spacing) * 6);
+}
+.py-3 {
+padding-block: calc(var(--spacing) * 3);
+}
+.py-8 {
+padding-block: calc(var(--spacing) * 8);
+}
+.align-\[-0\.2em\] {
+vertical-align: -0.2em;
+}
+.font-head {
+font-family: var(--ui-font-head);
+}
+.text-2xl {
+font-size: var(--text-2xl);
+line-height: var(--tw-leading, var(--text-2xl--line-height));
+}
+.text-3xl {
+font-size: var(--text-3xl);
+line-height: var(--tw-leading, var(--text-3xl--line-height));
+}
+.text-sm {
+font-size: var(--text-sm);
+line-height: var(--tw-leading, var(--text-sm--line-height));
+}
+.text-xl {
+font-size: var(--text-xl);
+line-height: var(--tw-leading, var(--text-xl--line-height));
+}
+.font-semibold {
+--tw-font-weight: var(--font-weight-semibold);
+font-weight: var(--font-weight-semibold);
+}
+.wrap-anywhere {
+overflow-wrap: anywhere;
+}
+.text-danger {
+color: var(--ui-danger);
+}
+.text-muted {
+color: var(--ui-muted);
+}
+.underline {
+text-decoration-line: underline;
+}
+.accent-primary {
+accent-color: var(--ui-primary);
+}
+}
+:root, [data-style="fiche"] {
+--ui-font-head: var(--font-fraunces), Georgia, serif;
+--ui-font-body: var(--font-source-sans), system-ui, sans-serif;
+--ui-font-mono: var(--font-geist-mono), ui-monospace, monospace;
+--ui-head-weight: 650;
+--ui-head-tracking: -0.01em;
+--ui-radius: 6px;
+--ui-radius-btn: 6px;
+--ui-radius-card: 8px;
+--ui-radius-avatar: 6px;
+--ui-bg: #fbf8f1;
+--ui-surface: #fffdf8;
+--ui-surface-2: #f3ede0;
+--ui-fg: #1f1b16;
+--ui-muted: #6b6257;
+--ui-border: #e4dccb;
+--ui-border-strong: #8c8173;
+--ui-input-bg: #fffdf8;
+--ui-primary: #b4472b;
+--ui-primary-fg: #ffffff;
+--ui-primary-hover: #963a22;
+--ui-secondary-bg: transparent;
+--ui-secondary-fg: #1f1b16;
+--ui-secondary-border: #8c8173;
+--ui-danger: #b42318;
+--ui-danger-fg: #ffffff;
+--ui-success: #2f7d4f;
+--ui-warning: #9a5806;
+--ui-info: #2563a8;
+--ui-grade-again: #b42318;
+--ui-grade-hard: #9a5806;
+--ui-grade-good: #2f7d4f;
+--ui-grade-easy: #2563a8;
+--ui-on-grade: #ffffff;
+--ui-badge-bg: #f3ede0;
+--ui-badge-fg: #963a22;
+--ui-ring: rgb(180 71 43 / 0.28);
+--ui-focus: #b4472b;
+--ui-shadow-card: 0 1px 0 rgb(31 27 22 / 0.06), 0 6px 18px -10px rgb(31 27 22 / 0.25);
+--ui-rule: #e9e2d3;
+--ui-rule-strong: transparent;
+--ui-margin: transparent;
+--ui-paper: repeating-linear-gradient(to bottom, transparent 0 25px, var(--ui-rule) 25px 26px);
+--ui-paper-size: auto;
+--ui-paper-inset: 1.25rem;
+--ui-page-decoration: none;
+--ui-title-line: none;
+--ui-border-width: 1px;
+--ui-btn-weight: 600;
+--ui-btn-depth: 0px;
+--ui-btn-lift: 0px;
+--ui-btn-press: 0px;
+--ui-primary-depth: transparent;
+--ui-secondary-depth: transparent;
+}
+[data-style="fiche"][data-theme="dark"] {
+--ui-bg: #1a1714;
+--ui-surface: #24201b;
+--ui-surface-2: #2e2923;
+--ui-fg: #ede6da;
+--ui-muted: #b3a898;
+--ui-border: #3a342c;
+--ui-border-strong: #857a6b;
+--ui-input-bg: #1f1b17;
+--ui-primary: #e07a5f;
+--ui-primary-fg: #1a1714;
+--ui-primary-hover: #ea957d;
+--ui-secondary-fg: #ede6da;
+--ui-secondary-border: #857a6b;
+--ui-danger: #f07167;
+--ui-danger-fg: #1a1714;
+--ui-success: #6fc28f;
+--ui-warning: #e8b04b;
+--ui-info: #7fb2e5;
+--ui-grade-again: #f07167;
+--ui-grade-hard: #e8b04b;
+--ui-grade-good: #6fc28f;
+--ui-grade-easy: #7fb2e5;
+--ui-on-grade: #1a1714;
+--ui-badge-bg: #2e2923;
+--ui-badge-fg: #e07a5f;
+--ui-ring: rgb(224 122 95 / 0.35);
+--ui-focus: #e07a5f;
+--ui-shadow-card: 0 0 0 1px rgb(0 0 0 / 0.2), 0 8px 20px -12px rgb(0 0 0 / 0.7);
+--ui-rule: #312b24;
+}
+[data-style="cahier"] {
+--ui-font-head: var(--font-kalam), "Comic Sans MS", cursive;
+--ui-font-body: var(--font-atkinson), system-ui, sans-serif;
+--ui-font-mono: var(--font-geist-mono), ui-monospace, monospace;
+--ui-head-weight: 700;
+--ui-head-tracking: 0;
+--ui-radius: 6px;
+--ui-radius-btn: 6px;
+--ui-radius-card: 6px;
+--ui-radius-avatar: 999px;
+--ui-bg: #fdfcf7;
+--ui-surface: #ffffff;
+--ui-surface-2: #eef3fb;
+--ui-fg: #1b2333;
+--ui-muted: #4f5b70;
+--ui-border: #d6dfec;
+--ui-border-strong: #6f7c93;
+--ui-input-bg: #ffffff;
+--ui-primary: #1e3a8a;
+--ui-primary-fg: #ffffff;
+--ui-primary-hover: #172e6e;
+--ui-secondary-bg: transparent;
+--ui-secondary-fg: #1e3a8a;
+--ui-secondary-border: #1e3a8a;
+--ui-danger: #c8102e;
+--ui-danger-fg: #ffffff;
+--ui-success: #1f7a3a;
+--ui-warning: #9a5806;
+--ui-info: #1e5aa8;
+--ui-grade-again: #c8102e;
+--ui-grade-hard: #9a5806;
+--ui-grade-good: #1f7a3a;
+--ui-grade-easy: #1e5aa8;
+--ui-on-grade: #ffffff;
+--ui-badge-bg: #ffe45c;
+--ui-badge-fg: #1b2333;
+--ui-ring: rgb(30 58 138 / 0.25);
+--ui-focus: #1e3a8a;
+--ui-shadow-card: 0 1px 0 rgb(27 35 51 / 0.05), 0 6px 16px -10px rgb(27 35 51 / 0.3);
+--ui-rule: #dce8f7;
+--ui-rule-strong: #a9c4ea;
+--ui-margin: #e58a96;
+--ui-paper: linear-gradient(to right, transparent 26px, var(--ui-margin) 26px 27px, transparent 27px),
+repeating-linear-gradient(to bottom, transparent 0 31px, var(--ui-rule-strong) 31px 32px),
+repeating-linear-gradient(to bottom, transparent 0 7px, var(--ui-rule) 7px 8px),
+repeating-linear-gradient(to right, transparent 0 31px, var(--ui-rule) 31px 32px);
+--ui-paper-size: auto;
+--ui-paper-inset: 2.5rem;
+--ui-page-decoration: linear-gradient(
+to right,
+transparent 20px,
+var(--ui-margin) 20px 21px,
+transparent 21px
+);
+--ui-title-line: underline;
+--ui-border-width: 1px;
+--ui-btn-weight: 600;
+--ui-btn-depth: 0px;
+--ui-btn-lift: 0px;
+--ui-btn-press: 0px;
+--ui-primary-depth: transparent;
+--ui-secondary-depth: transparent;
+}
+[data-style="cahier"][data-theme="dark"] {
+--ui-bg: #1e2622;
+--ui-surface: #26302b;
+--ui-surface-2: #2f3a34;
+--ui-fg: #eef0e8;
+--ui-muted: #b5bfb4;
+--ui-border: #3a4640;
+--ui-border-strong: #7f8d84;
+--ui-input-bg: #222b27;
+--ui-primary: #f4d35e;
+--ui-primary-fg: #1e2622;
+--ui-primary-hover: #f8e08a;
+--ui-secondary-fg: #eef0e8;
+--ui-secondary-border: #b5bfb4;
+--ui-danger: #f28b95;
+--ui-danger-fg: #1e2622;
+--ui-success: #8fd6a3;
+--ui-warning: #f4b860;
+--ui-info: #9cc3f0;
+--ui-grade-again: #f28b95;
+--ui-grade-hard: #f4b860;
+--ui-grade-good: #8fd6a3;
+--ui-grade-easy: #9cc3f0;
+--ui-on-grade: #1e2622;
+--ui-badge-bg: #f4d35e;
+--ui-badge-fg: #1e2622;
+--ui-ring: rgb(244 211 94 / 0.35);
+--ui-focus: #f4d35e;
+--ui-shadow-card: 0 10px 24px -14px rgb(0 0 0 / 0.7);
+--ui-rule: rgb(238 240 232 / 0.05);
+--ui-rule-strong: rgb(238 240 232 / 0.13);
+--ui-margin: rgb(242 139 149 / 0.55);
+}
+[data-style="jeu"] {
+--ui-font-head: var(--font-fredoka), system-ui, sans-serif;
+--ui-font-body: var(--font-nunito), system-ui, sans-serif;
+--ui-font-mono: var(--font-geist-mono), ui-monospace, monospace;
+--ui-head-weight: 600;
+--ui-head-tracking: 0;
+--ui-radius: 12px;
+--ui-radius-btn: 14px;
+--ui-radius-card: 18px;
+--ui-radius-avatar: 14px;
+--ui-bg: #fff6e5;
+--ui-surface: #ffffff;
+--ui-surface-2: #fef0db;
+--ui-fg: #2a1e16;
+--ui-muted: #6e5a49;
+--ui-border: #ebd9bf;
+--ui-border-strong: #8f7a64;
+--ui-input-bg: #ffffff;
+--ui-primary: #c2410c;
+--ui-primary-fg: #ffffff;
+--ui-primary-hover: #ad3a0b;
+--ui-primary-depth: #7c2d12;
+--ui-secondary-bg: #ffffff;
+--ui-secondary-fg: #2a1e16;
+--ui-secondary-border: #8f7a64;
+--ui-secondary-depth: #d9c3a5;
+--ui-danger: #be123c;
+--ui-danger-fg: #ffffff;
+--ui-success: #15803d;
+--ui-warning: #b45309;
+--ui-info: #1d4ed8;
+--ui-grade-again: #dc2626;
+--ui-grade-hard: #b45309;
+--ui-grade-good: #15803d;
+--ui-grade-easy: #1d4ed8;
+--ui-on-grade: #ffffff;
+--ui-badge-bg: #c2410c;
+--ui-badge-fg: #ffffff;
+--ui-ring: rgb(194 65 12 / 0.3);
+--ui-focus: #c2410c;
+--ui-shadow-card: 0 6px 0 #ebd9bf, 0 14px 24px -12px rgb(42 30 22 / 0.35);
+--ui-rule: #ebd9bf;
+--ui-rule-strong: transparent;
+--ui-margin: transparent;
+--ui-paper: radial-gradient(circle at 1px 1px, var(--ui-rule) 1.5px, transparent 1.6px);
+--ui-paper-size: 12px 12px;
+--ui-paper-inset: 1.25rem;
+--ui-page-decoration: none;
+--ui-title-line: none;
+--ui-border-width: 2px;
+--ui-btn-weight: 800;
+--ui-btn-depth: 4px;
+--ui-btn-lift: 2px;
+--ui-btn-press: 3px;
+}
+[data-style="jeu"][data-theme="dark"] {
+--ui-bg: #1a1410;
+--ui-surface: #271e17;
+--ui-surface-2: #33281f;
+--ui-fg: #f6ebdd;
+--ui-muted: #c2ae98;
+--ui-border: #3e3126;
+--ui-border-strong: #8f7a64;
+--ui-input-bg: #211912;
+--ui-primary: #fb923c;
+--ui-primary-fg: #1a1410;
+--ui-primary-hover: #fdba74;
+--ui-primary-depth: #9a3412;
+--ui-secondary-bg: #271e17;
+--ui-secondary-fg: #f6ebdd;
+--ui-secondary-border: #8f7a64;
+--ui-secondary-depth: #0f0b08;
+--ui-danger: #fb7185;
+--ui-danger-fg: #1a1410;
+--ui-success: #4ade80;
+--ui-warning: #fbbf24;
+--ui-info: #60a5fa;
+--ui-grade-again: #f87171;
+--ui-grade-hard: #fbbf24;
+--ui-grade-good: #4ade80;
+--ui-grade-easy: #60a5fa;
+--ui-on-grade: #1a1410;
+--ui-badge-bg: #fb923c;
+--ui-badge-fg: #1a1410;
+--ui-ring: rgb(251 146 60 / 0.35);
+--ui-focus: #fb923c;
+--ui-shadow-card: 0 6px 0 #0f0b08, 0 16px 28px -14px rgb(0 0 0 / 0.8);
+--ui-rule: #3e3126;
+}
+:root, [data-theme="light"] {
+color-scheme: light;
+}
+[data-theme="dark"] {
+color-scheme: dark;
+}
+@layer base {
+body {
+background: var(--ui-page-decoration) var(--ui-bg);
+color: var(--ui-fg);
+font-family: var(--ui-font-body);
+}
+h1, h2, h3 {
+font-family: var(--ui-font-head);
+font-weight: var(--ui-head-weight);
+letter-spacing: var(--ui-head-tracking);
+}
+:focus-visible {
+outline: 2px solid var(--ui-focus);
+outline-offset: 3px;
+}
+h1 {
+text-decoration: var(--ui-title-line) 2px var(--ui-danger);
+text-underline-offset: 7px;
+}
+}
+@layer components {
+.btn {
+--depth-color: transparent;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 0.5rem;
+min-height: 44px;
+padding: 0.6rem 1rem;
+border: var(--ui-border-width) solid transparent;
+border-radius: var(--ui-radius-btn);
+box-shadow: 0 var(--ui-btn-depth) 0 var(--depth-color);
+font: var(--ui-btn-weight) 0.95rem/1.2 var(--ui-font-body);
+cursor: pointer;
+transition: background-color 0.15s, box-shadow 0.15s, transform 0.1s, border-color 0.15s;
+}
+.btn:disabled {
+opacity: 0.45;
+cursor: not-allowed;
+}
+.btn-primary {
+--depth-color: var(--ui-primary-depth);
+background: var(--ui-primary);
+color: var(--ui-primary-fg);
+}
+.btn-primary:not(:disabled):hover {
+background: var(--ui-primary-hover);
+}
+.btn-secondary {
+--depth-color: var(--ui-secondary-depth);
+background: var(--ui-secondary-bg);
+color: var(--ui-secondary-fg);
+border-color: var(--ui-secondary-border);
+}
+.btn-ghost {
+background: transparent;
+color: var(--ui-fg);
+}
+.btn-danger {
+background: transparent;
+color: var(--ui-danger);
+border-color: var(--ui-danger);
+}
+:is(.btn-secondary, .btn-ghost, .btn-danger):not(:disabled):hover {
+background: var(--ui-surface-2);
+}
+:is(.btn-primary, .btn-secondary):not(:disabled):hover {
+transform: translateY(calc(-1 * var(--ui-btn-lift)));
+box-shadow: 0 calc(var(--ui-btn-depth) + var(--ui-btn-lift)) 0 var(--depth-color);
+}
+:is(.btn-primary, .btn-secondary):not(:disabled):active {
+transform: translateY(var(--ui-btn-press));
+box-shadow: 0 calc(var(--ui-btn-depth) - var(--ui-btn-press)) 0 var(--depth-color);
+}
+.field {
+width: 100%;
+min-height: 44px;
+padding: 0.6rem 0.75rem;
+border: var(--ui-border-width) solid var(--ui-border-strong);
+border-radius: var(--ui-radius);
+background: var(--ui-input-bg);
+color: var(--ui-fg);
+font: 0.95rem/1.3 var(--ui-font-body);
+}
+.field:focus {
+outline: 2px solid transparent;
+border-color: var(--ui-primary);
+box-shadow: 0 0 0 3px var(--ui-ring);
+}
+.field::placeholder {
+color: var(--ui-muted);
+opacity: 1;
+}
+.field[aria-invalid="true"] {
+border-color: var(--ui-danger);
+}
+.card {
+background: var(--ui-surface);
+border: var(--ui-border-width) solid var(--ui-border);
+border-radius: var(--ui-radius-card);
+box-shadow: var(--ui-shadow-card);
+}
+.dialog {
+width: min(40rem, calc(100vw - 2rem));
+max-height: calc(100dvh - 2rem);
+margin: auto;
+padding: 1.25rem;
+overflow-y: auto;
+border: var(--ui-border-width) solid var(--ui-border-strong);
+border-radius: var(--ui-radius-card);
+background: var(--ui-surface);
+color: var(--ui-fg);
+}
+.dialog::backdrop {
+background: var(--ui-fg);
+opacity: 0.4;
+}
+.markdown {
+display: flex;
+flex-direction: column;
+gap: 0.6rem;
+overflow-wrap: anywhere;
+}
+.markdown ul {
+padding-left: 1.25rem;
+list-style: disc;
+}
+.markdown ol {
+padding-left: 1.5rem;
+list-style: decimal;
+}
+.markdown pre {
+overflow-x: auto;
+white-space: pre-wrap;
+}
+.markdown :is(pre, code) {
+font-family: ui-monospace, monospace;
+font-size: 0.92em;
+}
+.markdown mark {
+padding: 0 0.2em;
+border-radius: 0.2em;
+outline: 2px solid var(--ui-primary);
+background: transparent;
+color: inherit;
+font-weight: 700;
+}
+.badge {
+display: inline-flex;
+align-items: center;
+gap: 0.3rem;
+padding: 0.25rem 0.6rem;
+border-radius: 999px;
+background: var(--ui-badge-bg);
+color: var(--ui-badge-fg);
+font: 700 0.75rem/1 var(--ui-font-body);
+}
+.paper {
+background-image: var(--ui-paper);
+background-size: var(--ui-paper-size);
+}
+}
+@property --tw-border-style {
+syntax: "*";
+inherits: false;
+initial-value: solid;
+}
+@property --tw-font-weight {
+syntax: "*";
+inherits: false;
+}
+@layer properties {
+@supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+*, ::before, ::after, ::backdrop {
+--tw-border-style: solid;
+--tw-font-weight: initial;
+}
+}
+}
+</style>
+<style>
+  :root { --font-fraunces: "Fraunces"; --font-source-sans: "Source Sans 3"; --font-kalam: "Kalam";
+    --font-atkinson: "Atkinson Hyperlegible"; --font-fredoka: "Fredoka"; --font-nunito: "Nunito"; }
+  /* Présentation de la maquette seulement. */
+  .tools { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem;
+    padding: .75rem 1rem; background: var(--ui-surface-2); border-bottom: 1px solid var(--ui-border-strong); }
+  .tools label { display: flex; gap: .5rem; align-items: center; }
+  .tools select { width: auto; }
+  .group { padding: 1.5rem 1rem 0; }
+  .frames { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 2rem; padding: 1rem; }
+  .case { max-width: 100%; }
+  .case > p { max-width: 375px; min-height: 3.5rem; margin-bottom: .5rem; }
+  .frame { width: 375px; max-width: 100%; background: var(--ui-page-decoration) var(--ui-bg); border: 1px solid var(--ui-border-strong); }
+  [data-size="desktop"] .frame { width: 1024px; }
+</style>
+</head>
+<body>
+<div class="tools" id="tools"></div>
+<div id="page"></div>
+<script>
+const TEXT = {
+  fr: {
+    app: "Learning App", settings: "Réglages", decks: "Decks", code: (t, c) => `${t} (code : ${c})`,
+    signIn: "Se connecter", signUp: "Créer un compte", without: "Continuer sans compte",
+    identifier: "Pseudonyme ou adresse e-mail", password: "Mot de passe", show: "Afficher le mot de passe",
+    noAccount: "Pas encore de compte ?", haveAccount: "Vous avez déjà un compte ?",
+    why: "Avec un compte, vos decks ne dépendent plus de ce navigateur. Ceux que vous avez déjà créés vous suivent.",
+    mock: "Utiliser le faux Google",
+    age: "J'ai 15 ans ou plus",
+    whyAge: "En France, une personne de moins de 15 ans ne peut pas consentir seule au traitement de ses données :",
+    law: "article 45 de la loi n° 78-17 du 6 janvier 1978, dite Informatique et Libertés",
+    noBirth: "Nous ne demandons pas votre date de naissance.",
+    pseudonym: "Pseudonyme",
+    aboutPseudonym: "C'est ce que les autres verront. De 3 à 30 lettres, chiffres, points, tirets ou traits de soulignement.",
+    email: "Adresse e-mail", aboutEmail: "Elle sert à vous connecter. Jamais montrée aux autres.",
+    aboutPassword: "16 caractères au moins. Une phrase facile à retenir convient très bien.",
+    lose: "Retenez bien votre mot de passe. Si vous l'oubliez, votre compte et vos decks sont perdus : l'app n'envoie pas d'e-mail et ne peut pas vous en donner un autre.",
+    create: "Créer mon compte",
+    wrong: "Aucun compte ne correspond à cet identifiant et à ce mot de passe. Vérifiez les deux.",
+    blocked: "Trop d'essais avec cet identifiant. Réessayez dans 15 minutes : d'ici là, même le bon mot de passe est refusé.",
+    network: "Rien n'est enregistré : la connexion a échoué. Réessayez.",
+    ageMissing: "Il faut avoir 15 ans ou plus pour créer un compte. Vous pouvez continuer sans compte.",
+    pseudonymInvalid: "De 3 à 30 lettres, chiffres, points, tirets ou traits de soulignement.",
+    pseudonymTaken: "Ce pseudonyme est déjà pris.",
+    emailInvalid: "Écrivez une adresse complète, par exemple nina@example.com.",
+    emailTaken: "Cette adresse a déjà un compte. Connectez-vous, ou donnez-en une autre.",
+    passwordShort: "16 caractères au moins.",
+  },
+  en: {
+    app: "Learning App", settings: "Settings", decks: "Decks", code: (t, c) => `${t} (code: ${c})`,
+    signIn: "Sign in", signUp: "Create an account", without: "Continue without an account",
+    identifier: "Username or email address", password: "Password", show: "Show password",
+    noAccount: "No account yet?", haveAccount: "Already have an account?",
+    why: "With an account, your decks no longer depend on this browser. The ones you already made follow you.",
+    mock: "Use the fake Google",
+    age: "I am 15 or older",
+    whyAge: "In France, a person under 15 cannot consent alone to the processing of their data:",
+    law: "article 45 de la loi n° 78-17 du 6 janvier 1978, dite Informatique et Libertés",
+    noBirth: "We do not ask for your date of birth.",
+    pseudonym: "Username",
+    aboutPseudonym: "This is what others will see. From 3 to 30 letters, digits, dots, hyphens or underscores.",
+    email: "Email address", aboutEmail: "You can sign in with it. Never shown to others.",
+    aboutPassword: "At least 16 characters. A sentence that is easy to remember works very well.",
+    lose: "Remember your password. If you forget it, your account and your decks are lost: the app sends no email and cannot give you another one.",
+    create: "Create my account",
+    wrong: "No account matches this username or address and this password. Check both.",
+    blocked: "Too many attempts with this username or address. Try again in 15 minutes: until then, even the right password is refused.",
+    network: "Nothing was saved: the connection failed. Try again.",
+    ageMissing: "You must be 15 or older to create an account. You can continue without one.",
+    pseudonymInvalid: "From 3 to 30 letters, digits, dots, hyphens or underscores.",
+    pseudonymTaken: "This username is already taken.",
+    emailInvalid: "Write a full address, for example nina@example.com.",
+    emailTaken: "This address already has an account. Sign in, or give another one.",
+    passwordShort: "At least 16 characters.",
+  },
+};
+const PATHS = {
+  decks: "M2 4.5h9v9H2zM5 4.5v-2.5h9v9h-3",
+  warning: "M8 2 14.5 13.5h-13zM8 6.5v3M8 11.5h.01",
+};
+const asked = new URLSearchParams(location.search);
+const now = { style: asked.get("style") ?? "fiche", theme: asked.get("theme") ?? "light",
+  size: asked.get("size") ?? "phone", lang: asked.get("lang") ?? "fr" };
+let t, count = 0;
+
+// Le même HTML que les composants de web/components/ui.
+const icon = (name) => `<svg viewBox="0 0 16 16" aria-hidden="true" class="inline-block size-[1.15em] flex-none align-[-0.2em]" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${PATHS[name]}"/></svg>`;
+const field = (label, { hint, error, value = "", type = "text" } = {}) => {
+  const id = `f${count++}`;
+  return `<div class="flex flex-col gap-1"><label for="${id}" class="font-semibold">${label}</label>
+    <input class="field" id="${id}" type="${type}" value="${value}" ${error ? 'aria-invalid="true"' : ""} aria-describedby="${id}-h ${id}-e">
+    ${hint ? `<p id="${id}-h" class="text-sm text-muted">${hint}</p>` : ""}
+    ${error ? `<p id="${id}-e" class="text-sm font-semibold text-danger">${icon("warning")} ${error}</p>` : ""}</div>`;
+};
+const checkbox = (label, checked) => `<label class="flex min-h-11 items-center gap-3"><input type="checkbox" class="size-5 shrink-0 accent-primary" ${checked ? "checked" : ""}>${label}</label>`;
+const message = (kind, text) => `<p class="rounded-field border px-4 py-3 ${kind === "error" ? "border-danger font-semibold text-danger" : "border-border-strong bg-surface-2"}">${icon("warning")} ${text}</p>`;
+const button = (label, variant = "primary") => `<button type="button" class="btn btn-${variant}">${label}</button>`;
+const screen = (title, back, content) => `<div class="frame"><header class="flex flex-wrap items-center justify-between gap-4 border-b border-border px-6 py-3"><span class="font-head text-xl">${t.app}</span><a class="inline-flex min-h-11 items-center underline">${t.settings}</a></header>
+  <main class="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-8"><div class="flex flex-col items-start gap-2"><a class="inline-flex min-h-11 items-center gap-2 underline wrap-anywhere">${icon("decks")}${back}</a><h1 class="text-3xl wrap-anywhere">${title}</h1></div>${content}</main></div>`;
+
+function signIn({ who = "", password = "", shown, error, code, mock } = {}) {
+  return screen(t.signIn, t.decks, `
+    <form class="flex flex-col gap-5">
+      ${error ? message("error", t.code(error, code)) : ""}
+      ${field(t.identifier, { value: who })}
+      <div class="flex flex-col gap-1">${field(t.password, { value: password, type: shown ? "text" : "password" })}${checkbox(t.show, shown)}</div>
+      <div>${button(t.signIn)}</div>
+    </form>
+    <div class="card p-5 flex flex-col items-start gap-3"><p class="font-semibold">${t.noAccount}</p><p>${t.why}</p>${button(t.signUp, "secondary")}</div>
+    ${mock ? `<div>${button(t.mock, "ghost")}</div>` : ""}`);
+}
+
+function signUp({ age, ageError, name = "", nameError, email = "", emailError, password = "", passwordError, shown, error } = {}) {
+  return screen(t.signUp, t.without, `
+    <p>${t.why}</p>
+    <form class="flex flex-col gap-5">
+      ${error ? message("error", error) : ""}
+      <div class="flex flex-col gap-2">
+        ${checkbox(t.age, age)}
+        ${ageError ? message("error", ageError) : ""}
+        <p class="text-sm text-muted">${t.whyAge} <a class="underline" lang="fr">${t.law}</a></p>
+        <p class="text-sm text-muted">${t.noBirth}</p>
+      </div>
+      ${field(t.pseudonym, { value: name, hint: t.aboutPseudonym, error: nameError })}
+      ${field(t.email, { value: email, hint: t.aboutEmail, error: emailError, type: "email" })}
+      <div class="flex flex-col gap-1">${field(t.password, { value: password, hint: t.aboutPassword, error: passwordError, type: shown ? "text" : "password" })}${checkbox(t.show, shown)}</div>
+      ${message("warning", t.lose)}
+      <div>${button(t.create)}</div>
+    </form>
+    <div class="flex flex-wrap items-center gap-x-3"><p>${t.haveAccount}</p>${button(t.signIn, "ghost")}</div>`);
+}
+
+const GROUPS = [
+  ["Se connecter", () => [
+    ["1. À l'ouverture. En production, rien d'autre n'est proposé (AC1).", signIn()],
+    ["2. Mot de passe affiché, pour le relire avant d'envoyer.", signIn({ who: "nina_bio", password: "quatre chats sur un toit", shown: true })],
+    ["3. Refusé. Même réponse si le compte n'existe pas (AC7).", signIn({ who: "nina_bio", password: "quatre chats sur un", error: t.wrong, code: "sign_in_wrong" })],
+    ["4. Trop d'essais. Même réponse si le compte n'existe pas (AC8).", signIn({ who: "nina@example.com", password: "quatre chats sur un", error: t.blocked, code: "sign_in_blocked" })],
+    ["5. Sans réseau : le texte reste en place.", signIn({ who: "nina_bio", password: "quatre chats sur un toit", error: t.network, code: "network" })],
+    ["6. En développement, avec le faux Google : un lien de plus.", signIn({ mock: true })],
+  ]],
+  ["Créer un compte", () => [
+    ["7. À l'ouverture. La case est vide (D-89), l'avertissement est toujours là (AC12).", signUp()],
+    ["8. Rempli, prêt à envoyer.", signUp({ age: true, name: "nina_bio", email: "nina@example.com", password: "quatre chats sur un toit", shown: true })],
+    ["9. Âge non déclaré (AC4).", signUp({ name: "nina_bio", email: "nina@example.com", password: "quatre chats sur un toit", ageError: t.code(t.ageMissing, "age_not_declared") })],
+    ["10. Pseudonyme absent (AC4) ou déjà pris (AC5) : même place, texte différent.", signUp({ age: true, name: "Alice_D", email: "nina@example.com", password: "quatre chats sur un toit", nameError: t.code(t.pseudonymTaken, "pseudonym_taken") })],
+    ["11. Adresse non valable (AC4).", signUp({ age: true, name: "nina_bio", email: "nina@", password: "quatre chats sur un toit", emailError: t.code(t.emailInvalid, "email_invalid") })],
+    ["12. Adresse déjà prise (AC5).", signUp({ age: true, name: "nina_bio", email: "Nina@example.com", password: "quatre chats sur un toit", emailError: t.code(t.emailTaken, "email_taken") })],
+    ["13. Mot de passe trop court (AC4).", signUp({ age: true, name: "nina_bio", email: "nina@example.com", password: "quatre chats", shown: true, passwordError: t.code(t.passwordShort, "password_too_short") })],
+  ]],
+];
+const TOOLS = { style: ["Style", { fiche: "Fiche", cahier: "Cahier", jeu: "Jeu" }], theme: ["Mode", { light: "Clair", dark: "Sombre" }],
+  size: ["Taille", { phone: "Téléphone, 375 px", desktop: "Ordinateur" }], lang: ["Langue", { fr: "Français", en: "English" }] };
+
+function draw() {
+  t = TEXT[now.lang]; count = 0;
+  Object.assign(document.documentElement.dataset, { style: now.style, theme: now.theme, size: now.size });
+  document.getElementById("page").innerHTML = GROUPS.map(([title, cases]) => `<h2 class="group text-2xl">${title}</h2><div class="frames">${cases().map(([about, html]) => `<section class="case"><p>${about}</p>${html}</section>`).join("")}</div>`).join("");
+}
+document.getElementById("tools").innerHTML = Object.entries(TOOLS).map(([key, [label, options]]) => `<label>${label} <select class="field" data-key="${key}">${Object.entries(options).map(([value, name]) => `<option value="${value}" ${now[key] === value ? "selected" : ""}>${name}</option>`).join("")}</select></label>`).join("");
+document.getElementById("tools").addEventListener("change", ({ target }) => { now[target.dataset.key] = target.value; draw(); });
+// « Afficher le mot de passe » marche dans la maquette.
+document.getElementById("page").addEventListener("change", ({ target }) => {
+  const input = target.closest(".flex-col")?.querySelector("input.field");
+  if (target.type === "checkbox" && input) input.type = target.checked ? "text" : "password";
+});
+draw();
+</script>
+</body>
+</html>

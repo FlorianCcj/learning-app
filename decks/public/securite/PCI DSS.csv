@@ -1,0 +1,89 @@
+#separator:Semicolon
+#html:false
+#deck:PCI DSS
+#public tags:Sécurité SI
+#deck labels:couverture à vérifier
+#tags column:3
+Que veut dire PCI DSS ?;Payment Card Industry Data Security Standard.;pci-dss bases
+À quoi sert PCI DSS ?;Protéger les données des cartes de paiement.;pci-dss bases
+Qui publie PCI DSS ?;Le PCI SSC, créé par les grandes marques de cartes.;pci-dss bases
+Cite les 5 marques fondatrices du PCI SSC.;Visa, Mastercard, American Express, Discover, JCB.;pci-dss bases
+PCI DSS est-il une loi ?;Non. C'est une obligation de contrat avec les marques et les banques.;pci-dss bases
+Qui doit respecter PCI DSS ?;Tous ceux qui stockent, traitent ou transmettent des données de carte.;pci-dss bases
+Quelle est la version en vigueur de PCI DSS ?;4.0.1, publiée en juin 2024.;pci-dss bases
+Depuis quand la version 4.0 est-elle retirée ?;Le 31 décembre 2024.;pci-dss bases
+Depuis quand toutes les exigences de la version 4 sont-elles obligatoires ?;Le 31 mars 2025.;pci-dss bases
+La version 4.0.1 ajoute-t-elle des exigences ?;Non. Elle clarifie et corrige.;pci-dss bases
+Combien d'exigences principales dans PCI DSS ?;12;pci-dss bases
+Combien d'objectifs regroupent les 12 exigences ?;6;pci-dss bases
+Cite les 6 objectifs de PCI DSS.;"1. Réseau sécurisé
+2. Données protégées
+3. Vulnérabilités gérées
+4. Accès contrôlés
+5. Surveillance et tests
+6. Politique de sécurité";pci-dss bases
+Que veut dire PAN ?;Primary Account Number : le numéro de la carte.;pci-dss données
+Que veut dire CHD ?;Cardholder Data : les données du porteur.;pci-dss données
+Cite les données du porteur.;PAN, nom, date d'expiration, code de service.;pci-dss données
+Que veut dire SAD ?;Sensitive Authentication Data : les données d'authentification sensibles.;pci-dss données
+Cite les 3 données d'authentification sensibles.;La piste complète ou la puce, le cryptogramme (CVV), le code PIN.;pci-dss données
+Peut-on garder le CVV après l'autorisation ?;Non, jamais, même chiffré.;pci-dss données
+Que peut-on afficher au plus du PAN ?;Le BIN (premiers chiffres) et les 4 derniers.;pci-dss données
+Masquage ou troncature : quelle différence ?;"Masquage : on cache à l'affichage.
+Troncature : on supprime une partie des chiffres stockés.";pci-dss données
+Cite 4 façons de rendre un PAN stocké illisible.;Hachage à clé, troncature, jeton, chiffrement fort.;pci-dss données
+Qu'est-ce que la tokenisation ?;Remplacer le PAN par un jeton sans valeur.;pci-dss données
+Que veut dire CDE ?;Cardholder Data Environment : l'environnement des données de carte.;pci-dss périmètre
+Que contient le périmètre PCI DSS ?;Le CDE, et tout ce qui s'y connecte ou peut agir sur sa sécurité.;pci-dss périmètre
+À quoi sert la segmentation ?;Réduire le périmètre PCI DSS.;pci-dss périmètre
+La segmentation est-elle obligatoire ?;Non, mais conseillée.;pci-dss périmètre
+À quelle fréquence confirmer le périmètre ?;Tous les ans. Tous les 6 mois pour un prestataire de services.;pci-dss périmètre
+Exigence 1 ?;Installer et tenir des contrôles de sécurité réseau.;pci-dss exigences
+Exigence 2 ?;Configurer les systèmes de façon sûre.;pci-dss exigences
+Exigence 3 ?;Protéger les données de carte stockées.;pci-dss exigences
+Exigence 4 ?;Chiffrer les données de carte sur les réseaux publics.;pci-dss exigences
+Exigence 5 ?;Se protéger des logiciels malveillants.;pci-dss exigences
+Exigence 6 ?;Développer et maintenir des systèmes et logiciels sûrs.;pci-dss exigences
+Exigence 7 ?;Limiter l'accès au besoin d'en connaître.;pci-dss exigences
+Exigence 8 ?;Identifier et authentifier les utilisateurs.;pci-dss exigences
+Exigence 9 ?;Limiter l'accès physique.;pci-dss exigences
+Exigence 10 ?;Journaliser et surveiller tous les accès.;pci-dss exigences
+Exigence 11 ?;Tester régulièrement la sécurité.;pci-dss exigences
+Exigence 12 ?;Avoir une politique et des programmes de sécurité.;pci-dss exigences
+Exigence 1 : à quelle fréquence revoir les règles réseau ?;Tous les 6 mois;pci-dss détails
+Exigence 2 : que faire des comptes et mots de passe par défaut ?;Les changer, ou les désactiver.;pci-dss détails
+Exigence 4 : quel protocole utiliser en pratique ?;TLS, dans une version sûre.;pci-dss détails
+Exigence 5 : que faut-il ajouter contre l'hameçonnage ?;Des moyens automatiques de détection et de protection.;pci-dss détails
+Exigence 6 : sous quel délai corriger une faille critique ?;1 mois;pci-dss détails
+Exigence 6 : que faut-il devant une application web publique ?;Une solution automatique contre les attaques web, comme un WAF.;pci-dss détails
+Exigence 6 : que faut-il faire des scripts d'une page de paiement ?;Les autoriser, vérifier leur intégrité et en tenir la liste.;pci-dss détails
+Exigence 7 : quel est le réglage par défaut des accès ?;Tout refuser.;pci-dss détails
+Exigence 8 : les comptes partagés sont-ils permis ?;Non, sauf exception justifiée.;pci-dss détails
+Exigence 8 : quelle longueur minimale de mot de passe ?;12 caractères (8 si le système ne permet pas 12).;pci-dss détails
+Exigence 8 : après combien d'essais ratés bloquer le compte ?;10 au plus, pendant au moins 30 minutes.;pci-dss détails
+Exigence 8 : après combien de temps d'inactivité se reconnecter ?;15 minutes;pci-dss détails
+Exigence 8 : quand désactiver un compte inutilisé ?;Sous 90 jours;pci-dss détails
+Exigence 8 : pour quels accès faut-il la MFA ?;Tous les accès au CDE hors console, et tout accès distant venant de l'extérieur qui peut y mener.;pci-dss détails
+Exigence 9 : que faut-il vérifier sur les terminaux de paiement ?;Qu'ils n'ont pas été modifiés ou remplacés.;pci-dss détails
+Exigence 10 : combien de temps garder les journaux ?;12 mois, dont 3 disponibles tout de suite.;pci-dss détails
+Exigence 10 : à quelle fréquence revoir les journaux critiques ?;Tous les jours, de façon automatique.;pci-dss détails
+Exigence 11 : à quelle fréquence faire les scans de vulnérabilités ?;Tous les 3 mois, en interne et en externe.;pci-dss détails
+Exigence 11 : qui fait le scan externe ?;Un ASV : un prestataire de scan agréé.;pci-dss détails
+Exigence 11 : à quelle fréquence faire un test d'intrusion ?;Tous les ans, et après un changement important.;pci-dss détails
+Exigence 11 : à quelle fréquence tester la segmentation ?;Tous les ans. Tous les 6 mois pour un prestataire de services.;pci-dss détails
+Exigence 11 : à quelle fréquence chercher les bornes Wi-Fi pirates ?;Tous les 3 mois;pci-dss détails
+Exigence 11 : que surveiller sur la page de paiement ?;Toute modification non autorisée, au moins chaque semaine.;pci-dss détails
+Exigence 12 : à quelle fréquence former le personnel ?;À l'arrivée, puis tous les ans.;pci-dss détails
+Exigence 12 : à quelle fréquence tester le plan de réponse aux incidents ?;Tous les ans;pci-dss détails
+Que veut dire QSA ?;Qualified Security Assessor : un auditeur externe agréé.;pci-dss évaluation
+Que veut dire ISA ?;Internal Security Assessor : un auditeur interne formé.;pci-dss évaluation
+Que veut dire SAQ ?;Self-Assessment Questionnaire : le questionnaire d'auto-évaluation.;pci-dss évaluation
+Que veut dire ROC ?;Report on Compliance : le rapport d'audit complet.;pci-dss évaluation
+Que veut dire AOC ?;Attestation of Compliance : l'attestation de conformité.;pci-dss évaluation
+Que doit faire un très gros commerçant (niveau 1) ?;Un audit complet chaque année, avec un ROC.;pci-dss évaluation
+SAQ A : pour quels commerçants ?;Ceux qui confient tout le paiement à un tiers conforme.;pci-dss évaluation
+Quelles sont les 2 approches pour respecter une exigence ?;"Définie : on suit l'exigence.
+Personnalisée : on atteint l'objectif autrement.";pci-dss évaluation
+Qu'est-ce qu'une mesure compensatoire ?;Une autre protection, quand une contrainte empêche d'appliquer l'exigence.;pci-dss évaluation
+Qu'est-ce qu'une analyse de risque ciblée ?;Une analyse sur une seule exigence, par exemple pour fixer une fréquence.;pci-dss évaluation
+Un prestataire est conforme : le commerçant est-il dispensé ?;Non. Il reste responsable de sa part.;pci-dss évaluation

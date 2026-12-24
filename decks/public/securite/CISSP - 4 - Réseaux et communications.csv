@@ -1,0 +1,137 @@
+#separator:Semicolon
+#html:false
+#deck:CISSP - 4 - Réseaux et communications
+#public tags:Sécurité SI, CISSP
+#deck labels:couverture à vérifier
+#tags column:3
+Cite les 7 couches OSI, de 1 à 7.;"1 Physique
+2 Liaison
+3 Réseau
+4 Transport
+5 Session
+6 Présentation
+7 Application";cissp
+Quelle couche OSI pour : switch, routeur, TCP, HTTP ?;2, 3, 4, 7;cissp
+Cite les 4 couches TCP/IP.;Accès réseau, internet, transport, application.;cissp
+TCP ou UDP : quelle différence ?;"TCP : fiable, avec connexion
+UDP : rapide, sans garantie";cissp
+Cite les 3 étapes de la connexion TCP.;SYN, SYN-ACK, ACK;cissp
+Quel port : SSH, DNS, HTTPS, RDP ?;22, 53, 443, 3389;cissp
+Quel port : FTP, Telnet, SMTP, HTTP ?;21, 23, 25, 80;cissp
+Cite les 3 plages d'adresses IPv4 privées.;"10.0.0.0/8
+172.16.0.0/12
+192.168.0.0/16";cissp
+IPv4 ou IPv6 : quelle taille d'adresse ?;32 bits, 128 bits;cissp
+À quoi sert le NAT ?;À partager une adresse publique entre plusieurs machines.;cissp
+IPsec : AH ou ESP, quelle différence ?;"AH : authentifie seulement
+ESP : chiffre aussi";cissp
+IPsec : mode transport ou tunnel ?;"Transport : protège le contenu
+Tunnel : protège tout le paquet";cissp
+À quoi sert IKE ?;À négocier les clés d'IPsec.;cissp
+TLS : que garantit-il ?;Confidentialité, intégrité, et l'identité du serveur.;cissp
+Cite 4 types de pare-feu.;Filtrage de paquets, à états, proxy applicatif, nouvelle génération (NGFW).;cissp
+Qu'est-ce qu'une DMZ ?;Une zone entre internet et le réseau interne.;cissp
+IDS ou IPS : quelle différence ?;"IDS : alerte
+IPS : bloque";cissp
+Détection par signature ou par anomalie : quelle différence ?;"Signature : attaques connues
+Anomalie : écart par rapport à la normale";cissp
+VLAN : à quoi sert-il ?;À séparer des réseaux sur le même switch.;cissp
+Micro-segmentation : que veut-elle dire ?;Isoler chaque machine ou application.;cissp
+SDN : quelle est son idée ?;Séparer le plan de contrôle du plan de données.;cissp
+Trafic nord-sud ou est-ouest ?;"Nord-sud : entrant et sortant
+Est-ouest : interne";cissp
+Que veut dire 802.1X ?;Authentifier un appareil avant l'accès au réseau.;cissp
+WEP, WPA2, WPA3 : lequel éviter, lequel préférer ?;Éviter WEP. Préférer WPA3.;cissp
+WPA3 : quel échange remplace la clé partagée classique ?;SAE;cissp
+Cite 2 attaques Wi-Fi.;Evil twin (faux point d'accès) et désauthentification.;cissp
+RADIUS ou TACACS+ : quelle différence ?;"RADIUS : UDP, chiffre le mot de passe
+TACACS+ : TCP, chiffre tout";cissp
+ARP spoofing : que veut-il dire ?;Associer son adresse MAC à l'IP d'une autre machine.;cissp
+DNS : qu'est-ce que l'empoisonnement de cache ?;Mettre une fausse adresse dans le cache.;cissp
+DNSSEC : que protège-t-il ?;L'authenticité des réponses DNS, pas leur confidentialité.;cissp
+SYN flood : que veut-il dire ?;Saturer un serveur de connexions jamais terminées.;cissp
+Attaque de l'homme du milieu : que veut-elle dire ?;Intercepter et modifier un échange.;cissp
+SPF, DKIM, DMARC : à quoi servent-ils ?;À vérifier qu'un e-mail vient bien du domaine annoncé.;cissp
+Split tunneling : quel est le risque ?;Une partie du trafic évite le VPN et ses contrôles.;cissp
+NAC : à quoi sert-il ?;À vérifier l'état d'un appareil avant de l'accepter.;cissp
+CDN : à quoi sert-il ?;À rapprocher le contenu et absorber les attaques DDoS.;cissp
+Voix sur IP : comment la protéger ?;SRTP pour la voix, SIP sur TLS pour les appels.;cissp
+Fibre ou cuivre : lequel est plus dur à écouter ?;La fibre.;cissp
+Air gap : que veut-il dire ?;Un réseau sans aucune connexion avec les autres.;cissp
+Quelle unité de données à chaque couche basse ?;"4 : segment
+3 : paquet
+2 : trame
+1 : bit";cissp
+Routeur, commutateur, concentrateur : quelle couche ?;Routeur 3, commutateur 2, concentrateur 1;cissp
+Unicast, broadcast, multicast, anycast : quelle différence ?;Un seul, tous, un groupe, le plus proche;cissp
+IPv6 a-t-il du broadcast ?;Non. Il utilise le multicast.;cissp
+Port de SSH, FTP, SMTP, DNS, HTTP, HTTPS ?;22, 21, 25, 53, 80, 443;cissp
+Port de Telnet, SNMP, LDAP, LDAPS, RDP ?;23, 161, 389, 636, 3389;cissp
+SSH remplace quoi ?;Telnet et rlogin, qui ne chiffrent pas.;cissp
+Pourquoi ne plus utiliser SSL ?;Il est cassé. On utilise TLS 1.2 ou 1.3.;cissp
+Protocoles multicouches : quel avantage et quel risque ?;"Avantage : chiffrement à plusieurs niveaux
+Risque : cacher un trafic interdit";cissp
+DNP3 : où l'utilise-t-on ?;Dans l'électricité et l'eau.;cissp
+iSCSI : à quoi sert-il ?;À utiliser un stockage à travers un réseau IP.;cissp
+Fibre Channel over Ethernet : à quoi sert-il ?;À faire passer le stockage Fibre Channel sur Ethernet.;cissp
+InfiniBand et CXL : où les trouve-t-on ?;Dans les centres de données à haute performance.;cissp
+Plan de données, de contrôle, de gestion : quelle différence ?;"Données : transmet
+Contrôle : décide du chemin
+Gestion : configure";cissp
+Cite 5 topologies réseau.;Bus, anneau, étoile, maillage, arbre.;cissp
+Cut-through ou store-and-forward : quelle différence ?;"Cut-through : rapide, sans contrôle
+Store-and-forward : vérifie toute la trame";cissp
+Bande passante ou débit (throughput) : quelle différence ?;"Bande passante : maximum possible
+Débit : réel";cissp
+Latence ou gigue (jitter) : quelle différence ?;"Latence : délai
+Gigue : variation du délai";cissp
+Rapport signal sur bruit : que veut dire un rapport élevé ?;Le signal est clair.;cissp
+Gestion hors bande (out-of-band) : pourquoi ?;Administrer même si le réseau normal tombe ou est attaqué.;cissp
+VRF : à quoi sert-il ?;À avoir plusieurs tables de routage séparées sur un même routeur.;cissp
+VXLAN : à quoi sert-il ?;À créer un réseau virtuel au-dessus d'un réseau IP.;cissp
+VLAN hopping : qu'est-ce ?;Passer d'un VLAN à un autre sans autorisation.;cissp
+Filtrage entrant ou sortant : à quoi sert le sortant (egress) ?;À bloquer les fuites et les adresses source falsifiées.;cissp
+Peering : qu'est-ce ?;Deux réseaux qui échangent leur trafic directement.;cissp
+Bluetooth : cite 3 attaques.;Bluejacking (messages), bluesnarfing (vol), bluebugging (contrôle).;cissp
+Zigbee : où l'utilise-t-on ?;Dans la domotique et les capteurs à faible énergie.;cissp
+Satellite : quelle limite ?;Une forte latence, et une écoute possible.;cissp
+802.11 : mode infrastructure ou ad hoc ?;"Infrastructure : avec point d'accès
+Ad hoc : d'appareil à appareil";cissp
+SSID caché : est-ce une protection ?;Non. Il se voit dans le trafic.;cissp
+WPA3 : que remplace SAE ?;L'échange de clé partagée de WPA2. Il résiste aux essais hors ligne.;cissp
+4G ou 5G : que gagne la 5G en sécurité ?;L'identité de l'abonné est chiffrée.;cissp
+SD-WAN : à quoi sert-il ?;À piloter par logiciel les liens entre sites.;cissp
+NFV : qu'est-ce ?;Des fonctions réseau (pare-feu, routeur) en logiciel.;cissp
+VPC : qu'est-ce ?;Un réseau privé isolé dans un cloud public.;cissp
+Observabilité réseau : sur quoi s'appuie-t-elle ?;Métriques, journaux, traces, flux.;cissp
+Traffic shaping : à quoi sert-il ?;À régler le débit pour garder une bonne qualité.;cissp
+Garantie et support du matériel : pourquoi est-ce un sujet de sécurité ?;Sans pièce ni correctif, la disponibilité baisse.;cissp
+Atténuation : qu'est-ce ?;Le signal faiblit avec la distance.;cissp
+Diaphonie (crosstalk) : qu'est-ce ?;Le signal d'un câble perturbe son voisin.;cissp
+Câble blindé ou non : pourquoi blinder ?;Contre les interférences et l'écoute.;cissp
+NAC avant ou après admission : quelle différence ?;"Avant : contrôle puis accès
+Après : surveille le comportement";cissp
+Pare-feu à états (stateful) : que retient-il ?;L'état des connexions ouvertes.;cissp
+NGFW : que fait-il de plus ?;Il reconnaît les applications et inspecte le contenu.;cissp
+WAF : que protège-t-il ?;Les applications web, contre l'injection ou le XSS.;cissp
+Proxy direct ou inverse : quelle différence ?;"Direct : protège les clients
+Inverse : protège les serveurs";cissp
+Bastion (jump server) : à quoi sert-il ?;Passage unique et surveillé pour administrer.;cissp
+PAP, CHAP, EAP : quelle différence ?;"PAP : mot de passe en clair
+CHAP : défi-réponse
+EAP : cadre extensible";cissp
+PEAP ou EAP-TLS : lequel est le plus fort ?;EAP-TLS : certificat des deux côtés.;cissp
+L2TP : chiffre-t-il ?;Non. On l'associe à IPsec.;cissp
+AH ou ESP : quelle différence ?;"AH : intégrité et origine
+ESP : chiffrement en plus";cissp
+IPsec transport ou tunnel : quelle différence ?;"Transport : protège le contenu
+Tunnel : protège tout le paquet";cissp
+Association de sécurité (SA) : combien pour un échange dans les deux sens ?;2, une par sens.;cissp
+Visioconférence : cite 4 protections.;Mot de passe, salle d'attente, chiffrement, mise à jour.;cissp
+Téléphonie : qu'est-ce que le phreaking ?;Le piratage du système téléphonique.;cissp
+Lien avec un tiers : que faut-il avant ?;Analyse de risque, accord d'interconnexion, accès limité.;cissp
+Réseau de collecte (backhaul) : qu'est-ce ?;La liaison entre les sites d'accès et le cœur du réseau.;cissp
+Teardrop, smurf, ping of death : que visent-ils ?;La disponibilité (déni de service).;cissp
+Empoisonnement DNS : quel effet ?;L'utilisateur arrive sur un faux site.;cissp
+Domain fronting ou tunnel DNS : quel est le but ?;Cacher une communication ou une fuite de données.;cissp
+Evil twin : qu'est-ce ?;Un faux point d'accès Wi-Fi qui imite le vrai.;cissp

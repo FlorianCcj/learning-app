@@ -1,0 +1,175 @@
+#separator:Semicolon
+#html:false
+#deck:IEC 61508
+#public tags:Sécurité industrielle
+#deck labels:couverture à vérifier
+#tags column:3
+Que traite IEC 61508 ?;La sécurité fonctionnelle des systèmes électriques, électroniques et programmables.;iec-61508 bases
+Que veut dire E/E/PE ?;Électrique, électronique, électronique programmable.;iec-61508 bases
+Qu'est-ce que la sécurité fonctionnelle ?;La part de la sécurité qui dépend du bon fonctionnement d'un système.;iec-61508 bases
+Pourquoi dit-on qu'IEC 61508 est une norme de base ?;Les normes de secteur s'appuient dessus.;iec-61508 bases
+Cite 4 normes dérivées ou proches d'IEC 61508.;IEC 61511 (procédés), IEC 62061 (machines), ISO 26262 (automobile), EN 50716 (logiciel ferroviaire, ex-EN 50128).;iec-61508 bases
+Quelle est l'édition en vigueur d'IEC 61508 ?;La 2e édition, de 2010.;iec-61508 bases
+La 3e édition d'IEC 61508 est-elle publiée ?;Pas encore en décembre 2026. Elle est annoncée pour 2027.;iec-61508 bases
+Combien de parties dans IEC 61508 ?;7;iec-61508 bases
+Cite les 7 parties d'IEC 61508.;"1 Exigences générales
+2 Matériel
+3 Logiciel
+4 Définitions
+5 Exemples pour le SIL
+6 Guide
+7 Techniques";iec-61508 bases
+Quelles parties sont normatives ?;Les parties 1 à 4. Les parties 5 à 7 informent.;iec-61508 bases
+L'IEC délivre-t-elle des certificats SIL ?;Non. Ce sont des organismes externes.;iec-61508 bases
+IEC 61508 ou IEC 61511 : qui utilise quoi ?;"61508 : le fabricant d'équipements
+61511 : l'exploitant et l'intégrateur de procédés";iec-61508 bases
+Que veut dire EUC ?;Equipment Under Control : l'équipement à protéger.;iec-61508 vocabulaire
+Qu'est-ce qu'un danger ?;Une source possible de dommage.;iec-61508 vocabulaire
+Comment calcule-t-on un risque ?;Probabilité du dommage combinée à sa gravité.;iec-61508 vocabulaire
+Qu'est-ce qu'un risque tolérable ?;Un risque accepté dans un contexte donné.;iec-61508 vocabulaire
+Que veut dire ALARP ?;As Low As Reasonably Practicable : aussi bas que raisonnablement possible.;iec-61508 vocabulaire
+Qu'est-ce qu'une fonction de sécurité ?;Une fonction qui amène ou maintient l'équipement en état sûr.;iec-61508 vocabulaire
+Qu'est-ce qu'un état sûr ?;Un état où le danger est maîtrisé, comme l'arrêt de la machine.;iec-61508 vocabulaire
+Donne un exemple de fonction de sécurité.;Couper le chauffage si la température est trop haute.;iec-61508 vocabulaire
+Panne aléatoire ou systématique : quelle différence ?;"Aléatoire : le matériel se dégrade et lâche à un moment imprévisible.
+Systématique : une erreur de conception, de logiciel ou de procédure.";iec-61508 vocabulaire
+Un logiciel a-t-il des pannes aléatoires ?;Non. Ses pannes sont systématiques.;iec-61508 vocabulaire
+Vérification ou validation : quelle différence ?;"Vérification : chaque phase est correcte.
+Validation : le système répond au besoin de sécurité.";iec-61508 vocabulaire
+Que veut dire SIL ?;Safety Integrity Level : niveau d'intégrité de sécurité.;iec-61508 sil
+Combien de niveaux SIL ?;4, de SIL 1 à SIL 4 (le plus exigeant).;iec-61508 sil
+Le SIL s'applique à quoi ?;À une fonction de sécurité, pas à un produit seul.;iec-61508 sil
+Un capteur « SIL 2 » suffit-il pour une fonction SIL 2 ?;Non. Il faut calculer toute la chaîne.;iec-61508 sil
+Cite les 3 modes de fonctionnement.;Faible sollicitation, forte sollicitation, continu.;iec-61508 sil
+Faible sollicitation : quelle est la limite ?;1 fois par an au plus;iec-61508 sil
+Que veut dire PFDavg ?;La probabilité moyenne de ne pas marcher quand on en a besoin.;iec-61508 sil
+Que veut dire PFH ?;La fréquence moyenne de panne dangereuse par heure.;iec-61508 sil
+PFDavg ou PFH : quand les utiliser ?;"PFDavg : faible sollicitation
+PFH : forte sollicitation ou continu";iec-61508 sil
+SIL 1 : quelle PFDavg ?;De 10⁻² à 10⁻¹;iec-61508 sil
+SIL 1 : quelle PFH ?;De 10⁻⁶ à 10⁻⁵ par heure;iec-61508 sil
+Que veut dire RRF ?;Risk Reduction Factor : facteur de réduction du risque.;iec-61508 sil
+Quel lien entre RRF et PFDavg ?;RRF = 1 / PFDavg;iec-61508 sil
+Quel RRF pour chaque SIL ?;"SIL 1 : 10 à 100
+SIL 2 : 100 à 1 000
+SIL 3 : 1 000 à 10 000
+SIL 4 : 10 000 à 100 000";iec-61508 sil
+Cite 3 méthodes pour déterminer le SIL.;Graphe de risque, matrice, LOPA.;iec-61508 sil
+Quelles sont les 3 conditions pour atteindre un SIL ?;La probabilité de panne, l'architecture, la capacité systématique.;iec-61508 matériel
+Que veut dire HFT ?;Hardware Fault Tolerance : le nombre de pannes supportées.;iec-61508 matériel
+HFT = 1 : que veut-il dire ?;La fonction marche encore après 1 panne dangereuse. La 2e peut la faire perdre.;iec-61508 matériel
+Que veut dire 1oo2 ?;1 sur 2 : un seul des deux canaux suffit pour agir.;iec-61508 matériel
+1oo2 ou 2oo2 : lequel est le plus sûr ?;1oo2. Mais il provoque plus d'arrêts inutiles.;iec-61508 matériel
+Pourquoi choisir 2oo3 ?;Bon compromis entre sécurité et disponibilité.;iec-61508 matériel
+Quelle HFT pour 1oo1, 1oo2 et 2oo3 ?;0, 1 et 1;iec-61508 matériel
+Que veut dire SFF ?;Safe Failure Fraction : la part des pannes sûres ou détectées.;iec-61508 matériel
+Cite les 4 types de pannes.;Sûre détectée, sûre non détectée, dangereuse détectée, dangereuse non détectée.;iec-61508 matériel
+Quelle est la panne la plus grave ?;La dangereuse non détectée (λDU).;iec-61508 matériel
+Type A ou type B : quelle différence ?;"A : simple et bien connu
+B : complexe, comme un microprocesseur";iec-61508 matériel
+Voie 1H : sur quoi s'appuie-t-elle ?;La SFF et la HFT.;iec-61508 matériel
+Voie 2H : sur quoi s'appuie-t-elle ?;Le retour d'expérience et la HFT.;iec-61508 matériel
+Type B, SFF sous 60 %, HFT 0 : est-ce permis ?;Non;iec-61508 matériel
+Qu'est-ce qu'une panne de cause commune ?;Une seule cause met en panne plusieurs canaux.;iec-61508 matériel
+Que représente le facteur β ?;La part des pannes de cause commune.;iec-61508 matériel
+Comment réduire les causes communes ?;Séparer et diversifier les équipements.;iec-61508 matériel
+Qu'est-ce que le test périodique (proof test) ?;Un test qui révèle les pannes cachées.;iec-61508 matériel
+On espace plus les tests : que fait la PFDavg ?;Elle augmente.;iec-61508 matériel
+Système 1oo1 : quelle est la formule simple de la PFDavg ?;λDU × T / 2 (T : temps entre deux tests);iec-61508 matériel
+Qu'est-ce que la couverture de diagnostic ?;La part des pannes dangereuses que le système détecte seul.;iec-61508 matériel
+Que veut dire SC ?;Systematic Capability : capacité systématique, de SC 1 à SC 4.;iec-61508 logiciel
+Comment réduit-on les erreurs systématiques ?;Par la rigueur : méthodes, revues, tests, documentation.;iec-61508 logiciel
+Quel modèle de développement logiciel la norme montre-t-elle ?;Le cycle en V.;iec-61508 logiciel
+Dans les tableaux de la norme, que veulent dire HR, R et NR ?;Hautement recommandé, recommandé, non recommandé.;iec-61508 logiciel
+Faut-il évaluer les outils, comme un compilateur ?;Oui, s'ils peuvent créer une erreur dans le système.;iec-61508 logiciel
+Combien de phases dans le cycle de vie de sécurité ?;16;iec-61508 cycle-de-vie
+Cite les 3 grandes étapes du cycle de vie.;Analyse, réalisation, exploitation.;iec-61508 cycle-de-vie
+Quelle est la première analyse du cycle de vie ?;L'analyse des dangers et des risques.;iec-61508 cycle-de-vie
+Que fait l'allocation ?;Elle répartit la réduction du risque entre les protections.;iec-61508 cycle-de-vie
+Que faut-il faire avant une modification ?;Analyser son impact sur la sécurité.;iec-61508 cycle-de-vie
+Le cycle de vie s'arrête quand ?;Au démantèlement.;iec-61508 cycle-de-vie
+Que veut dire FSA ?;Functional Safety Assessment : évaluation de la sécurité fonctionnelle.;iec-61508 cycle-de-vie
+SIL 4 : qui doit faire l'évaluation ?;Une organisation indépendante.;iec-61508 cycle-de-vie
+Que faut-il prouver sur le personnel ?;Sa compétence.;iec-61508 cycle-de-vie
+Une norme IEC est-elle une loi ?;Non. C'est un accord d'experts, volontaire. Une loi ou un contrat peut s'y référer.;iec-61508 norme-et-loi
+Pourquoi suivre IEC 61508 si elle n'est pas obligatoire ?;Elle sert de preuve de bonne pratique devant un client, un assureur ou l'administration.;iec-61508 norme-et-loi
+L'IEC vérifie-t-elle la conformité des produits ?;Non. Des organismes indépendants le font.;iec-61508 norme-et-loi
+Partie 1 : quels sont ses 4 grands sujets d'exigence ?;Documentation, management, cycle de vie, évaluation de la sécurité fonctionnelle.;iec-61508 exigences-générales
+Que demande la clause « conformité » ?;Prouver que chaque exigence applicable est satisfaite.;iec-61508 exigences-générales
+À quoi sert la documentation dans IEC 61508 ?;À mener chaque phase, la gestion et l'évaluation avec la bonne information.;iec-61508 exigences-générales
+Management de la sécurité fonctionnelle : que fixe-t-il ?;Les responsabilités, les activités à mener et les compétences.;iec-61508 exigences-générales
+Phase « concept » : quel est son but ?;Comprendre l'équipement et son environnement.;iec-61508 exigences-générales
+Phase « définition du périmètre » : que fixe-t-elle ?;Les limites de l'équipement et de l'analyse des dangers.;iec-61508 exigences-générales
+Analyse des dangers : quelles situations couvrir ?;Le normal, les pannes et les mauvais usages prévisibles.;iec-61508 exigences-générales
+Exigences globales de sécurité : que contiennent-elles ?;Les fonctions de sécurité et leur niveau d'intégrité.;iec-61508 exigences-générales
+À quoi peut-on allouer une fonction de sécurité ?;À un système E/E/PE ou à une autre mesure de réduction du risque.;iec-61508 exigences-générales
+Cite 3 planifications faites avant la réalisation.;Exploitation et maintenance, validation, installation et mise en service.;iec-61508 exigences-générales
+Après l'installation, quelle phase prouve la sécurité ?;La validation globale de la sécurité.;iec-61508 exigences-générales
+Cite les dernières phases du cycle de vie.;Exploitation et maintenance, modification, mise hors service.;iec-61508 exigences-générales
+Vérification : quand la fait-on ?;À chaque phase du cycle de vie.;iec-61508 exigences-générales
+Cite une « autre mesure » de réduction du risque, sans électronique.;Une soupape, un mur coupe-feu, un bac de rétention.;iec-61508 exigences-générales
+Que veut dire PES ?;Système électronique programmable : entrées, logique et sorties.;iec-61508 vocabulaire
+Défaut, erreur, défaillance : quelle différence ?;"Défaut : état anormal
+Erreur : écart avec la valeur juste
+Défaillance : la fonction n'est plus assurée";iec-61508 vocabulaire
+Panne sûre ou dangereuse : quelle différence ?;"Sûre : pousse vers l'état sûr
+Dangereuse : empêche la fonction de sécurité";iec-61508 vocabulaire
+Que veut dire « mauvais usage raisonnablement prévisible » ?;Un usage non prévu, mais qu'un humain peut facilement faire.;iec-61508 vocabulaire
+Que veut dire MTTR ?;Le temps moyen pour rétablir après une panne.;iec-61508 vocabulaire
+Que veut dire MTBF ?;Le temps moyen entre deux pannes.;iec-61508 vocabulaire
+Que veut dire « élément » dans IEC 61508 ?;Une partie d'un sous-système qui remplit une ou plusieurs fonctions de sécurité.;iec-61508 vocabulaire
+Que veut dire « sous-système » ?;Une partie dont la panne dangereuse fait perdre la fonction de sécurité.;iec-61508 vocabulaire
+Que veut dire « élément conforme » (compliant item) ?;Un élément fourni avec ses preuves de conformité IEC 61508.;iec-61508 vocabulaire
+Que doit contenir le manuel de sécurité d'un élément ?;Ses limites d'usage, ses pannes, ses tests et sa capacité systématique.;iec-61508 vocabulaire
+Partie 2 : que demande-t-elle d'écrire avant de concevoir ?;La spécification de conception du système E/E/PE.;iec-61508 matériel
+Combien de voies pour l'architecture matérielle ?;2 : la voie 1H et la voie 2H.;iec-61508 matériel
+SFF : quelle est sa formule ?;(pannes sûres + dangereuses détectées) / toutes les pannes;iec-61508 matériel
+Type A, HFT 0 : quel SIL maximum selon la SFF ?;"Moins de 60 % : SIL 1
+60 à 90 % : SIL 2
+90 % et plus : SIL 3";iec-61508 matériel
+Type B, HFT 0 : quel SIL maximum selon la SFF ?;"Moins de 60 % : interdit
+60 à 90 % : SIL 1
+90 à 99 % : SIL 2
+99 % et plus : SIL 3";iec-61508 matériel
+Ajouter 1 de HFT : quel effet sur le SIL permis (voie 1H) ?;Un niveau de plus, jusqu'à SIL 4.;iec-61508 matériel
+Cite ce qui entre dans le calcul de la panne aléatoire.;Taux de panne, architecture, diagnostic, tests, réparation, causes communes.;iec-61508 matériel
+Voies 1S, 2S, 3S : à quoi servent-elles ?;À montrer qu'on maîtrise les pannes systématiques.;iec-61508 matériel
+1S, 2S, 3S : quelle différence ?;"1S : développé selon la norme
+2S : éprouvé par l'usage
+3S : logiciel existant évalué";iec-61508 matériel
+Deux éléments SC 2 indépendants en redondance : quelle capacité ?;SC 3 au plus. On gagne un seul niveau.;iec-61508 matériel
+« Éprouvé par l'usage » (proven in use) : que faut-il ?;Un historique documenté, suffisant, dans un usage semblable.;iec-61508 matériel
+Le système détecte une panne dangereuse : que doit-il faire ?;Aller en état sûr, ou réparer dans le temps prévu.;iec-61508 matériel
+Que faut-il traiter pour les communications de sécurité ?;Perte, répétition, insertion, mauvais ordre, altération, retard, usurpation.;iec-61508 matériel
+Canal blanc ou canal noir : quelle différence ?;"Blanc : toute la communication suit la norme
+Noir : la sécurité est ajoutée par-dessus";iec-61508 matériel
+Que fait un watchdog ?;Il détecte un programme bloqué et déclenche une réaction.;iec-61508 matériel
+Partie 3 : quelles activités couvre-t-elle ?;Spécification, architecture, outils, code, tests, intégration, modification, validation.;iec-61508 logiciel
+Cite les étapes de conception du modèle en V.;Exigences, architecture, conception, modules, code.;iec-61508 logiciel
+Cite les étapes de test du modèle en V.;Test des modules, intégration logicielle, intégration avec le matériel, validation.;iec-61508 logiciel
+Outils T1, T2, T3 : quelle différence ?;"T1 : sans effet sur le code
+T2 : peut rater une erreur
+T3 : peut créer une erreur";iec-61508 logiciel
+Donne un exemple d'outil T3.;Un compilateur.;iec-61508 logiciel
+Après une modification du logiciel, que refait-on ?;L'analyse d'impact, puis les phases touchées et leurs tests.;iec-61508 logiciel
+Langage de programmation : que recommande la norme ?;Un langage adapté, à typage fort, avec des règles de codage.;iec-61508 logiciel
+Cite 3 pratiques de codage sûres.;Modules petits, pas d'allocation dynamique, peu de pointeurs.;iec-61508 logiciel
+À quoi sert la traçabilité ?;À relier chaque exigence à sa conception, son code et son test.;iec-61508 logiciel
+Annexe A de la partie 3 : que donne-t-elle ?;Les techniques conseillées selon le SIL.;iec-61508 logiciel
+Peut-on ne pas suivre une technique « HR » ?;Oui, si on explique et justifie pourquoi.;iec-61508 logiciel
+Cite les 3 degrés d'indépendance de l'évaluateur.;Personne, service, organisation indépendants.;iec-61508 évaluation
+De quoi dépend l'indépendance exigée ?;Du SIL et de la gravité des conséquences.;iec-61508 évaluation
+Que conclut une évaluation de sécurité fonctionnelle ?;Accepté, accepté sous conditions, ou refusé.;iec-61508 évaluation
+λDU = 10⁻⁶ par heure, test tous les ans (8 760 h), 1oo1 : quelle PFDavg ?;Environ 4,4 × 10⁻³, donc SIL 2.;iec-61508 nombres
+PFDavg = 5 × 10⁻³ : quel RRF ?;200;iec-61508 nombres
+Il faut réduire le risque 500 fois : quel SIL ?;SIL 2;iec-61508 nombres
+Pourquoi additionner les PFDavg des éléments d'une chaîne ?;Une panne d'un seul suffit à perdre la fonction.;iec-61508 nombres
+1oo2 : quelle formule simple pour la PFDavg, sans cause commune ?;(λDU × T)² / 3;iec-61508 nombres
+Forte sollicitation : à partir de quelle fréquence ?;Plus d'une fois par an.;iec-61508 compléments
+Qu'est-ce que la couverture du test périodique ?;La part des pannes cachées que le test révèle vraiment. Elle est rarement de 100 %.;iec-61508 compléments
+Test périodique imparfait : quel effet ?;Certaines pannes restent cachées jusqu'au remplacement. La PFDavg monte avec le temps.;iec-61508 compléments
+1oo2 : pourquoi le facteur β domine-t-il souvent ?;La cause commune touche les deux canaux. Son terme est environ β × λDU × T / 2.;iec-61508 compléments
+SIL et PL (ISO 13849, machines) : quelle correspondance ?;"PL b et c : SIL 1
+PL d : SIL 2
+PL e : SIL 3";iec-61508 compléments
+Fonction SIL 2 avec automate SIL 3 et vanne SIL 1 : que vaut-elle ?;SIL 1 au plus, si la vanne est seule. Le maillon faible limite la chaîne.;iec-61508 compléments
