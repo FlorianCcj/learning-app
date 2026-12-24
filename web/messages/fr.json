@@ -588,7 +588,8 @@
     "new": "Mes nouveaux codes de secours",
     "replaced": "Les anciens ne marchent plus.",
     "waiting": "Vos nouveaux codes de secours arrivent…",
-    "showNew": "Afficher mes nouveaux codes"
+    "showNew": "Afficher mes nouveaux codes",
+    "signedIn": "Vous êtes déjà connecté. Vos codes de secours sont dans « Mon profil »."
   },
   "CardList": {
     "search": "Chercher dans les cartes",

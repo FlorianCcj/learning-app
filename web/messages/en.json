@@ -588,7 +588,8 @@
     "new": "My new recovery codes",
     "replaced": "The old ones no longer work.",
     "waiting": "Your new recovery codes are on their way…",
-    "showNew": "Show my new codes"
+    "showNew": "Show my new codes",
+    "signedIn": "You are already signed in. Your recovery codes are in “My profile”."
   },
   "CardList": {
     "search": "Search the cards",

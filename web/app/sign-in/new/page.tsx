@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { getInstance } from "@/app/decks/data";
+import { getInstance, getMe } from "@/app/decks/data";
 import { SignUpScreen } from "./sign-up-screen";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -10,10 +10,18 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** Un seul écran : rien n'est gardé avant que le compte soit créé (D-89, D-159). */
 export default async function SignUpPage({ searchParams }: PageProps<"/sign-in/new">) {
-  const [{ next }, instance] = await Promise.all([searchParams, getInstance()]);
+  const [{ next }, instance, { profile }] = await Promise.all([
+    searchParams,
+    getInstance(),
+    getMe(),
+  ]);
   if (!instance.password_sign_in) notFound();
 
   return (
-    <SignUpScreen instance={instance} destination={typeof next === "string" ? next : undefined} />
+    <SignUpScreen
+      instance={instance}
+      signedIn={profile?.has_password === true}
+      destination={typeof next === "string" ? next : undefined}
+    />
   );
 }
