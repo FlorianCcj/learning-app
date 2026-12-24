@@ -2,7 +2,7 @@
 
 > One story = one shippable slice, written to be executed by an agent.
 > Id format: `s<number>-<short-slug>` — reused in every pipeline file and in the branch name.
-> **Next unused number: s54.** `s30` est pris par une correction (`docs/tickets/`).
+> **Next unused number: s55.** `s30` et `s54` sont pris par des corrections (`docs/tickets/`).
 
 ## Lire l'état des stories
 
