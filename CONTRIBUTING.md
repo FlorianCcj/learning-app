@@ -38,5 +38,5 @@ Ce guide vaut pour tout le monde, avec ou sans assistant IA. Les consignes desti
 ## Configuration et secrets
 
 - Tout ce qui peut varier (ports, URL, chemins, limites) passe par une variable d'environnement, avec une valeur par défaut qui marche dans `docker-compose.yml` (`${VAR:-default}`) et une ligne documentée dans `.env.example`.
-- Aucun secret ni donnée personnelle dans un fichier versionné. `.env` est ignoré par git ; seul `.env.example` est versionné.
+- Aucun secret ni donnée personnelle dans un fichier versionné. `.env` et `.env.vercel` sont ignorés par git ; seuls `.env.example` et `.env.vercel.example`, sans aucune vraie valeur, sont versionnés.
 - Le dépôt est public.

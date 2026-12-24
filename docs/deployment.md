@@ -203,7 +203,41 @@ En-têtes de sécurité (#29) : sur Vercel, `/api` va droit à l'API, qui envoie
 
 Ne pas définir `APP_ENV` ni `AUTH_MODE` : leurs valeurs par défaut, `production` et `password`, sont les seules acceptées en ligne (D-85, D-159). On n'y partage donc que par pseudonyme : aucune adresse n'est vérifiée (D-163). Rien n'est à régler chez Google. Sur Vercel, ou avec une `PUBLIC_URL` qui n'est pas sur la machine, l'app refuse de démarrer en développement (#34). Les autres réglages de [`.env.example`](../.env.example) sont facultatifs ; les ports n'y servent pas.
 
-Ces trois commandes créent un secret et l'enregistrent sans l'afficher :
+Copier le modèle [`.env.vercel.example`](../.env.vercel.example), qui explique chaque variable. Git ignore la copie :
+
+```bash
+cp .env.vercel.example .env.vercel
+```
+
+La remplir dans un éditeur. Le jeton de la base se crée avec :
+
+```bash
+turso db tokens create learning-app
+```
+
+`SESSION_SECRET` et `CRON_SECRET` restent vides : le script les crée. **Le code d'installation, lui, se crée à la main** : il faudra le saisir dans l'app, et Vercel ne le remontre plus. L'afficher, le copier dans le fichier et **le ranger dans son gestionnaire de mots de passe** :
+
+```bash
+openssl rand -hex 32
+```
+
+L'enregistrer dès maintenant, avant le premier déploiement, évite d'en refaire un à l'étape 6. Contrôler ensuite le fichier, sans rien envoyer :
+
+```bash
+./tools/vercel-env.sh --check
+```
+
+Puis enregistrer les variables. Le script refait le contrôle et n'envoie rien s'il trouve une erreur. Il n'affiche jamais une valeur, et ne remplace pas une variable déjà dans Vercel :
+
+```bash
+./tools/vercel-env.sh
+```
+
+Il n'a pas encore été essayé avec un vrai compte : vérifier dans Vercel, « Settings », « Environment Variables », que les sept variables sont là, en Production, avec le bon type. Supprimer ensuite `.env.vercel`, qui contient des secrets.
+
+#### Sans le script
+
+Une variable à la fois. Ces trois commandes créent un secret et l'enregistrent sans l'afficher :
 
 ```bash
 turso db tokens create learning-app | tr -d '\n' | vercel env add DATABASE_AUTH_TOKEN --environment production --type secret
@@ -217,25 +251,19 @@ openssl rand -hex 32 | tr -d '\n' | vercel env add SESSION_SECRET --environment 
 openssl rand -hex 32 | tr -d '\n' | vercel env add CRON_SECRET --environment production --type secret
 ```
 
-**Le code d'installation se crée autrement** : il faudra le saisir dans l'app, et Vercel ne le remontre plus. L'afficher, et **le ranger dans son gestionnaire de mots de passe** :
-
-```bash
-openssl rand -hex 32
-```
-
-Puis le coller quand cette commande le demande :
+Le code d'installation, créé comme plus haut, se colle quand cette commande le demande :
 
 ```bash
 vercel env add INSTALL_CODE --environment production --type secret
 ```
-
-L'enregistrer dès maintenant, avant le premier déploiement, évite d'en refaire un à l'étape 6.
 
 Les autres se saisissent de la même façon, ou dans l'interface de Vercel :
 
 ```bash
 vercel env add PUBLIC_URL --environment production --type config
 ```
+
+#### Relier le dépôt
 
 Relier enfin le projet au dépôt GitHub :
 
@@ -337,10 +365,11 @@ Il faut ensuite un nouveau jeton, changer `DATABASE_URL` et `DATABASE_AUTH_TOKEN
 
 Une variable modifiée ne compte qu'au déploiement suivant.
 
-- **`SESSION_SECRET`, `CRON_SECRET`** : même commande qu'à l'étape 4 avec `--force`, puis redéployer.
+- **Avec le script de l'étape 4** : remplir `.env.vercel`, puis `./tools/vercel-env.sh --replace`, puis redéployer. Les variables remplies remplacent celles de Vercel ; un `SESSION_SECRET` ou un `CRON_SECRET` vide garde l'ancien. Pour `SESSION_SECRET`, le script demande une confirmation. Le fichier doit être complet, avec un nouveau jeton de la base : pour changer un seul secret, les commandes ci-dessous sont plus courtes.
+- **`SESSION_SECRET`, `CRON_SECRET`, sans le script** : même commande qu'à l'étape 4 avec `--force`, puis redéployer.
 - **Changer `SESSION_SECRET` rend tous les codes de secours illisibles** (D-165) : aucun ne marche plus. Une personne qui a aussi oublié son mot de passe perd son compte. Si le secret n'a pas fuité, ne pas le changer sans raison. Sinon, prévenir les personnes avant, et leur dire d'en demander de nouveaux après, dans « Mon profil », « Mes codes de secours ».
 - **Les codes d'installation déjà utilisés**, eux, restent refusés quand `SESSION_SECRET` change (D-166).
-- **Jeton de la base** : créer et enregistrer le nouveau avec `--force`, redéployer, vérifier `/api/health`. En cas de fuite, annuler d'abord les anciens avec `turso db tokens invalidate learning-app` : l'app est coupée jusqu'au redéploiement.
+- **Jeton de la base** : créer et enregistrer le nouveau, avec `--replace` ou `--force`, redéployer, vérifier `/api/health`. En cas de fuite, annuler d'abord les anciens avec `turso db tokens invalidate learning-app` : l'app est coupée jusqu'au redéploiement.
 
 ### 9. Dépannage
 
