@@ -1,6 +1,6 @@
 ---
-validated: no
-validated by: —
+validated: yes
+validated by: reviewer
 ---
 # Acceptance tests — s56-fix-undo-last-card
 
@@ -52,4 +52,4 @@ passes five times in a row at both sizes (10 of 10). Then likely mistakes, each 
 
 ## Findings
 
-None yet: to be filled by the review.
+None. Reviewed on `7c23a87`; red run replayed, and three wrong fixes tried, in a copy outside the repository.
