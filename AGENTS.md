@@ -553,6 +553,7 @@ Textes d'interface dans `web/messages/` (une clé par texte, dans chaque langue)
 | api-domain | `**/api/src/learning_app_api/domain/**`, `**/api/tests/domain/**` | .claude/rules/api-domain.md | API, couche `domain` : les règles métier |
 | api-routes | `**/api/src/learning_app_api/routes/**`, `**/api/src/learning_app_api/auth/**`, `**/api/src/learning_app_api/deadlines/**`, `**/api/tests/routes/**`, `**/api/tests/deadlines/**` | .claude/rules/api-routes.md | API, couches `routes`, `auth` et `deadlines` : l'entrée |
 | api-services | `**/api/src/learning_app_api/services/**`, `**/api/tests/services/**` | .claude/rules/api-services.md | API, couche `services` : les cas d'usage |
-| api-store | `**/api/src/learning_app_api/store/**`, `**/api/tests/store/**` | .claude/rules/api-store.md | API, couche `store` : les données |
+| api-store | `**/api/src/learning_app_api/store/**`, `**/api/tests/store/**` | .claude/rules/api-store.md | API, couche `store` : l'accès aux données |
 | api | `**/api/src/**`, `**/api/tests/**`, `**/api/pyproject.toml` | .claude/rules/api.md | API : règles communes |
+| database | `**/api/src/learning_app_api/store/tables.py`, `**/api/src/learning_app_api/store/migrate.py`, `**/api/src/learning_app_api/store/cascade.py`, `**/api/src/learning_app_api/store/migrations/**`, `**/api/tests/store/test_migrate.py` | .claude/rules/database.md | Base de données : tables et migrations |
 | web | `**/web/**` | .claude/rules/web.md | Site |
