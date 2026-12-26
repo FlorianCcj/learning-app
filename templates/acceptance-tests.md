@@ -6,8 +6,9 @@ validated by: <reviewer | human>
 
 > Written by the implementer in tests mode and committed with the tests, alone:
 > `test(<id>): acceptance tests`. `ztp-gate tests-frozen <id>` finds that commit in the
-> history and checks the files below have not changed since. The verdict is written by the
-> reviewer in tests mode, or after the human checkpoint, per `Test validation`.
+> history and checks the files below have not changed since. The verdict is returned
+> by the reviewer in tests mode and written here by the session that called it, or written
+> after the human checkpoint, per `Test validation`.
 
 ## Frozen files
 <every test file, fixture and helper the code phase must not touch, one path per line>
