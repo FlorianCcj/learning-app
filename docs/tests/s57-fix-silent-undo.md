@@ -1,6 +1,6 @@
 ---
-validated: no
-validated by: <reviewer | human>
+validated: yes
+validated by: reviewer
 ---
 # Acceptance tests — s57-fix-silent-undo
 
@@ -83,3 +83,9 @@ Review of `0991c00`, in tests mode: refused, one major and one minor. Both corre
    and 88.
 2. **F2, minor, corrected** — the list above did not name the case where the first card fails after the
    undo of the other one was sent or has failed.
+
+Second review, on `cc23659`: F1 and F2 closed, replayed on production builds.
+
+- **F3 (minor, does not block)**: a new attempt that succeeds while the other card still has its button is
+  not covered. A wrong fix that replaces the message and the button of the other card with "1 carte
+  remise." stays green. Left to the `UI check` and to the code review.
