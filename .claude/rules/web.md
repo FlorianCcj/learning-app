@@ -9,7 +9,7 @@ Avant d'écrire du Next.js, lis `web/AGENTS.md` et le guide utile dans `web/node
 
 - **Une seule source** : le site ne parle qu'au contrat de l'API, par les types générés de `web/lib/api` (`make contract`). Jamais à la base ni au stockage.
 - **Lire** : pendant le rendu d'une page, `personApi()` (au nom de la personne), ou `serverApi()` pour ce qui ne dépend de personne. Dans le navigateur, `browserApi`. Jamais `personApi` ni `serverApi` dans un fichier `"use client"`.
-- **Agir** : une action de la personne passe par `useSend` (formulaire) ou `useAction` (bouton), directement ou par `ConfirmButton` ou `CardEditor` : un double clic n'envoie qu'une fois. L'appel est enveloppé par `attempt` ou `refused`, pour qu'une coupure du réseau soit un refus comme un autre. Une action existe sans, annuler une suppression (`card-list.tsx`).
+- **Agir** : une action de la personne passe par `useSend` (formulaire) ou `useAction` (bouton), directement ou par `ConfirmButton` ou `CardEditor` : un double clic n'envoie qu'une fois. L'appel est enveloppé par `attempt` ou `refused`, pour qu'une coupure du réseau soit un refus comme un autre.
 - **Stockage du navigateur** : ni secret, ni nom, ni adresse, ni contenu de carte. Seulement l'apparence, la langue, un avis déjà vu, et les notes en attente de réseau (D-101).
 - **Pas de règle métier ni de droit décidé ici** : cacher un bouton est un confort, le refus vient de l'API.
 - **Apparence par les tokens** (D-48) : couleurs, polices et rayons passent par les utilitaires et classes de `web/app/globals.css` (`bg-surface`, `text-muted`, `.btn`, `.card`…). Une nouvelle couleur se définit dans les six blocs de `web/app/themes.css`, une forme dans les trois blocs de style.
