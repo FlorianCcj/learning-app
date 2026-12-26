@@ -14,7 +14,7 @@ Target story: $ARGUMENTS
 
 ## Execution contract (non-negotiable)
 You MUST complete this command by delegating to the `implementer` subagent. You are FORBIDDEN from:
-- Writing or modifying code yourself. Your only write is correction bookkeeping in docs/reviews/<id>.md under /ztp-review's Fix policy.
+- Writing or modifying code yourself. Your only writes are correction bookkeeping in docs/reviews/<id>.md under /ztp-review's Fix policy, and the test verdict in docs/tests/<id>.md (step 2b).
 - Starting the implementation without a validated plan in docs/plans/<id>.md.
 - Running a story from the repository base directory, whatever its complexity.
 - Creating or checking out the story branch in the repository base directory.
@@ -44,9 +44,16 @@ Otherwise delegate as below with `mode: tests`: the implementer writes one test 
 criterion and their skeletons, proves each red on its assertion, and commits them alone.
 
 **2b — Test validation, per `Test validation`.**
-- `agent` (default): invoke the Agent tool, subagent_type `reviewer`, in the same worktree,
-  prompt: `mode: tests` — judge the acceptance tests of story <id> and write the verdict in
-  docs/tests/<id>.md.
+- `agent` (default): note `git rev-parse HEAD` and `git status --porcelain` in the worktree,
+  then invoke the Agent tool, subagent_type `reviewer`, in the same worktree,
+  prompt: `mode: tests` — judge the acceptance tests of story <id> and return the verdict as
+  text: `validated: yes`, or `validated: no` with the findings.
+  When it returns, run both commands again. Any difference → STOP: show it to the human, never
+  undo it yourself. This check does not see a file git ignores, nor a further edit of
+  a file that was already modified before the review. No difference → write the
+  returned verdict in docs/tests/<id>.md yourself, unchanged: the `validated:` line,
+  `validated by: reviewer`, and the findings under "Findings". No verdict returned → leave
+  `validated: no` and STOP with the cause.
 - `human`: show the criterion → test table and the red runs, and ask via AskUserQuestion:
   "Freeze these tests?" — Validate / Modify / Stop. Only Validate writes `validated: yes`.
 Not validated → back to 2a once, with the findings; refused a second time → STOP and ask.

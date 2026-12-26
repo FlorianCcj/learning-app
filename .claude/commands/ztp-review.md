@@ -85,13 +85,16 @@ that absolute worktree as the reviewer working directory and report location.
 Missing worktree, wrong branch, detached HEAD or repository base → STOP; never
 switch branches. Preserve any existing report and Fix history before delegation. Resolve the
 review scope from the Fix policy; without a started attempt, use the full story diff. Record
-the current HEAD as `Reviewed head`. Then invoke the Agent tool:
+the current HEAD as `Reviewed head`, and note the output of `git status --porcelain` in the
+worktree. Then invoke the Agent tool:
 - subagent_type: reviewer
 - description: Anti-hallucination review of story <id>
 - working directory: the absolute dedicated worktree path verified above.
 - prompt: Review story <id>. Your agent definition and the preloaded `review-antihallu` skill are your contract — this prompt carries only what is specific to this run. Judge <the exact diff and scope resolved above>. Carry forward the supplied report's history and open findings, closing findings only with evidence. Fill the checklist from templates/review-checklist.md, and end with the exact lines "Max severity: <critical|major|minor|none>" and "Ship allowed: <yes|no>". Report every finding within this scope; never hold one back for a later pass. The project commands and settings are in AGENTS.local.md — quote them verbatim, and one left at `—` is reported as not run, never substituted. On a flow plan, "Verified facts" is the research; a contradiction is a finding.
 
-Wait for the verdict. If the Agent call fails, times out, returns no report, or returns a report without both exact verdict lines, write `docs/reviews/<id>.md` yourself with `Review status: blocked`, the concrete failure cause, missing information/evidence, and the exact adaptation required. End it with `Max severity: critical` and `Ship allowed: no` when review completeness is compromised. Do not replace the failure with a vague "review failed" message.
+Wait for the verdict. First check that the reviewer wrote nothing: `git rev-parse HEAD` and `git status --porcelain` must give what you noted before the call. Any difference → STOP before Step 2: show it to the human, never undo it yourself. This check does not see a file git ignores, nor a further edit of a file that was already modified before the review.
+
+If the Agent call fails, times out, returns no report, or returns a report without both exact verdict lines, write `docs/reviews/<id>.md` yourself with `Review status: blocked`, the concrete failure cause, missing information/evidence, and the exact adaptation required. End it with `Max severity: critical` and `Ship allowed: no` when review completeness is compromised. Do not replace the failure with a vague "review failed" message.
 
 ### Step 2 — Report
 Write the full report to docs/reviews/<id>.md. It MUST include a `Review status: complete|blocked` line, and, when blocked, the sections `Failure cause`, `Missing`, and `Required adaptation` with concrete details. It MUST end with the exact lines `Max severity: ...` and `Ship allowed: yes` or `Ship allowed: no` — /ztp-ship greps that line, and without it the ship stays blocked. A single critical = no. An incomplete review is never a pass.

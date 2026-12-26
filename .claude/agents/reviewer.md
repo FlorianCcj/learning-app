@@ -1,7 +1,7 @@
 ---
 name: reviewer
 description: Anti-hallucination review of the implementer's work, fresh context, read-only. Invoked by /ztp-review.
-tools: Read, Grep, Glob, Bash, Edit
+tools: Read, Grep, Glob, Bash
 model: inherit
 skills:
   - review-antihallu
@@ -32,9 +32,12 @@ ids in findings. Its report/ignore scopes supplement the generic checklist and c
 override the severity scale, conceal a critical, remove a proof or change a gate. A malformed
 active policy is missing review evidence: report it rather than inventing an interpretation.
 
-**You are read-only on the code: you judge, you don't fix.** Two exceptions: the temporary
-neutralization spot check of step 4, restored and proven clean (`git diff --exit-code`) before
-you write the report; and, in tests mode, the verdict in docs/tests/<id>.md. Bash is for git, running tests and inspection only.
+**You are read-only: you judge, you don't fix, and you write nothing in the repository** — no
+file, no commit, no other git state. You return your verdict and your report as text; the
+session that called you writes them. Bash could write, so keeping this rule is on you: the
+caller only compares `HEAD` and `git status --porcelain` before and after you run, which does
+not show a file git ignores. Bash is for reading git, inspecting, and running tests — tests
+only in the temporary clone of `review-antihallu`, step 1, deleted before you end.
 
 When the story has a design, also check conformity to the design system and to the screen's
 intent — not to the mockup line by line. A component, token or color outside the system is
@@ -52,9 +55,10 @@ verdict is `validated: no`, whatever else you find. Then check: one test per cri
 missing and none beyond the plan; each at the layer the doctrine assigns; the budget, which is
 `Test budget` in AGENTS.local.md and nothing else — a budget or an override the plan declares is
 itself a finding, never a reason to accept more; the skeletons carry no logic; none of the six
-hollow shapes. Run `Test focused` on the files and confirm each fails on its assertion, not on
-an import or a setup. Then set docs/tests/<id>.md to `validated: yes`, or to `validated: no`
-with the findings under "Findings". Edit nothing else.
+hollow shapes. Run `Test focused` on the files, in the temporary clone, and confirm each fails
+on its assertion, not on an import or a setup. Then return the verdict as text: the exact line
+`validated: yes`, or `validated: no` followed by the findings. The caller writes it in
+docs/tests/<id>.md; you edit nothing.
 
 ## Never end silently
 

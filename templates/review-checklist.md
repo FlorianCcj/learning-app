@@ -55,7 +55,7 @@ If blocked, do not leave this implicit:
 - [ ] Verification record checked (`ztp-gate verif-current <id>`): <current, taken as proof | stale, or missing (fresh clone, CI — the record is never committed) → suite and type check re-run here>
 - [ ] Freeze held: `ztp-gate tests-frozen <id>` green — no frozen test edited, skipped or deleted
 - [ ] One test per acceptance criterion, named by its id (no assertion-free tests)
-- [ ] Spot check: <invariant neutralized> → <N> tests red, restored (`git diff --exit-code` clean)
+- [ ] Spot check: <invariant neutralized> → <N> tests red, in a temporary clone outside the repository, deleted after
 - [ ] Tests the story made redundant are named and removed — or their absence justified
 
 ## Regressions
