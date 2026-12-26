@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LabelEditor } from "@/components/labels/label-editor";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -16,7 +16,6 @@ import type { Refusal } from "@/lib/api/refusal";
 import type { components } from "@/lib/api/schema";
 import { isRefusal, onSelection, type Outcome } from "@/lib/api/selection";
 import { matches } from "@/lib/search";
-import { useAction } from "@/lib/use-send";
 import { CardActions } from "./card-actions";
 import { CorrectCards } from "./correct-cards";
 import { MoveCards } from "./move-cards";
@@ -40,6 +39,7 @@ const SHOWN_AT_ONCE = 100;
 type Done = keyof typeof onSelection;
 /** La dernière action faite. `refusal` : son annulation a échoué. */
 type Last = { action: Done; outcome: Outcome; refusal?: Refusal };
+const canUndo = ({ action, outcome }: Last) => action === "delete" && outcome.done.length > 0;
 type Props = {
   cards: CardShown[];
   /** Mes étiquettes par carte, puis toutes les miennes. */
@@ -77,6 +77,8 @@ export function CardList({
   const [choosing, setChoosing] = useState(false);
   const [chosen, setChosen] = useState<ReadonlySet<string>>(new Set());
   const [last, setLast] = useState<Last>();
+  /** Les suppressions dont l'annulation attend sa réponse, chacune par ses cartes. */
+  const undoing = useRef(new Set<string[]>());
 
   const found = cards.filter(
     (card) => KEEPS[filter](card) && matches(query, [card.front, card.back]),
@@ -102,15 +104,31 @@ export function CardList({
     router.refresh();
   }
 
-  const undo = useAction(async (deletion: Last) => {
+  /** Une seule demande à la fois par suppression : une autre s'annule sans attendre. */
+  async function undo(deletion: Last) {
+    const cards = deletion.outcome.done;
+    if (undoing.current.has(cards)) return;
+    undoing.current.add(cards);
     // Le délai s'arrête dès l'envoi : après un échec, le bouton doit encore être là pour réessayer.
     const kept = { ...deletion, outcome: { ...deletion.outcome, undoSeconds: undefined } };
     setLast(kept);
-    const refusal = await run("restore", onSelection.restore(deletion.outcome.done));
-    // Une autre action faite entre-temps garde sa place.
-    if (refusal) setLast((current) => (current === kept ? { ...kept, refusal } : current));
-    return refusal;
-  });
+    try {
+      const result = await onSelection.restore(cards);
+      const answer: Last = isRefusal(result)
+        ? { ...kept, refusal: result }
+        : { action: "restore", outcome: result };
+      // Une autre suppression faite entre-temps garde son bouton, son délai et son erreur.
+      setLast((shown) =>
+        shown && canUndo(shown) && shown.outcome.done !== cards ? shown : answer,
+      );
+      if (!isRefusal(result)) router.refresh();
+    } finally {
+      undoing.current.delete(cards);
+    }
+  }
+
+  /** Une autre action est faite : l'annulation qui a échoué n'est plus proposée. */
+  const dropFailedUndo = () => setLast((shown) => (shown?.refusal ? undefined : shown));
 
   function choose(id: string, wanted: boolean) {
     const next = new Set(chosen);
@@ -181,6 +199,7 @@ export function CardList({
                   save: async (names) => {
                     const result = await onSelection.label(ids, names);
                     if (isRefusal(result)) return result;
+                    if (result.done.length > 0) dropFailedUndo();
                     if (result.kept.length > 0) return result.kept[0].refusal;
                   },
                 }}
@@ -218,9 +237,9 @@ export function CardList({
           </>
         )}
       </div>
-      {last?.action === "delete" && last.outcome.done.length > 0 && (
+      {last && canUndo(last) && (
         <div className="flex flex-col items-start gap-3">
-          <Button variant="secondary" onClick={() => undo.run(last)}>
+          <Button variant="secondary" onClick={() => undo(last)}>
             {t("undo")}
           </Button>
           {last.refusal && <Message kind="error">{errorText(last.refusal)}</Message>}
@@ -240,6 +259,7 @@ export function CardList({
               chosen={choosing ? chosen.has(card.id) : undefined}
               onChoose={(wanted) => choose(card.id, wanted)}
               onDelete={() => run("delete", onSelection.delete([card.id]))}
+              onDone={dropFailedUndo}
             />
           </li>
         ))}
@@ -267,6 +287,7 @@ type RowProps = {
   chosen?: boolean;
   onChoose: (wanted: boolean) => void;
   onDelete: () => Promise<Refusal | undefined>;
+  onDone: () => void;
 };
 
 function CardRow({
@@ -280,6 +301,7 @@ function CardRow({
   chosen,
   onChoose,
   onDelete,
+  onDone,
 }: RowProps) {
   const t = useTranslations("Deck");
   const list = useTranslations("CardList");
@@ -337,6 +359,7 @@ function CardRow({
               : undefined
           }
           onDelete={onDelete}
+          onDone={onDone}
         />
       )}
     </Card>

@@ -19,7 +19,15 @@ type Target = { deckId: string } | { cardId: string };
 
 /** Ranger un objet dans un dossier, c'est le partager : seuls les dossiers où j'ai l'édition sont
  * proposés, et l'app dit combien de personnes y auront accès (D-68). */
-export function PutInFolder({ target, already }: { target: Target; already: string[] }) {
+export function PutInFolder({
+  target,
+  already,
+  onSaved,
+}: {
+  target: Target;
+  already: string[];
+  onSaved?: () => void;
+}) {
   const t = useTranslations("Folders");
   const errorText = useErrorText();
   const [folders, setFolders] = useState<Folder[]>();
@@ -36,15 +44,20 @@ export function PutInFolder({ target, already }: { target: Target; already: stri
       </Button>
       {refusal && <Message kind="error">{errorText(refusal)}</Message>}
       {folders && (
-        <FolderDialog target={target} folders={folders} onClose={() => setFolders(undefined)} />
+        <FolderDialog
+          target={target}
+          folders={folders}
+          onSaved={onSaved}
+          onClose={() => setFolders(undefined)}
+        />
       )}
     </>
   );
 }
 
-type Props = { target: Target; folders: Folder[]; onClose: () => void };
+type Props = { target: Target; folders: Folder[]; onSaved?: () => void; onClose: () => void };
 
-function FolderDialog({ target, folders, onClose }: Props) {
+function FolderDialog({ target, folders, onSaved, onClose }: Props) {
   const t = useTranslations("Folders");
   const common = useTranslations("Confirm");
   const errorText = useErrorText();
@@ -64,6 +77,7 @@ function FolderDialog({ target, folders, onClose }: Props) {
     );
     if (refusal) return refusal;
     onClose();
+    onSaved?.();
     router.refresh();
   });
 
