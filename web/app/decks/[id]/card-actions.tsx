@@ -33,6 +33,8 @@ type Props = {
   /** Absent sans le droit de gestion, ou si personne d'autre n'a accès au deck (D-59). */
   forAll?: { suspended: boolean };
   onDelete: () => Promise<Refusal | undefined>;
+  /** Une action du menu est faite, sauf supprimer. */
+  onDone: () => void;
 };
 
 export function CardActions({
@@ -48,6 +50,7 @@ export function CardActions({
   canReport,
   forAll,
   onDelete,
+  onDone,
 }: Props) {
   const t = useTranslations("CardActions");
   const errorText = useErrorText();
@@ -64,8 +67,9 @@ export function CardActions({
 
   async function change(action: keyof typeof ACTIONS) {
     const refusal = await refused(ACTIONS[action]());
-    if (!refusal) router.refresh();
-    return refusal;
+    if (refusal) return refusal;
+    onDone();
+    router.refresh();
   }
   const { run, refusal } = useAction(change);
 
@@ -73,17 +77,17 @@ export function CardActions({
     // Un changement d'état referme le menu.
     <Menu key={`${suspended}-${started}-${forAll?.suspended}`} title={t("title")}>
       {refusal && <Message kind="error">{errorText(refusal)}</Message>}
-      {canEdit && <EditCard cardId={cardId} />}
-      <LabelEditor target={{ cardId }} current={labels} mine={mine} />
+      {canEdit && <EditCard cardId={cardId} onSaved={onDone} />}
+      <LabelEditor target={{ cardId }} current={labels} mine={mine} onSaved={onDone} />
       {canShare && (
         <ButtonLink href={`/cards/${cardId}/access`} variant="secondary">
           {t("share")}
         </ButtonLink>
       )}
-      {canShare && canCopy && <PutInFolder target={{ cardId }} already={[]} />}
-      {canCopy && <CopyCard cardId={cardId} started={started} />}
+      {canShare && canCopy && <PutInFolder target={{ cardId }} already={[]} onSaved={onDone} />}
+      {canCopy && <CopyCard cardId={cardId} started={started} onSaved={onDone} />}
       {/* Qui peut modifier la carte la corrige. */}
-      {canReport && !canEdit && <ReportError cardId={cardId} />}
+      {canReport && !canEdit && <ReportError cardId={cardId} onSaved={onDone} />}
       {/* Suspendre et remettre à zéro ne valent que pour soi (D-50). */}
       <Button variant="secondary" onClick={() => run(suspended ? "resume" : "suspend")}>
         {suspended ? t("resume") : t("suspend")}

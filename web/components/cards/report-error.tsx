@@ -12,7 +12,7 @@ import { useSend } from "@/lib/use-send";
 import { useErrorText } from "@/lib/use-error-text";
 
 /** Dire à ceux qui peuvent modifier la carte qu'elle est fausse (D-106). */
-export function ReportError({ cardId }: { cardId: string }) {
+export function ReportError({ cardId, onSaved }: { cardId: string; onSaved?: () => void }) {
   const t = useTranslations("CardError");
   const [shown, setShown] = useState<"form" | "sent">();
   return (
@@ -24,7 +24,10 @@ export function ReportError({ cardId }: { cardId: string }) {
       {shown === "form" && (
         <ReportDialog
           cardId={cardId}
-          onSent={() => setShown("sent")}
+          onSent={() => {
+            setShown("sent");
+            onSaved?.();
+          }}
           onClose={() => setShown(undefined)}
         />
       )}

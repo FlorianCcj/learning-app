@@ -40,11 +40,25 @@ Migration : non · nouvel écran : non · droit : non · contrat d'API : non · 
 ## Tasks (ordered)
 
 1. [x] `card-list.tsx` : passer le bouton par `useAction`, la demande étant créée dans sa fonction (AC2).
-2. [x] `card-list.tsx` : sur un refus, garder dans `last` la suppression, son refus, et retirer `undoSeconds` pour arrêter la minuterie. Afficher ce refus sous le bouton, par `errorText` (AC1). Toute action suivante remplace `last`, donc efface l'erreur.
+2. [x] `card-list.tsx` : sur un refus, garder dans `last` la suppression, son refus, et retirer `undoSeconds` pour arrêter la minuterie. Afficher ce refus sous le bouton, par `errorText` (AC1). Une autre suppression, une suspension, un déplacement ou une correction remplace `last`, donc efface l'erreur ; les étiquettes et le menu d'une carte, non : tâche 4.
+
+**Ajoutées après la revue, sur décision de la personne (constats M1, M2 et M3, 2026-12-26) :**
+
+3. [x] `card-list.tsx` (M1, M3) : le verrou vaut pour une suppression, plus pour le bouton ; il remplace `useAction` de la tâche 1. La réponse d'une annulation, bonne ou mauvaise, ne prend pas la place d'une autre suppression qui a encore son bouton.
+4. [x] (M2) Une action faite sur des cartes retire l'annulation qui a échoué, par un rappel appelé en cas de réussite. Une action refusée ne retire rien. Le menu d'une carte le fait par `onDone`, et ses composants partagés par `onSaved`, facultatif : leurs autres usages ne changent pas.
+
+**Ordre des réponses** (A annulée, puis B supprimée avant la réponse de A) :
+
+| La réponse de A arrive | A réussit | A échoue |
+|---|---|---|
+| B a encore son bouton, que son annulation soit partie, refusée ou non | A revient dans la liste, B garde son bouton, son délai et son erreur | B garde sa place ; **l'échec de A ne s'affiche pas** |
+| B est remise, ou son délai est passé | « 1 carte remise. » | L'erreur et le bouton de A s'affichent |
+
+L'échec tu de A est un choix : montrer les deux demanderait deux boutons du même nom, ou un texte nouveau.
 
 ## Run interdicts
 
-- Aucun autre fichier de produit que `web/app/decks/[id]/card-list.tsx`. Ni l'API, ni `use-send.ts`, ni un autre bouton.
+- Ni l'API, ni `use-send.ts`. Aucun autre fichier de produit que `web/app/decks/[id]/card-list.tsx`, sauf pour M2 : `card-actions.tsx` et les composants de son menu (levé par la personne après la revue).
 - Aucun texte nouveau dans `web/messages/` : ceux qu'il faut existent.
 - Pas de bouton désactivé pendant l'envoi : il perdrait le focus (`use-send.ts:8`).
 - L'erreur n'est pas dans la zone `role="status"` : elle serait annoncée deux fois.
@@ -60,6 +74,8 @@ Le refus est gardé dans `last`, pas lu dans `useAction` : sinon une erreur anci
 
 `web/app/decks/[id]/card-list.tsx`, `e2e/tests/undo-deletion.spec.ts` (nouveau), le ticket, ce plan, `docs/tests/s55-fix-undo-deletion.md`.
 
+Après la revue : `card-actions.tsx`, `label-editor.tsx`, `put-in-folder.tsx`, `copy-card.tsx`, `report-error.tsx`, et `e2e/tests/undo-deletion-meanwhile.spec.ts` (nouveau).
+
 ## Acceptance tests
 
 | Criterion | Test (file › name) | Layer |
@@ -72,16 +88,16 @@ Le refus est gardé dans `last`, pas lu dans `useAction` : sinon une erreur anci
 
 ## Test strategy
 
-**2 sur 25**, tous deux dans le navigateur : deux défauts indépendants, qu'aucune autre couche ne voit. `selection.spec.ts` couvre déjà l'annulation qui réussit et ne change pas.
+**4 sur 25**, tous dans le navigateur : des défauts indépendants, qu'aucune autre couche ne voit. Deux pour les critères, gelés ; deux ajoutés après la revue, dans `undo-deletion-meanwhile.spec.ts` : M1 avec M3, et M2. `selection.spec.ts` couvre déjà l'annulation qui réussit et ne change pas.
 
 - **Rouge** : contre l'app lancée sans Docker (API en mode `mock` et site construit par `pnpm build`, ports 8055 et 3055, base jetable ; sous `next dev`, les fenêtres de confirmation se ferment seules), par `E2E_BASE_URL`. Moins de disque et plus rapide que la stack.
 - **`UI check`** : l'erreur sous le bouton, en français et en anglais, clair et sombre, 320 px, clavier.
 - À la fin de l'exécution : `make check`, une fois.
-- Au ship : `make test-e2e` avec `undo-deletion` et `selection`, bureau et téléphone.
+- Au ship : `make test-e2e` avec `undo-deletion`, `undo-deletion-meanwhile` et `selection`, bureau et téléphone.
 - **Non vérifié ici** : Safari, Firefox, un vrai téléphone, un lecteur d'écran.
 
 ## Definition of Done
 
-- Deux critères tenus, tests gelés non modifiés, un commit `fix(cards): … [#126]` après celui des tests.
+- Deux critères tenus, tests gelés non modifiés, un commit `fix(cards): … [#126]` après celui des tests, puis un second pour la correction demandée après la revue.
 - `make check` vert, inscrit dans `docs/verif/s55-fix-undo-deletion.md`.
 - Revue passée. PR vers `dev` avec `Closes #126` ; la fusion est à la personne.
