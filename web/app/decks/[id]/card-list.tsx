@@ -137,37 +137,43 @@ export function CardList({
     setChosen(next);
   }
 
+  // La dernière carte partie, il ne reste que ce qui vient d'être fait, et de quoi l'annuler.
+  const empty = cards.length === 0;
+  if (empty && !last) return null;
+
   return (
     <section className="flex flex-col gap-5">
-      <div className="flex flex-col gap-3">
-        <TextField
-          type="search"
-          label={t("search")}
-          value={query}
-          onChange={({ target }) => setQuery(target.value)}
-          autoComplete="off"
-        />
-        <ChoiceField
-          label={t("show")}
-          options={FILTERS.map((value) => ({ value, label: t(`filters.${value}`) }))}
-          value={filter}
-          onChange={setFilter}
-        />
-        <div className="flex flex-wrap items-center gap-3">
-          <p role="status">{t("found", { count: found.length })}</p>
-          <Button
-            variant="ghost"
-            aria-expanded={choosing}
-            onClick={() => {
-              setChoosing(!choosing);
-              setChosen(new Set());
-            }}
-          >
-            {choosing ? t("stop") : t("choose")}
-          </Button>
+      {!empty && (
+        <div className="flex flex-col gap-3">
+          <TextField
+            type="search"
+            label={t("search")}
+            value={query}
+            onChange={({ target }) => setQuery(target.value)}
+            autoComplete="off"
+          />
+          <ChoiceField
+            label={t("show")}
+            options={FILTERS.map((value) => ({ value, label: t(`filters.${value}`) }))}
+            value={filter}
+            onChange={setFilter}
+          />
+          <div className="flex flex-wrap items-center gap-3">
+            <p role="status">{t("found", { count: found.length })}</p>
+            <Button
+              variant="ghost"
+              aria-expanded={choosing}
+              onClick={() => {
+                setChoosing(!choosing);
+                setChosen(new Set());
+              }}
+            >
+              {choosing ? t("stop") : t("choose")}
+            </Button>
+          </div>
         </div>
-      </div>
-      {choosing && (
+      )}
+      {!empty && choosing && (
         <div className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center gap-3">
             <p role="status" className="font-semibold">
@@ -245,25 +251,27 @@ export function CardList({
           {last.refusal && <Message kind="error">{errorText(last.refusal)}</Message>}
         </div>
       )}
-      <ul className="flex flex-col gap-3 wrap-anywhere">
-        {found.slice(0, limit).map((card) => (
-          <li key={card.id}>
-            <CardRow
-              card={card}
-              labels={labels[card.id] ?? []}
-              mine={mine}
-              shared={shared}
-              canCopy={canCopy}
-              canReport={canReport}
-              creator={creators?.[card.id]}
-              chosen={choosing ? chosen.has(card.id) : undefined}
-              onChoose={(wanted) => choose(card.id, wanted)}
-              onDelete={() => run("delete", onSelection.delete([card.id]))}
-              onDone={dropFailedUndo}
-            />
-          </li>
-        ))}
-      </ul>
+      {!empty && (
+        <ul className="flex flex-col gap-3 wrap-anywhere">
+          {found.slice(0, limit).map((card) => (
+            <li key={card.id}>
+              <CardRow
+                card={card}
+                labels={labels[card.id] ?? []}
+                mine={mine}
+                shared={shared}
+                canCopy={canCopy}
+                canReport={canReport}
+                creator={creators?.[card.id]}
+                chosen={choosing ? chosen.has(card.id) : undefined}
+                onChoose={(wanted) => choose(card.id, wanted)}
+                onDelete={() => run("delete", onSelection.delete([card.id]))}
+                onDone={dropFailedUndo}
+              />
+            </li>
+          ))}
+        </ul>
+      )}
       {found.length > limit && (
         <div>
           <Button variant="secondary" onClick={() => setLimit(limit + SHOWN_AT_ONCE)}>
