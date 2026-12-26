@@ -27,9 +27,17 @@ move to `.ztp/evidence/<id>/` (without the hook: `find docs/verif -mindepth 1 \(
 - **Current** (exit 0, `Verification status: complete`, every recorded exit code 0) → the
   suite and the type check are proven for this exact code. Do not re-run them; say in the
   report what you took from the record, and read its "Not proven here" section.
-- **Missing, incomplete, stale, or any non-zero exit code** → run them yourself and say why.
+- **Missing, incomplete, stale, or any non-zero exit code** → run them yourself, in a
+  temporary clone, and say why.
   The record is local and never committed: a fresh clone or a CI run has none, and that is
   this case, not an error.
+
+**Every test you run — here, in step 4 or in tests mode — runs in a temporary clone outside the
+repository**, never in the worktree: `mktemp -d`, then `git clone <worktree> <that directory>/clone`.
+It holds the branch's committed code and no ignored file: no `.env`, no dependencies. Install
+the dependencies there from the lockfile, never copy a secret in, never push from it (its
+`origin` is the worktree). Delete the directory before you return the report. What cannot run
+there goes under what you could not verify; never fall back to the worktree.
 
 "Tests pass" written in prose is a claim; a record whose tree matches the commit is a fact.
 That is the whole difference. Fail-closed: an absent record is never a pass.
@@ -71,15 +79,14 @@ named with its `file:line`.
 
 *Spot-check the bite.* The acceptance tests were proven red and frozen before the code — that
 is the main guarantee. Pick the one invariant the story turns on (a guard, predicate, state
-transition or query clause) and neutralize it once: invert the condition, return the opposite
-constant, drop the clause. **Run only the test files that name that invariant — never the
-whole suite**: a neutralized guard turns red where it is tested, and replaying the project to
-learn it is the most expensive habit a review can have. COUNT the red tests, then restore and
-prove the tree is clean (`git diff --exit-code` on the file) before writing a line of report.
+transition or query clause) and neutralize it once, in the temporary clone of step 1, never in
+the worktree: invert the condition, return the opposite constant, drop the clause. **Run only
+the test files that name that invariant — never the whole suite**: a neutralized guard turns red
+where it is tested, and replaying the project to learn it is the most expensive habit a review
+can have. COUNT the red tests, then delete the clone before writing a line of report.
 Report what you neutralized and how many went red. **Zero red on a neutralized invariant means
 it is untested**, whatever the suite's total says — a finding, not a detail. A presentation-only
-change needs its rendered evidence, not a forced mutation. An unrestored mutation is a worse
-defect than the one you were hunting.
+change needs its rendered evidence, not a forced mutation.
 
 **5. Hunt plausible-but-wrong logic**: values that look right — defaults, formats, status
 codes, edge conditions — but were never checked against reality.
