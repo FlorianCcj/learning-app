@@ -625,6 +625,8 @@
     },
     "kept": "{count, plural, one {# carte laissée telle quelle.} other {# cartes laissées telles quelles.}} {reason}",
     "undo": "Annuler la suppression",
+    "notRestored": "{count, plural, one {# carte supprimée n'a pas pu être remise.} other {# cartes supprimées n'ont pas pu être remises.}} {reason}",
+    "retry": "Réessayer",
     "suspendWarning": "{count, plural, one {Cette carte ne vous sera plus proposée.} other {Ces # cartes ne vous seront plus proposées.}} Rien ne change pour les autres."
   },
   "MoveCards": {
