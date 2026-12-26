@@ -625,6 +625,8 @@
     },
     "kept": "{count, plural, one {# card left as it was.} other {# cards left as they were.}} {reason}",
     "undo": "Undo the deletion",
+    "notRestored": "{count, plural, one {# deleted card could not be restored.} other {# deleted cards could not be restored.}} {reason}",
+    "retry": "Try again",
     "suspendWarning": "{count, plural, one {This card will no longer be offered to you.} other {These # cards will no longer be offered to you.}} Nothing changes for others."
   },
   "MoveCards": {
