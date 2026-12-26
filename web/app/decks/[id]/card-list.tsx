@@ -40,6 +40,16 @@ type Done = keyof typeof onSelection;
 /** La dernière action faite. `refusal` : son annulation a échoué. */
 type Last = { action: Done; outcome: Outcome; refusal?: Refusal };
 const canUndo = ({ action, outcome }: Last) => action === "delete" && outcome.done.length > 0;
+/** Les annulations échouées pendant qu'une autre suppression a son bouton, chacune par ses cartes. */
+type Failed = ReadonlyMap<string[], Outcome | Refusal>;
+
+function withAnswer(failed: Failed, cards: string[], result: Outcome | Refusal): Failed {
+  const next = new Map(failed);
+  if (isRefusal(result) || result.kept.length > 0) next.set(cards, result);
+  else next.delete(cards);
+  return next;
+}
+
 type Props = {
   cards: CardShown[];
   /** Mes étiquettes par carte, puis toutes les miennes. */
@@ -76,7 +86,10 @@ export function CardList({
   const [limit, setLimit] = useState(SHOWN_AT_ONCE);
   const [choosing, setChoosing] = useState(false);
   const [chosen, setChosen] = useState<ReadonlySet<string>>(new Set());
-  const [last, setLast] = useState<Last>();
+  // Ensemble : la réponse d'une annulation va dans l'un ou l'autre, selon ce qui est affiché alors.
+  const [{ last, failed }, setShown] = useState<{ last?: Last; failed: Failed }>({
+    failed: new Map(),
+  });
   /** Les suppressions dont l'annulation attend sa réponse, chacune par ses cartes. */
   const undoing = useRef(new Set<string[]>());
 
@@ -89,7 +102,10 @@ export function CardList({
 
   useEffect(() => {
     if (!last?.outcome.undoSeconds) return;
-    const timer = setTimeout(() => setLast(undefined), last.outcome.undoSeconds * 1000);
+    const timer = setTimeout(
+      () => setShown(({ failed }) => ({ failed })),
+      last.outcome.undoSeconds * 1000,
+    );
     return () => clearTimeout(timer);
   }, [last]);
 
@@ -99,7 +115,10 @@ export function CardList({
   ): Promise<Refusal | undefined> {
     const result = await sending;
     if (isRefusal(result)) return result;
-    setLast({ action, outcome: result });
+    setShown(({ failed }) => ({
+      last: { action, outcome: result },
+      failed: result.done.length > 0 ? new Map() : failed,
+    }));
     setChosen(new Set());
     router.refresh();
   }
@@ -111,15 +130,18 @@ export function CardList({
     undoing.current.add(cards);
     // Le délai s'arrête dès l'envoi : après un échec, le bouton doit encore être là pour réessayer.
     const kept = { ...deletion, outcome: { ...deletion.outcome, undoSeconds: undefined } };
-    setLast(kept);
+    setShown(({ failed }) => ({ last: kept, failed }));
     try {
       const result = await onSelection.restore(cards);
       const answer: Last = isRefusal(result)
         ? { ...kept, refusal: result }
         : { action: "restore", outcome: result };
-      // Une autre suppression faite entre-temps garde son bouton, son délai et son erreur.
-      setLast((shown) =>
-        shown && canUndo(shown) && shown.outcome.done !== cards ? shown : answer,
+      // Une autre suppression faite entre-temps garde son bouton, son délai et son erreur : l'échec
+      // s'affiche dessous, tout de suite, car l'API n'accepte bientôt plus de remettre la carte.
+      setShown(({ last, failed }) =>
+        last && canUndo(last) && last.outcome.done !== cards
+          ? { last, failed: withAnswer(failed, cards, result) }
+          : { last: answer, failed },
       );
       if (!isRefusal(result)) router.refresh();
     } finally {
@@ -127,8 +149,22 @@ export function CardList({
     }
   }
 
-  /** Une autre action est faite : l'annulation qui a échoué n'est plus proposée. */
-  const dropFailedUndo = () => setLast((shown) => (shown?.refusal ? undefined : shown));
+  /** Un nouvel essai, sans toucher à la suppression qui a son bouton. */
+  async function retry(cards: string[]) {
+    if (undoing.current.has(cards)) return;
+    undoing.current.add(cards);
+    try {
+      const result = await onSelection.restore(cards);
+      setShown(({ last, failed }) => ({ last, failed: withAnswer(failed, cards, result) }));
+      if (!isRefusal(result)) router.refresh();
+    } finally {
+      undoing.current.delete(cards);
+    }
+  }
+
+  /** Une autre action est faite : les annulations qui ont échoué ne sont plus proposées. */
+  const dropFailedUndo = () =>
+    setShown(({ last }) => ({ last: last?.refusal ? undefined : last, failed: new Map() }));
 
   function choose(id: string, wanted: boolean) {
     const next = new Set(chosen);
@@ -139,7 +175,7 @@ export function CardList({
 
   // La dernière carte partie, il ne reste que ce qui vient d'être fait, et de quoi l'annuler.
   const empty = cards.length === 0;
-  if (empty && !last) return null;
+  if (empty && !last && failed.size === 0) return null;
 
   return (
     <section className="flex flex-col gap-5">
@@ -251,6 +287,22 @@ export function CardList({
           {last.refusal && <Message kind="error">{errorText(last.refusal)}</Message>}
         </div>
       )}
+      {[...failed].map(([cards, result]) => (
+        <div key={cards[0]} className="flex flex-col items-start gap-3">
+          {(isRefusal(result) ? [{ refusal: result, count: cards.length }] : result.kept).map(
+            ({ refusal, count }) => (
+              <Message key={refusal.code} kind="error">
+                {t("notRestored", { count, reason: errorText(refusal) })}
+              </Message>
+            ),
+          )}
+          {isRefusal(result) && (
+            <Button variant="secondary" onClick={() => retry(cards)}>
+              {t("retry")}
+            </Button>
+          )}
+        </div>
+      ))}
       {!empty && (
         <ul className="flex flex-col gap-3 wrap-anywhere">
           {found.slice(0, limit).map((card) => (
