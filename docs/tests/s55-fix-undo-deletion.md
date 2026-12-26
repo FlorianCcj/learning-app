@@ -1,6 +1,6 @@
 ---
-validated: no
-validated by: —
+validated: yes
+validated by: reviewer
 ---
 # Acceptance tests — s55-fix-undo-deletion
 
@@ -55,3 +55,34 @@ pass five times in a row at both sizes (20 of 20). Then likely mistakes, each re
 - The deck has three cards, and one always stays: with none left, the page hides the whole list, its button included.
 
 ## Findings
+
+Review of 2164a68, 2026-12-26, in tests mode. `ztp-gate` is not installed: its checks were done by
+hand. One row and one test per criterion, AC1 and AC2, none beyond the plan, in the file and the layer
+it gives; 2 tests for a budget of 25, no override. The two commits hold this record and the spec only,
+no product code and no skeleton. `tsc --noEmit` in `e2e/` passes, and Playwright lists the 4 runs
+announced.
+
+**The browser was not started by this review.** The red run and the four faults are taken from the
+record. Read against the code, they hold: today the button drops the refusal (`card-list.tsx:212`), so
+AC1 stops at line 48 of the spec, and nothing prevents a second request, so AC2 stops at line 101,
+after the card is back. Neither can fail earlier for an import or a setup.
+
+No critical, no major. Nothing to change in the frozen file:
+
+1. **minor** — no test sees the delay itself. If the code removes the timer altogether
+   (`card-list.tsx:85-89`), the button stays for ever after any deletion, and AC1, AC2 and
+   `selection.spec.ts` stay green (read, not tried). The plan wants a deletion made after a failure to
+   have its timer again; neither criterion asks for it. The final review must check it, by reading and
+   on screen: a deletion with no failure, then one after a failure, both lose the button after 10 s.
+2. **minor** — two browser scenarios where the doctrine asks for one per story. The plan gives the
+   reason (two independent defects, no other layer shows this component) and it holds.
+3. **minor** — `undo-deletion.spec.ts:48` asks for the words of the error as well as its code: a new
+   wording breaks the test without a defect. Line 49, the code, was enough.
+4. **note, for the code phase** — two cases of an answer that comes late, which no test sees. The
+   delay ends while the request is on its way, then it fails: the error and the button must still show
+   (AC1). Another deletion succeeds meanwhile, then the undo fails: the old deletion must not take the
+   place of the new one in `last`, or the new one loses its button.
+
+**The frozen version is the one of 2164a68**, not of 3bdd330. The usual search of the commit
+`test(s55-fix-undo-deletion): acceptance tests` finds 3bdd330 and shows a false change: later checks of
+the freeze compare with 2164a68.

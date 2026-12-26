@@ -16,6 +16,7 @@ import type { Refusal } from "@/lib/api/refusal";
 import type { components } from "@/lib/api/schema";
 import { isRefusal, onSelection, type Outcome } from "@/lib/api/selection";
 import { matches } from "@/lib/search";
+import { useAction } from "@/lib/use-send";
 import { CardActions } from "./card-actions";
 import { CorrectCards } from "./correct-cards";
 import { MoveCards } from "./move-cards";
@@ -37,6 +38,8 @@ const KEEPS: Record<Filter, (card: CardShown) => boolean> = {
 const SHOWN_AT_ONCE = 100;
 
 type Done = keyof typeof onSelection;
+/** La dernière action faite. `refusal` : son annulation a échoué. */
+type Last = { action: Done; outcome: Outcome; refusal?: Refusal };
 type Props = {
   cards: CardShown[];
   /** Mes étiquettes par carte, puis toutes les miennes. */
@@ -73,7 +76,7 @@ export function CardList({
   const [limit, setLimit] = useState(SHOWN_AT_ONCE);
   const [choosing, setChoosing] = useState(false);
   const [chosen, setChosen] = useState<ReadonlySet<string>>(new Set());
-  const [last, setLast] = useState<{ action: Done; outcome: Outcome }>();
+  const [last, setLast] = useState<Last>();
 
   const found = cards.filter(
     (card) => KEEPS[filter](card) && matches(query, [card.front, card.back]),
@@ -98,6 +101,16 @@ export function CardList({
     setChosen(new Set());
     router.refresh();
   }
+
+  const undo = useAction(async (deletion: Last) => {
+    // Le délai s'arrête dès l'envoi : après un échec, le bouton doit encore être là pour réessayer.
+    const kept = { ...deletion, outcome: { ...deletion.outcome, undoSeconds: undefined } };
+    setLast(kept);
+    const refusal = await run("restore", onSelection.restore(deletion.outcome.done));
+    // Une autre action faite entre-temps garde sa place.
+    if (refusal) setLast((current) => (current === kept ? { ...kept, refusal } : current));
+    return refusal;
+  });
 
   function choose(id: string, wanted: boolean) {
     const next = new Set(chosen);
@@ -206,13 +219,11 @@ export function CardList({
         )}
       </div>
       {last?.action === "delete" && last.outcome.done.length > 0 && (
-        <div>
-          <Button
-            variant="secondary"
-            onClick={() => run("restore", onSelection.restore(last.outcome.done))}
-          >
+        <div className="flex flex-col items-start gap-3">
+          <Button variant="secondary" onClick={() => undo.run(last)}>
             {t("undo")}
           </Button>
+          {last.refusal && <Message kind="error">{errorText(last.refusal)}</Message>}
         </div>
       )}
       <ul className="flex flex-col gap-3 wrap-anywhere">
