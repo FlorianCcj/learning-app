@@ -37,3 +37,6 @@ __pycache__/
 
 # zero-to-prod: one worktree per story
 /.worktrees/
+
+# Claude Code: the worktrees it creates itself
+/.claude/worktrees/
