@@ -105,9 +105,11 @@ def test_an_administrator_does_not_spend_a_new_code(
     assert read_all(second.database) == before
 
     # The same form sent twice: the role arrives between the first look and the transaction.
+    # Without `become`, which reads the profile: that would be the first look.
     with monkeypatch.context() as patched:
         patched.setattr(store, "is_administrator", _once_false(store.is_administrator))
-        assert outcome(become, second, nina, SECOND) == ALREADY_ADMIN
+        told = outcome(become_admin, second, nina, pseudonym="nina_bio", code=SECOND, now=NOW)
+        assert told == ALREADY_ADMIN
     assert outcome(become, second, omar, SECOND) == ACCEPTED
 
 
