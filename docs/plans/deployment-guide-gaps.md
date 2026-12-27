@@ -37,7 +37,7 @@ Code du produit, migration, droits, contrat d'API, règle métier, dépendance :
 - Pas de `make check` : aucun fichier qu'il contrôle ne change ; la CI le lance sur la PR.
 
 ## Tasks (ordered)
-1. [ ] Issue 95.
-2. [ ] Issue 96.
-3. [ ] Issue 97.
-4. [ ] Issue 103.
+1. [x] Issue 95.
+2. [x] Issue 96.
+3. [x] Issue 97.
+4. [x] Issue 103.

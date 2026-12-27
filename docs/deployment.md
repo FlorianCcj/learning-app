@@ -309,7 +309,7 @@ Sans administrateur, personne ne traite les signalements des decks publics (D-14
 5. Retirer la variable. Le code a servi, il ne nomme plus personne :
 
 ```bash
-vercel env rm INSTALL_CODE production
+vercel env remove INSTALL_CODE --environment production
 ```
 
 **Nommer quelqu'un d'autre**, ou retrouver un administrateur si le seul a perdu son compte : créer un nouveau code comme à l'étape 4, puis redéployer. Une variable n'est lue qu'au déploiement : passer par Vercel (« Redeploy » sur le dernier déploiement de production ; le chemin exact, et le fait qu'il prenne la nouvelle valeur, sont à vérifier dans l'interface), plutôt que `vercel --prod`, qui enverrait les fichiers locaux sans passer par `main`. L'administrateur déjà là garde son rôle.
@@ -325,6 +325,8 @@ Retirer le rôle à l'un d'eux, en remplaçant le pseudonyme. L'effet est imméd
 ```bash
 turso db shell learning-app "DELETE FROM administrators WHERE user_id = (SELECT id FROM users WHERE pseudonym = 'son_pseudo')"
 ```
+
+Créer ensuite un nouveau code et redéployer, comme ci-dessus : le précédent a déjà servi. Si `INSTALL_CODE` est encore dans Vercel, ajouter `--force` à la commande `vercel env add INSTALL_CODE` de l'étape 4.
 
 **Manque connu** : le site et `/api/version` affichent « dev ». La version vient de `APP_VERSION` et `APP_COMMIT`, que Vercel ne remplit pas ; il fournit `VERCEL_GIT_COMMIT_SHA`. D-122 demande donc un petit changement de code. En attendant, le commit en ligne se lit dans Vercel.
 
