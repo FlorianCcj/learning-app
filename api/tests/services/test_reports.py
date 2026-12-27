@@ -1,5 +1,6 @@
 """CA-50, CA-51, CA-97 and CA-98, with the database."""
 
+from collections import Counter
 from uuid import UUID
 
 import pytest
@@ -169,15 +170,17 @@ def test_who_is_told_when_an_administrator_handles_a_deck_they_created(
     without who did it."""
     own, given = public_deck(context, admin), public_deck(context, admin)
     hand_over(context, given, admin, "alice_d", alice)
+    before = {person: told(context, person) for person in (admin, alice)}
+
     reports = [
         report_deck(context, sam, deck, Category.OTHER, "Recopié d'un livre", now=NOW)
         for deck in (own, given)
     ]
-    before = {person: told(context, person) for person in (admin, alice)}
-
     for report in reports:
+        comment(context, sam, report, "Un détail", now=NOW)
+        comment(context, admin, report, "Nous regardons", now=NOW)
         set_state(context, admin, report, State.IN_PROGRESS, now=NOW)
-    # Whatever the state, nothing says that there is a report.
+    # Sent, commented, answered or in progress: nothing says that there is a report.
     assert {person: told(context, person) for person in before} == before
     for deck in (own, given):
         remove_deck(context, admin, deck, "Hors sujet", now=NOW)
@@ -189,8 +192,11 @@ def test_who_is_told_when_an_administrator_handles_a_deck_they_created(
         None,
         {"name": "Analyse"},
     )
-    # In progress, then done: for each of the two reports.
-    assert kinds(context, sam) == [NotificationKind.REPORT_UPDATED] * 4
+    # For each of the two reports: an answer, then in progress, then done.
+    assert Counter(kinds(context, sam)) == {
+        NotificationKind.REPORT_ANSWERED: 2,
+        NotificationKind.REPORT_UPDATED: 4,
+    }
 
 
 def test_the_reports_still_note_who_has_and_had_the_role_of_creator(
