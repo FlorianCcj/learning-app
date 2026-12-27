@@ -5,6 +5,7 @@
     "ask": ["Bash(gh pr merge *)"],
     "allow": ["Bash(make check)"]
   },
+  "worktree": { "baseRef": "fresh", "bgIsolation": "worktree" },
   "hooks": {
     "PostToolUse": [
       {
