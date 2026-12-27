@@ -74,6 +74,9 @@ def test_refuses_to_start_in_production(make_settings, change, named) -> None:
         {"public_tag_max_chars": NAME_MAX_CHARS + 1},
         # The same for a code: nobody could type it.
         {"install_code": "x" * (INSTALL_CODE_MAX_CHARS + 1)},
+        # Two recovery codes at least, twenty at most.
+        {"recovery_codes": 1},
+        {"recovery_codes": 21},
     ],
 )
 def test_refuses_contradictions_even_in_development(make_settings, change) -> None:
