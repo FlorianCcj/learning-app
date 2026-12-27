@@ -333,6 +333,7 @@ turso db shell learning-app "DELETE FROM administrators WHERE user_id = (SELECT 
 **L'app d'abord.** Dans Vercel, « Instant Rollback » sur le déploiement en production. Le site et l'API reviennent ensemble ; la base reste telle quelle et rien n'est perdu (D-145). À savoir :
 - l'offre gratuite ne permet de revenir qu'à la version juste avant ;
 - les variables d'environnement reviennent à leur valeur de l'époque. Un code d'installation déjà utilisé reste refusé, mais un code jamais utilisé remarcherait ;
+- si cette version date d'avant un changement de `SESSION_SECRET`, les codes de secours créés depuis ne marchent plus. Remettre la nouvelle valeur juste après : elle est restée dans Vercel, il suffit de redéployer cette version, puis de la choisir à la main (« Manage », ou `vercel promote`) ;
 - les fusions suivantes ne sont plus mises en ligne, jusqu'à ce qu'une version soit choisie à la main (« Manage », ou `vercel promote`).
 
 **La base, seulement si la migration est fautive.** Cela efface ce que la migration a ajouté, données comprises. Défaire la migration `0029` retire tous les administrateurs et oublie les codes d'installation utilisés : mettre un nouveau code, ou aucun. À faire avec la version du code qui contient cette migration, avant de remettre l'ancienne version de l'app.
