@@ -1,0 +1,4 @@
+# Ignored files that Claude Code copies into the worktrees it creates.
+# .env.vercel and .env.turso hold production secrets: never list them here.
+/.env
+/.env.local

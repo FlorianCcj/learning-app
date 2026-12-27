@@ -1,5 +1,6 @@
 """s48: what the acceptance tests of `test_recovery_codes.py`, which are frozen, do not cover."""
 
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import suppress
 from threading import Barrier, BrokenBarrierError
@@ -7,7 +8,7 @@ from uuid import UUID
 
 import pytest
 from sqlalchemy import event, text
-from tests.services.test_change_password import NEW, OMAR
+from tests.services.test_change_password import NEW, OMAR, change
 from tests.services.test_passwords import (
     SIGNED_IN,
     WRONG,
@@ -34,6 +35,7 @@ from learning_app_api.services.recovery_codes import RecoveryCodes
 
 # Well formed, and nobody's.
 UNKNOWN_CODE = "ABCD-EFGH-JKMN-PQRS"
+PASSWORD_WRONG = (Refused, "current_password_wrong", None)
 
 
 def test_a_code_sent_twice_at_once_opens_the_account_once(
@@ -143,6 +145,50 @@ def test_a_code_forgets_the_passwords_typed_again(context: Context) -> None:
 
     second = recover(context, "nina_bio", first.recovery_codes[0])
     assert see(context, nina, NEW) == RecoveryCodes("ready", second.recovery_codes)
+
+
+@pytest.mark.parametrize("ask", [see, renew])
+def test_a_password_replaced_during_the_check_gives_no_codes(
+    context: Context, monkeypatch: pytest.MonkeyPatch, ask: Callable[..., RecoveryCodes]
+) -> None:
+    """The former password is not enough for the codes that open the account."""
+    nina = person_of(context, join(context))
+    check, meanwhile = accounts.matches, []
+
+    def check_slowly(typed: str, fingerprint: str | None) -> bool:
+        """The change of password starts and ends meanwhile."""
+        right = check(typed, fingerprint)
+        if not meanwhile:
+            meanwhile.append(None)
+            change(context, nina)
+            meanwhile.append(read_all(context.database))
+        return right
+
+    monkeypatch.setattr(accounts, "matches", check_slowly)
+    assert outcome(ask, context, nina) == PASSWORD_WRONG
+    # The codes given by the change are still the ones.
+    assert read_all(context.database) == meanwhile[1]
+
+
+def test_new_codes_forget_the_passwords_typed_wrong(context: Context) -> None:
+    nina = person_of(context, join(context))
+
+    for _ in range(2):
+        # One less than what blocks.
+        assert [outcome(renew, context, nina, WRONG) for _ in range(4)] == [PASSWORD_WRONG] * 4
+        assert renew(context, nina).state == "ready"
+
+
+def test_the_codes_do_not_show_when_what_carries_them_is_printed(context: Context) -> None:
+    """An object can end up in the logs."""
+    signed_in = join(context)
+    seen = see(context, person_of(context, signed_in))
+
+    assert len(seen.codes) == 8
+    assert signed_in.recovery_codes == seen.codes
+    for carrier in (signed_in, seen):
+        printed = repr(carrier)
+        assert [code for code in seen.codes if code in printed] == [], type(carrier)
 
 
 def test_the_decks_made_without_an_account_follow_whoever_enters_with_a_code(

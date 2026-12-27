@@ -14,7 +14,7 @@ import { useAction, useSend } from "@/lib/use-send";
 import { useErrorText } from "@/lib/use-error-text";
 
 type Deck = components["schemas"]["DeckAnswer"];
-type Props = { cardId: string; started: boolean };
+type Props = { cardId: string; started: boolean; onSaved?: () => void };
 
 /** Une copie à soi, dans un de ses decks ou dans un nouveau (D-55). */
 export function CopyCard(props: Props) {
@@ -42,6 +42,7 @@ function CopyDialog({
   cardId,
   started,
   decks,
+  onSaved,
   onClose,
 }: Props & { decks: Deck[]; onClose: () => void }) {
   const t = useTranslations("Copy");
@@ -64,6 +65,7 @@ function CopyDialog({
       return refusal;
     }
     onClose();
+    onSaved?.();
     router.push(`/decks/${data.deck_id}`);
     router.refresh();
   });

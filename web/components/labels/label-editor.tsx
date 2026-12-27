@@ -21,6 +21,7 @@ type Props = {
   current: string[];
   /** Toutes les miennes. */
   mine: string[];
+  onSaved?: () => void;
 };
 
 /** Poser et retirer mes étiquettes sur un deck ou une carte. */
@@ -52,7 +53,7 @@ async function save(target: Props["target"], names: string[]) {
   );
 }
 
-function LabelDialog({ target, current, mine, onClose }: Props & { onClose: () => void }) {
+function LabelDialog({ target, current, mine, onSaved, onClose }: Props & { onClose: () => void }) {
   const t = useTranslations("Labels");
   const errorText = useErrorText();
   const router = useRouter();
@@ -63,6 +64,7 @@ function LabelDialog({ target, current, mine, onClose }: Props & { onClose: () =
     const refusal = await save(target, [...kept, ...splitNames(added.current?.value ?? "")]);
     if (refusal) return refusal;
     onClose();
+    onSaved?.();
     router.refresh();
   });
 

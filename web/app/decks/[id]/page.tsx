@@ -210,25 +210,24 @@ export default async function DeckPage({ params }: PageProps<"/decks/[id]">) {
           <CancelDeletion deckId={id} />
         )}
       </div>
-      {cards.length > 0 && (
-        <CardList
-          cards={cards}
-          labels={labels.cards}
-          mine={mine}
-          shared={deck.shared}
-          canEdit={deck.right !== "read"}
-          canCopy={kind === "account"}
-          canReport={kind === "account" && deck.erased_in_days === null}
-          // Déplacer demande la gestion des deux decks (D-100).
-          moveTo={
-            MANAGERS.includes(deck.right)
-              ? allDecks
-                  .filter((other) => other.id !== id && MANAGERS.includes(other.right))
-                  .map(({ id, name }) => ({ id, name }))
-              : undefined
-          }
-        />
-      )}
+      {/* Même sans carte : la liste garde le bouton qui annule la dernière suppression. */}
+      <CardList
+        cards={cards}
+        labels={labels.cards}
+        mine={mine}
+        shared={deck.shared}
+        canEdit={deck.right !== "read"}
+        canCopy={kind === "account"}
+        canReport={kind === "account" && deck.erased_in_days === null}
+        // Déplacer demande la gestion des deux decks (D-100).
+        moveTo={
+          MANAGERS.includes(deck.right)
+            ? allDecks
+                .filter((other) => other.id !== id && MANAGERS.includes(other.right))
+                .map(({ id, name }) => ({ id, name }))
+            : undefined
+        }
+      />
       {deck.right === "create" && <DeckActions deckId={id} />}
     </Screen>
   );
