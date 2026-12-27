@@ -40,7 +40,7 @@ Code du produit, migration, droits, contrat d'API, règle métier, dépendance :
 - `git diff --stat origin/dev -- api/src` : vide.
 
 ## Tasks (ordered)
-1. [ ] Issue 93.
-2. [ ] Issue 101.
-3. [ ] Issue 106.
-4. [ ] `make check-api`.
+1. [x] Issue 93.
+2. [x] Issue 101.
+3. [x] Issue 106.
+4. [x] `make check-api`.
