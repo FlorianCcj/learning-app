@@ -6,7 +6,7 @@
 
 | Environment | URL / access point / registry | Deployed from | Configuration and secrets |
 |---|---|---|---|
-| production | Pas encore en ligne. Projet Vercel (site et API) et base Turso, à créer | `main` | Variables de l'environnement « Production » de Vercel, saisies par la personne (guide, étape 4) |
+| production | En ligne depuis le 2026-12-27, réservée au compte Vercel du projet (« Vercel Authentication ») : <https://learning-app-ccj.vercel.app>. Projet Vercel (site et API) et base Turso | `main` | Variables de l'environnement « Production » de Vercel, saisies par la personne (guide, étape 4) |
 
 Pas d'environnement d'essai en ligne. En local et en CI, la stack Docker (`make up`, `make test-stack`, `make test-e2e`).
 
@@ -18,7 +18,7 @@ Automatique, à la fusion dans `main` : Vercel construit l'API, met la base à j
 
 ## Smoke test
 
-Le tableau du guide, étape 6 : `/api/health`, page d'accueil, passage quotidien sans jeton, `/api/docs` coupée, région, appel du passage quotidien. Puis le parcours de base : créer un deck, une carte, la réviser. À faire à la main tant que l'adresse n'existe pas ; ce n'est pas encore une commande.
+Le tableau du guide, étape 6 : `/api/health`, page d'accueil, passage quotidien sans jeton, `/api/docs` coupée, région, appel du passage quotidien. Puis le parcours de base : créer un deck, une carte, la réviser. À faire à la main, dans un navigateur connecté à Vercel : le site est réservé pendant les essais, une commande sans compte ne reçoit qu'une redirection. Ce n'est pas encore une commande.
 
 ## Rollback
 
@@ -31,8 +31,8 @@ What a rollback does NOT undo :
 
 ## Open points
 
-Bloquent la première mise en ligne :
-- [ ] Comptes Vercel et Turso à créer, variables à saisir (guide, étapes 2 à 4).
+Bloquaient la première mise en ligne, faite le 2026-12-27 :
+- [x] Comptes Vercel et Turso à créer, variables à saisir (guide, étapes 2 à 4).
 
 Bloquent l'ouverture à de vraies personnes, pas les comptes de test :
 - [ ] Avis juridique sur le lien de lecture sans compte (D-97).
@@ -59,13 +59,22 @@ Bloquent l'ouverture à de vraies personnes, pas les comptes de test :
 
 Le 2026-12-20, sans compte Vercel ni Turso, avec Vercel CLI 69.6.0 :
 
-| Essayé en local | À vérifier au premier déploiement |
-|-----------------|-----------------------------------|
-| `vercel.json` accepté par le schéma officiel | Le déploiement lui-même |
-| Site et API démarrés par `vercel dev --local` : `/api` va à l'API, le reste au site, qui joint l'API | Région `dub1` pour les deux services |
-| Construction de l'API par `vercel build` sous Linux Intel, migration comprise, sur le serveur libre de Turso | Connexion à un vrai compte Turso, temps de réponse |
-| Passage quotidien : refusé sans jeton, accepté avec | Appel quotidien par Vercel |
-| Migration et `make rollback` depuis un Mac, sur le serveur libre de Turso | Retour à la version précédente |
+- `vercel.json` accepté par le schéma officiel ;
+- site et API démarrés par `vercel dev --local` : `/api` va à l'API, le reste au site, qui joint l'API ;
+- construction de l'API par `vercel build` sous Linux Intel, migration comprise, sur le serveur libre de Turso ;
+- passage quotidien : refusé sans jeton, accepté avec ;
+- migration et `make rollback` depuis un Mac, sur le serveur libre de Turso.
+
+Le 2026-12-27, au premier déploiement (#138) :
+
+| Constaté en ligne | Reste à vérifier |
+|-------------------|------------------|
+| Construction du site et de l'API en 2 min 19 s, base Turso à la migration `0029` | Temps de réponse |
+| Fonctions des deux services dans la région `dub1` | — |
+| `/api/health` répond `200`, le site s'affiche | `/api/docs` coupée ; `/api/internal/deadlines` sans jeton, que la protection du site arrête avant l'API |
+| Passage quotidien lancé par `vercel crons run` : `200`, avec la protection du site | L'appel de 3 h UTC, sans personne |
+| Inscription, puis nomination du premier administrateur | Connexion depuis un autre appareil |
+| Aucune erreur 5xx dans la demi-heure qui a suivi | Retour à la version précédente |
 
 ### Les briques
 
@@ -181,6 +190,14 @@ vercel link
 
 Créer **un seul** projet, à la racine, et refuser la création de projets séparés pour `web` et `api`. Le dossier `.vercel/` créé reste local : vérifier avec `git status` qu'il est ignoré.
 
+Constaté le 2026-12-27, avec Vercel CLI 69.6.0 :
+
+- `vercel link` propose de relier le dépôt GitHub, et échoue (« you need to install the GitHub integration first ») si [l'application GitHub de Vercel](https://github.com/apps/vercel) n'est pas installée sur le dépôt. Le projet est créé quand même : installer l'application, puis lancer `vercel git connect` (fin de l'étape 4) ;
+- il ajoute `.vercel` et `.env*` à `.gitignore`. Ne pas garder ces lignes : ces fichiers sont déjà ignorés, et `.env*` ignorerait aussi un nouveau modèle `.example` ;
+- il écrit un jeton de Vercel dans `.env.local`. L'app ne s'en sert pas : le retirer.
+
+La branche de production doit être `main`, alors que la branche par défaut du dépôt est `dev` : le vérifier dans les réglages du projet.
+
 Ouvrir ensuite le projet sur [vercel.com](https://vercel.com), « Settings », « Domains ». L'adresse du site y est, par exemple `mon-projet.vercel.app`. Si la liste est encore vide, ajouter une adresse libre qui finit par `.vercel.app` (à vérifier au premier déploiement). Noter l'adresse : elle sert à l'étape 4.
 
 ### 4. Enregistrer les variables
@@ -233,7 +250,7 @@ Puis enregistrer les variables. Le script refait le contrôle et n'envoie rien s
 ./tools/vercel-env.sh
 ```
 
-Il n'a pas encore été essayé avec un vrai compte : vérifier dans Vercel, « Settings », « Environment Variables », que les sept variables sont là, en Production, avec le bon type. Supprimer ensuite `.env.vercel`, qui contient des secrets.
+Essayé avec un vrai compte le 2026-12-27 : les sept variables sont enregistrées en Production. `--check` seul n'envoie rien. Vérifier dans Vercel, « Settings », « Environment Variables », qu'elles sont toutes là, avec le bon type. Supprimer ensuite `.env.vercel`, qui contient des secrets.
 
 #### Sans le script
 
@@ -279,7 +296,7 @@ vercel git connect
 
 La base est mise à jour pendant la construction, donc avant la fin de ces contrôles. C'est sans danger tant que chaque migration reste compatible avec la version précédente (D-145).
 
-Pendant les essais, l'option « Vercel Authentication » sur « All Deployments » (« Deployment Protection ») réserve le site aux personnes qui ont accès au projet Vercel. À vérifier : que le passage quotidien marche encore avec elle.
+Pendant les essais, l'option « Vercel Authentication » sur « All Deployments » (« Deployment Protection ») réserve le site aux personnes qui ont accès au projet Vercel. Le passage quotidien marche avec elle : lancé par `vercel crons run`, il répond `200`.
 
 ### 6. Vérifier
 
@@ -289,6 +306,8 @@ Remplacer l'adresse par celle du site :
 curl -i https://mon-projet.vercel.app/api/health
 ```
 
+Avec « Vercel Authentication », `curl` ne reçoit qu'une redirection `302` : ouvrir l'adresse dans un navigateur connecté à Vercel.
+
 | Contrôle | Attendu |
 |----------|---------|
 | `/api/health` | `200` et `{"status":"ok"}` : la base répond et elle est à jour |
@@ -296,7 +315,13 @@ curl -i https://mon-projet.vercel.app/api/health
 | `/api/internal/deadlines` sans jeton | `401` |
 | `/api/docs` | `404` : la documentation de l'API est coupée en production |
 | Vercel, détail du déploiement | Les fonctions sont dans la région `dub1` |
-| `vercel crons run /api/internal/deadlines`, puis les journaux de l'API | Un appel, réponse `200` |
+| `vercel crons run /api/internal/deadlines`, puis les journaux ci-dessous | Un appel, réponse `200` |
+
+Les journaux donnent le chemin et la réponse (`httpStatus`) de chaque requête. Avec l'offre gratuite, 55 minutes en arrière sont acceptées, 2 heures sont refusées. `edgeNetworkRegion` est l'entrée du réseau de Vercel, pas la région des fonctions :
+
+```bash
+vercel logs requests --environment production --since 30m --json
+```
 
 #### Nommer le premier administrateur
 
