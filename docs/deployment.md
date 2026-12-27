@@ -368,7 +368,11 @@ Une variable modifiée ne compte qu'au déploiement suivant.
 
 - **Avec le script de l'étape 4** : remplir `.env.vercel`, puis `./tools/vercel-env.sh --replace`, puis redéployer. Les variables remplies remplacent celles de Vercel ; un `SESSION_SECRET` ou un `CRON_SECRET` vide garde l'ancien. Pour `SESSION_SECRET`, le script demande une confirmation. Le fichier doit être complet, avec un nouveau jeton de la base : pour changer un seul secret, les commandes ci-dessous sont plus courtes.
 - **`SESSION_SECRET`, `CRON_SECRET`, sans le script** : même commande qu'à l'étape 4 avec `--force`, puis redéployer.
-- **Changer `SESSION_SECRET` rend tous les codes de secours illisibles** (D-165) : aucun ne marche plus. Une personne qui a aussi oublié son mot de passe perd son compte. Si le secret n'a pas fuité, ne pas le changer sans raison. Sinon, prévenir les personnes avant, et leur dire d'en demander de nouveaux après, dans « Mon profil », « Mes codes de secours ».
+- **Changer `SESSION_SECRET` rend tous les codes de secours illisibles** (D-165) : aucun ne marche plus. Une personne qui a aussi oublié son mot de passe perd son compte. Deux cas :
+  - **le secret a fuité** : le changer et redéployer tout de suite, puis prévenir les personnes ;
+  - **il n'a pas fuité** : ne pas le changer sans raison. S'il le faut, prévenir les personnes avant.
+
+  Dans les deux cas, leur dire de demander de nouveaux codes après le changement, dans « Mon profil », « Mes codes de secours ».
 - **Les codes d'installation déjà utilisés**, eux, restent refusés quand `SESSION_SECRET` change (D-166).
 - **Jeton de la base** : créer et enregistrer le nouveau, avec `--replace` ou `--force`, redéployer, vérifier `/api/health`. En cas de fuite, annuler d'abord les anciens avec `turso db tokens invalidate learning-app` : l'app est coupée jusqu'au redéploiement.
 
