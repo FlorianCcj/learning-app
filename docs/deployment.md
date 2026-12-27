@@ -360,7 +360,7 @@ La première ligne est nécessaire sur un Mac : le pilote de Turso n'existe que 
 turso db create learning-app-restored --from-db learning-app --timestamp 2026-12-20T10:00:00Z --wait
 ```
 
-Il faut ensuite un nouveau jeton, changer `DATABASE_URL` et `DATABASE_AUTH_TOKEN` dans Vercel, puis redéployer. Garder l'ancienne base jusqu'à la vérification. Une base restaurée oublie les codes d'installation utilisés depuis : mettre un nouveau code, ou aucun.
+Il faut ensuite un nouveau jeton, changer `DATABASE_URL` et `DATABASE_AUTH_TOKEN` dans Vercel, puis redéployer. Garder l'ancienne base jusqu'à la vérification. Une base restaurée oublie les codes d'installation utilisés depuis : mettre un nouveau code, ou aucun. Elle remet aussi les mots de passe et les codes de secours de ce moment-là : demander aux personnes qui ont changé leur mot de passe depuis de le changer à nouveau.
 
 ### 8. Changer un secret
 
